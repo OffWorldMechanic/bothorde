@@ -96,7 +96,7 @@
     const [profiles, ownedRows, purchases] = await Promise.all([
       q(sb.from('profiles').select('id,display_name,is_designer,designer_requested,designer_name,portfolio_url').eq('id', uid).limit(1)),
       q(sb.from('owned_bots').select('bot_id')),
-      q(sb.from('purchases').select('id,bot_id,horde_id,status,amount_cents,created_at').eq('user_id', uid).order('created_at', { ascending: false }).limit(200))
+      q(sb.from('purchases').select('id,bot_id,horde_id,status,amount_cents,created_at,free_with_purchase_id').eq('user_id', uid).order('created_at', { ascending: false }).limit(200))
     ]);
     state.profile = profiles[0] || null;
     state.purchases = purchases;
@@ -182,6 +182,7 @@
       <div class="deck-art">${BH.robot(b, 'buy' + b.id)}</div>
       <h3>${BH.esc(b.name)}</h3>
       <p class="fine">${b.cat === 'guardian' ? 'Guardian' : 'Horde Member'} · ${BH.money(b.price)}</p>
+      ${b.cat === 'guardian' ? '<p class="fine deal-note"><b>Deal:</b> get any regular bot free with your Guardian</p>' : ''}
       ${BH.checkoutBtn(b, true)}
     </article>`).join('');
   }
@@ -192,7 +193,8 @@
     const label = { paid: 'Paid', pending: 'Pending', refunded: 'Refunded', failed: 'Failed' };
     list.innerHTML = state.purchases.map(p => {
       const name = p.bot_id ? ((state.botsById[p.bot_id] || {}).name || 'Bot') : ((state.hordes[p.horde_id] || {}).name || 'Horde pack');
-      return `<li><span>${BH.esc(name)}</span><span class="fine">${BH.esc(dateOf(p.created_at))} · ${BH.esc(label[p.status] || '')}</span><span>${cents(p.amount_cents)}</span></li>`;
+      const free = !!p.free_with_purchase_id;
+      return `<li><span>${BH.esc(name)}${free ? ' <span class="fine">(free with your Guardian)</span>' : ''}</span><span class="fine">${BH.esc(dateOf(p.created_at))} · ${BH.esc(label[p.status] || '')}</span><span>${free ? 'Free' : cents(p.amount_cents)}</span></li>`;
     }).join('');
   }
 

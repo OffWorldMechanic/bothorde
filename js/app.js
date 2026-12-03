@@ -155,7 +155,8 @@
     if (BH.CHECKOUT_OPEN !== true || !SLUG_RE.test(slug))
       return '<button class="' + cls + ' checkout-soon" type="button" disabled aria-disabled="true">Checkout opens soon</button>';
     const db = UUID_RE.test(b.dbId || '') ? ' data-buy-bot="' + BH.esc(b.dbId) + '"' : '';
-    return '<button class="' + cls + '" type="button" data-buy-slug="' + BH.esc(slug) + '"' + db + '>Buy' + (small ? '' : ' — ' + BH.esc(BH.money(b.price))) + '</button>';
+    const gd = b.cat === 'guardian' ? ' data-buy-guardian="1"' : '';
+    return '<button class="' + cls + '" type="button" data-buy-slug="' + BH.esc(slug) + '"' + db + gd + '>Buy' + (small ? '' : ' — ' + BH.esc(BH.money(b.price))) + '</button>';
   };
   const STRIPE_CHECKOUT = /^https:\/\/checkout\.stripe\.com\//;
   const BUY_ERRORS = {
@@ -164,6 +165,10 @@
     checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
     not_for_sale: 'This bot isn’t available to buy right now.',
     already_owned: 'You already own this bot. It’s in your console deck.',
+    free_bot_already_owned: 'You already own that free bot. Pick a different one.',
+    free_bot_not_eligible: 'That free bot isn’t available right now. Pick a different one.',
+    free_bot_requires_guardian: 'The free bot deal is only for Guardians.',
+    bad_free_bot_id: 'That free bot isn’t available right now. Pick a different one.',
     checkout_unavailable: 'Checkout is unavailable right now. Please try again in a minute.'
   };
   function sessionToken() {
@@ -186,31 +191,110 @@
     return id;
   }
 
-  /* Same flow as the proven hidden test page: signed-in buyer -> deployed create-checkout -> Stripe Checkout. */
-  BH.startCheckout = async function (btn) {
+  /* Same flow as the proven hidden test page: signed-in buyer -> deployed create-checkout -> Stripe Checkout.
+     Guardian deal: freeBotId (optional) is the regular bot the buyer picked; the server validates it. */
+  BH.startCheckout = async function (btn, freeBotId, onError) {
     if (BH.CHECKOUT_OPEN !== true) return;
     const token = sessionToken();
     if (!token) { location.assign('login.html?msg=signin'); return; }
+    const say = typeof onError === 'function' ? onError : msg => BH.toast(msg);
     btn.disabled = true;
     try {
       const botId = await resolveBotId(btn);
-      if (!botId) { BH.toast(BUY_ERRORS.not_for_sale); return; }
+      if (!botId) { say(BUY_ERRORS.not_for_sale); return; }
+      const payload = { bot_id: botId };
+      if (UUID_RE.test(freeBotId || '')) payload.free_bot_id = freeBotId;
       const res = await fetch(BH.SB_URL + '/functions/v1/create-checkout', {
         method: 'POST',
         headers: { apikey: BH.SB_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ bot_id: botId }), credentials: 'omit', cache: 'no-store'
+        body: JSON.stringify(payload), credentials: 'omit', cache: 'no-store'
       });
       let body = null; try { body = await res.json(); } catch (e) {}
       if (res.status === 401) { location.assign('login.html?msg=signin'); return; }
       const url = body && typeof body.url === 'string' ? body.url : '';
-      if (!res.ok || !STRIPE_CHECKOUT.test(url)) { BH.toast(BUY_ERRORS[body && body.error] || 'Could not start checkout. Please try again.'); return; }
+      if (!res.ok || !STRIPE_CHECKOUT.test(url)) { say(BUY_ERRORS[body && body.error] || 'Could not start checkout. Please try again.'); return; }
       location.assign(url);
-    } catch (e) { BH.toast('Couldn’t reach checkout. Check your connection and try again.'); }
+    } catch (e) { say('Couldn’t reach checkout. Check your connection and try again.'); }
     finally { btn.disabled = false; }
   };
+
+  /* Guardian deal picker: choose one free regular bot, then continue to Stripe. Dark theme, native <dialog>. */
+  const DEAL_TEXT = 'Deal: get any regular bot free with your Guardian';
+  BH.DEAL_TEXT = DEAL_TEXT;
+  async function sbGet(path, token) {
+    const h = { apikey: BH.SB_KEY, Accept: 'application/json' };
+    if (token) h.Authorization = 'Bearer ' + token;
+    const res = await fetch(BH.SB_URL + '/rest/v1/' + path, { headers: h, credentials: 'omit', cache: 'no-store' });
+    if (!res.ok) throw new Error('http_' + res.status);
+    const rows = await res.json();
+    return Array.isArray(rows) ? rows : [];
+  }
+  async function openDealPicker(buyBtn) {
+    const token = sessionToken();
+    if (!token) { location.assign('login.html?msg=signin'); return; }
+    let d = document.getElementById('dealpick');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'dealpick'; d.className = 'botcard dealpick';
+      d.addEventListener('click', e => { if (e.target === d) d.close(); });
+      document.body.appendChild(d);
+    }
+    const gName = ((BH.byId(buyBtn.getAttribute('data-buy-slug') || '') || {}).name) || 'your Guardian';
+    d.innerHTML = `<button class="bc-x" aria-label="Close" type="button" data-deal-cancel>✕</button>
+      <div class="deal-body">
+        <p class="eyebrow">Guardian deal</p>
+        <h3 id="deal-h">${BH.esc(DEAL_TEXT)}</h3>
+        <p class="fine">You’re buying <b>${BH.esc(gName)}</b>. Pick one regular bot to get free. You pay only the Guardian price.</p>
+        <label for="deal-free">Your free bot</label>
+        <select id="deal-free" disabled><option value="">Loading bots…</option></select>
+        <p class="fine deal-msg" role="status" aria-live="polite"></p>
+        <div class="deal-actions">
+          <button class="btn" type="button" data-deal-go disabled>Continue to checkout</button>
+          <button class="btn ghost" type="button" data-deal-cancel>Cancel</button>
+        </div>
+        <p class="fine sale-final">All sales are final — digital download.</p>
+      </div>`;
+    d.setAttribute('aria-labelledby', 'deal-h');
+    const sel = d.querySelector('#deal-free'), go = d.querySelector('[data-deal-go]'), msg = d.querySelector('.deal-msg');
+    d.querySelectorAll('[data-deal-cancel]').forEach(x => x.onclick = () => d.close());
+    go.onclick = () => {
+      const free = sel.value;
+      if (!UUID_RE.test(free)) { msg.textContent = 'Pick your free bot first.'; return; }
+      msg.textContent = 'Opening secure checkout…';
+      BH.startCheckout(buyBtn, free, m => { msg.textContent = m; });
+    };
+    if (!d.open) d.showModal();
+    try {
+      const guardianId = await resolveBotId(buyBtn);
+      const [bots, owned] = await Promise.all([
+        sbGet('bots?select=id,slug,name,tier&status=eq.approved&tier=neq.guardian&order=name.asc&limit=200'),
+        sbGet('owned_bots?select=bot_id', token).catch(() => [])
+      ]);
+      const ownedSet = new Set(owned.map(r => r && r.bot_id));
+      const opts = bots.filter(r => r && UUID_RE.test(r.id || '') && r.id !== guardianId && typeof r.name === 'string');
+      const avail = opts.filter(r => !ownedSet.has(r.id));
+      if (!avail.length) {
+        sel.innerHTML = '<option value="">No free bots available</option>';
+        msg.textContent = opts.length ? 'You already own every regular bot. You can still buy the Guardian.' : 'The free bot list couldn’t load. You can still buy the Guardian.';
+        const skip = document.createElement('button');
+        skip.type = 'button'; skip.className = 'btn ghost'; skip.textContent = 'Buy the Guardian without a free bot';
+        skip.onclick = () => BH.startCheckout(buyBtn, null, m => { msg.textContent = m; });
+        go.replaceWith(skip);
+        return;
+      }
+      sel.innerHTML = '<option value="">Choose your free bot…</option>' + avail.map(r => `<option value="${BH.esc(r.id)}">${BH.esc(r.name.slice(0, 80))}</option>`).join('');
+      sel.disabled = false; go.disabled = false;
+      sel.onchange = () => { go.disabled = !UUID_RE.test(sel.value); msg.textContent = ''; };
+    } catch (e) {
+      sel.innerHTML = '<option value="">Couldn’t load bots</option>';
+      msg.textContent = 'Couldn’t load the free bot list. Check your connection and try again.';
+    }
+  }
   document.addEventListener('click', ev => {
     const btn = ev.target.closest && ev.target.closest('[data-buy-slug]');
-    if (btn) { ev.preventDefault(); BH.startCheckout(btn); }
+    if (!btn) return;
+    ev.preventDefault();
+    if (BH.CHECKOUT_OPEN === true && btn.hasAttribute('data-buy-guardian')) openDealPicker(btn);
+    else BH.startCheckout(btn);
   });
   BH.tcard = (b, uid, attrs) => `<div class="tcard r-${BH.esc(b.rarity)}" style="--tc:${BH.esc(BH.tc(b))}" ${attrs || ''}>
     <div class="tc-in">
@@ -277,6 +361,7 @@
           </details>
           ${ratingBox(b)}
           ${BH.fileInfo(b)}
+          ${b.cat === 'guardian' ? `<p class="deal-note"><b>Deal:</b> get any regular bot free with your Guardian</p>` : ''}
           <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li>${b.cat === 'guardian' ? '<li>A Guardian goes on the main bot on your Grok Bot account</li>' : '<li>A Horde Member is dropped into your Guardian\'s chat, and your Guardian creates it as a regular bot</li>'}<li>Its own memory and skills; shares your one computer</li></ul>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
             ${BH.checkoutBtn(b)}
