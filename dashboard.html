@@ -12,8 +12,8 @@
 <div id="secs">
 <section class="dsec" data-sec="upgrade" aria-label="Upgrade your Guardian"><div class="banner" id="upgrade"></div></section>
 <section class="dsec" data-sec="stats" aria-label="Collection overview"><h2 class="tag s">Collection overview</h2><div class="statgrid" id="statgrid"></div></section>
-<section class="dsec" data-sec="horde" aria-label="My purchased bots"><h2 class="tag s">My purchased bots</h2>
-  <p class="sub">Your Horde collection. Tap a card to open it. Trade and gift buttons are coming later.</p><div class="mini-grid" id="mine"></div></section>
+<section class="dsec" data-sec="horde" aria-label="My Deck"><h2 class="tag s">My Deck</h2>
+  <p class="sub">Every bot you buy lands in your deck. Download its zip again any time. Trade and gift buttons are coming later.</p><div class="mini-grid" id="mine"></div></section>
 <section class="dsec" data-sec="ratings" aria-label="My ratings"><h2 class="tag s">My ratings</h2>
   <p class="sub">Stars only, one rating per file. Open a card from your collection to rate it.</p><div class="list" id="myRatings"></div></section>
 <section class="dsec" data-sec="membership" aria-label="Membership"><div class="panel"><h3 style="margin-top:0">Membership</h3>
@@ -21,7 +21,7 @@
     <p class="fine">Mock only. Real billing (Stripe) isn't connected.</p></div></section>
 <section class="dsec" data-sec="profile" aria-label="Profile visibility"><div class="panel"><h3 style="margin-top:0">Profile: what others see</h3>
     <label class="toggle"><input type="checkbox" id="p1"> Display name</label>
-    <label class="toggle"><input type="checkbox" id="p2"> My Horde collection</label>
+    <label class="toggle"><input type="checkbox" id="p2"> My Deck</label>
     <label class="toggle"><input type="checkbox" id="p3"> Bots I'm selling</label>
     <p class="fine">Saved in this browser only.</p></div></section>
 </div>
@@ -34,7 +34,8 @@ const u=BH.user();
 document.getElementById('hi').textContent='Welcome back, '+u.name;
 let owned=BH.LS.get('owned',null); if(!owned){owned=['king-guardian','finance-bot','import-mechanic'];BH.LS.set('owned',owned);}
 const mine=document.getElementById('mine');
-mine.innerHTML=owned.map(id=>BH.byId(id)).filter(Boolean).map(BH.cardHTML).join('')||'<div class="empty">No bots yet. <a href="index.html#browse">Browse the horde</a></div>';
+mine.onclick=e=>{const t=e.target.closest('.deck-dl');if(!t)return;const b=BH.byId(t.dataset.id);const u=URL.createObjectURL(new Blob([`BotHorde PROTOTYPE placeholder for "${b.name}".\nThis is sample data, not a real bot file.\n`],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download=b.id+'-PLACEHOLDER.txt';a.click();URL.revokeObjectURL(u);};
+mine.innerHTML=owned.map(id=>BH.byId(id)).filter(Boolean).map(b=>`<div class="deck-item">${BH.cardHTML(b)}<button class="btn ghost deck-dl" data-id="${b.id}">Download zip</button></div>`).join('')||'<div class="empty">No bots yet. <a href="index.html#browse">Browse the horde</a></div>';
 BH.tiltInit(mine);BH.observeCards(mine);
 mine.addEventListener('click',e=>{const c=e.target.closest('.tcard');if(c)BH.openCard(c.dataset.id);});
 mine.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.tcard');if(c)BH.openCard(c.dataset.id);}});
@@ -62,7 +63,7 @@ myRatings.innerHTML=ids.length?ids.map(id=>{const b=BH.byId(id);return b?`<div c
 /* customizable layout: reorder + hide */
 const secs=document.getElementById('secs'), DEF=['upgrade','stats','horde','ratings','membership','profile'];
 let lay=BH.LS.get('layout',null); if(!lay||lay.length!==DEF.length)lay=DEF.map(id=>({id,h:false}));
-const NAMES={upgrade:'Upgrade banner',stats:'Collection overview',horde:'My purchased bots',ratings:'My ratings',membership:'Membership',profile:'Profile visibility'};
+const NAMES={upgrade:'Upgrade banner',stats:'Collection overview',horde:'My Deck',ratings:'My ratings',membership:'Membership',profile:'Profile visibility'};
 function applyLayout(){
   lay.forEach(o=>{const el=secs.querySelector('[data-sec="'+o.id+'"]');secs.appendChild(el);el.hidden=o.h&&!document.body.classList.contains('edit');el.classList.toggle('off',o.h);
     let bar=el.querySelector('.sec-bar');if(!bar){bar=document.createElement('div');bar.className='sec-bar';el.prepend(bar);}

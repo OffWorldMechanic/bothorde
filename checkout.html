@@ -21,7 +21,7 @@ function draw(){
      ${user?'':'<br><a href="signin.html#join">Create an account</a> first (mock).'}
      ${member||!user?'':'<div style="margin-top:10px"><button class="btn small" id="mem">Start membership (mock)</button></div>'}</div>`}
    ${owned?'':`<button class="btn pink" id="buy" ${(member&&user)?'':'disabled'}>Simulate buying ${b.name} · ${BH.money(b.price)}</button>`}
-   ${owned?`<div class="dl-box"><b>✅ Purchase complete (mock)</b><p class="fine">After a real purchase, your bot file (zip) would be ready to download right here and in your Dashboard. This button downloads a tiny placeholder text file, not a real bot.</p><button class="btn" id="dl">Download placeholder file</button></div>`:''}
+   ${owned?`<div class="dl-box"><b>✅ Purchase complete (mock)</b><p class="fine">After a real purchase, your bot file (zip) would be ready to download right here, and it stays in your deck so you can download it again any time. This button downloads a tiny placeholder text file, not a real bot.</p><button class="btn" id="dl">Download placeholder file</button></div>`:''}
    <p style="margin-top:18px"><a href="index.html#browse">← Keep browsing</a></p>`;
   const m=document.getElementById('mem');if(m)m.onclick=()=>{BH.LS.set('member',true);BH.toast('Membership started (mock)');draw();};
   const bu=document.getElementById('buy');if(bu)bu.onclick=()=>{const o=BH.LS.get('owned',[]);if(!o.includes(b.id))o.push(b.id);BH.LS.set('owned',o);draw();};

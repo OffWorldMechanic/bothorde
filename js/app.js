@@ -104,7 +104,7 @@
           <div class="by">${BH.badge(false, true)}</div>
           <p>${b.desc}</p>
           ${ratingBox(b)}
-          <ul class="incl"><li>Bot file (zip) available to download right after purchase</li><li>Give it to your Guardian to set this bot up</li><li>Its own memory and skills; shares your one computer</li></ul>
+          <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li><li>Give it to your Guardian to set this bot up</li><li>Its own memory and skills; shares your one computer</li></ul>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
             <a class="btn pink" href="checkout.html?bot=${b.id}">${owned ? 'Download again' : 'Buy ' + BH.money(b.price)}</a></div>
           <p class="fine">Browsing is free. Buying needs a ${BH.money(BH.MEMBERSHIP.price)}/mo BotHorde membership. SAMPLE DATA — placeholder listing.</p>

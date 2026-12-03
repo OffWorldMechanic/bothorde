@@ -480,3 +480,6 @@ footer.site .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
 @media (max-width:760px){.hero2{padding-top:0}.hero2-img{height:auto}}
 .dk img{aspect-ratio:1.25;object-position:50% 20%}
 @media (max-width:760px){.hero2 h1{text-shadow:2px 2px 0 #ff2d95,3px 3px 0 #14110f}.hero2 h1 em{-webkit-text-stroke:1px #14110f;filter:drop-shadow(2px 2px 0 #14110f)}}
+
+.deck-item{display:flex;flex-direction:column;gap:8px}
+.deck-dl{width:100%;font-size:13px;padding:8px 10px}
