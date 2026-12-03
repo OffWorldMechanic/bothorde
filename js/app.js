@@ -26,6 +26,8 @@
       if (!fr) { fr = document.createElement('iframe'); fr.name = fr.id = 'bh_ea_frame'; fr.hidden = true; fr.title = 'Early access sign-up'; document.body.appendChild(fr); }
       const f = document.createElement('form'); f.method = 'POST'; f.action = BH.EARLY_ACCESS_URL; f.target = 'bh_ea_frame'; f.hidden = true;
       const fields = { email: rec.email, referring_site: location.href, utm_source: rec.utm.utm_source || rec.source || 'bothorde.com', utm_medium: rec.utm.utm_medium || '', utm_campaign: rec.utm.utm_campaign || '' };
+      if (rec.horde) fields.horde = rec.horde;
+      if (rec.picks) fields.picks = rec.picks;
       Object.keys(fields).forEach(k => { const i = document.createElement('input'); i.name = k; i.value = fields[k]; f.appendChild(i); });
       document.body.appendChild(f); f.submit(); setTimeout(() => f.remove(), 3000);
     }
@@ -34,13 +36,13 @@
     opts = opts || {}; const id = 'ea' + Math.random().toString(36).slice(2, 7);
     el.innerHTML = `<form class="ea-form" novalidate><label class="sr" for="${id}">Email address</label>
       <div class="ea-row"><input id="${id}" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button class="btn pink" type="submit">${opts.cta || 'Get early access'}</button></div>
-      <p class="fine ea-note">${opts.note || 'One email when the store opens. No spam, unsubscribe any time.'} <a href="privacy.html">Privacy</a></p>
+      <p class="fine ea-note">${opts.note || 'Requires a Grok Bot account. For ages 13 and up. One email when the store opens. No spam, unsubscribe any time.'} <a href="privacy.html">Privacy</a></p>
       <p class="ea-ok" role="status" hidden>✅ You're on the list. We'll email you when the BotHorde store opens.</p></form>`;
     const f = el.querySelector('form'), ok = el.querySelector('.ea-ok'), row = el.querySelector('.ea-row');
     f.onsubmit = e => {
       e.preventDefault(); const em = f.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { BH.toast('Please enter a valid email'); f.email.focus(); return; }
-      BH.waitlistAdd(Object.assign({ email: em, source: opts.source || 'site' }, opts.extra ? opts.extra() : {}));
+      BH.waitlistAdd(Object.assign({ email: em, source: opts.source || 'site' }, BH._hordePick || {}, opts.extra ? opts.extra() : {}));
       row.hidden = true; el.querySelector('.ea-note').hidden = true; ok.hidden = false; if (opts.onDone) opts.onDone();
     };
   };
@@ -72,6 +74,7 @@
       <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn">☰</button>
       <nav class="main" id="mainNav">
         ${link('index.html', 'Browse', 'home')}
+        ${link('index.html#hordes', 'Hordes', 'hordes')}
         <a href="index.html#explore" class="nav-search" id="navSearch" aria-label="Search bots">🔍 Search</a>
         ${link('index.html#how', 'How it works', 'how')}
         ${link('designers.html', 'Designers', 'designers')}
@@ -81,13 +84,14 @@
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
       <div class="f-brand"><a class="logo" href="index.html" style="font-size:24px">Bot<span>Horde</span></a>
-        <p>BotHorde is the marketplace for Grok Bot bot files. Browsing is free. The store opens soon.</p>
+        <p>BotHorde is how you harness a horde of bots in Grok Bot. Browsing is free. The store opens soon.</p>
         <p class="fine">Early access preview: the bots shown are sample bots by Ken Fox Customs. Accounts and checkout open at launch.</p>
+        <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p></div>
       <nav class="f-links" aria-label="Footer"><b>Trust</b>
         <a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="seller-terms.html">Seller Terms</a><a href="seller-terms.html#review">How bots are reviewed</a></nav>
       <nav class="f-links" aria-label="Explore"><b>Explore</b>
-        <a href="index.html#explore">Browse bots</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="designers.html">Become a Designer</a><a href="index.html#early">Get early access</a></nav>
+        <a href="index.html#explore">Browse bots</a><a href="index.html#hordes">Hordes</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="designers.html">Become a Designer</a><a href="index.html#early">Get early access</a></nav>
     </div></footer>`;
     const mb = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
     mb.onclick = () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); };
@@ -99,11 +103,12 @@
   BH.gem = b => `<span class="gem g-${b.rarity}" title="${b.rarity}"><i></i></span>`;
   BH.tcard = (b, uid, attrs) => `<div class="tcard r-${b.rarity}" style="--tc:${BH.tc(b)}" ${attrs || ''}>
     <div class="tc-in">
-      <div class="tc-top"><b class="tc-name">${b.name}</b>${BH.gem(b)}</div>
+      <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
       <div class="tc-art">${BH.robot(b, uid + b.id)}<span class="sample">SAMPLE</span></div>
-      <div class="tc-type"><span>${BH.ROLES[b.role]} · ${b.rarity}</span><span class="rt">★ ${BH.ratingOf(b).avg.toFixed(1)} <small>(${BH.ratingOf(b).n})</small></span></div>
-      <p class="tc-desc">${b.desc}</p>
+      <div class="tc-type"><span>${BH.esc(BH.ROLES[b.role] || b.role)} · ${b.rarity}</span><span class="rt">★ ${BH.ratingOf(b).avg.toFixed(1)} <small>(${BH.ratingOf(b).n})</small></span></div>
+      <p class="tc-desc">${BH.esc(b.desc)}</p>
       <div class="stats">${BH.stats(b).map(([n, v]) => `<div class="stat"><span>${n}</span><div class="bar"><i style="--v:${v}"></i></div><em>${v}</em></div>`).join('')}</div>
+      <p class="tc-req">Requires a Grok Bot account</p>
       <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.badge(true)}</div>
     </div><span class="holo"></span></div>`;
   BH.cardHTML = b => BH.tcard(b, 'c', `role="button" tabindex="0" data-id="${b.id}" aria-label="Open ${b.name}"`);
@@ -149,15 +154,23 @@
         ${BH.tcard(b, 'm', 'aria-label="' + b.name + ' card"')}
         <div class="bc-side">
           <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.CATS[b.cat].name}</span>
-          <h3>${b.name}</h3>
+          <h3>${BH.esc(b.name)}</h3>
           <div class="by">${BH.badge(false, true)}</div>
-          <p>${b.desc}</p>
+          <p class="req-note">Requires a Grok Bot account. Works with Grok Bot.</p>
+          <p>${BH.esc(b.desc)}</p>
+          ${b.knows ? `<div class="spec"><h4>Knows</h4><p>${BH.esc(b.knows)}</p></div>` : ''}
+          ${b.personality ? `<div class="spec"><h4>Personality</h4><p>${BH.esc(b.personality)}</p></div>` : ''}
+          ${b.rules && b.rules.length ? `<div class="spec"><h4>House rules</h4><ul>${b.rules.map(r => '<li>' + BH.esc(r) + '</li>').join('')}</ul></div>` : ''}
+          <details class="safety"><summary>BotHorde safety baseline</summary>
+            <ul>${(BH.SAFETY||[]).map(r => '<li>' + BH.esc(r) + '</li>').join('')}</ul>
+            <p class="fine">These apply to every bot, and its house rules sit on top. <a href="seller-terms.html#review">How bots are reviewed</a></p>
+          </details>
           ${ratingBox(b)}
-          <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li><li>Give it to your Guardian to set this bot up</li><li>Its own memory and skills; shares your one computer</li></ul>
+          <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li><li>Give it to your Guardian to set this bot up in Grok Bot</li><li>Its own memory and skills; shares your one computer</li></ul>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
             <a class="btn pink" href="index.html#early" data-early>Get early access</a>
             <button class="btn ghost" type="button" data-share="${b.id}">↗ Share</button></div>
-          <p class="fine">The store opens soon. Join early access and we'll email you when ${b.name} can go in your deck. Sample bot, preview listing. #BotHorde</p>
+          <p class="fine">The store opens soon. Requires a Grok Bot account. Join early access and we'll email you when ${BH.esc(b.name)} can go in your deck. Sample bot, preview listing. #BotHorde</p>
         </div>
       </div>`;
     if (!d.open) d.showModal();
@@ -171,6 +184,72 @@
       if (r === 'signin') { BH.toast('Sign in to rate (one rating per account)'); return; }
       if (r === 'already') { BH.toast('You already rated this file'); return; }
       BH.toast('Thanks! You rated ' + btn.dataset.star + '★'); BH.openCard(b.id); document.dispatchEvent(new Event('bh-rated'));
+    });
+  };
+
+  BH.goEarly = function (extra) {
+    if (extra) BH._hordePick = extra;
+    const t = document.getElementById('early');
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+    const note = document.querySelector('#earlyForm .ea-note');
+    if (note && extra && extra.horde) {
+      const H = (BH.HORDES || []).find(h => h.id === extra.horde);
+      const names = (extra.picks || []).map(id => (BH.byId(id) || {}).name).filter(Boolean);
+      note.textContent = 'Requires a Grok Bot account. For ages 13 and up. Reserving ' + (H ? H.name : extra.horde) + (names.length ? ' with ' + names.join(', ') : '') + '. One email when the store opens.';
+    }
+  };
+  BH.renderHordes = function (root) {
+    if (!root || !BH.HORDES) return;
+    const state = {};
+    root.innerHTML = BH.HORDES.map(h => {
+      const g = BH.byId(h.guardian); if (!g) return '';
+      const specs = h.specialists.map(BH.byId).filter(Boolean);
+      const start = specs.slice(0, BH.MAX_SPECIALISTS).map(b => b.id);
+      state[h.id] = start.slice();
+      const picks = specs.map(b => {
+        const on = start.includes(b.id);
+        return `<label class="hpick"><input type="checkbox" ${on ? 'checked' : ''} data-h="${h.id}" data-id="${b.id}">
+          <span class="hp-art">${BH.robot(b, 'h' + h.id + b.id)}</span>
+          <span class="hp-meta"><b>${BH.esc(b.name)}</b><em>${BH.money(b.price)}</em></span></label>`;
+      }).join('');
+      const price = g.price + start.length * BH.CATS.bots.price;
+      return `<article class="hcard" data-horde="${h.id}">
+        <header class="hcard-top">
+          <div class="hcard-g">${BH.robot(g, 'hg' + h.id)}</div>
+          <div><p class="eyebrow">Sample horde</p><h3>${BH.esc(h.name)}</h3><p>${BH.esc(h.blurb)}</p>
+            <p class="fine">Guardian included: ${BH.esc(g.name)} (${BH.money(g.price)}). Tick specialists to include, up to ${BH.MAX_SPECIALISTS}. All bots share your one computer; idle bots stay dormant until the Guardian calls them.</p>
+          </div>
+        </header>
+        <fieldset class="hpicks"><legend class="sr">Specialists in ${BH.esc(h.name)}</legend>${picks}</fieldset>
+        <div class="hcard-foot">
+          <span class="price big" data-price>${BH.money(price)}</span>
+          <span class="fine" data-count>${1 + start.length} of 6 in the chat</span>
+          <button type="button" class="btn pink" data-go>Get early access</button>
+        </div>
+      </article>`;
+    }).join('');
+    function priceOf(id) {
+      const h = BH.HORDES.find(x => x.id === id), g = BH.byId(h.guardian);
+      return g.price + state[id].length * BH.CATS.bots.price;
+    }
+    function sync(card) {
+      const id = card.dataset.horde, n = state[id].length;
+      card.querySelector('[data-price]').textContent = BH.money(priceOf(id));
+      card.querySelector('[data-count]').textContent = (1 + n) + ' of 6 in the chat';
+    }
+    root.addEventListener('change', e => {
+      const inp = e.target.closest('input[type=checkbox][data-h]'); if (!inp) return;
+      const id = inp.dataset.h, bid = inp.dataset.id;
+      if (inp.checked) {
+        if (state[id].length >= BH.MAX_SPECIALISTS) { inp.checked = false; BH.toast('A group chat holds 6 members: the Guardian plus up to 5 specialists'); return; }
+        if (!state[id].includes(bid)) state[id].push(bid);
+      } else state[id] = state[id].filter(x => x !== bid);
+      sync(inp.closest('.hcard'));
+    });
+    root.addEventListener('click', e => {
+      const btn = e.target.closest('[data-go]'); if (!btn) return;
+      const card = btn.closest('.hcard'), id = card.dataset.horde;
+      BH.goEarly({ source: 'horde', horde: id, picks: state[id].join(',') });
     });
   };
 })();
