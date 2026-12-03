@@ -26,6 +26,7 @@
       <nav class="main" id="mainNav">
         ${link('index.html', 'Browse', 'home')}
         ${link('index.html#how', 'How it works', 'how')}
+        ${link('designers.html', 'Designers', 'designers')}
         ${u ? link('dashboard.html', 'Dashboard', 'dash') + link('sell.html', 'Sell a bot', 'sell') : link('sell.html', 'Sell a bot', 'sell')}
         ${u ? `<a href="#" id="signOut">Sign out</a>` : link('signin.html', 'Sign in / Join', 'signin', 'cta')}
       </nav></div></header>`;
@@ -37,7 +38,7 @@
       <nav class="f-links" aria-label="Footer"><b>Trust</b>
         <a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="seller-terms.html">Seller Terms</a><a href="seller-terms.html#review">How bots are reviewed</a></nav>
       <nav class="f-links" aria-label="Explore"><b>Explore</b>
-        <a href="index.html#explore">Browse bots</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="signin.html#join">Join</a></nav>
+        <a href="index.html#explore">Browse bots</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="designers.html">Become a Designer</a><a href="signin.html#join">Join</a></nav>
     </div></footer>`;
     const mb = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
     mb.onclick = () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); };

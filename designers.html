@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Become a Designer — BotHorde</title>
+<meta name="description" content="Sign up as a BotHorde Designer: get Icon Bot to make your custom icon, build your own bot files, and sell them on BotHorde.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="hdr"></div><main><div class="wrap">
+<div class="page-head"><h2 class="tag">Become a Designer</h2>
+  <p class="sub">Build your own bots, give each one a custom icon, and sell them on BotHorde. You keep 75% of every sale.</p></div>
+<div class="steps">
+  <div class="step"><div class="n">1</div><h3>Sign up as a Designer</h3><p>Designer accounts come with a BotHorde membership (the same membership you need to buy, sell or trade) and a public designer profile.</p></div>
+  <div class="step"><div class="n">2</div><h3>Get Icon Bot</h3><p>Icon Bot makes a custom icon file for each of your bots: a chess-piece-sized statue on a pedestal, in the BotHorde style. Tell it what your bot does and it designs the figure.</p></div>
+  <div class="step"><div class="n">3</div><h3>Build your bot file</h3><p>Package your bot as a zip. Each bot has its own memory and skills, and every bot shares the buyer's one computer with the rest of their horde.</p></div>
+  <div class="step"><div class="n">4</div><h3>Submit and get paid</h3><p>Upload your zip and icon, set your price, and BotHorde reviews it before it goes live. You get 75% of each sale, paid out monthly.</p></div>
+</div>
+<div class="two" style="margin-top:28px">
+<form class="panel" id="df" novalidate>
+  <h3 style="margin-top:0">Designer sign-up</h3>
+  <label for="dn">Designer name <span class="fine">(shown on your bots)</span></label><input id="dn" type="text" maxlength="40" placeholder="e.g. Ken Fox Customs">
+  <label for="dsp">What kind of bots will you make?</label><textarea id="dsp" maxlength="200" placeholder="Mechanics, finance helpers, coaches..."></textarea>
+  <label class="toggle"><input type="checkbox" id="dicon" checked> Add Icon Bot to my deck</label>
+  <label class="toggle"><input type="checkbox" id="dterms"> I agree to the <a href="seller-terms.html">Seller Terms</a></label>
+  <button class="btn pink" style="margin-top:18px">Sign up as a Designer (mock)</button>
+  <p class="fine">Icon Bot pricing is coming soon. Preview only: no account is created and nothing is charged.</p>
+</form>
+<div class="panel" id="dstate"></div>
+</div>
+</div></main><div id="ftr"></div>
+<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script>
+<script>
+BH.layout('designers');
+const st=document.getElementById('dstate');
+function draw(){const d=BH.LS.get('designer',null);
+ st.innerHTML=d?`<h3 style="margin-top:0">You're a Designer</h3><p><b>${d.name.replace(/[<>&]/g,'')}</b></p><p class="fine">${d.icon?'Icon Bot is in your deck (placeholder).':'You can add Icon Bot any time.'}</p><a class="btn" href="sell.html">Submit your first bot</a>`
+ :`<h3 style="margin-top:0">Why design for BotHorde?</h3><ul class="incl"><li>You keep 75% of every sale</li><li>Your own designer badge on every bot you make</li><li>Icon Bot handles the artwork for you</li><li>Every bot is reviewed, so buyers trust the shop</li></ul>`;}
+draw();
+document.getElementById('df').onsubmit=e=>{e.preventDefault();
+ const n=document.getElementById('dn').value.trim();
+ if(!n)return BH.toast('Add a designer name');
+ if(!document.getElementById('dterms').checked)return BH.toast('Please agree to the Seller Terms');
+ BH.LS.set('designer',{name:n,icon:document.getElementById('dicon').checked});BH.toast('Designer sign-up saved (mock)');draw();};
+</script></body></html>
