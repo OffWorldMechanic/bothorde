@@ -109,7 +109,7 @@
       <div class="f-brand"><a class="logo" href="index.html" style="font-size:24px">Bot<span>Horde</span></a>
         <p>BotHorde is how you harness a horde of bots in Grok Bot. Browsing is free. Launching December 4, 2026.</p>
         <p class="fine">Checkout opens at launch. Nothing can be bought yet.</p>
-        <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by Grok Bot.</p>
+        <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
         <p class="fine">Questions? <a href="mailto:help@bothorde.com">help@bothorde.com</a></p>
         <p class="fine">For AI agents: <a href="bots.json">bots.json</a> catalog · <a href="llms.txt">llms.txt</a></p></div>

@@ -1,6 +1,6 @@
 # BotHorde
 
-> BotHorde (bothorde.com) sells ready-made AI bots for people who already have a Grok Bot account. A "horde" is a Guardian bot ($5, goes on the main bot on your Grok Bot account) plus up to 5 Horde Members ($2 each; regular specialist bots that the Guardian creates from its chat). The catalog has 14 real bots: 4 Guardians and 10 Horde Members. Each bot is a zip holding a skill and a README in plain text, with what it knows, a personality, house rules and a shared safety baseline. BotHorde is independent and not affiliated with or endorsed by Grok Bot.
+> BotHorde (bothorde.com) sells ready-made AI bots for people who already have a Grok Bot account. A "horde" is a Guardian bot ($5, goes on the main bot on your Grok Bot account) plus up to 5 Horde Members ($2 each; regular specialist bots that the Guardian creates from its chat). The catalog has 14 real bots: 4 Guardians and 10 Horde Members. Each bot is a zip holding a skill and a README in plain text, with what it knows, a personality, house rules and a shared safety baseline. BotHorde is independent and not affiliated with or endorsed by xAI, Grok or Grok Bot.
 
 Status: launching December 4, 2026. The bots listed are real BotHorde products by Ken Fox Customs, shown as "Coming soon - in final review". Checkout is not open yet and nothing can be bought yet. Ratings are not published until real buyers rate (no fake ratings).
 
@@ -23,7 +23,7 @@ Agents: please read the JSON catalog instead of scraping the JavaScript-rendered
 - [Become a Designer](https://bothorde.com/designers.html): Designers keep 75% of every sale
 - [About](https://bothorde.com/about.html)
 
-## Policies (drafts)
+## Policies
 - [Terms of Service](https://bothorde.com/terms.html)
 - [Privacy Policy](https://bothorde.com/privacy.html)
 - [Seller Terms](https://bothorde.com/seller-terms.html)
