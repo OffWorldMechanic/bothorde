@@ -75,4 +75,58 @@
     }
     tick();
   })();
+
+
+  /* Gentle home-hero depth: scroll + pointer parallax.
+     Off when the user prefers reduced motion. Pointer shift is desktop-only (no tilt on touch). */
+  (function () {
+    const hero = document.querySelector('.hero2');
+    if (!hero) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let px = 0, py = 0, sy = 0, raf = 0;
+    function apply() {
+      raf = 0;
+      if (reduce.matches) {
+        hero.style.removeProperty('--hx');
+        hero.style.removeProperty('--hy');
+        hero.style.removeProperty('--hs');
+        return;
+      }
+      hero.style.setProperty('--hx', px.toFixed(1) + 'px');
+      hero.style.setProperty('--hy', (sy + py).toFixed(1) + 'px');
+      hero.style.setProperty('--hs', (sy * 0.3).toFixed(1) + 'px');
+    }
+    function tick() { if (!raf) raf = requestAnimationFrame(apply); }
+    function onScroll() {
+      const r = hero.getBoundingClientRect();
+      sy = Math.max(-72, Math.min(72, -r.top * 0.12));
+      tick();
+    }
+    function onMove(e) {
+      if (!fine.matches) return;
+      const r = hero.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      px = ((e.clientX - r.left) / r.width - 0.5) * 16;
+      py = ((e.clientY - r.top) / r.height - 0.5) * 10;
+      tick();
+    }
+    function onLeave() { px = 0; py = 0; tick(); }
+    function bind() {
+      window.removeEventListener('scroll', onScroll);
+      hero.removeEventListener('pointermove', onMove);
+      hero.removeEventListener('pointerleave', onLeave);
+      if (reduce.matches) { apply(); return; }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      if (fine.matches) {
+        hero.addEventListener('pointermove', onMove);
+        hero.addEventListener('pointerleave', onLeave);
+      }
+      onScroll();
+    }
+    if (reduce.addEventListener) reduce.addEventListener('change', bind);
+    if (fine.addEventListener) fine.addEventListener('change', bind);
+    bind();
+  })();
+
 })();

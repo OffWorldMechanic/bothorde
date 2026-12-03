@@ -148,6 +148,7 @@
   /* tilt + holo shimmer on pointer devices */
   BH.tiltInit = function (root) {
     if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
     root.addEventListener('pointermove', e => {
       const c = e.target.closest('.tcard'); if (!c) return;

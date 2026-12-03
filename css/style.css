@@ -4,9 +4,9 @@
   src:url('../fonts/permanent-marker.woff2') format('woff2');
 }
 :root{
-  --ink:#14110f; --brick:#2a1712; --brick2:#3a211a; --paper:#f4ead8;
+  --ink:#2a2724; --brick:#534237; --brick2:#675448; --paper:#fbf6ec;
   --pink:#ff2d95; --cyan:#19e3ff; --lime:#b6ff00; --yellow:#ffd400; --orange:#ff6a00; --purple:#a56bff;
-  --card:#1d1613; --line:#4a3128; --muted:#b9a99a;
+  --card:#3d362f; --line:#7a6a5e; --muted:#e0d3c4;
   --tag:'Permanent Marker','Rubik Spray Paint','Marker Felt','Comic Sans MS',Impact,cursive;
   --body:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
 }
@@ -379,14 +379,20 @@ body.edit .dsec.off{opacity:.45}
 .banner svg{border-radius:12px}
 
 /* ================= TRUST PASS: clean premium tech, graffiti only on logo / hero / bot art ================= */
-:root{--card:#17120f;--line:#3a2d26;--muted:#b4a698}
-body{background-image:repeating-linear-gradient(90deg,transparent 0 76px,rgba(0,0,0,.28) 76px 80px),repeating-linear-gradient(0deg,#241713 0 36px,rgba(0,0,0,.32) 36px 40px)}
+:root{--card:#3d362f;--card-hi:#4c443c;--line:#7a6a5e;--muted:#e0d3c4;
+  --veil:rgba(42,39,36,.42);--veil-strong:rgba(42,39,36,.68);
+  --elev-1:0 1px 0 rgba(255,255,255,.1) inset,0 8px 20px rgba(20,16,14,.22),0 2px 4px rgba(20,16,14,.16);
+  --elev-2:0 1px 0 rgba(255,255,255,.12) inset,0 16px 36px rgba(20,16,14,.28),0 4px 10px rgba(20,16,14,.16);
+  --elev-btn:0 1px 0 rgba(255,255,255,.38) inset,0 5px 0 #1e1b18,0 12px 20px rgba(20,16,14,.28);
+  --elev-press:0 1px 0 rgba(255,255,255,.2) inset,0 1px 0 #1e1b18,0 3px 8px rgba(20,16,14,.25)}
+body{background-color:var(--ink);background-image:repeating-linear-gradient(90deg,transparent 0 76px,rgba(0,0,0,.16) 76px 80px),repeating-linear-gradient(0deg,var(--brick) 0 36px,rgba(0,0,0,.18) 36px 40px)}
 body::before{background-image:
-  radial-gradient(620px 420px at 6% 8%,rgba(255,122,0,.18),transparent 70%),
-  radial-gradient(640px 440px at 96% 22%,rgba(31,139,255,.18),transparent 70%),
-  linear-gradient(180deg,rgba(12,9,8,.7),rgba(12,9,8,.92) 55%)}
-.proto-bar{background:#1c1510;color:#ffcf5a;font-weight:600;border-bottom:1px solid #3a2d26;letter-spacing:.01em}
-header.site{background:rgba(14,11,9,.92);box-shadow:none;border-bottom:1px solid #3a2d26}
+  radial-gradient(620px 420px at 6% 8%,rgba(255,122,0,.32),transparent 70%),
+  radial-gradient(640px 440px at 96% 22%,rgba(31,139,255,.30),transparent 70%),
+  radial-gradient(560px 380px at 50% 100%,rgba(255,45,149,.22),transparent 70%),
+  linear-gradient(180deg,rgba(42,39,36,.38),rgba(42,39,36,.58) 55%)}
+.proto-bar{background:var(--card-hi);color:#ffcf5a;font-weight:600;border-bottom:1px solid var(--line);letter-spacing:.01em}
+header.site{background:rgba(42,39,36,.82);box-shadow:0 8px 24px rgba(20,16,14,.22);border-bottom:1px solid var(--line)}
 nav.main a{font-weight:600;font-size:15px}
 nav.main .cta{box-shadow:none;border-radius:10px}
 .btn{border:0;border-radius:10px;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 16px rgba(0,0,0,.35);padding:12px 22px;font-weight:700}
@@ -734,3 +740,110 @@ input[type=text],input[type=email],input[type=password],input[type=number],selec
 .console-loading{opacity:.7}
 .dl-sha{word-break:break-all}
 .console-grid[hidden],.console-jump[hidden],.empty-deck[hidden]{display:none!important}
+
+
+/* ================= LIGHTER THEME + DEPTH (keep graffiti, lift the near-blacks) ================= */
+.step,.panel,.lg,.sg,.li,.trust li,.chat,.deck,.perk,.hcard,.early-in,.teaser-box{
+  background:linear-gradient(180deg,var(--card-hi),var(--card));
+  border-color:var(--line);
+  box-shadow:var(--elev-2)
+}
+.banner{box-shadow:var(--elev-2)}
+.hpick,.spec{background:#2f2a26;border-color:var(--line)}
+input[type=text],input[type=email],input[type=password],input[type=number],textarea,select,
+input[type=file],.toolbar input[type=search],.ea-row input,.pw-toggle,.checksum-help code,.sha{
+  background:#2f2a26;color:var(--paper);border-color:var(--line)
+}
+.toolbar select{background:#2f2a26;color:var(--paper);border-color:var(--line)}
+footer.site{background:#221f1d;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(20,16,14,.18)}
+footer.site .f-links a{color:#e8dccf}
+nav.main a:hover,nav.main a[aria-current=page]{background:var(--brick2);color:var(--yellow)}
+@media (max-width:1080px){
+  nav.main{background:rgba(42,39,36,.97);border-bottom-color:var(--pink)}
+}
+@media (max-width:760px){
+  header.site{background:rgba(42,39,36,.96)}
+  nav.main{background:#2a2724}
+}
+
+/* Hero: lighter veil so the graffiti warehouse shows through; parallax depth layer */
+.hero2{--hx:0px;--hy:0px;--hs:0px;background:#2a2724;border-bottom-color:var(--line);perspective:1200px}
+.hero2::before{
+  content:"";position:absolute;inset:-10% -8%;z-index:2;pointer-events:none;mix-blend-mode:soft-light;
+  background:
+    radial-gradient(520px 300px at 16% 28%,rgba(255,122,0,.28),transparent 70%),
+    radial-gradient(480px 280px at 88% 58%,rgba(31,139,255,.24),transparent 72%),
+    radial-gradient(420px 260px at 50% 86%,rgba(255,45,149,.18),transparent 70%);
+  transform:translate3d(calc(var(--hx) * -.55),calc(var(--hy) * -.7),-40px);
+  will-change:transform
+}
+.hero2-img{
+  transform:translate3d(var(--hx),calc(var(--hy) * .4),0) scale(1.08);
+  will-change:transform;transform-origin:50% 40%
+}
+.hero2-shade{
+  background:
+    linear-gradient(180deg,rgba(42,39,36,.72) 0,rgba(42,39,36,.52) clamp(210px,21vw,265px),rgba(42,39,36,.2) clamp(260px,26vw,330px),rgba(42,39,36,0) clamp(320px,32vw,400px)),
+    linear-gradient(0deg,rgba(42,39,36,.55) 0,rgba(42,39,36,0) 18%);
+  transform:translate3d(calc(var(--hx) * .18),calc(var(--hy) * .18),0)
+}
+.hero2-copy{z-index:3;transform:translate3d(calc(var(--hx) * .12),var(--hs),20px)}
+.hero2 .lead{color:#f7efe3;text-shadow:0 1px 2px rgba(20,16,14,.55),0 8px 24px rgba(20,16,14,.45)}
+.hero-note{color:#e8dccf}
+@media (max-width:760px){
+  .hero2-copy{background:linear-gradient(180deg,#35312d,#2a2724);transform:none}
+  .hero2-shade{
+    background:linear-gradient(0deg,rgba(42,39,36,.55) 0,rgba(42,39,36,0) 28%);
+    transform:none
+  }
+  .hero2-img{transform:scale(1.04)}
+}
+
+/* Cards: layered elevation; tilt already uses --rx/--ry */
+.tcard{
+  box-shadow:var(--elev-2),0 0 22px color-mix(in srgb,var(--tc) 28%,transparent);
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)
+}
+.tcard.tilt,.tcard:hover{
+  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 22px 44px rgba(20,16,14,.36),0 0 32px color-mix(in srgb,var(--tc) 45%,transparent)
+}
+.tc-in{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 40%),linear-gradient(180deg,var(--card-hi),var(--card))}
+.tc-top{background:linear-gradient(90deg,#3a332c,#4a4138);border-color:var(--line)}
+dialog.botcard{background:linear-gradient(180deg,var(--card-hi),#2c2825);box-shadow:0 0 0 1px var(--line),0 28px 70px rgba(20,16,14,.45);border-color:var(--line)}
+
+/* Pink CTAs: charcoal text on the bright pink-orange fill for AA contrast */
+.btn.pink,nav.main .cta,nav.main a.cta{background:linear-gradient(135deg,#ff4d6d,#ff7a00);color:var(--ink)}
+nav.main .cta:hover{color:var(--ink);background:linear-gradient(135deg,#ff6280,#ff8a1a)}
+
+/* Primary buttons: slight 3D stand and press */
+.btn{
+  transform:perspective(520px) translateZ(2px);
+  box-shadow:var(--elev-btn);
+  transition:transform .12s ease,box-shadow .12s ease,filter .12s ease
+}
+.btn:hover{
+  transform:perspective(520px) translateY(-2px) translateZ(6px);
+  box-shadow:0 1px 0 rgba(255,255,255,.42) inset,0 7px 0 #1e1b18,0 16px 24px rgba(20,16,14,.3);
+  filter:brightness(1.06)
+}
+.btn:active{
+  transform:perspective(520px) translateY(3px) rotateX(10deg) translateZ(0);
+  box-shadow:var(--elev-press);
+  filter:none
+}
+.btn.ghost{
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--line);
+  box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 4px 12px rgba(20,16,14,.2)
+}
+.btn.ghost:hover{background:rgba(255,255,255,.14);border-color:#b7a497}
+.btn[disabled]:hover,.btn[disabled]:active{transform:perspective(520px) translateZ(2px);box-shadow:var(--elev-btn);filter:none}
+
+/* Chess-ring tiles keep their glow; just a bit more lift */
+.tile{box-shadow:0 0 0 3px var(--tc,var(--pink)),6px 10px 18px rgba(20,16,14,.4),0 0 28px color-mix(in srgb,var(--tc,#ff2d95) 45%,transparent)}
+
+@media (prefers-reduced-motion:reduce){
+  .hero2::before,.hero2-img,.hero2-shade,.hero2-copy{transform:none!important;will-change:auto}
+  .tcard{transform:none}
+  .btn,.btn:hover,.btn:active,.btn[disabled]:hover,.btn[disabled]:active{transform:none}
+}

@@ -159,3 +159,30 @@
 .launch-count{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;border:1px solid #ffb066;color:#ffb066;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .launch-count:empty{display:none}
 .sale-final{margin:8px 0 0;font-weight:700}
+
+
+/* ================= LIGHTER THEME + DEPTH ================= */
+.phero{background:var(--ink);border-bottom-color:var(--line)}
+.phero::after{background:linear-gradient(90deg,rgba(42,39,36,.86) 0,rgba(42,39,36,.62) 42%,rgba(42,39,36,.2) 75%,rgba(42,39,36,.06)),linear-gradient(0deg,rgba(42,39,36,.7) 0,rgba(42,39,36,0) 32%)}
+.phero .lead{color:#f3eadc;text-shadow:0 1px 2px rgba(20,16,14,.5),0 6px 18px rgba(20,16,14,.4)}
+.phero.plain{background:radial-gradient(ellipse at 20% 0,rgba(255,45,149,.22),transparent 60%),radial-gradient(ellipse at 90% 30%,rgba(31,139,255,.2),transparent 55%),linear-gradient(180deg,#3a342e,#2a2724)}
+@media (max-width:760px){
+  .phero::after{background:linear-gradient(0deg,rgba(42,39,36,.75) 0,rgba(42,39,36,.15) 60%)}
+}
+.plain-strip{background:linear-gradient(180deg,var(--card-hi),var(--card));border-color:var(--line);box-shadow:var(--elev-2)}
+.plain-strip li+li{border-left-color:var(--line)}
+.plain-strip li:not(:last-child)::after{box-shadow:0 0 0 3px var(--card)}
+.shield-band{background:radial-gradient(ellipse at 0 0,rgba(31,139,255,.28),transparent 60%),linear-gradient(135deg,#3a4652,#2e2a27);box-shadow:var(--elev-2)}
+.checks li{background:rgba(255,255,255,.07)}
+.pipe li,.box,.guide>li,.faq details,.price-card{background:linear-gradient(180deg,var(--card-hi),var(--card));border-color:var(--line);box-shadow:var(--elev-1)}
+.price-card.hot{box-shadow:0 0 0 4px rgba(255,45,149,.18),var(--elev-2)}
+.tree{background:#2a2622;border-color:var(--line);color:#f3eadc}
+.box p,.box li,.guide p,.faq details>div,.price-card ul,.story p,.notice{color:#eadccb}
+.slot{background:#2f2a26;border-color:var(--line)}
+.stepper button{background:var(--card-hi);border-color:var(--line);box-shadow:var(--elev-1)}
+.payout{background:radial-gradient(ellipse at 50% 0,rgba(255,45,149,.28),transparent 70%),var(--card);border-color:var(--line);box-shadow:var(--elev-2)}
+.jump a{border-color:var(--line)}
+.dw img{border-color:var(--line)}
+@media (max-width:760px){
+  .plain-strip li+li{border-top-color:var(--line)}
+}
