@@ -1,20 +1,22 @@
 /* Login / sign-up / forgot-password UI. Prototype only: forms never send or store
    credentials. A valid-looking submit opens the preview console. */
 (function () {
-  BH.layout('');
+  BH.layout('login');
   BH.mountGrokBadges && BH.mountGrokBadges();
 
   const views = {
-    signin: { title: 'Sign in', lead: 'Use your BotHorde email. Real accounts open with the store.' },
-    signup: { title: 'Create an account', lead: 'Sign-up is for ages 13 and up. Real accounts open with the store.' },
-    forgot: { title: 'Forgot password', lead: 'Enter the email on your account. This preview does not send email.' }
+    signin: { title: 'Sign in', lead: 'Use your BotHorde email. Real accounts open with the store.', panel: 'signin' },
+    signup: { title: 'Create an account', lead: 'Sign-up is for ages 13 and up. Real accounts open with the store.', panel: 'signup' },
+    designer: { title: 'Become a Designer', lead: 'Create an account to list bots you made. Sign-up is for ages 13 and up. This preview does not create a real account.', panel: 'signup', next: 'console.html#designer' },
+    forgot: { title: 'Forgot password', lead: 'Enter the email on your account. This preview does not send email.', panel: 'forgot' }
   };
 
   function show(name) {
     const known = views[name] ? name : 'signin';
-    Object.keys(views).forEach(k => {
+    const panel = views[known].panel || known;
+    ['signin', 'signup', 'forgot'].forEach(k => {
       const el = document.getElementById('view-' + k);
-      if (el) el.hidden = k !== known;
+      if (el) el.hidden = k !== panel;
     });
     const meta = views[known];
     const t = document.getElementById('authTitle');
@@ -22,11 +24,13 @@
     if (t) t.textContent = meta.title;
     if (l) l.textContent = meta.lead;
     document.title = meta.title + ' — BotHorde';
+    const note = document.getElementById('designerNote');
+    if (note) note.hidden = known !== 'designer';
     const hash = known === 'signin' ? '' : '#' + known;
     if (location.hash.replace('#', '') !== (hash ? known : '') ) {
       history.replaceState(null, '', 'login.html' + hash);
     }
-    const first = document.querySelector('#view-' + known + ' input');
+    const first = document.querySelector('#view-' + panel + ' input');
     if (first) first.focus();
   }
 
@@ -53,8 +57,8 @@
     });
   });
 
-  function goConsole() {
-    location.assign('console.html');
+  function goConsole(next) {
+    location.assign(next || 'console.html');
   }
 
   const si = document.getElementById('form-signin');
@@ -82,7 +86,10 @@
     if (err) err.hidden = !!ok;
     if (p1) p1.value = '';
     if (p2) p2.value = '';
-    if (ok) goConsole();
+    if (ok) {
+      const next = (views[currentFromHash()] || {}).next;
+      goConsole(next);
+    }
   });
 
   const fp = document.getElementById('form-forgot');

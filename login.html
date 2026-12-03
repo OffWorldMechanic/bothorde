@@ -20,7 +20,7 @@
 <main>
   <div class="wrap">
     <div class="panel narrow auth-card">
-      <p class="preview-banner">Preview: this is a design prototype. Forms do not send or save anything.</p>
+      <p class="preview-banner">Preview: forms don’t send or save anything. This is a design prototype, not a real account.</p>
       <h1 id="authTitle" class="auth-title">Sign in</h1>
       <p class="auth-lead" id="authLead">Use your BotHorde email. Real accounts open with the store.</p>
       <p class="auth-badge"><span data-gb-badge="requires"></span></p>
@@ -39,6 +39,7 @@
         </form>
         <p class="auth-switch"><button type="button" class="text-btn" data-auth-view="forgot">Forgot password?</button></p>
         <p class="auth-switch">New to BotHorde? <button type="button" class="text-btn" data-auth-view="signup">Create an account</button></p>
+        <p class="auth-switch">Want to sell bots? <button type="button" class="text-btn" data-auth-view="designer">Become a Designer</button></p>
       </div>
 
       <div id="view-signup" hidden>
@@ -56,6 +57,7 @@
             <input id="su-password2" name="password2" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
             <button type="button" class="pw-toggle" data-pw="su-password2" aria-controls="su-password2" aria-pressed="false">Show</button>
           </div>
+          <p class="fine" id="designerNote" hidden>After you continue, this preview opens the Designer studio. Nothing is saved, and listings stay in review until a real account exists.</p>
           <label class="check-label" for="su-age">
             <input id="su-age" name="age" type="checkbox" required>
             <span>I confirm I am 13 or older. Sign-up is for ages 13 and up.</span>

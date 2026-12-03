@@ -95,6 +95,7 @@
         ${link('index.html#how', 'How it works', 'how')}
         ${link('designers.html', 'Designers', 'designers')}
         ${link('sell.html', 'Sell a bot', 'sell')}
+        ${link('login.html', 'Sign in', 'login')}
         <a href="index.html#early" class="cta" id="navEarly">Get early access</a>
       </nav></div></header>`;
     document.getElementById('ftr').outerHTML = `
@@ -108,10 +109,14 @@
       <nav class="f-links" aria-label="Footer"><b>Trust</b>
         <a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="seller-terms.html">Seller Terms</a><a href="seller-terms.html#review">How bots are reviewed</a></nav>
       <nav class="f-links" aria-label="Explore"><b>Explore</b>
-        <a href="index.html#explore">Browse bots</a><a href="index.html#hordes">Hordes</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="designers.html">Become a Designer</a><a href="index.html#early">Get early access</a></nav>
+        <a href="index.html#explore">Browse bots</a><a href="index.html#hordes">Hordes</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="login.html#designer">Become a Designer</a><a href="login.html">Sign in</a><a href="index.html#early">Get early access</a></nav>
     </div></footer>`;
     const mb = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
     mb.onclick = () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); };
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      mb.setAttribute('aria-expanded', 'false');
+    }));
     const ne = document.getElementById('navEarly');
     if (ne) ne.onclick = e => { const t = document.getElementById('early'); if (t) { e.preventDefault(); nav.classList.remove('open'); t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#early'); } };
     BH.mountGrokBadges();

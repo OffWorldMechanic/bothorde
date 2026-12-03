@@ -615,7 +615,8 @@ footer.site .disclaimer{color:var(--muted);margin-top:8px;max-width:36em}
 .c-sec h3{margin:16px 0 6px;font-size:16px}
 .deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;margin-top:12px}
 .deck-item{text-align:center;background:#120e0c;border:2px solid var(--line);border-radius:14px;padding:10px 10px 14px}
-.deck-art{height:120px;display:grid;place-items:center}
+.deck-art{height:120px;display:grid;place-items:center;overflow:hidden}
+.deck-art svg,.deck-art img{max-height:100%;max-width:140px;width:auto;height:100%;object-fit:contain}
 .deck-item h3{margin:6px 0 10px;font-family:var(--tag);font-weight:400;font-size:16px;line-height:1.15}
 .horde-card{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:start;background:#120e0c;border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
 .horde-art{width:88px;height:96px}
@@ -692,4 +693,30 @@ input[type=file]{padding:8px}
   .deck-body h3{font-size:20px}
   .c-sec{scroll-margin-top:148px}
   .console-jump{top:56px;border-radius:0;margin-left:-16px;margin-right:-16px;padding:8px 16px}
+}
+
+/* Publish polish: tap targets, mid-width nav, badge and form spacing */
+header.site .wrap{position:relative}
+.menu-btn{min-width:44px;min-height:44px;padding:8px 12px}
+input[type=text],input[type=email],input[type=password],input[type=number],select{min-height:44px;box-sizing:border-box}
+.pw-toggle{min-width:52px;min-height:44px}
+.btn.tiny,.sha-copy{min-height:32px;padding:6px 10px}
+.console-jump a{padding:8px 6px;min-height:44px;display:inline-flex;align-items:center}
+.check-label{align-items:center}
+.check-label input{width:20px;height:20px;flex:none;margin-top:0}
+.rev-badge{width:auto}
+.rev-badge.has-art{width:32px;height:32px}
+.rev-badge.has-art img{width:32px;height:32px}
+.auth-card{padding:22px 22px 26px}
+.auth-title{margin-top:4px}
+.preview-banner{line-height:1.4}
+@media (max-width:1080px){
+  .menu-btn{display:block}
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#14110f;flex-direction:column;align-items:stretch;padding:10px 16px 16px;border-bottom:3px solid var(--pink);z-index:60}
+  nav.main.open{display:flex}
+  nav.main a{padding:12px 14px;min-height:44px;display:flex;align-items:center}
+}
+@media (max-width:800px){
+  .auth-card{margin:16px auto 32px;padding:18px 16px 22px}
+  .console-jump{gap:4px 8px}
 }

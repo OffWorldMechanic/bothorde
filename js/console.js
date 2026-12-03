@@ -1,6 +1,6 @@
 /* Member console preview. Sample data only. Never stores passwords or files. */
 (function () {
-  BH.layout('');
+  BH.layout('console');
 
   /* Swap these paths when Art delivers bothorde-console-art.zip
      (pack covers, new-revision badge, Designer badge, empty-deck illustration). */
