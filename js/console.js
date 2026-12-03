@@ -110,12 +110,12 @@
   }
 
   function artSlot(kind, fallback) {
-    const src = BH.CONSOLE_ART[kind];
+    const src = BH.safeImg(BH.CONSOLE_ART[kind] || "");
     return `<span class="art-slot ${kind === 'badgeDesigner' || kind === 'badgeRevision' ? 'badge-slot' : ''}" data-art="${BH.esc(kind)}" data-src="${src ? BH.esc(src) : ''}">${fallback || ''}</span>`;
   }
 
   function packCover(h) {
-    const src = (BH.CONSOLE_ART.packs && BH.CONSOLE_ART.packs[h.id]) || '';
+    const src = BH.safeImg((BH.CONSOLE_ART.packs && BH.CONSOLE_ART.packs[h.id]) || '');
     return `<div class="pack-cover" data-src="${BH.esc(src)}">
       <span class="pack-cover-fallback">${BH.esc((h.name || '').replace(/ Horde$/, ''))}</span>
     </div>`;
@@ -131,14 +131,14 @@
   function tryArt() {
     if (!BH.CONSOLE_ART.ready) return;
     const artMap = {
-      emptyDeck: { src: BH.CONSOLE_ART.emptyDeck },
+      emptyDeck: { src: BH.safeImg(BH.CONSOLE_ART.emptyDeck || "") },
       badgeRevision: {
-        src: BH.CONSOLE_ART.badgeRevision,
+        src: BH.safeImg(BH.CONSOLE_ART.badgeRevision || ""),
         srcset: BH.CONSOLE_ART.badgeRevisionSrcset,
         sizes: '28px'
       },
       badgeDesigner: {
-        src: BH.CONSOLE_ART.badgeDesigner,
+        src: BH.safeImg(BH.CONSOLE_ART.badgeDesigner || ""),
         srcset: BH.CONSOLE_ART.badgeDesignerSrcset,
         sizes: '40px'
       }
@@ -151,11 +151,15 @@
       if (a.sizes) el.setAttribute('data-sizes', a.sizes);
     });
     document.querySelectorAll('[data-src]').forEach(slot => {
-      const src = slot.getAttribute('data-src');
+      const src = BH.safeImg(slot.getAttribute('data-src') || '');
       if (!src) return;
       const img = new Image();
       img.alt = '';
-      const srcset = slot.getAttribute('data-srcset');
+      const srcset = (slot.getAttribute('data-srcset') || '').split(',').map(part => {
+        const bits = part.trim().split(/\s+/);
+        const u = BH.safeImg(bits[0] || '');
+        return u ? u + (bits[1] ? ' ' + bits[1] : '') : '';
+      }).filter(Boolean).join(', ');
       const sizes = slot.getAttribute('data-sizes');
       if (srcset) img.srcset = srcset;
       if (sizes) img.sizes = sizes;

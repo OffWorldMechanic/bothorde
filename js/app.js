@@ -15,6 +15,7 @@
       if (Object.keys(u).length && !LS.get('utm', null)) LS.set('utm', u); } catch (e) {}
   })();
   BH.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  /* BH.iconUrl / BH.safeImg live in js/data.js so they exist before robot.js runs. */
 
   /* Reusable Grok Bot account badge. Swap the mark by changing BH.GROK_LOGO. */
   BH.grokBadge = function (kind) {
@@ -128,13 +129,13 @@
 
   /* collectible card (shared by grid + modal) */
   BH.gem = b => `<span class="gem g-${BH.esc(b.rarity)}" title="${BH.esc(b.rarity)}"><i></i></span>`;
-  BH.tcard = (b, uid, attrs) => `<div class="tcard r-${BH.esc(b.rarity)}" style="--tc:${BH.tc(b)}" ${attrs || ''}>
+  BH.tcard = (b, uid, attrs) => `<div class="tcard r-${BH.esc(b.rarity)}" style="--tc:${BH.esc(BH.tc(b))}" ${attrs || ''}>
     <div class="tc-in">
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
       <div class="tc-art">${BH.robot(b, uid + b.id)}<span class="sample">SAMPLE</span></div>
       <div class="tc-type"><span>${BH.esc(BH.ROLES[b.role] || b.role)} · ${BH.esc(b.rarity)}</span><span class="rt new">New, not yet rated</span></div>
       <p class="tc-desc">${BH.esc(b.desc)}</p>
-      <div class="stats">${BH.stats(b).map(([n, v]) => `<div class="stat"><span>${n}</span><div class="bar"><i style="--v:${v}"></i></div><em>${v}</em></div>`).join('')}</div>
+      <div class="stats">${BH.stats(b).map(([n, v]) => `<div class="stat"><span>${BH.esc(n)}</span><div class="bar"><i style="--v:${Number(v) || 0}"></i></div><em>${BH.esc(v)}</em></div>`).join('')}</div>
       <p class="tc-req">${BH.grokBadge('requires')}</p>
       <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.badge(true)}</div>
     </div><span class="holo"></span></div>`;
@@ -180,7 +181,7 @@
       <div class="bc-body">
         ${BH.tcard(b, 'm', 'aria-label="' + BH.esc(b.name) + ' card"')}
         <div class="bc-side">
-          <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.CATS[b.cat].name}</span>
+          <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>
           <h3>${BH.esc(b.name)}</h3>
           <div class="by">${BH.badge(false, true)}</div>
           <p class="req-note">${BH.grokBadge('requires')} ${BH.grokBadge('works')}</p>

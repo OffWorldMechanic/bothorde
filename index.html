@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' https://*.beehiiv.com https://api.beehiiv.com; frame-src 'self' https://*.beehiiv.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zfejbroayaodtutktvvz.supabase.co; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' https://*.beehiiv.com https://api.beehiiv.com; frame-src 'self' https://*.beehiiv.com; upgrade-insecure-requests">
 <title>BotHorde — Harness a horde of bots in Grok Bot</title>
 <link rel="canonical" href="https://bothorde.com/">
 <meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website">
@@ -245,7 +245,7 @@
       { you: 'I need a script to rename 200 files.', call: ['coder-bot'], bot: 'Coder Bot is joining the chat…' }
     ];
     const mem = $('members'), deck = $('deckGrid'), you = $('flowYou'), bot = $('flowBot'), cnt = $('slotCount');
-    const th = b => `<img src="${BH.esc(BH.safeImg(b.img))}" alt="" width="56" height="56" loading="lazy" decoding="async">`;
+    const th = b => `<img src="${BH.esc(BH.safeImg(b.img) || BH.iconUrl(b.icon_path))}" alt="" width="56" height="56" loading="lazy" decoding="async">`;
     deck.innerHTML = others.map(b => `<div class="dk" data-id="${BH.esc(b.id)}" title="${BH.esc(b.name)}">${th(b)}<span>${BH.esc(b.name.replace(' Guardian', ''))}</span></div>`).join('');
     function render(active) {
       const ids = [g.id].concat(active); cnt.textContent = ids.length + ' of 6';

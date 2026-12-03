@@ -375,7 +375,17 @@ BH.RARITY = { common: '#19e3ff', rare: '#b6ff00', epic: '#ff2d95', legendary: '#
 BH.MEMBERSHIP = { price: 4 };
 BH.tc = b => (Object.prototype.hasOwnProperty.call(BH.RARITY, b.rarity) && BH.RARITY[b.rarity]) || '#ff2d95';
 /* Only same-site image paths or inline data images may reach an src/href. */
-BH.safeImg = u => (typeof u === 'string' && /^(assets\/[\w\/.-]+\.(jpe?g|png|webp)|data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+)$/.test(u)) ? u : '';
+BH.ICON_BASE = 'https://zfejbroayaodtutktvvz.supabase.co/storage/v1/object/public/bot-icons/';
+BH.ICON_RE = /^[0-9a-f-]{36}\/[A-Za-z0-9._-]+\.(png|webp|jpg)$/;
+BH.iconUrl = p => (typeof p === 'string' && BH.ICON_RE.test(p) && p.indexOf('..') === -1) ? BH.ICON_BASE + p : '';
+/* Same-site art, a tightly-checked data image, or a URL built by BH.iconUrl. No SVG. */
+BH.safeImg = function (u) {
+  if (typeof u !== 'string' || u.indexOf('..') !== -1) return '';
+  if (/^assets\/[A-Za-z0-9_\/.-]+\.(png|webp|jpe?g)$/.test(u)) return u;
+  if (/^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)) return u;
+  if (u.indexOf(BH.ICON_BASE) === 0 && BH.iconUrl(u.slice(BH.ICON_BASE.length)) === u) return u;
+  return '';
+};
 BH.safeColor = c => (typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c)) ? c : '#ff2d95';
 BH.byId = id => BH.BOTS.find(b => b.id === id);
 BH.money = n => '$' + Number(n).toFixed(Number.isInteger(+n) ? 0 : 2);

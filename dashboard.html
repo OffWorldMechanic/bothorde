@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' https://*.beehiiv.com https://api.beehiiv.com; frame-src 'self' https://*.beehiiv.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zfejbroayaodtutktvvz.supabase.co; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' https://*.beehiiv.com https://api.beehiiv.com; frame-src 'self' https://*.beehiiv.com; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow"><title>Dashboard — BotHorde</title>
 <meta name="description" content="Your BotHorde dashboard: your deck of bots, ratings and membership.">
 <link rel="canonical" href="https://bothorde.com/dashboard.html">
@@ -42,7 +42,7 @@ document.getElementById('hi').textContent='Welcome back, '+u.name;
 let owned=BH.LS.get('owned',null); if(!owned){owned=['king-guardian','finance-bot','import-mechanic'];BH.LS.set('owned',owned);}
 const mine=document.getElementById('mine');
 mine.onclick=e=>{const t=e.target.closest('.deck-dl');if(!t)return;const b=BH.byId(t.dataset.id);const u=URL.createObjectURL(new Blob([`BotHorde PROTOTYPE placeholder for "${b.name}".\nThis is sample data, not a real bot file.\n`],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download=b.id+'-PLACEHOLDER.txt';a.click();URL.revokeObjectURL(u);};
-mine.innerHTML=owned.map(id=>BH.byId(id)).filter(Boolean).map(b=>`<div class="deck-item">${BH.cardHTML(b)}<button class="btn ghost deck-dl" data-id="${b.id}">Download zip</button></div>`).join('')||'<div class="empty">No bots yet. <a href="index.html#browse">Browse the horde</a></div>';
+mine.innerHTML=owned.map(id=>BH.byId(id)).filter(Boolean).map(b=>`<div class="deck-item">${BH.cardHTML(b)}<button class="btn ghost deck-dl" data-id="${BH.esc(b.id)}">Download zip</button></div>`).join('')||'<div class="empty">No bots yet. <a href="index.html#browse">Browse the horde</a></div>';
 BH.tiltInit(mine);BH.observeCards(mine);
 mine.addEventListener('click',e=>{const c=e.target.closest('.tcard');if(c)BH.openCard(c.dataset.id);});
 mine.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.tcard');if(c)BH.openCard(c.dataset.id);}});

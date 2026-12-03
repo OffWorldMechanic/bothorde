@@ -70,7 +70,7 @@
     return [0, 1, 2, 3, 4].map(k => `<polygon points="${star(60 + (k - 2) * gap, y, R)}" fill="url(#${G}s${k})" stroke="#ffd400" stroke-width="1.15" stroke-linejoin="round"/>`).join('');
   }
   function imageBot(bot, G, tc, rating, mode) {
-    const label = `${BH.esc(bot.name || 'Bot')} statue${rating ? ', rated ' + rating.toFixed(1) + ' of 5 stars' : ', new, not yet rated'}`, img = okImg(bot.img);
+    const label = `${BH.esc(bot.name || 'Bot')} statue${rating ? ', rated ' + rating.toFixed(1) + ' of 5 stars' : ', new, not yet rated'}`, img = BH.esc(BH.safeImg(bot.img) || BH.iconUrl(bot.icon_path));
     if (mode === 'statue') {
       return `<svg viewBox="0 0 120 120" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><defs>${starDefs(G, rating)}</defs>
 <image href="${img}" x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid slice"/>
@@ -92,7 +92,7 @@
     const tc = okHex(BH.RARITY && Object.prototype.hasOwnProperty.call(BH.RARITY, bot.rarity) ? BH.RARITY[bot.rarity] : '', '#ff7a00');
     const ro = BH.ratingOf ? BH.ratingOf(bot) : { avg: 0, n: 0, unrated: true };
     const rating = ro.unrated || !ro.n ? 0 : ro.avg;
-    if (okImg(bot.img)) return imageBot(bot, G, tc, rating, bot.imgMode || 'statue');
+    if (BH.safeImg(bot.img) || (bot.icon_path && BH.iconUrl(bot.icon_path))) return imageBot(bot, G, tc, rating, bot.imgMode || 'statue');
     const label = `${BH.esc(bot.name || 'Bot')} chess statue, new, not yet rated`;
     return `<svg viewBox="0 0 120 130" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
 <defs>
