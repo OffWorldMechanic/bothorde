@@ -83,7 +83,9 @@
   }).catch(() => {});
 
   async function withCaptcha(fn) {
-    const opts = await BH.captchaOpts();
+    const hint = setTimeout(() => status('Please tick “Verify you are human” below the form to continue.'), 700);
+    let opts;
+    try { opts = await BH.captchaOpts(); } finally { clearTimeout(hint); status(''); }
     try { return await fn(opts); } finally { BH.resetCaptcha && BH.resetCaptcha(); }
   }
 
