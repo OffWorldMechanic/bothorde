@@ -254,13 +254,16 @@
         <p class="fine sale-final">All sales are final — digital download.</p>
       </div>`;
     d.setAttribute('aria-labelledby', 'deal-h');
+    // The dialog's buttons carry the Guardian's slug/id so startCheckout buys the Guardian (and disables these buttons).
+    const copyBuyAttrs = el => { if (!el) return; for (const a of ['data-buy-slug', 'data-buy-bot']) { const v = buyBtn.getAttribute(a); if (v) el.setAttribute(a, v); } };
     const sel = d.querySelector('#deal-free'), go = d.querySelector('[data-deal-go]'), msg = d.querySelector('.deal-msg');
     d.querySelectorAll('[data-deal-cancel]').forEach(x => x.onclick = () => d.close());
+    copyBuyAttrs(go);
     go.onclick = () => {
       const free = sel.value;
       if (!UUID_RE.test(free)) { msg.textContent = 'Pick your free bot first.'; return; }
       msg.textContent = 'Opening secure checkout…';
-      BH.startCheckout(buyBtn, free, m => { msg.textContent = m; });
+      BH.startCheckout(go, free, m => { msg.textContent = m; });
     };
     if (!d.open) d.showModal();
     try {
@@ -277,7 +280,8 @@
         msg.textContent = opts.length ? 'You already own every regular bot. You can still buy the Guardian.' : 'The free bot list couldn’t load. You can still buy the Guardian.';
         const skip = document.createElement('button');
         skip.type = 'button'; skip.className = 'btn ghost'; skip.textContent = 'Buy the Guardian without a free bot';
-        skip.onclick = () => BH.startCheckout(buyBtn, null, m => { msg.textContent = m; });
+        copyBuyAttrs(skip);
+        skip.onclick = () => BH.startCheckout(skip, null, m => { msg.textContent = m; });
         go.replaceWith(skip);
         return;
       }
@@ -291,7 +295,7 @@
   }
   document.addEventListener('click', ev => {
     const btn = ev.target.closest && ev.target.closest('[data-buy-slug]');
-    if (!btn) return;
+    if (!btn || btn.closest('#dealpick')) return;   // the deal picker's own buttons handle their clicks
     ev.preventDefault();
     if (BH.CHECKOUT_OPEN === true && btn.hasAttribute('data-buy-guardian')) openDealPicker(btn);
     else BH.startCheckout(btn);
