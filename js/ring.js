@@ -3,6 +3,12 @@
 BH.initRing = function (stage, initial, onOpen) {
   const ring = stage.querySelector('.ring3d'), now = document.getElementById('ringNow');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* LITE mode (phones / coarse pointers / low-core devices): smaller 240px images, no per-item filters, render only when something moves */
+  const lite = matchMedia('(max-width:760px), (pointer:coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+  if (lite) stage.classList.add('lite');
+  let visible = true, dirty = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; dirty = true; }, { rootMargin: '120px' }).observe(stage);
+  const thumb = b => (lite && b.img) ? Object.assign({}, b, { img: b.img.replace('assets/bots/', 'assets/bots/t/') }) : b;
   let bots = [], items = [], step = 60;
   let angle = 0, vel = reduce ? 0 : -420, dragging = false, lastX = 0, lastT = 0, moved = 0, idleAt = 0, R = 300, front = -1;
   const auto = reduce ? 0 : 7; // deg / second
@@ -10,11 +16,11 @@ BH.initRing = function (stage, initial, onOpen) {
   function build(list) {
     bots = list; ring.innerHTML = ''; front = -1;
     step = 360 / Math.max(list.length, 6);
-    items = list.map(b => {
+    dirty = true; items = list.map(b => {
       const el = document.createElement('button');
       el.className = 'item'; el.style.setProperty('--tc', BH.tc(b));
       el.setAttribute('aria-label', `${b.name}, ${BH.money(b.price)} — open bot card`);
-      el.innerHTML = `<span class="tile">${BH.robot(b, 'r' + b.id)}${BH.gem(b)}</span><span class="lbl">${b.name.replace(' (Preview)', '')}<br><b>${BH.money(b.price)}</b></span>`;
+      el.innerHTML = `<span class="tile">${BH.robot(thumb(b), 'r' + b.id)}${BH.gem(b)}</span><span class="lbl">${b.name.replace(' (Preview)', '')}<br><b>${BH.money(b.price)}</b></span>`;
       el.addEventListener('click', () => { if (moved > 6) return; onOpen(b.id); });
       ring.appendChild(el); return el;
     });
@@ -30,13 +36,15 @@ BH.initRing = function (stage, initial, onOpen) {
   }
   size(); addEventListener('resize', size);
 
+  let lastA = NaN;
   function render() {
+    if (angle === lastA && !dirty) return; lastA = angle; dirty = false;
     let best = -2, bi = -1;
     items.forEach((el, i) => {
       const th = angle + i * step, r = th * Math.PI / 180, c = Math.cos(r), depth = (c + 1) / 2;
       el.style.transform = `translate3d(${(Math.sin(r) * R * 1.25).toFixed(1)}px,0,${(c * R).toFixed(1)}px) rotateY(${(-Math.sin(r) * 26).toFixed(1)}deg) scale(${(0.8 + 0.28 * depth).toFixed(3)})`;
       el.style.opacity = (0.28 + 0.72 * depth).toFixed(2);
-      el.style.filter = c < 0 ? `brightness(${(0.55 + 0.45 * depth).toFixed(2)})` : 'none';
+      if (!lite) el.style.filter = c < 0 ? `brightness(${(0.55 + 0.45 * depth).toFixed(2)})` : 'none';
       el.style.pointerEvents = c < -0.25 ? 'none' : 'auto';
       el.tabIndex = c > 0.5 ? 0 : -1;
       if (c > best) { best = c; bi = i; }
@@ -49,9 +57,9 @@ BH.initRing = function (stage, initial, onOpen) {
     if (!dragging) {
       angle += vel * dt; vel *= Math.pow(0.04, dt);
       if (Math.abs(vel) < 2) vel = 0;
-      if (t > idleAt && auto && !document.hidden && !document.querySelector('dialog[open]')) angle += auto * dt;
+      if (visible && t > idleAt && auto && !document.hidden && !document.querySelector('dialog[open]')) angle += auto * dt;
     }
-    render(); requestAnimationFrame(tick);
+    if (visible) render(); requestAnimationFrame(tick);
   }
   const bump = () => { idleAt = performance.now() + 3500; };
 

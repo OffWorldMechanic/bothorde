@@ -5,14 +5,14 @@
 <link rel="canonical" href="https://bothorde.com/sell.html">
 <meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website">
 <meta property="og:title" content="Sell a bot — BotHorde"><meta property="og:description" content="Sell your own Grok Bot bot files on BotHorde. Every listing is reviewed, and you keep 75% of each sale."><meta property="og:url" content="https://bothorde.com/sell.html">
-<meta property="og:image" content="https://bothorde.com/assets/hero-1280.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BotHorde: the marketplace for Grok Bot bot files">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head><body>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="css/style.css"></head><body>
 <div id="hdr"></div><main><div class="wrap">
 <div class="page-head"><h2 class="tag">Sell a bot</h2>
-  <p class="sub">List your own bot file on BotHorde. UI mock only: nothing you add here is uploaded anywhere. New here? <a href="designers.html">Become a Designer</a> and get Icon Bot to make your icon.</p></div>
+  <p class="sub">Preview of the seller tools that open with the store. Nothing you add here is uploaded anywhere. New here? <a href="designers.html">Become a Designer</a> and get Icon Bot to make your icon.</p></div>
 <div class="notice" id="gate"></div>
 <div class="two">
 <form class="panel" id="sf" novalidate>
@@ -26,7 +26,7 @@
   <label for="ds">Short description <span class="fine" id="cnt">0/140</span></label><textarea id="ds" maxlength="140" placeholder="One or two lines on what your bot does."></textarea>
   <label for="pr">Your price (USD)</label><input id="pr" type="number" min="1" step="0.5" value="3">
   <div class="split" id="split"></div>
-  <button class="btn pink" style="margin-top:18px">Submit for review (mock)</button>
+  <button class="btn pink" style="margin-top:18px">Preview: submit for review</button>
 </form>
 <div>
   <h3 style="margin-top:0">My listings</h3>
@@ -37,8 +37,7 @@
 <script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script>
 <script>
 BH.layout('sell');
-const u=BH.user(),m=BH.isMember();
-gate.innerHTML=(u&&m)?'✅ Signed in with an active membership (mock). You can submit listings.':`Selling needs an account and a ${BH.money(BH.MEMBERSHIP.price)}/mo membership. <a href="signin.html#join">Create an account</a>${u?' · then start membership on your <a href="dashboard.html">dashboard</a>':''}. You can still try the form below.`;
+gate.innerHTML='<b>Selling opens with the store.</b> Join early access and we\'ll tell you the day it opens. You can try the preview form below: it stays in this browser.<div id="gateForm" style="margin-top:12px"></div>';BH.earlyForm(document.getElementById('gateForm'),{source:'sell',extra:()=>({interest:'seller'})});
 let L=BH.LS.get('listings',null);
 if(!L){L=[{n:'Pirate Pete Persona',p:2,s:'live',cat:'bots',img:'',sample:1},{n:'Cowboy Coach',p:3,s:'pending',cat:'bots',img:'',sample:1}];BH.LS.set('listings',L);}
 let iconData='';
@@ -53,11 +52,11 @@ function draw(){
    <div><h3>${esc(x.n)}</h3><div class="meta">${BH.CATS[x.cat].name} · ${money(x.p)} · you earn ${money(x.p*.75)}${x.sample?' · sample':''}</div></div>
    <div><span class="state ${x.s}">${x.s==='live'?'Live':'Pending review'}</span> <button class="btn small ghost" data-rm="${i}" aria-label="Remove ${esc(x.n)}">Remove</button></div></div>`).join(''):'<div class="empty">No listings yet.</div>';
 }
-ls.onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;L.splice(+b.dataset.rm,1);BH.LS.set('listings',L);draw();BH.toast('Listing removed (mock)');};
+ls.onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;L.splice(+b.dataset.rm,1);BH.LS.set('listings',L);draw();BH.toast('Listing removed');};
 sf.onsubmit=e=>{e.preventDefault();
   if(!nm.value.trim()){BH.toast('Give your bot a name');nm.focus();return;}
   if(!(parseFloat(pr.value)>=1)){BH.toast('Minimum price is $1');return;}
   L.unshift({n:nm.value.trim(),p:parseFloat(pr.value),s:'pending',cat:cat.value,fig:fg.value,img:iconData.length<150000?iconData:''});
-  BH.LS.set('listings',L);draw();sf.reset();prev.style.display='none';iconData='';split();cnt.textContent='0/140';BH.toast('Submitted — Pending review (mock)');};
+  BH.LS.set('listings',L);draw();sf.reset();prev.style.display='none';iconData='';split();cnt.textContent='0/140';BH.toast('Preview only: nothing was uploaded');};
 draw();
 </script></body></html>

@@ -4,30 +4,36 @@
 <link rel="canonical" href="https://bothorde.com/designers.html">
 <meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website">
 <meta property="og:title" content="Become a Designer — BotHorde"><meta property="og:description" content="Sign up as a BotHorde Designer: get Icon Bot to make your custom icon, build your own bot files, and sell them on BotHorde."><meta property="og:url" content="https://bothorde.com/designers.html">
-<meta property="og:image" content="https://bothorde.com/assets/hero-1280.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BotHorde: the marketplace for Grok Bot bot files">
 
 <meta name="description" content="Sign up as a BotHorde Designer: get Icon Bot to make your custom icon, build your own bot files, and sell them on BotHorde.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head><body>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="css/style.css"></head><body>
 <div id="hdr"></div><main><div class="wrap">
 <div class="page-head"><h2 class="tag">Become a Designer</h2>
-  <p class="sub">Build your own bots, give each one a custom icon, and sell them on BotHorde. You keep 75% of every sale.</p></div>
+  <p class="sub">Build your own bots, give each one a custom icon, and sell them on BotHorde. You keep 75% of every sale. Designer sign-ups open with the store, and early access members hear first. #BotHorde</p></div>
 <div class="steps">
-  <div class="step"><div class="n">1</div><h3>Sign up as a Designer</h3><p>Designer accounts come with a BotHorde membership (the same membership you need to buy, sell or trade) and a public designer profile.</p></div>
+  <div class="step"><div class="n">1</div><h3>Sign up as a Designer</h3><p>Join the Designer list now. When the store opens, designer accounts come with a BotHorde membership and a public designer profile.</p></div>
   <div class="step"><div class="n">2</div><h3>Get Icon Bot</h3><p>Icon Bot makes a custom icon file for each of your bots: a chess-piece-sized statue on a pedestal, in the BotHorde style. Tell it what your bot does and it designs the figure.</p></div>
   <div class="step"><div class="n">3</div><h3>Build your bot file</h3><p>Package your bot as a zip. Each bot has its own memory and skills, and every bot shares the buyer's one computer with the rest of their horde.</p></div>
   <div class="step"><div class="n">4</div><h3>Submit and get paid</h3><p>Upload your zip and icon, set your price, and BotHorde reviews it before it goes live. You get 75% of each sale, paid out monthly.</p></div>
 </div>
+<div class="perks" id="perks" aria-label="Designer perks">
+  <div class="perk"><div class="pi" aria-hidden="true">🏅</div><span class="tagfree">Free perk</span><h3>Founding Designer badge</h3><p>Early approved designers get a Founding Designer badge, shown on their profile and on every bot they list.</p></div>
+  <div class="perk"><div class="pi" aria-hidden="true">⭐</div><span class="tagfree">Free perk</span><h3>Designer Pick, weekly</h3><p>Each week one designer's bot gets the featured spot at the front of the 3D ring on the home page.</p></div>
+  <div class="perk"><div class="pi" aria-hidden="true">🎨</div><span class="tagfree">Free perk</span><h3>Icon Bot is free</h3><p>Every designer account includes Icon Bot at no charge, to make a custom statue icon for each of your bots.</p></div>
+</div>
 <div class="two" style="margin-top:28px">
 <form class="panel" id="df" novalidate>
-  <h3 style="margin-top:0">Designer sign-up</h3>
+  <h3 style="margin-top:0">Join the Designer list</h3>
+  <label for="de">Email</label><input id="de" type="email" autocomplete="email" placeholder="you@example.com">
   <label for="dn">Designer name <span class="fine">(shown on your bots)</span></label><input id="dn" type="text" maxlength="40" placeholder="e.g. Ken Fox Customs">
   <label for="dsp">What kind of bots will you make?</label><textarea id="dsp" maxlength="200" placeholder="Mechanics, finance helpers, coaches..."></textarea>
-  <label class="toggle"><input type="checkbox" id="dicon" checked> Add Icon Bot to my deck</label>
-  <label class="toggle"><input type="checkbox" id="dterms"> I agree to the <a href="seller-terms.html">Seller Terms</a></label>
-  <button class="btn pink" style="margin-top:18px">Sign up as a Designer (mock)</button>
-  <p class="fine">Icon Bot pricing is coming soon. Preview only: no account is created and nothing is charged.</p>
+  <label class="toggle"><input type="checkbox" id="dicon" checked> Include Icon Bot (free for designers)</label>
+  <p class="fine">By joining you agree to hear from BotHorde about the store opening. See the <a href="seller-terms.html">Seller Terms</a> (draft).</p>
+  <button class="btn pink" style="margin-top:18px">Join the Designer list</button>
+  <p class="fine">Icon Bot is free for designers. No account is created yet and nothing is charged: this saves your spot for when the store opens.</p>
 </form>
 <div class="panel" id="dstate"></div>
 </div>
@@ -37,12 +43,13 @@
 BH.layout('designers');
 const st=document.getElementById('dstate');
 function draw(){const d=BH.LS.get('designer',null);
- st.innerHTML=d?`<h3 style="margin-top:0">You're a Designer</h3><p><b>${d.name.replace(/[<>&]/g,'')}</b></p><p class="fine">${d.icon?'Icon Bot is in your deck (placeholder).':'You can add Icon Bot any time.'}</p><a class="btn" href="sell.html">Submit your first bot</a>`
- :`<h3 style="margin-top:0">Why design for BotHorde?</h3><ul class="incl"><li>You keep 75% of every sale</li><li>Your own designer badge on every bot you make</li><li>Icon Bot handles the artwork for you</li><li>Every bot is reviewed, so buyers trust the shop</li></ul>`;}
+ st.innerHTML=d?`<h3 style="margin-top:0">You're on the Designer list ✅</h3><p><b>${BH.esc(d.name||'')}</b></p><p class="fine">${d.icon?'Icon Bot (free) will be waiting in your deck when designer accounts open.':'You can add Icon Bot any time. It is free for designers.'}</p><a class="btn" href="index.html#explore">Browse the horde</a>`
+ :`<h3 style="margin-top:0">Why design for BotHorde?</h3><ul class="incl"><li>You keep 75% of every sale</li><li>Founding Designer badge for early approved designers</li><li>A weekly Designer Pick spot on the 3D ring</li><li>Icon Bot is free with your designer account</li><li>Every bot is reviewed, so buyers trust the shop</li></ul>`;}
 draw();
 document.getElementById('df').onsubmit=e=>{e.preventDefault();
- const n=document.getElementById('dn').value.trim();
+ const em=document.getElementById('de').value.trim(),n=document.getElementById('dn').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return BH.toast('Please enter a valid email');
  if(!n)return BH.toast('Add a designer name');
- if(!document.getElementById('dterms').checked)return BH.toast('Please agree to the Seller Terms');
- BH.LS.set('designer',{name:n,icon:document.getElementById('dicon').checked});BH.toast('Designer sign-up saved (mock)');draw();};
+ BH.waitlistAdd({email:em,source:'designers',interest:'designer',designer_name:n,kinds:document.getElementById('dsp').value.slice(0,200)});
+ BH.LS.set('designer',{name:n,icon:document.getElementById('dicon').checked});BH.toast("You're on the Designer list");draw();};
 </script></body></html>

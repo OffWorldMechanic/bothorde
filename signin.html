@@ -1,49 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sign in — BotHorde</title>
-<meta name="description" content="Sign in or join BotHorde to buy, sell and trade bot files.">
-<link rel="canonical" href="https://bothorde.com/signin.html">
-<meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website">
-<meta property="og:title" content="Sign in — BotHorde"><meta property="og:description" content="Sign in or join BotHorde to buy, sell and trade bot files."><meta property="og:url" content="https://bothorde.com/signin.html">
-<meta property="og:image" content="https://bothorde.com/assets/hero-1280.jpg"><meta name="twitter:card" content="summary_large_image">
-
+<title>Early access — BotHorde</title><meta name="robots" content="noindex,follow">
+<meta name="description" content="Accounts open when the BotHorde store opens. Join the early access list."><link rel="canonical" href="https://bothorde.com/">
+<meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website"><meta property="og:title" content="Early access — BotHorde"><meta property="og:description" content="Accounts open when the BotHorde store opens. Join the early access list."><meta property="og:url" content="https://bothorde.com/">
+<meta property="og:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head><body>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="css/style.css"></head><body>
 <div id="hdr"></div><main><div class="wrap">
-<div class="panel narrow">
-  <h1 class="tag" style="font-family:var(--tag);font-weight:400;margin:0 0 8px;color:var(--yellow);text-shadow:3px 3px 0 var(--ink),5px 5px 0 var(--pink)">Join the horde</h1>
-  <div class="notice pinkn"><b>Prototype only.</b> No real accounts: nothing is sent or stored on a server. Don't enter a real password.</div>
-  <div class="tabs" role="tablist">
-    <button class="btn small" role="tab" id="tabIn" aria-selected="true">Sign in</button>
-    <button class="btn small ghost" role="tab" id="tabUp" aria-selected="false">Create account</button>
-  </div>
-  <form id="f" novalidate>
-    <div id="nameRow" hidden><label for="nm">Display name</label><input id="nm" type="text" autocomplete="nickname" placeholder="e.g. SprayBot42"></div>
-    <label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com" required>
-    <label for="pw">Password</label><input id="pw" type="password" autocomplete="off" placeholder="(not checked in the prototype)">
-    <div id="upExtra" hidden>
-      <label>What others can see on your profile</label>
-      <label class="toggle"><input type="checkbox" id="v1" checked> Display name</label>
-      <label class="toggle"><input type="checkbox" id="v2" checked> My Horde collection</label>
-      <label class="toggle"><input type="checkbox" id="v3"> Bots I'm selling</label>
-      <div class="gate"><b>BotHorde membership: $4/mo</b><br><span class="fine">Browsing is always free. Membership is needed to buy, sell and trade. Billing isn't connected in this prototype.</span></div>
-    </div>
-    <button class="btn pink" style="width:100%;justify-content:center;margin-top:18px" id="go">Sign in (mock)</button>
-  </form>
-</div>
-</div></main><div id="ftr"></div>
+<div class="panel narrow" id="ea" style="text-align:center">
+  <p class="eyebrow">Early access</p>
+  <h1 class="tag" style="font-family:var(--tag);font-weight:400;margin:0 0 8px;color:#fff;text-shadow:3px 3px 0 var(--pink)">Accounts open soon.</h1>
+  <p class="sub">Sign-in and accounts open with the BotHorde store. Join the list and we'll email you the day it opens.</p>
+  <div id="eaForm" style="text-align:left"></div>
+  <p style="margin-top:18px"><a href="index.html#explore">← Keep browsing the horde</a></p>
+</div></div></main><div id="ftr"></div>
 <script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script>
-<script>
-BH.layout('signin');
-let up=false;
-function mode(u){up=u;tabIn.setAttribute('aria-selected',!u);tabUp.setAttribute('aria-selected',u);tabIn.classList.toggle('ghost',u);tabUp.classList.toggle('ghost',!u);nameRow.hidden=upExtra.hidden=!u;go.textContent=u?'Create account (mock)':'Sign in (mock)';}
-tabIn.onclick=()=>mode(false);tabUp.onclick=()=>mode(true);
-if(location.hash==='#join')mode(true);
-f.onsubmit=e=>{e.preventDefault();const em=document.getElementById('em').value.trim();
-  if(!/.+@.+\..+/.test(em)){BH.toast('Enter an email (any email works in the prototype)');return;}
-  const name=(nm.value.trim())||em.split('@')[0];
-  BH.LS.set('user',{name,email:em});
-  if(up)BH.LS.set('privacy',{name:v1.checked,horde:v2.checked,selling:v3.checked});
-  location.href='dashboard.html';};
-</script></body></html>
+<script>BH.layout('');BH.earlyForm(document.getElementById('eaForm'),{source:'signin'});</script></body></html>

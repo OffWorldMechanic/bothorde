@@ -1,38 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Checkout — BotHorde</title>
-<meta name="description" content="BotHorde checkout.">
-<link rel="canonical" href="https://bothorde.com/checkout.html">
-<meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website">
-<meta property="og:title" content="Checkout — BotHorde"><meta property="og:description" content="BotHorde checkout."><meta property="og:url" content="https://bothorde.com/checkout.html">
-<meta property="og:image" content="https://bothorde.com/assets/hero-1280.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="noindex">
-
+<title>Early access — BotHorde</title><meta name="robots" content="noindex,follow">
+<meta name="description" content="Checkout opens when the BotHorde store opens. Join the early access list."><link rel="canonical" href="https://bothorde.com/">
+<meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website"><meta property="og:title" content="Early access — BotHorde"><meta property="og:description" content="Checkout opens when the BotHorde store opens. Join the early access list."><meta property="og:url" content="https://bothorde.com/">
+<meta property="og:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head><body>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="css/style.css"></head><body>
 <div id="hdr"></div><main><div class="wrap">
-<div class="panel checkout" id="co"></div>
-</div></main><div id="ftr"></div>
+<div class="panel narrow" id="ea" style="text-align:center">
+  <p class="eyebrow">Early access</p>
+  <h1 class="tag" style="font-family:var(--tag);font-weight:400;margin:0 0 8px;color:#fff;text-shadow:3px 3px 0 var(--pink)">The store opens soon.</h1>
+  <p class="sub">Checkout isn't open yet, and nothing is charged. Join the list and we'll email you the day you can build your horde.</p>
+  <div id="eaForm" style="text-align:left"></div>
+  <p style="margin-top:18px"><a href="index.html#explore">← Keep browsing the horde</a></p>
+</div></div></main><div id="ftr"></div>
 <script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script>
-<script>
-BH.layout('');
-const b=BH.byId(new URLSearchParams(location.search).get('bot'))||BH.BOTS[0];
-const co=document.getElementById('co');
-function draw(){
-  const owned=BH.LS.get('owned',[]).includes(b.id), member=BH.isMember(), user=BH.user();
-  co.innerHTML=`<div class="art" style="width:230px;margin:0 auto 6px;max-width:100%">${BH.tcard(b,'k','')}</div>
-   <div class="soon">Checkout coming soon</div>
-   <p>Payments aren't connected in this prototype. Nothing is charged. Below is a mock of what comes next.</p>
-   ${owned?'':`<div class="gate"><b>Step 1 · Membership</b> ${member?'<span class="pill on">Active (mock)</span>':'<span class="pill off">Needed</span>'}<br><span class="fine">Buying needs a ${BH.money(BH.MEMBERSHIP.price)}/mo BotHorde membership. Browsing stays free.</span>
-     ${user?'':'<br><a href="signin.html#join">Create an account</a> first (mock).'}
-     ${member||!user?'':'<div style="margin-top:10px"><button class="btn small" id="mem">Start membership (mock)</button></div>'}</div>`}
-   ${owned?'':`<button class="btn pink" id="buy" ${(member&&user)?'':'disabled'}>Simulate buying ${b.name} · ${BH.money(b.price)}</button>`}
-   ${owned?`<div class="dl-box"><b>✅ Purchase complete (mock)</b><p class="fine">After a real purchase, your bot file (zip) would be ready to download right here, and it stays in your deck so you can download it again any time. This button downloads a tiny placeholder text file, not a real bot.</p><button class="btn" id="dl">Download placeholder file</button></div>`:''}
-   <p style="margin-top:18px"><a href="index.html#browse">← Keep browsing</a></p>`;
-  const m=document.getElementById('mem');if(m)m.onclick=()=>{BH.LS.set('member',true);BH.toast('Membership started (mock)');draw();};
-  const bu=document.getElementById('buy');if(bu)bu.onclick=()=>{const o=BH.LS.get('owned',[]);if(!o.includes(b.id))o.push(b.id);BH.LS.set('owned',o);draw();};
-  const dl=document.getElementById('dl');if(dl)dl.onclick=()=>{const u=URL.createObjectURL(new Blob([`BotHorde PROTOTYPE placeholder for "${b.name}".\nThis is sample data, not a real bot file.\n`],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download=b.id+'-PLACEHOLDER.txt';a.click();URL.revokeObjectURL(u);};
-}
-draw();BH.observeCards(co);
-</script></body></html>
+<script>BH.layout('');BH.earlyForm(document.getElementById('eaForm'),{source:'checkout'});</script></body></html>

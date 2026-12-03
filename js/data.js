@@ -1,5 +1,9 @@
 /* BotHorde prototype — SAMPLE DATA ONLY. Replace with real catalog from backend later. */
 window.BH = window.BH || {};
+/* EARLY ACCESS SIGN-UP. One-line swap: paste the public subscribe/embed form POST URL of the BotHorde newsletter here
+   (e.g. a Beehiiv subscribe form). While this is '' the form only saves emails in THIS browser (localStorage 'bh_waitlist'). */
+BH.EARLY_ACCESS_URL = '';
+BH.SITE = 'https://bothorde.com';
 BH.CATS = {
   guardian: { name: 'Guardian Bots', price: 5, blurb: 'The manager bot. Drop it on your main bot and it runs the rest of your horde.' },
   bots:     { name: 'Bots and Bot Teams', price: 2, blurb: 'Specialist bots and ready-made teams for your Guardian to bring in.' }
@@ -55,13 +59,13 @@ BH.ROLES = { king: 'Guardian · King', queen: 'Guardian · Queen', mechanic: 'Me
 /* Ratings: 1-5 stars only, no text. One rating per registered account per file (mock, stored in this browser). */
 BH.ratingOf = function (b) {
   if (!b.id) return { avg: b.r || 0, n: 0, mine: 0 };
-  const all = JSON.parse(localStorage.getItem('bh_ratings') || '{}'), u = JSON.parse(localStorage.getItem('bh_user') || 'null');
-  const mine = u && all[u.email] ? all[u.email][b.id] || 0 : 0;
+  const all = JSON.parse(localStorage.getItem('bh_ratings') || '{}'), u = JSON.parse(localStorage.getItem('bh_user') || 'null') || { email: 'guest' };
+  const mine = all[u.email] ? all[u.email][b.id] || 0 : 0;
   const n = (b.n || 0) + (mine ? 1 : 0), avg = n ? ((b.r || 0) * (b.n || 0) + mine) / n : 0;
   return { avg: +avg.toFixed(2), n, mine };
 };
 BH.rate = function (id, stars) {
-  const u = JSON.parse(localStorage.getItem('bh_user') || 'null'); if (!u) return 'signin';
+  const u = JSON.parse(localStorage.getItem('bh_user') || 'null') || { email: 'guest' };
   const all = JSON.parse(localStorage.getItem('bh_ratings') || '{}'); all[u.email] = all[u.email] || {};
   if (all[u.email][id]) return 'already';
   all[u.email][id] = stars; localStorage.setItem('bh_ratings', JSON.stringify(all)); return 'ok';
