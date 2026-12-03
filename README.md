@@ -15,5 +15,5 @@ The form POSTs `email`, `referring_site`, `utm_source`, `utm_medium`, `utm_campa
 - Bot data: `js/data.js` (10 sample bots). Art: `assets/bots/*.jpg` (512px), `assets/bots/t/*.jpg` (240px, used by the lite ring on phones).
 - Shared UI, early-access form, share (Web Share API + copy fallback): `js/app.js`. Ring: `js/ring.js` (lite mode on phones, pauses off-screen).
 - Share links: `index.html?bot=<id>` opens that bot's card. utm_* params are kept (first touch) and sent with sign-ups.
-- Share image `assets/share-preview-1200x630.jpg`, favicon `favicon.svg`, `apple-touch-icon.png` (from Art's avatar).
+- Share image `assets/share-preview-1200x630.jpg`, tab icons `favicon.ico`/`favicon-*.png`, `apple-touch-icon.png`, `site.webmanifest` (from Art), teaser `assets/bothorde-teaser.mp4` (compressed, plays muted when scrolled into view; poster only on reduced-motion).
 - Pages: index, designers, sell, signin (early access), checkout (early access), dashboard (preview, noindex), terms, privacy, seller-terms (drafts).

@@ -520,3 +520,6 @@ footer.site .hashtag b{color:#ffcf5a}
   .ea-row .btn{width:100%;justify-content:center}
   .proto-bar{font-size:12px}
 }
+
+.teaser{margin-top:30px}.teaser-box{max-width:820px;margin:0 auto;border:1px solid #3a2d26;border-radius:16px;overflow:hidden;background:#0a0707;box-shadow:0 0 0 2px rgba(255,122,0,.25),0 16px 40px rgba(0,0,0,.45)}
+.teaser video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}

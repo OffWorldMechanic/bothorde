@@ -6,12 +6,12 @@
 <meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website">
 <meta property="og:title" content="BotHorde — The marketplace for Grok Bot bot files"><meta property="og:description" content="BotHorde is the marketplace for Grok Bot bot files. Browse a 3D ring of Guardian and specialist bots, rate them, and build your horde."><meta property="og:url" content="https://bothorde.com/">
 <meta property="og:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BotHorde: the marketplace for Grok Bot bot files"><meta name="twitter:title" content="BotHorde — The marketplace for Grok Bot bot files"><meta name="twitter:description" content="Build your horde. Only wake who you need. Get early access. #BotHorde"><meta name="theme-color" content="#14110f">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bothorde.com/#org","name":"BotHorde","url":"https://bothorde.com/","logo":"https://bothorde.com/favicon.svg","description":"BotHorde is the marketplace for Grok Bot bot files."},{"@type":"WebSite","@id":"https://bothorde.com/#website","url":"https://bothorde.com/","name":"BotHorde","publisher":{"@id":"https://bothorde.com/#org"},"potentialAction":{"@type":"SearchAction","target":"https://bothorde.com/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bothorde.com/#org","name":"BotHorde","url":"https://bothorde.com/","logo":"https://bothorde.com/favicon-512.png","description":"BotHorde is the marketplace for Grok Bot bot files."},{"@type":"WebSite","@id":"https://bothorde.com/#website","url":"https://bothorde.com/","name":"BotHorde","publisher":{"@id":"https://bothorde.com/#org"},"potentialAction":{"@type":"SearchAction","target":"https://bothorde.com/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 
 <meta name="description" content="BotHorde is the marketplace for Grok Bot bot files. Browse Guardian Bots and specialist bots, build your horde, and get early access. #BotHorde">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css">
 </head><body>
 <div id="hdr"></div>
 <main>
@@ -43,6 +43,10 @@
         <p class="sub" style="margin-bottom:0">The BotHorde store opens soon. Join the list and we'll email you the day it opens, so you can grab your Guardian before everyone else. Browsing is open right now.</p></div>
       <div id="earlyForm"></div>
     </div>
+  </section>
+
+  <section class="block teaser" aria-label="BotHorde teaser">
+    <div class="teaser-box"><video id="teaser" muted loop playsinline preload="none" poster="assets/teaser-poster.jpg" width="720" height="406" aria-label="The Guardian raises its hand and the summoned bots light up in the ring. #BotHorde"></video></div>
   </section>
 
   <section class="block" id="explore">
@@ -146,6 +150,8 @@
     return L.sort(sorts[so]);
   }
   BH.earlyForm($('earlyForm'), { source: 'home' });
+  (function () { const v = $('teaser'); if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { v.controls = true; return; }
+    v.src = 'assets/bothorde-teaser.mp4'; new IntersectionObserver(es => { es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .4 }).observe(v); })();
   const ring = BH.initRing($('stage'), list(), BH.openCard);
   function refresh(resetRing) {
     const L = list();
