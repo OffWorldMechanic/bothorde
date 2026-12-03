@@ -51,4 +51,28 @@
     const words = decodeURIComponent(location.pathname).replace(/\.html?$/i, '').split(/[^a-z0-9]+/i).filter(w => w && w.length < 30).slice(-3).join(' ');
     if (words) { lostQ.hidden = false; const a = lostQ.querySelector('a'); a.href = 'index.html?q=' + encodeURIComponent(words) + '#explore'; a.textContent = 'Search the horde for “' + words + '”'; }
   }
+
+  /* Launch countdown. Target: Dec 4, 2026 00:00 America/Chicago (CST = UTC-6). Uses textContent only. */
+  (function () {
+    const els = document.querySelectorAll("[data-launch-count]");
+    if (!els.length) return;
+    const START = Date.parse("2026-12-04T06:00:00.000Z");
+    function tick() {
+      const ms = START - Date.now();
+      let text;
+      if (ms <= 0) text = "Now live";
+      else {
+        const s = Math.floor(ms / 1000);
+        const d = Math.floor(s / 86400);
+        const h = Math.floor((s % 86400) / 3600);
+        const m = Math.max(1, Math.floor((s % 3600) / 60));
+        if (d >= 1) text = d + " day" + (d === 1 ? "" : "s") + " left";
+        else if (h >= 1) text = h + " hour" + (h === 1 ? "" : "s") + " left";
+        else text = m + " minute" + (m === 1 ? "" : "s") + " left";
+      }
+      els.forEach(el => { el.textContent = text; });
+      if (ms > 0) setTimeout(tick, ms > 3600000 ? 60000 : 1000);
+    }
+    tick();
+  })();
 })();

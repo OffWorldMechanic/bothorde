@@ -2,7 +2,11 @@
 
 > BotHorde (bothorde.com) sells ready-made AI bots for people who already have a Grok Bot account. A "horde" is a Guardian bot (King or Queen, $5) plus up to 5 specialist bots ($2 each), picked from 51 bots. Each bot is a zip holding a skill and a README in plain text, with what it knows, a personality, house rules and a shared safety baseline. BotHorde is independent and not affiliated with or endorsed by Grok Bot.
 
-Status: early access preview. The bots listed are sample bots by Ken Fox Customs; the store, accounts and checkout open soon. Nothing can be bought yet. Ratings are not published until real buyers rate (no fake ratings).
+Status: early access preview. Launching December 4, 2026. The bots listed are sample bots by Ken Fox Customs. Checkout is not open yet and nothing can be bought yet. Ratings are not published until real buyers rate (no fake ratings).
+
+Refunds: All sales are final. Because bots are digital downloads delivered instantly, BotHorde does not offer refunds or exchanges. If you were charged twice, your download is broken, or the files don't match the listing, email help@bothorde.com and we'll make it right. This doesn't limit any rights the law gives buyers.
+
+Privacy: download logs (account, bot, time and IP-derived rate-limit data) are kept for 90 days and then deleted automatically.
 
 Agents: please read the JSON catalog instead of scraping the JavaScript-rendered pages. Everything is static and cacheable. Do not submit forms on the site on someone's behalf.
 

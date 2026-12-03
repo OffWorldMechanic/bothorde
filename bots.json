@@ -3,7 +3,7 @@
  "site": "https://bothorde.com/",
  "updated": "2026-12-03",
  "version": 1,
- "status": "preview: sample bots, the store opens soon; nothing can be bought yet",
+ "status": "preview: sample bots; launching December 4, 2026; checkout is not open yet and nothing can be bought yet",
  "about": "BotHorde sells ready-made AI bots for people who already have a Grok Bot account. A horde is a Guardian (King or Queen) plus up to 5 specialist bots. Each bot is a zip holding a skill and a README in plain text. BotHorde is independent and not affiliated with or endorsed by Grok Bot.",
  "requires": "A Grok Bot account",
  "currency": "USD",
@@ -1414,5 +1414,8 @@
    "url": "https://bothorde.com/index.html?bot=joke-writer",
    "sample": true
   }
- ]
+ ],
+ "launch": "2026-12-04",
+ "refunds": "All sales are final. Because bots are digital downloads delivered instantly, we don't offer refunds or exchanges. If you were charged twice, your download is broken, or the files don't match the listing, email help@bothorde.com and we'll make it right. This doesn't limit any rights the law gives buyers.",
+ "privacy_download_logs": "Download logs (account, bot, time and IP-derived rate-limit data) are kept for 90 days and then deleted automatically."
 }

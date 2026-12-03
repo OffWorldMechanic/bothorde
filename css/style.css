@@ -720,3 +720,9 @@ input[type=text],input[type=email],input[type=password],input[type=number],selec
   .auth-card{margin:16px auto 32px;padding:18px 16px 22px}
   .console-jump{gap:4px 8px}
 }
+
+/* Launch date + refund note (shared; pages.css also has these for content pages) */
+.launch-line{margin:10px 0 0;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:#ffd400;text-shadow:0 1px 8px #000}
+.launch-count{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;border:1px solid #ffb066;color:#ffb066;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.launch-count:empty{display:none}
+.sale-final{margin:8px 0 0;font-weight:700}

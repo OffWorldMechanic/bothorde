@@ -84,7 +84,7 @@
     const u = BH.user();
     const link = (href, label, key, cls) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}${cls ? ' class="' + cls + '"' : ''}>${label}</a>`;
     document.getElementById('hdr').outerHTML = `
-    <div class="proto-bar">Early access preview: sample bots, store opens soon · <a href="index.html#early">Get early access</a></div>
+    <div class="proto-bar">Launching December 4, 2026 · sample bots, checkout not open yet · <a href="index.html#early">Get early access</a></div>
     <header class="site"><div class="wrap">
       <a class="logo" href="index.html" aria-label="BotHorde home">Bot<span>Horde</span></a>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn">☰</button>
@@ -102,7 +102,7 @@
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
       <div class="f-brand"><a class="logo" href="index.html" style="font-size:24px">Bot<span>Horde</span></a>
-        <p>BotHorde is how you harness a horde of bots in Grok Bot. Browsing is free. The store opens soon.</p>
+        <p>BotHorde is how you harness a horde of bots in Grok Bot. Browsing is free. Launching December 4, 2026.</p>
         <p class="fine">Early access preview: the bots shown are sample bots by Ken Fox Customs. Accounts and checkout open at launch.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
@@ -197,7 +197,8 @@
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
             <a class="btn pink" href="index.html#early" data-early>Get early access</a>
             <button class="btn ghost" type="button" data-share="${BH.esc(b.id)}">↗ Share</button></div>
-          <p class="fine">The store opens soon. Requires a Grok Bot account. Join early access and we'll email you when ${BH.esc(b.name)} can go in your deck. Sample bot, preview listing. #BotHorde</p>
+          <p class="fine sale-final">All sales are final — digital download.</p>
+          <p class="fine">Launching December 4, 2026. Checkout is not open yet. Requires a Grok Bot account. Join early access and we'll email you when ${BH.esc(b.name)} can go in your deck. Sample bot, preview listing. #BotHorde</p>
         </div>
       </div>`;
     if (!d.open) d.showModal();
