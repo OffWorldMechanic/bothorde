@@ -41,6 +41,18 @@
       <select id="role" aria-label="Figure type"><option value="all">All figures</option><option value="king">King (Guardian)</option><option value="queen">Queen (Guardian)</option><option value="mechanic">Mechanic</option><option value="finance">Finance</option><option value="sales">Sales</option><option value="chef">Chef</option><option value="fitness">Fitness</option><option value="realestate">Real Estate</option><option value="coder">Coder</option></select>
       <select id="sort" aria-label="Sort"><option value="top">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">A to Z</option></select>
     </form>
+    <div class="quick" id="quick" role="group" aria-label="Quick picks">
+      <button class="chip" type="button" data-q="" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-cat="guardian" aria-pressed="false">Guardians</button>
+      <button class="chip" type="button" data-q="car" aria-pressed="false">Cars and trucks</button>
+      <button class="chip" type="button" data-q="money" aria-pressed="false">Money</button>
+      <button class="chip" type="button" data-q="sales" aria-pressed="false">Sales</button>
+      <button class="chip" type="button" data-q="food" aria-pressed="false">Food</button>
+      <button class="chip" type="button" data-q="fitness" aria-pressed="false">Fitness</button>
+      <button class="chip" type="button" data-q="home" aria-pressed="false">Homes</button>
+      <button class="chip" type="button" data-q="code" aria-pressed="false">Code</button>
+      <button class="chip" type="button" data-top="1" aria-pressed="false">4★ and up</button>
+    </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="stage-wrap">
       <div class="stage" id="stage" tabindex="0" aria-label="Rotating ring of bots. Drag, scroll or use arrow keys to rotate; press an icon to open its card.">
@@ -106,10 +118,16 @@
   document.getElementById('sellArt').innerHTML = BH.robot(BH.byId('chef-bot'), 'sellart');
   document.getElementById('sellArt').style.cssText = 'width:84px;height:90px;flex:none';
   const grid = document.getElementById('grid'), $ = id => document.getElementById(id);
+  const SYN = { mechanic: 'car cars truck trucks auto vehicle repair fix garage toyota ford engine wrench', finance: 'money budget budgets tax taxes bank invest saving savings bills accounting', sales: 'sell selling pitch leads closer marketing customers', chef: 'food cook cooking kitchen recipe recipes meal meals dinner', fitness: 'gym workout exercise health coach training diet', realestate: 'home homes house houses property listing listings realtor rent', coder: 'code coding program programming developer software debug website app', king: 'guardian manager boss leader', queen: 'guardian manager boss leader' };
+  function matches(b, q) {
+    if (!q) return true;
+    const hay = (b.name + ' ' + b.desc + ' ' + BH.ROLES[b.role] + ' ' + b.role + ' ' + (SYN[b.role] || '') + ' ' + BH.CATS[b.cat].name + ' ' + b.rarity).toLowerCase();
+    return q.split(/\s+/).every(w => hay.includes(w) || (w.endsWith('s') && hay.includes(w.slice(0, -1))));
+  }
   function list() {
-    const q = $('q').value.trim().toLowerCase(), c = $('cat').value, r = $('role').value, so = $('sort').value;
+    const q = $('q').value.trim().toLowerCase(), top = BH._top, c = $('cat').value, r = $('role').value, so = $('sort').value;
     const L = BH.BOTS.filter(b => (c === 'all' || b.cat === c) && (r === 'all' || b.role === r) &&
-      (!q || (b.name + ' ' + b.desc + ' ' + BH.ROLES[b.role] + ' ' + b.cat + ' ' + b.rarity).toLowerCase().includes(q)));
+      (!top || BH.ratingOf(b).avg >= 4) && matches(b, q));
     const sorts = { top: (x, y) => BH.ratingOf(y).avg - BH.ratingOf(x).avg, low: (x, y) => x.price - y.price, high: (x, y) => y.price - x.price, az: (x, y) => x.name.localeCompare(y.name) };
     return L.sort(sorts[so]);
   }
@@ -122,6 +140,17 @@
   }
   BH.tiltInit(grid);
   refresh(false);
+  const chips = [...document.querySelectorAll('#quick .chip')];
+  function press(btn) { chips.forEach(c => c.setAttribute('aria-pressed', c === btn)); }
+  chips.forEach(c => c.onclick = () => {
+    BH._top = !!c.dataset.top; $('cat').value = c.dataset.cat || 'all'; $('role').value = 'all';
+    if (!c.dataset.top) $('q').value = c.dataset.q || '';
+    press(c); refresh(true); document.getElementById('stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  $('navSearch').onclick = e => { e.preventDefault(); document.getElementById('explore').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('q').focus(), 400); };
+  const pq = new URLSearchParams(location.search).get('q');
+  if (pq) { $('q').value = pq; press(null); refresh(true); }
+  $('q').addEventListener('input', () => press($('q').value ? null : chips[0]));
   let t; $('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => refresh(true), 150); });
   ['cat', 'role', 'sort'].forEach(i => $(i).addEventListener('change', () => refresh(true)));
   document.addEventListener('bh-rated', () => { refresh(false); ring.redraw(); });

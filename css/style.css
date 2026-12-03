@@ -483,3 +483,5 @@ footer.site .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
 
 .deck-item{display:flex;flex-direction:column;gap:8px}
 .deck-dl{width:100%;font-size:13px;padding:8px 10px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1040px;margin:14px auto 0}
+.quick .chip{padding:7px 14px;font-size:14px}

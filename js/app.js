@@ -25,6 +25,7 @@
       <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn">☰</button>
       <nav class="main" id="mainNav">
         ${link('index.html', 'Browse', 'home')}
+        <a href="index.html#explore" class="nav-search" id="navSearch" aria-label="Search bots">🔍 Search</a>
         ${link('index.html#how', 'How it works', 'how')}
         ${link('designers.html', 'Designers', 'designers')}
         ${u ? link('dashboard.html', 'Dashboard', 'dash') + link('sell.html', 'Sell a bot', 'sell') : link('sell.html', 'Sell a bot', 'sell')}
