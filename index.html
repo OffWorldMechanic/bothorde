@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' https://*.beehiiv.com https://api.beehiiv.com; frame-src 'self' https://*.beehiiv.com; upgrade-insecure-requests">
 <title>BotHorde — Harness a horde of bots in Grok Bot</title>
 <link rel="canonical" href="https://bothorde.com/">
 <meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website">
@@ -9,8 +11,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bothorde.com/#org","name":"BotHorde","url":"https://bothorde.com/","logo":"https://bothorde.com/favicon-512.png","description":"BotHorde is how you harness a horde of bots in Grok Bot. For people who already have a Grok Bot account."},{"@type":"WebSite","@id":"https://bothorde.com/#website","url":"https://bothorde.com/","name":"BotHorde","publisher":{"@id":"https://bothorde.com/#org"},"potentialAction":{"@type":"SearchAction","target":"https://bothorde.com/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 
 <meta name="description" content="BotHorde is how you harness a horde of bots in Grok Bot. For people who already have a Grok Bot account: pick a preconfigured horde, customize its specialists, and only wake who you need. #BotHorde">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css">
 </head><body>
 <div id="hdr"></div>
@@ -212,7 +212,7 @@
   grid.addEventListener('click', e => { const c = e.target.closest('.tcard'); if (c) BH.openCard(c.dataset.id); });
   grid.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.tcard'); if (c) { e.preventDefault(); BH.openCard(c.dataset.id); } } });
   const desc = { king: 'Guardian: leads the horde', queen: 'Guardian: the premium variant', mechanic: 'Fixers for the garage', finance: 'Budgets and money', sales: 'Pitches and closers', chef: 'Kitchen rescues', fitness: 'Coaching and plans', realestate: 'Homes and listings', coder: 'Code and debugging' };
-  $('legend').innerHTML = Object.keys(desc).map(f => { const b = BH.BOTS.find(x => x.role === f); return b ? `<div class="lg"><div class="lg-art">${BH.robot(b, 'lg' + f)}</div><b>${BH.ROLES[f]}</b><span>${desc[f]}</span></div>` : ''; }).join('');
+  $('legend').innerHTML = Object.keys(desc).map(f => { const b = BH.BOTS.find(x => x.role === f); return b ? `<div class="lg"><div class="lg-art">${BH.robot(b, 'lg' + f)}</div><b>${BH.esc(BH.ROLES[f])}</b><span>${BH.esc(desc[f])}</span></div>` : ''; }).join('');
 
   /* animated "how it works": Guardian calls specialists into the group chat, then sends them back to sleep (max 6 members) */
   (function () {
@@ -225,10 +225,10 @@
     ];
     const mem = $('members'), deck = $('deckGrid'), you = $('flowYou'), bot = $('flowBot'), cnt = $('slotCount');
     const th = b => `<img src="${b.img}" alt="" width="56" height="56" loading="lazy">`;
-    deck.innerHTML = others.map(b => `<div class="dk" data-id="${b.id}" title="${b.name}">${th(b)}<span>${b.name.replace(' Guardian', '')}</span></div>`).join('');
+    deck.innerHTML = others.map(b => `<div class="dk" data-id="${BH.esc(b.id)}" title="${BH.esc(b.name)}">${th(b)}<span>${BH.esc(b.name.replace(' Guardian', ''))}</span></div>`).join('');
     function render(active) {
       const ids = [g.id].concat(active); cnt.textContent = ids.length + ' of 6';
-      mem.innerHTML = Array.from({ length: 6 }, (_, i) => { const b = BH.byId(ids[i]); return b ? `<div class="mb on" style="--d:${i * 90}ms">${th(b)}<span>${b.name.replace(' Guardian', '')}</span></div>` : '<div class="mb empty"><span>open slot</span></div>'; }).join('');
+      mem.innerHTML = Array.from({ length: 6 }, (_, i) => { const b = BH.byId(ids[i]); return b ? `<div class="mb on" style="--d:${i * 90}ms">${th(b)}<span>${BH.esc(b.name.replace(' Guardian', ''))}</span></div>` : '<div class="mb empty"><span>open slot</span></div>'; }).join('');
       deck.querySelectorAll('.dk').forEach(d => d.classList.toggle('awake', active.includes(d.dataset.id)));
     }
     let i = 0, timers = [];

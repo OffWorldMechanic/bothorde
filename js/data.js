@@ -4,6 +4,7 @@ window.BH = window.BH || {};
    (e.g. a Beehiiv subscribe form). While this is '' the form only saves emails in THIS browser (localStorage 'bh_waitlist'). */
 BH.EARLY_ACCESS_URL = '';
 BH.SITE = 'https://bothorde.com';
+BH.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 BH.CATS = {
   guardian: { name: 'Guardian Bots', price: 5, blurb: 'The manager bot. Drop it on your main bot and it runs the rest of your horde.' },
   bots:     { name: 'Bots and Bot Teams', price: 2, blurb: 'Specialist bots and ready-made teams for your Guardian to bring in.' }

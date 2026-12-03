@@ -66,7 +66,7 @@
     return [0, 1, 2, 3, 4].map(k => `<polygon points="${star(60 + (k - 2) * gap, y, R)}" fill="url(#${G}s${k})" stroke="${O}" stroke-width="1.2" stroke-linejoin="round"/>`).join('');
   }
   function imageBot(bot, G, tc, rating, mode) {
-    const label = `${bot.name || 'Bot'} figurine, rated ${rating.toFixed(1)} of 5 stars`, img = bot.img;
+    const label = `${BH.esc(bot.name || 'Bot')} figurine, rated ${rating.toFixed(1)} of 5 stars`, img = bot.img;
     if (mode === 'statue') {
       return `<svg viewBox="0 0 120 120" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><defs>${starDefs(G, rating)}</defs>
 <image href="${img}" x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid slice"/>
@@ -97,7 +97,7 @@
       return `<linearGradient id="${G}s${k}"><stop offset="${f}" stop-color="#ffd400"/><stop offset="${f}" stop-color="#4a3d33"/></linearGradient><polygon points="${star(cx, 112, 7.4)}" fill="url(#${G}s${k})" stroke="${O}" stroke-width="1.3" stroke-linejoin="round"/>`;
     }).join('');
     const team = bot.team ? `<g transform="translate(-8 18) scale(.62)" opacity=".95"><g>${figure('helper', a, G, 0)}</g></g><g transform="translate(54 18) scale(.62)" opacity=".95">${figure('helper', a, G, 0)}</g>` : '';
-    return `<svg viewBox="0 0 120 130" role="img" aria-label="${bot.name || 'Bot'} figurine, rated ${rating.toFixed(1)} of 5 stars" xmlns="http://www.w3.org/2000/svg">
+    return `<svg viewBox="0 0 120 130" role="img" aria-label="${BH.esc(bot.name || 'Bot')} figurine, rated ${rating.toFixed(1)} of 5 stars" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="${G}b" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${mix(a.c2, '#000000', .45)}"/><stop offset=".28" stop-color="${mix(a.c1, '#ffffff', .35)}"/><stop offset=".55" stop-color="${a.c1}"/><stop offset="1" stop-color="${mix(a.c2, '#000000', .5)}"/></linearGradient>
  <linearGradient id="${G}t" x1="0" x2="1"><stop offset="0" stop-color="${mix(a.c2, '#000000', .55)}"/><stop offset=".35" stop-color="${mix(a.c2, '#ffffff', .25)}"/><stop offset="1" stop-color="${mix(a.c2, '#000000', .6)}"/></linearGradient>

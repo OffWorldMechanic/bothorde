@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' https://*.beehiiv.com https://api.beehiiv.com; frame-src 'self' https://*.beehiiv.com; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow"><title>Dashboard — BotHorde</title>
 <meta name="description" content="Your BotHorde dashboard: your deck of bots, ratings and membership.">
 <link rel="canonical" href="https://bothorde.com/dashboard.html">
@@ -8,8 +10,6 @@
 <meta property="og:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BotHorde: the marketplace for Grok Bot bot files">
 <meta name="robots" content="noindex">
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css"></head><body>
 <div id="hdr"></div><main><div class="wrap">
 <div class="page-head dash-head"><div><h2 class="tag" id="hi">Your dashboard</h2>
@@ -49,7 +49,7 @@ mine.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest
 /* upgrade banner */
 const up=document.getElementById('upgrade'), g2=BH.byId('queen-guardian');
 if(owned.includes('king-guardian')&&!owned.includes('queen-guardian')){
-  up.innerHTML=`<div style="width:84px;height:84px;flex:none">${BH.robot(g2,'upg')}</div><div><h2>Upgrade your Guardian</h2><p>${g2.name} just landed in the shop. ${BH.money(g2.price)} to swap up from King Guardian.</p></div><a class="btn" href="checkout.html?bot=queen-guardian">See the upgrade</a>`;
+  up.innerHTML=`<div style="width:84px;height:84px;flex:none">${BH.robot(g2,'upg')}</div><div><h2>Upgrade your Guardian</h2><p>${BH.esc(g2.name)} just landed in the shop. ${BH.money(g2.price)} to swap up from King Guardian.</p></div><a class="btn" href="checkout.html?bot=queen-guardian">See the upgrade</a>`;
 } else if(!owned.some(i=>BH.byId(i)?.cat==='guardian')){
   up.innerHTML=`<div style="width:84px;height:84px;flex:none">${BH.robot(BH.byId('king-guardian'),'upg')}</div><div><h2>Get a Guardian</h2><p>Your manager bot for the whole horde: ${BH.money(5)}.</p></div><a class="btn" href="checkout.html?bot=king-guardian">Get King Guardian</a>`;
 } else up.innerHTML=`<div><h2>Your Guardian is up to date</h2><p>We'll flag new Guardian releases here.</p></div>`;
@@ -66,7 +66,7 @@ const rated=(JSON.parse(localStorage.getItem('bh_ratings')||'{}')[u.email])||{};
 const lst=BH.LS.get('listings',[]);
 statgrid.innerHTML=[['Bots owned',owned.length],['Guardians',owned.filter(i=>BH.byId(i)?.cat==='guardian').length],['Files rated',Object.keys(rated).length],['My listings',lst.length||2]].map(([k,v])=>`<div class="sg"><b>${v}</b><span>${k}</span></div>`).join('');
 const ids=Object.keys(rated);
-myRatings.innerHTML=ids.length?ids.map(id=>{const b=BH.byId(id);return b?`<div class="li"><div class="ic">${BH.robot(Object.assign({},b,{id:'rt'+id}),'rt'+id)}</div><div><h3>${b.name}</h3><div class="meta">You rated this file</div></div><div class="stars-row done">${[1,2,3,4,5].map(i=>`<span class="${i<=rated[id]?'on':''}">★</span>`).join('')}</div></div>`:'';}).join(''):'<div class="empty">You haven\'t rated anything yet.</div>';
+myRatings.innerHTML=ids.length?ids.map(id=>{const b=BH.byId(id);return b?`<div class="li"><div class="ic">${BH.robot(Object.assign({},b,{id:'rt'+id}),'rt'+id)}</div><div><h3>${BH.esc(b.name)}</h3><div class="meta">You rated this file</div></div><div class="stars-row done">${[1,2,3,4,5].map(i=>`<span class="${i<=rated[id]?'on':''}">★</span>`).join('')}</div></div>`:'';}).join(''):'<div class="empty">You haven\'t rated anything yet.</div>';
 /* customizable layout: reorder + hide */
 const secs=document.getElementById('secs'), DEF=['upgrade','stats','horde','ratings','membership','profile'];
 let lay=BH.LS.get('layout',null); if(!lay||lay.length!==DEF.length)lay=DEF.map(id=>({id,h:false}));

@@ -87,7 +87,8 @@
         <p>BotHorde is how you harness a horde of bots in Grok Bot. Browsing is free. The store opens soon.</p>
         <p class="fine">Early access preview: the bots shown are sample bots by Ken Fox Customs. Accounts and checkout open at launch.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by Grok Bot.</p>
-        <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p></div>
+        <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
+        <p class="fine">Questions? <a href="mailto:help@bothorde.com">help@bothorde.com</a></p></div>
       <nav class="f-links" aria-label="Footer"><b>Trust</b>
         <a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="seller-terms.html">Seller Terms</a><a href="seller-terms.html#review">How bots are reviewed</a></nav>
       <nav class="f-links" aria-label="Explore"><b>Explore</b>

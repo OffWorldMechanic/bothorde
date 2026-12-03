@@ -1,3 +1,8 @@
+@font-face{
+  font-family:'Permanent Marker';
+  font-style:normal;font-weight:400;font-display:swap;
+  src:url('../fonts/permanent-marker.woff2') format('woff2');
+}
 :root{
   --ink:#14110f; --brick:#2a1712; --brick2:#3a211a; --paper:#f4ead8;
   --pink:#ff2d95; --cyan:#19e3ff; --lime:#b6ff00; --yellow:#ffd400; --orange:#ff6a00; --purple:#a56bff;

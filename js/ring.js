@@ -19,8 +19,8 @@ BH.initRing = function (stage, initial, onOpen) {
     dirty = true; items = list.map(b => {
       const el = document.createElement('button');
       el.className = 'item'; el.style.setProperty('--tc', BH.tc(b));
-      el.setAttribute('aria-label', `${b.name}, ${BH.money(b.price)} — open bot card`);
-      el.innerHTML = `<span class="tile">${BH.robot(thumb(b), 'r' + b.id)}${BH.gem(b)}</span><span class="lbl">${b.name.replace(' (Preview)', '')}<br><b>${BH.money(b.price)}</b></span>`;
+      el.setAttribute('aria-label', `${BH.esc(b.name)}, ${BH.money(b.price)} — open bot card`);
+      el.innerHTML = `<span class="tile">${BH.robot(thumb(b), 'r' + b.id)}${BH.gem(b)}</span><span class="lbl">${BH.esc(b.name.replace(' (Preview)', ''))}<br><b>${BH.money(b.price)}</b></span>`;
       el.addEventListener('click', () => { if (moved > 6) return; onOpen(b.id); });
       ring.appendChild(el); return el;
     });
