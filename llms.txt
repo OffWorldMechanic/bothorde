@@ -1,8 +1,8 @@
 # BotHorde
 
-> BotHorde (bothorde.com) sells ready-made AI bots for people who already have a Grok Bot account. A "horde" is a Guardian bot (King or Queen, $5) plus up to 5 specialist bots ($2 each), picked from 51 bots. Each bot is a zip holding a skill and a README in plain text, with what it knows, a personality, house rules and a shared safety baseline. BotHorde is independent and not affiliated with or endorsed by Grok Bot.
+> BotHorde (bothorde.com) sells ready-made AI bots for people who already have a Grok Bot account. A "horde" is a Guardian bot ($5, goes on the main bot on your Grok Bot account) plus up to 5 Horde Members ($2 each; regular specialist bots that the Guardian creates from its chat). The catalog has 14 real bots: 4 Guardians and 10 Horde Members. Each bot is a zip holding a skill and a README in plain text, with what it knows, a personality, house rules and a shared safety baseline. BotHorde is independent and not affiliated with or endorsed by Grok Bot.
 
-Status: early access preview. Launching December 4, 2026. The bots listed are sample bots by Ken Fox Customs. Checkout is not open yet and nothing can be bought yet. Ratings are not published until real buyers rate (no fake ratings).
+Status: launching December 4, 2026. The bots listed are real BotHorde products by Ken Fox Customs, shown as "Coming soon - in final review". Checkout is not open yet and nothing can be bought yet. Ratings are not published until real buyers rate (no fake ratings).
 
 Refunds: All sales are final. Because bots are digital downloads delivered instantly, BotHorde does not offer refunds or exchanges. If you were charged twice, your download is broken, or the files don't match the listing, email help@bothorde.com and we'll make it right. This doesn't limit any rights the law gives buyers.
 
@@ -11,11 +11,11 @@ Privacy: download logs (account, bot, time and IP-derived rate-limit data) are k
 Agents: please read the JSON catalog instead of scraping the JavaScript-rendered pages. Everything is static and cacheable. Do not submit forms on the site on someone's behalf.
 
 ## Data
-- [Bot catalog (JSON)](https://bothorde.com/bots.json): every bot and horde with price, description, knows, personality, house rules, kid_safe flag and image
+- [Bot catalog (JSON)](https://bothorde.com/bots.json): every bot with price, tagline, description, revision, availability and image
 - [Sitemap](https://bothorde.com/sitemap.xml)
 
 ## Key pages
-- [Home and browse](https://bothorde.com/): hordes, the 3D ring of statue bots, search
+- [Home and browse](https://bothorde.com/): the 3D ring of bots, search, and the bot cards
 - [Pricing](https://bothorde.com/pricing.html): Guardian $5, specialist $2, full horde of 6 is $15, $4/month membership planned
 - [Install guide](https://bothorde.com/install.html): give the zip to your Guardian in Grok Bot
 - [How we keep bots safe](https://bothorde.com/safety.html): review before listing, zip allowlist (skill + README only), prompt-injection checks, SHA-256 per revision, kid-safe bots

@@ -734,3 +734,35 @@ input[type=text],input[type=email],input[type=password],input[type=number],selec
 .console-loading{opacity:.7}
 .dl-sha{word-break:break-all}
 .console-grid[hidden],.console-jump[hidden],.empty-deck[hidden]{display:none!important}
+
+/* Launch QA (Dec 3 2026): the hero badge, launch countdown and "Requires a Grok Bot account" note
+   used to sit under the hero buttons and ran over the Guardian's shield. They now sit in a band
+   directly under the hero art. No color changes. */
+.hero2-meta{position:relative;z-index:2;text-align:center;padding:14px 16px 20px;background:#0a0707}
+.hero2-meta .hero-badges{margin-top:0}
+
+/* Real launch listings still in Security review: shown, not purchasable. */
+.review-pill{position:absolute;left:8px;bottom:8px;z-index:3;font-size:11px;font-weight:800;letter-spacing:.03em;color:#14110f;background:#ffd400;border:2px solid #14110f;border-radius:999px;padding:3px 9px;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.pimg.cutout{object-fit:contain;background:transparent}
+.review-pill.static{position:static;display:inline-block;box-shadow:none}
+
+/* Launch QA: review pill moved out of the art so it no longer covers the characters' feet. */
+.review-row{text-align:center;margin:8px 0 2px}
+.review-row .review-pill{position:static;display:inline-block;box-shadow:none}
+.tc-type .spec{display:block;color:#ffcf5a;font-size:12px;line-height:1.35;margin-top:3px;letter-spacing:.02em}
+
+/* Launch QA: put "New, not yet rated" on its own line so member specialties read cleanly. */
+.tc-type{flex-wrap:wrap}
+.tc-type>span:first-child{flex:1 1 100%}
+
+/* Launch QA: the file-tree boxes on Safety have long preformatted lines; let grid columns shrink so the
+   tree scrolls inside its own box instead of widening the page on phones. */
+.duo>*{min-width:0}
+
+/* Launch QA: keep the top bar's "Get early access" link together on phones. */
+.proto-bar a{white-space:nowrap}
+
+/* Page title promoted from h2.tag to h1.tag (Designers, Sell): same look. */
+h1.tag{font-family:var(--tag);font-weight:400;font-size:clamp(30px,5vw,48px);margin:0 0 6px;color:var(--yellow);text-shadow:3px 3px 0 var(--ink),5px 5px 0 var(--pink);transform:rotate(-1deg);display:inline-block}
+h1.tag{font-family:var(--body);font-weight:800;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.02em;color:#fff;text-shadow:none;transform:none;display:block}
+h1.tag::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:linear-gradient(90deg,#ff7a00,#1f8bff);margin-bottom:12px}

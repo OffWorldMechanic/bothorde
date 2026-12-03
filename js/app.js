@@ -89,13 +89,13 @@
     const u = BH.user();
     const link = (href, label, key, cls) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}${cls ? ' class="' + cls + '"' : ''}>${label}</a>`;
     document.getElementById('hdr').outerHTML = `
-    <div class="proto-bar">Launching December 4, 2026 · sample bots, checkout not open yet · <a href="index.html#early">Get early access</a></div>
+    <div class="proto-bar"><span class="pb-t">Launching December 4, 2026 · checkout not open yet</span> · <a href="index.html#early">Get early access</a></div>
     <header class="site"><div class="wrap">
       <a class="logo" href="index.html" aria-label="BotHorde home">Bot<span>Horde</span></a>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn">☰</button>
       <nav class="main" id="mainNav">
         ${link('index.html', 'Browse', 'home')}
-        ${link('index.html#hordes', 'Hordes', 'hordes')}
+        ${link('index.html#explore', 'Bots', 'bots')}
         <a href="index.html#explore" class="nav-search" id="navSearch" aria-label="Search bots">🔍 Search</a>
         ${link('pricing.html', 'Pricing', 'pricing')}
         ${link('safety.html', 'Safety', 'safety')}
@@ -108,7 +108,7 @@
     <footer class="site"><div class="wrap">
       <div class="f-brand"><a class="logo" href="index.html" style="font-size:24px">Bot<span>Horde</span></a>
         <p>BotHorde is how you harness a horde of bots in Grok Bot. Browsing is free. Launching December 4, 2026.</p>
-        <p class="fine">Early access preview: the bots shown are sample bots by Ken Fox Customs. Accounts and checkout open at launch.</p>
+        <p class="fine">Checkout opens at launch. Nothing can be bought yet.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
         <p class="fine">Questions? <a href="mailto:help@bothorde.com">help@bothorde.com</a></p>
@@ -118,7 +118,7 @@
       <nav class="f-links" aria-label="Help"><b>Help</b>
         <a href="install.html">Install guide</a><a href="faq.html">FAQ</a><a href="pricing.html">Pricing</a><a href="about.html">About BotHorde</a><a href="mailto:help@bothorde.com">help@bothorde.com</a></nav>
       <nav class="f-links" aria-label="Explore"><b>Explore</b>
-        <a href="index.html#explore">Browse bots</a><a href="index.html#hordes">Hordes</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="login.html#designer">Become a Designer</a><a href="login.html">Sign in</a><a href="index.html#early">Get early access</a></nav>
+        <a href="index.html#explore">Browse bots</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="login.html#designer">Become a Designer</a><a href="login.html">Sign in</a><a href="index.html#early">Get early access</a></nav>
     </div></footer>`;
     const mb = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
     mb.onclick = () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); };
@@ -133,13 +133,15 @@
 
   /* collectible card (shared by grid + modal) */
   BH.gem = b => `<span class="gem g-${BH.esc(b.rarity)}" title="${BH.esc(b.rarity)}"><i></i></span>`;
+  /* Security review gate: listings with review 'in_review' are shown but never purchasable or downloadable. */
+  BH.inReview = b => !!b && b.review === 'in_review';
+  BH.reviewPill = b => BH.inReview(b) ? '<span class="review-pill">Coming soon – in final review</span>' : '';
   BH.tcard = (b, uid, attrs) => `<div class="tcard r-${BH.esc(b.rarity)}" style="--tc:${BH.esc(BH.tc(b))}" ${attrs || ''}>
     <div class="tc-in">
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
-      <div class="tc-art">${BH.robot(b, uid + b.id)}${b.sample === false ? '' : '<span class="sample">SAMPLE</span>'}</div>
-      <div class="tc-type"><span>${BH.esc(BH.ROLES[b.role] || b.role)} · ${BH.esc(b.rarity)}</span><span class="rt new">New, not yet rated</span></div>
-      <p class="tc-desc">${BH.esc(b.desc)}</p>
-      <div class="stats">${BH.stats(b).map(([n, v]) => `<div class="stat"><span>${BH.esc(n)}</span><div class="bar"><i style="--v:${Number(v) || 0}"></i></div><em>${BH.esc(v)}</em></div>`).join('')}</div>
+      <div class="tc-art">${BH.robot(b, uid + b.id)}</div>${BH.inReview(b) ? '<div class="review-row">' + BH.reviewPill(b) + '</div>' : ''}
+      <div class="tc-type"><span>${BH.esc(b.kind || BH.ROLES[b.role] || b.role)}${b.specialty ? '<span class="spec">' + BH.esc(b.specialty) + '</span>' : ''}</span><span class="rt new">New, not yet rated</span></div>
+      <p class="tc-desc">${BH.esc(b.short || b.desc)}</p>
       <p class="tc-req">${BH.grokBadge('requires')}</p>
       <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.isKen(b) ? BH.badge(true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>
     </div><span class="holo"></span></div>`;
@@ -198,12 +200,12 @@
             <p class="fine">These apply to every bot, and its house rules sit on top. <a href="seller-terms.html#review">How bots are reviewed</a></p>
           </details>
           ${ratingBox(b)}
-          <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li><li>Give it to your Guardian to set this bot up in Grok Bot</li><li>Its own memory and skills; shares your one computer</li></ul>
+          <ul class="incl">${BH.inReview(b) ? '<li>Coming soon – in final review. Not available to buy or download yet.</li>' : '<li>Goes into your deck: download the zip right away or any time later</li>'}${b.cat === 'guardian' ? '<li>A Guardian goes on the main bot on your Grok Bot account</li>' : '<li>A Horde Member is dropped into your Guardian\'s chat, and your Guardian creates it as a regular bot</li>'}<li>Its own memory and skills; shares your one computer</li></ul>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
             <a class="btn pink" href="index.html#early" data-early>Get early access</a>
             <button class="btn ghost" type="button" data-share="${BH.esc(b.id)}">↗ Share</button></div>
           <p class="fine sale-final">All sales are final — digital download.</p>
-          <p class="fine">Launching December 4, 2026. Checkout is not open yet. Requires a Grok Bot account. Join early access and we'll email you when ${BH.esc(b.name)} can go in your deck. Sample bot, preview listing. #BotHorde</p>
+          <p class="fine">${BH.inReview(b) ? 'Coming soon – in final review. ' : ''}Launching December 4, 2026. Checkout is not open yet. Requires a Grok Bot account. Join early access and we'll email you when ${BH.esc(b.name)} is available. #BotHorde</p>
         </div>
       </div>`;
     if (!d.open) d.showModal();

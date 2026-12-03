@@ -155,6 +155,7 @@
   function renderPacks() {
     const packGrid = $('packGrid');
     if (!packGrid || !BH.HORDES) return;
+    if (!BH.HORDES.length) { const sec = document.getElementById('bundles'); if (sec) sec.hidden = true; return; }
     const ownedSlugs = new Set(state.purchases.filter(p => p.status === 'paid' && p.horde_id && state.hordes[p.horde_id]).map(p => state.hordes[p.horde_id].slug));
     packGrid.innerHTML = PACK_ORDER.map(id => {
       const h = BH.HORDES.find(x => x.id === id);
@@ -177,11 +178,11 @@
   function renderBuy() {
     const buyGrid = $('buyGrid');
     if (!buyGrid) return;
-    buyGrid.innerHTML = BUY_BOTS.map(id => BH.byId(id)).filter(Boolean).map(b => `<article class="buy-card">
+    buyGrid.innerHTML = BH.BOTS.map(b => `<article class="buy-card">
       <div class="deck-art">${BH.robot(b, 'buy' + b.id)}</div>
       <h3>${BH.esc(b.name)}</h3>
-      <p class="fine">${b.cat === 'guardian' ? 'Guardian' : 'Specialist'} · ${BH.money(b.price)}</p>
-      <button type="button" class="btn small" data-buy="bot" data-id="${BH.esc(b.id)}">Buy</button>
+      <p class="fine">${b.cat === 'guardian' ? 'Guardian' : 'Horde Member'} · ${BH.money(b.price)}</p>
+      ${BH.inReview && BH.inReview(b) ? '<span class="review-pill static">Coming soon – in final review</span>' : `<button type="button" class="btn small" data-buy="bot" data-id="${BH.esc(b.id)}">Buy</button>`}
     </article>`).join('');
   }
 

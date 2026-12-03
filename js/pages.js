@@ -9,21 +9,23 @@
   const slots = $('slots');
   if (slots) {
     const G = BH.CATS.guardian.price, S = BH.CATS.bots.price, MAX = BH.MAX_SPECIALISTS;
-    const pool = ['import-mechanic', 'finance-bot', 'chef-bot', 'coder-bot', 'roman-empire'].map(BH.byId).filter(Boolean);
+    const pool = BH.BOTS.filter(b => b.cat !== 'guardian');
     let n = 3;
     const out = $('hzCount'), rc = $('receipt');
-    function guardian() { const r = document.querySelector('input[name=gpick]:checked'); return BH.byId(r && r.value === 'queen-guardian' ? 'queen-guardian' : 'king-guardian'); }
+    function guardian() { const r = document.querySelector('input[name=gpick]:checked'); return (r && BH.byId(r.value)) || BH.BOTS.find(b => b.cat === 'guardian'); }
     function draw() {
+      n = Math.min(n, pool.length);
       const g = guardian(), picks = pool.slice(0, n);
-      slots.innerHTML = [g].concat(picks).map((b, i) => `<div class="slot on${i === 0 ? ' g' : ''}"><img src="${BH.esc(BH.safeImg((b.img || '').replace('assets/bots/', 'assets/bots/t/')) || BH.safeImg(b.img) || BH.iconUrl(b.icon_path))}" alt="${BH.esc(b.name)}" width="120" height="120" loading="lazy" decoding="async"></div>`).join('') +
+      slots.innerHTML = [g].concat(picks).map((b, i) => `<div class="slot on${i === 0 ? ' g' : ''}"><img src="${BH.esc(BH.safeImg((b.img || '').indexOf('assets/real/') === 0 ? (b.img || '').replace('-512.webp', '-256.webp') : (b.img || '').replace('assets/bots/', 'assets/bots/t/')) || BH.safeImg(b.img) || BH.iconUrl(b.icon_path))}" alt="${BH.esc(b.name)}" width="120" height="120" loading="lazy" decoding="async"></div>`).join('') +
         Array.from({ length: MAX - n }, () => '<div class="slot">open slot</div>').join('');
       out.textContent = n + (n === 1 ? ' specialist' : ' specialists') + ' + Guardian';
       const total = G + n * S;
+      if (!g) return;
       rc.innerHTML = `<h3>Your horde</h3>
         <div class="ln"><span>${BH.esc(g.name)}</span><span>${BH.money(G)}</span></div>
         ${picks.map(b => `<div class="ln"><span>${BH.esc(b.name)}</span><span>${BH.money(S)}</span></div>`).join('')}
         <div class="ln tot"><span>Total</span><span>${BH.money(total)}</span></div>
-        <p class="fine">Example only. Specialists shown are samples; you pick your own. Prices are the standard BotHorde prices; a Designer can set a different price on their own bot. The store opens soon.</p>`;
+        <p class="fine">Example only. You pick your own specialists. Prices are the standard BotHorde prices; a Designer can set a different price on their own bot. The store opens soon.</p>`;
     }
     $('hzMinus').onclick = () => { n = clampInt(n - 1, 0, MAX); draw(); };
     $('hzPlus').onclick = () => { n = clampInt(n + 1, 0, MAX); draw(); };

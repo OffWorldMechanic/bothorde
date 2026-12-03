@@ -8,7 +8,7 @@ BH.initRing = function (stage, initial, onOpen) {
   if (lite) stage.classList.add('lite');
   let visible = true, dirty = true;
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; dirty = true; }, { rootMargin: '120px' }).observe(stage);
-  const thumb = b => (lite && b.img) ? Object.assign({}, b, { img: b.img.replace('assets/bots/', 'assets/bots/t/') }) : b;
+  const thumb = b => (lite && b.img) ? Object.assign({}, b, { img: (b.img.indexOf('assets/real/') === 0 ? b.img.replace('-512.webp', '-256.webp') : b.img.replace('assets/bots/', 'assets/bots/t/')) }) : b;
   let bots = [], items = [], step = 60;
   let angle = 0, vel = reduce ? 0 : -420, dragging = false, lastX = 0, lastT = 0, moved = 0, idleAt = 0, R = 300, front = -1;
   const auto = reduce ? 0 : 7; // deg / second

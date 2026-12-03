@@ -32,15 +32,18 @@
       cat: guardian ? 'guardian' : 'bots', topic: topic || base.topic,
       price, author, sample: false,
       icon_path: BH.iconUrl(row.icon_path) ? row.icon_path : null,
-      img: known ? known.img : null
+      img: known ? known.img : null,
+      /* Rows here are status=approved in the database, so they are cleared for sale
+         even if the static launch listing is still marked in_review. */
+      review: 'approved'
     });
   }
 
   function apply(rows) {
     const bots = (Array.isArray(rows) ? rows : []).map(toBot).filter(Boolean);
     if (!bots.length) return false;
-    /* Live bots first; static sample bots stay only where no live bot shares their slug,
-       so horde packs that reference them keep working. */
+    /* Live (approved) bots first; real static launch listings fill in any slug the database
+       does not have yet. The static list holds only real products, never samples. */
     const seen = new Set(bots.map(b => b.id));
     BH.BOTS = bots.concat(BH.STATIC_BOTS.filter(b => !seen.has(b.id)));
     BH.catalogSource = 'live';

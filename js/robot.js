@@ -76,6 +76,12 @@
 <image href="${img}" x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid slice"/>
 <rect x="33" y="99" width="54" height="13" rx="6.5" fill="#17120f" stroke="#ffd400" stroke-opacity=".55" stroke-width="1"/>${starPolys(G, 105.6, 5.2, 9.6)}</svg>`;
     }
+    if (mode === 'cutout') {
+      /* Real 3D character icons (transparent PNG/WebP) shown whole, no crop, no pedestal. */
+      return `<svg viewBox="0 0 120 140" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><defs>${starDefs(G, rating)}</defs>
+<ellipse cx="60" cy="134" rx="30" ry="4.5" fill="#000" opacity=".45"/>
+<image href="${img}" x="2" y="0" width="116" height="128" preserveAspectRatio="xMidYMax meet"/></svg>`;
+    }
     const fr = mode === 'medallion'
       ? `<circle cx="60" cy="50" r="42" fill="#0d0a09" stroke="${tc}" stroke-width="4"/><clipPath id="${G}c"><circle cx="60" cy="50" r="38"/></clipPath><image href="${img}" x="18" y="8" width="84" height="84" clip-path="url(#${G}c)" preserveAspectRatio="xMidYMid slice"/><circle cx="60" cy="50" r="38" fill="none" stroke="#14110f" stroke-width="2"/><rect x="54" y="90" width="12" height="12" fill="#2a201b" stroke="${O}" stroke-width="2"/>`
       : `<rect x="16" y="4" width="88" height="88" rx="9" fill="#0d0a09" stroke="${tc}" stroke-width="4"/><image href="${img}" x="20" y="8" width="80" height="80" preserveAspectRatio="xMidYMid slice"/><rect x="38" y="92" width="8" height="10" fill="#2a201b" stroke="${O}" stroke-width="2"/><rect x="74" y="92" width="8" height="10" fill="#2a201b" stroke="${O}" stroke-width="2"/>`;

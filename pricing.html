@@ -27,10 +27,10 @@
 </div></div></div></section>
 <div class="wrap">
   <div class="prices">
-    <article class="price-card"><img class="pimg" src="assets/bots/t/king-guardian.jpg" width="84" height="84" alt="King Guardian statue" loading="lazy" decoding="async"><h3>Guardian</h3><div class="amt">$5</div><ul><li>The manager bot: King or Queen</li><li>Runs one group chat</li><li>Wakes specialists, then puts them back to sleep</li></ul></article>
-    <article class="price-card"><img class="pimg" src="assets/bots/t/import-mechanic.jpg" width="84" height="84" alt="Import Mechanic statue" loading="lazy" decoding="async"><h3>Specialist bot</h3><div class="amt">$2</div><ul><li>Deep knowledge of one job</li><li>Its own personality and house rules</li><li>Pick from 51 bots</li></ul></article>
-    <article class="price-card hot"><span class="flag">Full horde</span><img class="pimg" src="assets/pages/pack-garage-168.jpg" width="84" height="84" alt="Garage Horde pack cover" loading="lazy" decoding="async"><h3>Guardian + 5</h3><div class="amt">$15</div><ul><li>A full group chat of 6</li><li>Start from a ready-made horde, swap any specialist</li><li>Same per-bot prices, no bundle markup</li></ul></article>
-    <article class="price-card"><img class="pimg" src="assets/bots/t/queen-guardian.jpg" width="84" height="84" alt="Queen Guardian statue" loading="lazy" decoding="async"><h3>Membership</h3><div class="amt">$4<small> /month</small></div><ul><li>Planned. Details come before launch</li><li>See the draft <a href="terms.html">Terms</a></li></ul></article>
+    <article class="price-card"><img class="pimg cutout" src="assets/real/guardian-alpha-256.webp" width="84" height="84" alt="Guardian Alpha 3D icon" loading="lazy" decoding="async"><h3>Guardian</h3><div class="amt">$5</div><ul><li>The manager bot for your horde</li><li>Runs one group chat</li><li>Wakes specialists, then puts them back to sleep</li></ul></article>
+    <article class="price-card"><img class="pimg cutout" src="assets/real/farmer-from-georgia-256.webp" width="84" height="84" alt="Farmer From Georgia 3D icon" loading="lazy" decoding="async"><h3>Horde Member</h3><div class="amt">$2</div><ul><li>Deep knowledge of one job</li><li>Its own personality and house rules</li><li>Called in by your Guardian when needed</li></ul></article>
+    <article class="price-card hot"><span class="flag">Full horde</span><img class="pimg cutout" src="assets/real/guardian-hargrave-256.webp" width="84" height="84" alt="Guardian Hargrave 3D icon" loading="lazy" decoding="async"><h3>Guardian + 5</h3><div class="amt">$15</div><ul><li>A full group chat of 6</li><li>Your Guardian plus up to 5 specialists</li><li>Same per-bot prices, no bundle markup</li></ul></article>
+    <article class="price-card"><img class="pimg cutout" src="assets/real/guardian-onkel-adler-256.webp" width="84" height="84" alt="Guardian Onkel Adler 3D icon" loading="lazy" decoding="async"><h3>Membership</h3><div class="amt">$4<small> /month</small></div><ul><li>Planned. Details come before launch</li><li>See the draft <a href="terms.html">Terms</a></li></ul></article>
   </div>
   <p class="fine" style="margin-top:12px">Standard BotHorde prices in US dollars. A Designer can set a different price on their own bot, always shown on its card before you buy. Payments by card through Stripe. All sales are final. Because bots are digital downloads delivered instantly, we don't offer refunds or exchanges. If you were charged twice, your download is broken, or the files don't match the listing, email help@bothorde.com and we'll make it right. This doesn't limit any rights the law gives buyers.</p>
   <p class="fine sale-final">All sales are final — digital download.</p>
@@ -42,9 +42,10 @@
       <div class="box">
         <div class="slots" id="slots" aria-live="polite"></div>
         <fieldset class="gpick" style="border:0;padding:0;margin:16px 0 0"><legend class="sr">Guardian</legend>
-          <label><input type="radio" name="gpick" value="king-guardian" checked> King Guardian</label>
-          <label><input type="radio" name="gpick" value="queen-guardian"> Queen Guardian</label></fieldset>
-        <div class="stepper"><button type="button" id="hzMinus" aria-label="One fewer specialist">−</button><output id="hzCount" aria-live="polite">3 specialists + Guardian</output><button type="button" id="hzPlus" aria-label="One more specialist">+</button></div>
+          <label><input type="radio" name="gpick" value="guardian-alpha" checked> Guardian Alpha</label>
+          <label><input type="radio" name="gpick" value="guardian-hargrave"> Guardian Hargrave</label>
+          <label><input type="radio" name="gpick" value="guardian-onkel-adler"> Guardian Onkel Adler</label></fieldset>
+        <div class="stepper"><button type="button" id="hzMinus" aria-label="One fewer specialist">−</button><output id="hzCount" aria-live="polite">1 specialist + Guardian</output><button type="button" id="hzPlus" aria-label="One more specialist">+</button></div>
       </div>
       <div class="receipt" id="receipt" aria-live="polite"></div>
     </div>
@@ -63,5 +64,5 @@
 </div>
 </main>
 <div id="ftr"></div>
-<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script><script src="js/pages.js"></script>
+<script src="js/data.js"></script><script src="js/listings.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script><script src="js/pages.js"></script>
 </body></html>

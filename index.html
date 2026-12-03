@@ -21,14 +21,16 @@
     <img class="hero2-img" src="assets/hero-1280.jpg" width="1280" height="720" alt="The Guardian stands on a pedestal and calls specialist bots into a glowing ring while the rest of the horde waits, dormant, on the shelves." fetchpriority="high">
   </picture>
   <div class="hero2-shade"></div>
+  <div class="hero2-meta">
+    <p class="hero-badges"><span data-gb-badge="works"></span></p>
+    <p class="launch-line">Launching December 4, 2026 <span class="launch-count" data-launch-count></span></p>
+    <p class="fine hero-note"><span data-gb-badge="requires"></span> Browsing is free. Checkout is not open yet. #BotHorde</p>
+  </div>
   <div class="hero2-copy wrap">
     <p class="eyebrow">For people who already have a Grok Bot account</p>
     <h1 id="h1">Build your Horde.<br><em>Only wake who you need.</em></h1>
     <p class="lead">Ready-made AI bots for your Grok Bot account. Each one has deep knowledge of one job, its own personality and house rules. Pick a horde, check out, drop it into Grok Bot. Your Guardian runs one group chat and only wakes who you need.</p>
-    <div class="cta-row"><a class="btn pink" href="#early">Get early access</a><a class="btn ghost" href="#hordes">Pick a horde</a><a class="btn ghost" href="safety.html">How we keep bots safe</a></div>
-    <p class="hero-badges"><span data-gb-badge="works"></span></p>
-    <p class="launch-line">Launching December 4, 2026 <span class="launch-count" data-launch-count></span></p>
-    <p class="fine hero-note"><span data-gb-badge="requires"></span> Browsing is free. Checkout is not open yet. #BotHorde</p>
+    <div class="cta-row"><a class="btn pink" href="#early">Get early access</a><a class="btn ghost" href="#explore">Browse the bots</a><a class="btn ghost" href="safety.html">How we keep bots safe</a></div>
   </div>
 </section>
 <div class="wrap">
@@ -40,16 +42,10 @@
   </ul>
 
   <ol class="plain-strip" aria-label="How BotHorde works in three steps">
-    <li><span class="k" aria-hidden="true">01</span><b>Pick your horde</b><p>Start from a ready-made horde: Garage, Business, Home &amp; Life, History, Study and more. Swap in any of the 51 bots. <a href="#hordes">See hordes</a></p></li>
+    <li><span class="k" aria-hidden="true">01</span><b>Pick your horde</b><p>Start with a Guardian, then add the specialist bots you want for your horde. <a href="#explore">See the bots</a></p></li>
     <li><span class="k" aria-hidden="true">02</span><b>Check out</b><p>$5 for your Guardian, $2 per specialist. A full horde of 6 is $15. Paid by card through Stripe. <a href="pricing.html">Pricing</a></p></li>
     <li><span class="k" aria-hidden="true">03</span><b>Drop it into Grok Bot</b><p>Each bot is a small zip. Hand it to your Guardian and it sets the bot up. No code. <a href="install.html">Install guide</a></p></li>
   </ol>
-
-  <section class="block" id="hordes" aria-labelledby="hh">
-    <h2 class="tag" id="hh">Pick a horde, then customize it</h2>
-    <p class="sub">Each horde is a Guardian plus a pool of specialists for Grok Bot. Tick which specialists to include — a group chat holds 6 members: the Guardian plus up to 5 specialists. All of your bots share one computer; idle bots stay dormant until the Guardian calls them. Sample data, store opens soon.</p>
-    <div class="hordes" id="hordeGrid"></div>
-  </section>
 
   <section class="block early" id="early" aria-labelledby="eh">
     <div class="early-in">
@@ -69,22 +65,14 @@
     <p class="sub">Spin the ring, search, or filter. Every figure is a bot file. New listings show gold stars and “New, not yet rated” until real buyers rate them.</p>
     <form class="toolbar" id="tb" role="search" onsubmit="return false">
       <label class="sr" for="q">Search bots</label>
-      <input id="q" type="search" placeholder="Search the horde: mechanic, finance, sales…" autocomplete="off">
-      <select id="cat" aria-label="Category"><option value="all">All categories</option><option value="guardian">Guardian Bots · $5</option><option value="bots">Bots and Bot Teams · $2</option></select>
-      <select id="role" aria-label="Figure type"><option value="all">All figures</option><option value="king">King (Guardian)</option><option value="queen">Queen (Guardian)</option><option value="mechanic">Mechanic</option><option value="finance">Finance</option><option value="sales">Sales</option><option value="chef">Chef</option><option value="fitness">Fitness</option><option value="realestate">Real Estate</option><option value="coder">Coder</option><option value="historian">Historian</option><option value="tutor">Tutor</option><option value="home">Home &amp; Life</option><option value="creative">Creative</option><option value="fun">Fun</option></select>
+      <input id="q" type="search" placeholder="Search the horde: guardian, farmer, mentor…" autocomplete="off">
+      <select id="cat" aria-label="Category"><option value="all">All categories</option><option value="guardian">Guardian Bots · $5</option><option value="bots">Horde Members · $2</option></select>
       <select id="sort" aria-label="Sort"><option value="top">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">A to Z</option></select>
     </form>
     <div class="quick" id="quick" role="group" aria-label="Quick picks">
       <button class="chip" type="button" data-q="" aria-pressed="true">All</button>
-      <button class="chip" type="button" data-cat="guardian" aria-pressed="false">Guardians</button>
-      <button class="chip" type="button" data-topic="history" aria-pressed="false">History</button>
-      <button class="chip" type="button" data-topic="learning" aria-pressed="false">Education</button>
-      <button class="chip" type="button" data-topic="home" aria-pressed="false">Home &amp; Life</button>
-      <button class="chip" type="button" data-topic="work" aria-pressed="false">Work &amp; Money</button>
-      <button class="chip" type="button" data-topic="creative" aria-pressed="false">Creative</button>
-      <button class="chip" type="button" data-topic="auto" aria-pressed="false">Cars and trucks</button>
-      <button class="chip" type="button" data-topic="fun" aria-pressed="false">Fun</button>
-      <button class="chip" type="button" data-q="food" aria-pressed="false">Food</button>
+      <button class="chip" type="button" data-cat="guardian" aria-pressed="false">Guardians · $5</button>
+      <button class="chip" type="button" data-cat="bots" aria-pressed="false">Horde Members · $2</button>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="stage-wrap">
@@ -100,6 +88,9 @@
       </div>
       <p class="hint">Drag, swipe or scroll over the ring to spin it · tap a figure to open its card</p>
     </div>
+
+    <div class="grid" id="grid"></div>
+
   </section>
 
   <section class="block" id="how">
@@ -117,23 +108,13 @@
       </div>
     </div>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Pick a horde</h3><p>Start with a preconfigured horde — Garage, Business, Home &amp; Life, History, Study and more — then tick the specialists you want, up to 5 plus your Guardian.</p></div>
+      <div class="step"><div class="n">1</div><h3>Pick your bots</h3><p>Choose a Guardian, then pick the specialist bots you want, up to 5 plus your Guardian.</p></div>
       <div class="step"><div class="n">2</div><h3>Drop it into Grok Bot</h3><p>Every purchase is a bot file (a zip) for your Grok Bot account. Give it to your Guardian to set that bot up. Requires a Grok Bot account.</p></div>
       <div class="step"><div class="n">3</div><h3>Only wake who you need</h3><p>Each bot keeps its own memory and skills, and they all share your one computer. Idle bots stay dormant until your Guardian calls them.</p></div>
     </div>
   </section>
 
-  <section class="block" id="figures">
-    <h2 class="tag">Meet the figures</h2>
-    <p class="sub">Each bot file is a collectible statue on a pedestal. Guardians get the chess king and queen. Every other role gets its own custom robot.</p>
-    <div class="legend" id="legend"></div>
-  </section>
 
-  <section class="block" id="browse">
-    <h2 class="tag">Browse the horde</h2>
-    <p class="sub">Browsing bots and cards is free for everyone. Tap any card for details and a share link. Launching December 4, 2026, and early access members hear first. New bots show “New, not yet rated” until real buyers rate them.</p>
-    <div class="grid" id="grid"></div>
-  </section>
 
   <section class="block" id="safe" aria-labelledby="sfh">
     <div class="shield-band">
@@ -160,11 +141,10 @@
 </div>
 </main>
 <div id="ftr"></div>
-<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script><script src="js/ring.js"></script><script src="js/sb.js"></script><script src="js/catalog-live.js"></script>
+<script src="js/data.js"></script><script src="js/listings.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script><script src="js/ring.js"></script><script src="js/sb.js"></script><script src="js/catalog-live.js"></script>
 <script>
   BH.layout('home');
-  document.getElementById('sellArt').innerHTML = BH.robot(BH.byId('chef-bot'), 'sellart');
-  document.getElementById('sellArt').style.cssText = 'width:84px;height:90px;flex:none';
+  const sellArt = document.getElementById('sellArt'); if (sellArt && BH.byId('farmer-from-georgia')) { sellArt.innerHTML = BH.robot(BH.byId('farmer-from-georgia'), 'sellart'); sellArt.style.cssText = 'width:84px;height:90px;flex:none'; }
   const grid = document.getElementById('grid'), $ = id => document.getElementById(id);
   const SYN = {
     mechanic: 'car cars truck trucks auto vehicle repair fix garage toyota ford engine wrench diesel',
@@ -191,22 +171,21 @@
     return q.split(/\s+/).every(w => hay.includes(w) || (w.endsWith('s') && hay.includes(w.slice(0, -1))));
   }
   function list() {
-    const q = $('q').value.trim().toLowerCase(), topic = BH._topic, c = $('cat').value, r = $('role').value, so = $('sort').value;
-    const L = BH.BOTS.filter(b => (c === 'all' || b.cat === c) && (r === 'all' || b.role === r) &&
+    const q = $('q').value.trim().toLowerCase(), topic = BH._topic, c = $('cat').value, so = $('sort').value;
+    const L = BH.BOTS.filter(b => (c === 'all' || b.cat === c) &&
       (!topic || b.topic === topic) &&
       matches(b, q));
     const sorts = { top: (x, y) => BH.BOTS.indexOf(x) - BH.BOTS.indexOf(y), low: (x, y) => x.price - y.price, high: (x, y) => y.price - x.price, az: (x, y) => x.name.localeCompare(y.name) };
     return L.sort(sorts[so]);
   }
   BH.earlyForm($('earlyForm'), { source: 'home' });
-  BH.renderHordes($('hordeGrid'));
   (function () { const v = $('teaser'); if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { v.controls = true; return; }
     v.src = 'assets/bothorde-teaser.mp4'; new IntersectionObserver(es => { es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .4 }).observe(v); })();
   const ring = BH.initRing($('stage'), list().slice(0, 16), BH.openCard);
   function refresh(resetRing) {
     const L = list();
     grid.innerHTML = L.length ? L.map(BH.cardHTML).join('') : '<div class="empty" style="grid-column:1/-1">No bots match. Try a different search.</div>';
-    $('count').textContent = `Showing ${L.length} of ${BH.BOTS.length} ${BH.catalogSource === 'live' ? '' : 'sample '}bots`;
+    $('count').textContent = `Showing ${L.length} of ${BH.BOTS.length} bot${BH.BOTS.length === 1 ? '' : 's'}`;
     BH.observeCards(grid); if (resetRing) ring.set(L.slice(0, 16));
   }
   BH.tiltInit(grid);
@@ -215,7 +194,7 @@
   function press(btn) { chips.forEach(c => c.setAttribute('aria-pressed', c === btn)); }
   chips.forEach(c => c.onclick = () => {
     BH._top = !!c.dataset.top; BH._topic = c.dataset.topic || '';
-    $('cat').value = c.dataset.cat || 'all'; $('role').value = 'all';
+    $('cat').value = c.dataset.cat || 'all';
     if (!c.dataset.top) $('q').value = c.dataset.q || '';
     press(c); refresh(true); document.getElementById('stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
@@ -224,30 +203,25 @@
   const pb = new URLSearchParams(location.search).get('bot');
   if (pb && BH.byId(pb)) setTimeout(() => BH.openCard(pb), 80);
   const ph = new URLSearchParams(location.search).get('horde');
-  if (ph) { const el = document.getElementById('hordes'); if (el) el.scrollIntoView(); }
+  if (ph) { const el = document.getElementById('explore'); if (el) el.scrollIntoView(); }
   if (pq) { $('q').value = pq; press(null); refresh(true); }
   $('q').addEventListener('input', () => press($('q').value ? null : chips[0]));
   let t; $('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => refresh(true), 150); });
-  ['cat', 'role', 'sort'].forEach(i => $(i).addEventListener('change', () => refresh(true)));
+  ['cat', 'sort'].forEach(i => $(i).addEventListener('change', () => refresh(true)));
   document.addEventListener('bh-rated', () => { refresh(false); ring.redraw(); });
   document.addEventListener('bh-catalog', () => { refresh(true); if (pb && BH.byId(pb) && !document.getElementById('botcard')) BH.openCard(pb); });
   if (BH.catalogSource === 'live') refresh(true);
   grid.addEventListener('click', e => { const c = e.target.closest('.tcard'); if (c) BH.openCard(c.dataset.id); });
   grid.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.tcard'); if (c) { e.preventDefault(); BH.openCard(c.dataset.id); } } });
-  const desc = { king: 'Guardian: leads the horde', queen: 'Guardian: the premium variant', mechanic: 'Fixers for the garage', finance: 'Budgets and money', sales: 'Pitches and closers', chef: 'Kitchen rescues', fitness: 'Coaching and plans', realestate: 'Homes and listings', coder: 'Code and debugging' };
-  $('legend').innerHTML = Object.keys(desc).map(f => { const b = BH.BOTS.find(x => x.role === f); return b ? `<div class="lg"><div class="lg-art">${BH.robot(b, 'lg' + f)}</div><b>${BH.esc(BH.ROLES[f])}</b><span>${BH.esc(desc[f])}</span></div>` : ''; }).join('');
 
   /* animated "how it works": Guardian calls specialists into the group chat, then sends them back to sleep (max 6 members) */
   (function () {
-    const g = BH.byId('king-guardian'), others = ['import-mechanic','truck-mechanic','finance-bot','sales-bot','chef-bot','fitness-coach','real-estate-bot','coder-bot'].map(BH.byId);
-    const SC = [
-      { you: 'My car is making a grinding noise.', call: ['import-mechanic'], bot: 'Calling in the Import Mechanic…' },
-      { you: 'Help me budget this month and pitch two new clients.', call: ['finance-bot', 'sales-bot'], bot: 'Bringing in Finance Bot and Sales Bot…' },
-      { you: 'What should I cook tonight? Then plan my workout.', call: ['chef-bot', 'fitness-coach'], bot: 'Chef Bot and Fitness Coach, you are up…' },
-      { you: 'I need a script to rename 200 files.', call: ['coder-bot'], bot: 'Coder Bot is joining the chat…' }
-    ];
+    const g = BH.byId('guardian-alpha') || BH.BOTS.find(b => b.cat === 'guardian'), others = BH.BOTS.filter(b => b.cat !== 'guardian');
+    const SC = others.map(b => ({ you: 'Can you help me with ' + (b.specialty ? b.specialty.toLowerCase() : b.name) + '?', call: [b.id], bot: 'Calling in ' + b.name + '…' }));
+    if (!g) return;
     const mem = $('members'), deck = $('deckGrid'), you = $('flowYou'), bot = $('flowBot'), cnt = $('slotCount');
-    const th = b => `<img src="${BH.esc(BH.safeImg(b.img) || BH.iconUrl(b.icon_path))}" alt="" width="56" height="56" loading="lazy" decoding="async">`;
+    const thumb = b => BH.safeImg((b.img || '').replace('-512.webp', '-256.webp')) || BH.safeImg(b.img) || BH.iconUrl(b.icon_path);
+    const th = b => `<img src="${BH.esc(thumb(b))}" alt="" width="56" height="56" loading="lazy" decoding="async">`;
     deck.innerHTML = others.map(b => `<div class="dk" data-id="${BH.esc(b.id)}" title="${BH.esc(b.name)}">${th(b)}<span>${BH.esc(b.name.replace(' Guardian', ''))}</span></div>`).join('');
     function render(active) {
       const ids = [g.id].concat(active); cnt.textContent = ids.length + ' of 6';
@@ -265,7 +239,8 @@
       later(() => { render([]); }, 5800);
       later(run, 6600);
     }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const s = SC[1]; render(s.call); you.textContent = s.you; bot.textContent = 'Guardian: ' + s.bot; you.classList.add('show'); bot.classList.add('show'); }
+    if (!SC.length) { render([]); return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const s = SC[0]; render(s.call); you.textContent = s.you; bot.textContent = 'Guardian: ' + s.bot; you.classList.add('show'); bot.classList.add('show'); }
     else { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!timers.length) run(); } else { timers.forEach(clearTimeout); timers = []; } }, { threshold: .2 }); io.observe($('flow')); render([]); }
   })();
 </script>
