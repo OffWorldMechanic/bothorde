@@ -169,7 +169,7 @@
           <h3>${BH.esc(h.name)}</h3>
           <p class="fine">${BH.esc(h.blurb || '')}</p>
           <p class="fine">${n} bots${g ? ' · starts with ' + BH.esc(g.name) : ''}${owned ? ' · In your deck (download each bot above)' : ''}</p>
-          <div class="deck-actions">${owned ? '' : `<button type="button" class="btn small" data-buy="pack" data-id="${BH.esc(h.id)}">Buy pack</button>`}</div>
+          <div class="deck-actions">${owned ? '' : `<button type="button" class="btn small checkout-soon" disabled aria-disabled="true">Checkout opens soon</button>`}</div>
         </div>
       </article>`;
     }).join('');
@@ -182,7 +182,7 @@
       <div class="deck-art">${BH.robot(b, 'buy' + b.id)}</div>
       <h3>${BH.esc(b.name)}</h3>
       <p class="fine">${b.cat === 'guardian' ? 'Guardian' : 'Horde Member'} · ${BH.money(b.price)}</p>
-      ${BH.inReview && BH.inReview(b) ? '<span class="review-pill static">Coming soon – in final review</span>' : `<button type="button" class="btn small" data-buy="bot" data-id="${BH.esc(b.id)}">Buy</button>`}
+      <button type="button" class="btn small checkout-soon" disabled aria-disabled="true">Checkout opens soon</button>
     </article>`).join('');
   }
 

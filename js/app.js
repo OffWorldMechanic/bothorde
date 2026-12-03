@@ -134,12 +134,21 @@
   /* collectible card (shared by grid + modal) */
   BH.gem = b => `<span class="gem g-${BH.esc(b.rarity)}" title="${BH.esc(b.rarity)}"><i></i></span>`;
   /* Security review gate: listings with review 'in_review' are shown but never purchasable or downloadable. */
+  /* Listings are built only from revisions Security cleared (review 'cleared_security').
+     A bot still under review is listed, but nothing on the site is purchasable until checkout opens. */
   BH.inReview = b => !!b && b.review === 'in_review';
-  BH.reviewPill = b => BH.inReview(b) ? '<span class="review-pill">Coming soon – in final review</span>' : '';
+  BH.revLabel = b => b && /^\d+\.\d+\.\d+$/.test(b.revision || '') ? 'r' + b.revision : '';
+  BH.shaOk = b => !!b && /^[0-9a-f]{64}$/.test(b.sha256 || '');
+  BH.revTag = b => BH.revLabel(b) ? '<div class="rev-row"><span class="rev-tag">' + BH.esc(BH.revLabel(b)) + (b.review === 'cleared_security' ? ' · Security cleared' : '') + '</span></div>' : '';
+  BH.fileInfo = b => (BH.revLabel(b) || BH.shaOk(b)) ? `<div class="file-info">
+            ${BH.revLabel(b) ? `<p><b>Revision:</b> ${BH.esc(BH.revLabel(b))}${b.review === 'cleared_security' ? ' <span class="ok-tag">Security cleared</span>' : ''}</p>` : ''}
+            ${BH.shaOk(b) ? `<p><b>SHA-256 of the zip:</b></p><code class="sha">${BH.esc(b.sha256)}</code><p class="fine">After you download, compare this fingerprint with your file to confirm it is the reviewed version.</p>` : ''}
+          </div>` : '';
+  BH.checkoutBtn = () => '<button class="btn checkout-soon" type="button" disabled aria-disabled="true">Checkout opens soon</button>';
   BH.tcard = (b, uid, attrs) => `<div class="tcard r-${BH.esc(b.rarity)}" style="--tc:${BH.esc(BH.tc(b))}" ${attrs || ''}>
     <div class="tc-in">
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
-      <div class="tc-art">${BH.robot(b, uid + b.id)}</div>${BH.inReview(b) ? '<div class="review-row">' + BH.reviewPill(b) + '</div>' : ''}
+      <div class="tc-art">${BH.robot(b, uid + b.id)}</div>${BH.revTag(b)}
       <div class="tc-type"><span>${BH.esc(b.kind || BH.ROLES[b.role] || b.role)}${b.specialty ? '<span class="spec">' + BH.esc(b.specialty) + '</span>' : ''}</span><span class="rt new">New, not yet rated</span></div>
       <p class="tc-desc">${BH.esc(b.short || b.desc)}</p>
       <p class="tc-req">${BH.grokBadge('requires')}</p>
@@ -200,19 +209,20 @@
             <p class="fine">These apply to every bot, and its house rules sit on top. <a href="seller-terms.html#review">How bots are reviewed</a></p>
           </details>
           ${ratingBox(b)}
-          <ul class="incl">${BH.inReview(b) ? '<li>Coming soon – in final review. Not available to buy or download yet.</li>' : '<li>Goes into your deck: download the zip right away or any time later</li>'}${b.cat === 'guardian' ? '<li>A Guardian goes on the main bot on your Grok Bot account</li>' : '<li>A Horde Member is dropped into your Guardian\'s chat, and your Guardian creates it as a regular bot</li>'}<li>Its own memory and skills; shares your one computer</li></ul>
+          ${BH.fileInfo(b)}
+          <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li>${b.cat === 'guardian' ? '<li>A Guardian goes on the main bot on your Grok Bot account</li>' : '<li>A Horde Member is dropped into your Guardian\'s chat, and your Guardian creates it as a regular bot</li>'}<li>Its own memory and skills; shares your one computer</li></ul>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
-            <a class="btn pink" href="index.html#early" data-early>Get early access</a>
+            ${BH.checkoutBtn()}
             <button class="btn ghost" type="button" data-share="${BH.esc(b.id)}">↗ Share</button></div>
           <p class="fine sale-final">All sales are final — digital download.</p>
-          <p class="fine">${BH.inReview(b) ? 'Coming soon – in final review. ' : ''}Launching December 4, 2026. Checkout is not open yet. Requires a Grok Bot account. Join early access and we'll email you when ${BH.esc(b.name)} is available. #BotHorde</p>
+          <p class="fine">Launching December 4, 2026. Checkout opens soon. Requires a Grok Bot account. Join early access and we'll email you when ${BH.esc(b.name)} is available. #BotHorde</p>
         </div>
       </div>`;
     if (!d.open) d.showModal();
     try { const u = new URL(location.href); if (u.searchParams.get('bot') !== b.id) { u.searchParams.set('bot', b.id); history.replaceState(null, '', u); } } catch (e) {}
     d.onclose = () => { try { const u = new URL(location.href); if (u.searchParams.has('bot')) { u.searchParams.delete('bot'); history.replaceState(null, '', u); } } catch (e) {} };
     d.querySelector('[data-share]').onclick = () => BH.share(b.id);
-    d.querySelector('[data-early]').onclick = e => { const t = document.getElementById('early'); if (t) { e.preventDefault(); d.close(); t.scrollIntoView({ behavior: 'smooth' }); } };
+
     requestAnimationFrame(() => d.querySelector('.tcard').classList.add('in'));
     d.querySelectorAll('[data-star]').forEach(btn => btn.onclick = () => {
       const r = BH.rate(b.id, +btn.dataset.star);
