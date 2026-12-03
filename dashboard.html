@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — BotHorde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="hdr"></div><main><div class="wrap">
+<div class="page-head dash-head"><div><h2 class="tag" id="hi">Your dashboard</h2>
+  <p class="sub">Mock dashboard · demo data · no real account behind it. <span id="memPill"></span></p></div>
+  <div class="dash-tools"><button class="btn small" id="custBtn" aria-pressed="false">Customize dashboard</button> <button class="btn small ghost" id="resetBtn" hidden>Reset layout</button></div></div>
+<p class="notice" id="editNote" hidden>Customize mode: move sections up or down, or hide the ones you don't want. Saved in this browser.</p>
+<div id="secs">
+<section class="dsec" data-sec="upgrade" aria-label="Upgrade your Guardian"><div class="banner" id="upgrade"></div></section>
+<section class="dsec" data-sec="stats" aria-label="Collection overview"><h2 class="tag s">Collection overview</h2><div class="statgrid" id="statgrid"></div></section>
+<section class="dsec" data-sec="horde" aria-label="My purchased bots"><h2 class="tag s">My purchased bots</h2>
+  <p class="sub">Your Horde collection. Tap a card to open it. Trade and gift buttons are coming later.</p><div class="mini-grid" id="mine"></div></section>
+<section class="dsec" data-sec="ratings" aria-label="My ratings"><h2 class="tag s">My ratings</h2>
+  <p class="sub">Stars only, one rating per file. Open a card from your collection to rate it.</p><div class="list" id="myRatings"></div></section>
+<section class="dsec" data-sec="membership" aria-label="Membership"><div class="panel"><h3 style="margin-top:0">Membership</h3>
+    <p id="memTxt"></p><button class="btn small" id="memBtn"></button>
+    <p class="fine">Mock only. Real billing (Stripe) isn't connected.</p></div></section>
+<section class="dsec" data-sec="profile" aria-label="Profile visibility"><div class="panel"><h3 style="margin-top:0">Profile: what others see</h3>
+    <label class="toggle"><input type="checkbox" id="p1"> Display name</label>
+    <label class="toggle"><input type="checkbox" id="p2"> My Horde collection</label>
+    <label class="toggle"><input type="checkbox" id="p3"> Bots I'm selling</label>
+    <p class="fine">Saved in this browser only.</p></div></section>
+</div>
+</div></main><div id="ftr"></div>
+<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script>
+<script>
+if(!BH.user())BH.LS.set('user',{name:'Demo Visitor',email:'demo@example.com'});
+BH.layout('dash');
+const u=BH.user();
+document.getElementById('hi').textContent='Welcome back, '+u.name;
+let owned=BH.LS.get('owned',null); if(!owned){owned=['king-guardian','finance-bot','import-mechanic'];BH.LS.set('owned',owned);}
+const mine=document.getElementById('mine');
+mine.innerHTML=owned.map(id=>BH.byId(id)).filter(Boolean).map(BH.cardHTML).join('')||'<div class="empty">No bots yet. <a href="index.html#browse">Browse the horde</a></div>';
+BH.tiltInit(mine);BH.observeCards(mine);
+mine.addEventListener('click',e=>{const c=e.target.closest('.tcard');if(c)BH.openCard(c.dataset.id);});
+mine.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.tcard');if(c)BH.openCard(c.dataset.id);}});
+/* upgrade banner */
+const up=document.getElementById('upgrade'), g2=BH.byId('queen-guardian');
+if(owned.includes('king-guardian')&&!owned.includes('queen-guardian')){
+  up.innerHTML=`<div style="width:84px;height:84px;flex:none">${BH.robot(g2,'upg')}</div><div><h2>Upgrade your Guardian</h2><p>${g2.name} just landed in the shop. ${BH.money(g2.price)} to swap up from King Guardian.</p></div><a class="btn" href="checkout.html?bot=queen-guardian">See the upgrade</a>`;
+} else if(!owned.some(i=>BH.byId(i)?.cat==='guardian')){
+  up.innerHTML=`<div style="width:84px;height:84px;flex:none">${BH.robot(BH.byId('king-guardian'),'upg')}</div><div><h2>Get a Guardian</h2><p>Your manager bot for the whole horde: ${BH.money(5)}.</p></div><a class="btn" href="checkout.html?bot=king-guardian">Get King Guardian</a>`;
+} else up.innerHTML=`<div><h2>Your Guardian is up to date</h2><p>We'll flag new Guardian releases here.</p></div>`;
+/* membership + privacy */
+function mem(){const m=BH.isMember();memPill.innerHTML=`<span class="pill ${m?'on':'off'}">Membership: ${m?'active (mock)':'not started'}</span>`;
+  memTxt.textContent=m?`Active at ${BH.money(BH.MEMBERSHIP.price)}/mo. You can buy, sell and trade bot files.`:`Not started. Browsing is free; ${BH.money(BH.MEMBERSHIP.price)}/mo unlocks buying, selling and trading.`;
+  memBtn.textContent=m?'Cancel membership (mock)':'Start membership (mock)';}
+memBtn.onclick=()=>{BH.LS.set('member',!BH.isMember());mem();BH.toast('Updated (mock)');};mem();
+const pr=BH.LS.get('privacy',{name:true,horde:true,selling:false});
+[['p1','name'],['p2','horde'],['p3','selling']].forEach(([id,k])=>{const el=document.getElementById(id);el.checked=!!pr[k];el.onchange=()=>{pr[k]=el.checked;BH.LS.set('privacy',pr);BH.toast('Saved');};});
+
+/* stats + my ratings */
+const rated=(JSON.parse(localStorage.getItem('bh_ratings')||'{}')[u.email])||{};
+const lst=BH.LS.get('listings',[]);
+statgrid.innerHTML=[['Bots owned',owned.length],['Guardians',owned.filter(i=>BH.byId(i)?.cat==='guardian').length],['Files rated',Object.keys(rated).length],['My listings',lst.length||2]].map(([k,v])=>`<div class="sg"><b>${v}</b><span>${k}</span></div>`).join('');
+const ids=Object.keys(rated);
+myRatings.innerHTML=ids.length?ids.map(id=>{const b=BH.byId(id);return b?`<div class="li"><div class="ic">${BH.robot(Object.assign({},b,{id:'rt'+id}),'rt'+id)}</div><div><h3>${b.name}</h3><div class="meta">You rated this file</div></div><div class="stars-row done">${[1,2,3,4,5].map(i=>`<span class="${i<=rated[id]?'on':''}">★</span>`).join('')}</div></div>`:'';}).join(''):'<div class="empty">You haven\'t rated anything yet.</div>';
+/* customizable layout: reorder + hide */
+const secs=document.getElementById('secs'), DEF=['upgrade','stats','horde','ratings','membership','profile'];
+let lay=BH.LS.get('layout',null); if(!lay||lay.length!==DEF.length)lay=DEF.map(id=>({id,h:false}));
+const NAMES={upgrade:'Upgrade banner',stats:'Collection overview',horde:'My purchased bots',ratings:'My ratings',membership:'Membership',profile:'Profile visibility'};
+function applyLayout(){
+  lay.forEach(o=>{const el=secs.querySelector('[data-sec="'+o.id+'"]');secs.appendChild(el);el.hidden=o.h&&!document.body.classList.contains('edit');el.classList.toggle('off',o.h);
+    let bar=el.querySelector('.sec-bar');if(!bar){bar=document.createElement('div');bar.className='sec-bar';el.prepend(bar);}
+    bar.innerHTML=`<b>${NAMES[o.id]}</b><span><button class="btn small ghost" data-mv="-1" data-id="${o.id}" aria-label="Move ${NAMES[o.id]} up">▲</button><button class="btn small ghost" data-mv="1" data-id="${o.id}" aria-label="Move ${NAMES[o.id]} down">▼</button><button class="btn small" data-hide="${o.id}">${o.h?'Show':'Hide'}</button></span>`;});
+}
+secs.addEventListener('click',e=>{const m=e.target.closest('[data-mv]'),h=e.target.closest('[data-hide]');
+  if(m){const i=lay.findIndex(o=>o.id===m.dataset.id),j=i+ +m.dataset.mv;if(j>=0&&j<lay.length){[lay[i],lay[j]]=[lay[j],lay[i]];}}
+  else if(h){const o=lay.find(o=>o.id===h.dataset.hide);o.h=!o.h;} else return;
+  BH.LS.set('layout',lay);applyLayout();});
+custBtn.onclick=()=>{const on=document.body.classList.toggle('edit');custBtn.setAttribute('aria-pressed',on);custBtn.textContent=on?'Done':'Customize dashboard';resetBtn.hidden=editNote.hidden=!on;applyLayout();};
+resetBtn.onclick=()=>{lay=DEF.map(id=>({id,h:false}));BH.LS.set('layout',lay);applyLayout();BH.toast('Layout reset');};
+applyLayout();
+</script></body></html>

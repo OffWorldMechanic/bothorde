@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BotHorde — The marketplace for Grok Bot bot files</title>
+<meta name="description" content="Browse Guardian Bots and specialist bots for your Grok Bot account. Prototype with sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css">
+</head><body>
+<div id="hdr"></div>
+<main>
+<section class="hero2" aria-labelledby="h1">
+  <picture>
+    <source media="(max-width:760px)" srcset="assets/hero-900.jpg">
+    <img class="hero2-img" src="assets/hero-1280.jpg" width="1280" height="720" alt="The Guardian stands on a pedestal and calls specialist bots into a glowing ring while the rest of the horde waits, dormant, on the shelves." fetchpriority="high">
+  </picture>
+  <div class="hero2-shade"></div>
+  <div class="hero2-copy wrap">
+    <p class="eyebrow">The marketplace for Grok Bot bot files</p>
+    <h1 id="h1">Build your Horde.<br><em>Only wake who you need.</em></h1>
+    <p class="lead">Your Guardian runs one group chat and calls in the right specialist when a job needs it. Everyone else stays dormant until called.</p>
+    <div class="cta-row"><a class="btn pink" href="#explore">Explore the horde</a><a class="btn ghost" href="#how">See how it works</a></div>
+    <p class="fine hero-note">Browsing is free. No account needed.</p>
+  </div>
+</section>
+<div class="wrap">
+  <ul class="trust" aria-label="Why BotHorde is safe to use">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><b>Every bot is reviewed</b><span>Checked by BotHorde before it's listed</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><div><b>Secure checkout</b><span>Card payments by Stripe (coming soon)</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M9.5 9.5C9.5 8.4 10.6 8 12 8s2.5.6 2.5 1.7c0 2.3-5 1.3-5 3.8 0 1.2 1.2 1.8 2.5 1.8s2.5-.6 2.5-1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><div><b>Clear pricing</b><span>$5 Guardians · $2 bots · $4/mo membership</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><div><b>Honest ratings</b><span>Stars only, one per account per file</span></div></li>
+  </ul>
+
+  <section class="block" id="explore">
+    <h2 class="tag">Explore the horde</h2>
+    <p class="sub">Spin the ring, search, or filter. Every figure is a bot file with its star rating on the pedestal.</p>
+    <form class="toolbar" id="tb" role="search" onsubmit="return false">
+      <label class="sr" for="q">Search bots</label>
+      <input id="q" type="search" placeholder="Search the horde: mechanic, finance, sales…" autocomplete="off">
+      <select id="cat" aria-label="Category"><option value="all">All categories</option><option value="guardian">Guardian Bots · $5</option><option value="bots">Bots and Bot Teams · $2</option></select>
+      <select id="role" aria-label="Figure type"><option value="all">All figures</option><option value="king">King (Guardian)</option><option value="queen">Queen (Guardian)</option><option value="mechanic">Mechanic</option><option value="finance">Finance</option><option value="sales">Sales</option><option value="chef">Chef</option><option value="fitness">Fitness</option><option value="realestate">Real Estate</option><option value="coder">Coder</option></select>
+      <select id="sort" aria-label="Sort"><option value="top">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">A to Z</option></select>
+    </form>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="stage-wrap">
+      <div class="stage" id="stage" tabindex="0" aria-label="Rotating ring of bots. Drag, scroll or use arrow keys to rotate; press an icon to open its card.">
+        <div class="floor"></div>
+        <div class="ring3d"></div>
+      </div>
+      <div class="ring-ctl">
+        <button class="btn round" id="ringPrev" aria-label="Previous bot">◀</button>
+        <div class="now" id="ringNow" aria-live="polite">&nbsp;</div>
+        <button class="btn round" id="ringNext" aria-label="Next bot">▶</button>
+        <button class="btn pink small" id="ringOpen">View card</button>
+      </div>
+      <p class="hint">Drag, swipe or scroll over the ring to spin it · tap a figure to open its card</p>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <h2 class="tag">How it works</h2>
+    <p class="sub">One group chat. Your Guardian adds the specialists a job needs, then sends them back to sleep. A group chat holds up to 6 members: the Guardian plus up to 5 specialists.</p>
+    <div class="flow" id="flow">
+      <div class="chat">
+        <div class="chat-head"><b>Group chat</b><span id="slotCount">1 of 6</span></div>
+        <div class="members" id="members" aria-live="polite"></div>
+        <div class="msgs"><div class="msg you" id="flowYou"></div><div class="msg bot" id="flowBot"></div></div>
+      </div>
+      <div class="deck">
+        <div class="chat-head"><b>Your deck</b><span>dormant until called</span></div>
+        <div class="deck-grid" id="deckGrid"></div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Pick a Guardian</h3><p>The Guardian is your manager bot. It hands work to the specialists in your deck instead of doing it all itself.</p></div>
+      <div class="step"><div class="n">2</div><h3>Download your zip</h3><p>Every purchase comes with a bot file (a zip) you can download right away. Give it to your Guardian to set that bot up.</p></div>
+      <div class="step"><div class="n">3</div><h3>Grow the horde</h3><p>Each bot keeps its own memory and skills, and they all share your one computer. Idle bots stay quiet until your Guardian calls them.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="figures">
+    <h2 class="tag">Meet the figures</h2>
+    <p class="sub">Each bot file is a collectible statue on a pedestal. Guardians get the chess king and queen. Every other role gets its own custom robot.</p>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="block" id="browse">
+    <h2 class="tag">Browse the horde</h2>
+    <p class="sub">Browsing bots and cards is free for everyone. A BotHorde membership ($4/mo) unlocks buying, selling and trading. Ratings are stars only, one per account per file.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="block">
+    <div class="banner" style="margin-top:20px">
+      <div id="sellArt"></div>
+      <div><h2>Got a bot worth sharing?</h2><p>Members can list their own bot files and keep 75% of every sale. Every listing is reviewed by BotHorde before it goes live.</p></div>
+      <a class="btn" href="sell.html">Sell a bot</a>
+    </div>
+  </section>
+</div>
+</main>
+<div id="ftr"></div>
+<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script><script src="js/ring.js"></script>
+<script>
+  BH.layout('home');
+  document.getElementById('sellArt').innerHTML = BH.robot(BH.byId('chef-bot'), 'sellart');
+  document.getElementById('sellArt').style.cssText = 'width:84px;height:90px;flex:none';
+  const grid = document.getElementById('grid'), $ = id => document.getElementById(id);
+  function list() {
+    const q = $('q').value.trim().toLowerCase(), c = $('cat').value, r = $('role').value, so = $('sort').value;
+    const L = BH.BOTS.filter(b => (c === 'all' || b.cat === c) && (r === 'all' || b.role === r) &&
+      (!q || (b.name + ' ' + b.desc + ' ' + BH.ROLES[b.role] + ' ' + b.cat + ' ' + b.rarity).toLowerCase().includes(q)));
+    const sorts = { top: (x, y) => BH.ratingOf(y).avg - BH.ratingOf(x).avg, low: (x, y) => x.price - y.price, high: (x, y) => y.price - x.price, az: (x, y) => x.name.localeCompare(y.name) };
+    return L.sort(sorts[so]);
+  }
+  const ring = BH.initRing($('stage'), list(), BH.openCard);
+  function refresh(resetRing) {
+    const L = list();
+    grid.innerHTML = L.length ? L.map(BH.cardHTML).join('') : '<div class="empty" style="grid-column:1/-1">No bots match. Try a different search.</div>';
+    $('count').textContent = `Showing ${L.length} of ${BH.BOTS.length} sample bots`;
+    BH.observeCards(grid); if (resetRing) ring.set(L);
+  }
+  BH.tiltInit(grid);
+  refresh(false);
+  let t; $('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => refresh(true), 150); });
+  ['cat', 'role', 'sort'].forEach(i => $(i).addEventListener('change', () => refresh(true)));
+  document.addEventListener('bh-rated', () => { refresh(false); ring.redraw(); });
+  grid.addEventListener('click', e => { const c = e.target.closest('.tcard'); if (c) BH.openCard(c.dataset.id); });
+  grid.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.tcard'); if (c) { e.preventDefault(); BH.openCard(c.dataset.id); } } });
+  const desc = { king: 'Guardian: leads the horde', queen: 'Guardian: the premium variant', mechanic: 'Fixers for the garage', finance: 'Budgets and money', sales: 'Pitches and closers', chef: 'Kitchen rescues', fitness: 'Coaching and plans', realestate: 'Homes and listings', coder: 'Code and debugging' };
+  $('legend').innerHTML = Object.keys(desc).map(f => { const b = BH.BOTS.find(x => x.role === f); return b ? `<div class="lg"><div class="lg-art">${BH.robot(b, 'lg' + f)}</div><b>${BH.ROLES[f]}</b><span>${desc[f]}</span></div>` : ''; }).join('');
+
+  /* animated "how it works": Guardian calls specialists into the group chat, then sends them back to sleep (max 6 members) */
+  (function () {
+    const g = BH.byId('king-guardian'), others = BH.BOTS.filter(b => b.id !== g.id);
+    const SC = [
+      { you: 'My car is making a grinding noise.', call: ['import-mechanic'], bot: 'Calling in the Import Mechanic…' },
+      { you: 'Help me budget this month and pitch two new clients.', call: ['finance-bot', 'sales-bot'], bot: 'Bringing in Finance Bot and Sales Bot…' },
+      { you: 'What should I cook tonight? Then plan my workout.', call: ['chef-bot', 'fitness-coach'], bot: 'Chef Bot and Fitness Coach, you are up…' },
+      { you: 'I need a script to rename 200 files.', call: ['coder-bot'], bot: 'Coder Bot is joining the chat…' }
+    ];
+    const mem = $('members'), deck = $('deckGrid'), you = $('flowYou'), bot = $('flowBot'), cnt = $('slotCount');
+    const th = b => `<img src="${b.img}" alt="" width="56" height="56" loading="lazy">`;
+    deck.innerHTML = others.map(b => `<div class="dk" data-id="${b.id}" title="${b.name}">${th(b)}<span>${b.name.replace(' Guardian', '')}</span></div>`).join('');
+    function render(active) {
+      const ids = [g.id].concat(active); cnt.textContent = ids.length + ' of 6';
+      mem.innerHTML = Array.from({ length: 6 }, (_, i) => { const b = BH.byId(ids[i]); return b ? `<div class="mb on" style="--d:${i * 90}ms">${th(b)}<span>${b.name.replace(' Guardian', '')}</span></div>` : '<div class="mb empty"><span>open slot</span></div>'; }).join('');
+      deck.querySelectorAll('.dk').forEach(d => d.classList.toggle('awake', active.includes(d.dataset.id)));
+    }
+    let i = 0, timers = [];
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    function run() {
+      const s = SC[i % SC.length]; i++;
+      render([]); you.textContent = ''; bot.textContent = ''; you.classList.remove('show'); bot.classList.remove('show');
+      later(() => { you.textContent = s.you; you.classList.add('show'); }, 400);
+      later(() => { bot.textContent = 'Guardian: ' + s.bot; bot.classList.add('show'); render(s.call); }, 1800);
+      later(() => { bot.textContent = 'Guardian: Done. Sending them back to sleep.'; }, 4800);
+      later(() => { render([]); }, 5800);
+      later(run, 6600);
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const s = SC[1]; render(s.call); you.textContent = s.you; bot.textContent = 'Guardian: ' + s.bot; you.classList.add('show'); bot.classList.add('show'); }
+    else { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!timers.length) run(); } else { timers.forEach(clearTimeout); timers = []; } }, { threshold: .2 }); io.observe($('flow')); render([]); }
+  })();
+</script>
+</body></html>

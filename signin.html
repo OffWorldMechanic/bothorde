@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in — BotHorde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="hdr"></div><main><div class="wrap">
+<div class="panel narrow">
+  <h1 class="tag" style="font-family:var(--tag);font-weight:400;margin:0 0 8px;color:var(--yellow);text-shadow:3px 3px 0 var(--ink),5px 5px 0 var(--pink)">Join the horde</h1>
+  <div class="notice pinkn"><b>Prototype only.</b> No real accounts: nothing is sent or stored on a server. Don't enter a real password.</div>
+  <div class="tabs" role="tablist">
+    <button class="btn small" role="tab" id="tabIn" aria-selected="true">Sign in</button>
+    <button class="btn small ghost" role="tab" id="tabUp" aria-selected="false">Create account</button>
+  </div>
+  <form id="f" novalidate>
+    <div id="nameRow" hidden><label for="nm">Display name</label><input id="nm" type="text" autocomplete="nickname" placeholder="e.g. SprayBot42"></div>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="off" placeholder="(not checked in the prototype)">
+    <div id="upExtra" hidden>
+      <label>What others can see on your profile</label>
+      <label class="toggle"><input type="checkbox" id="v1" checked> Display name</label>
+      <label class="toggle"><input type="checkbox" id="v2" checked> My Horde collection</label>
+      <label class="toggle"><input type="checkbox" id="v3"> Bots I'm selling</label>
+      <div class="gate"><b>BotHorde membership: $4/mo</b><br><span class="fine">Browsing is always free. Membership is needed to buy, sell and trade. Billing isn't connected in this prototype.</span></div>
+    </div>
+    <button class="btn pink" style="width:100%;justify-content:center;margin-top:18px" id="go">Sign in (mock)</button>
+  </form>
+</div>
+</div></main><div id="ftr"></div>
+<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script>
+<script>
+BH.layout('signin');
+let up=false;
+function mode(u){up=u;tabIn.setAttribute('aria-selected',!u);tabUp.setAttribute('aria-selected',u);tabIn.classList.toggle('ghost',u);tabUp.classList.toggle('ghost',!u);nameRow.hidden=upExtra.hidden=!u;go.textContent=u?'Create account (mock)':'Sign in (mock)';}
+tabIn.onclick=()=>mode(false);tabUp.onclick=()=>mode(true);
+if(location.hash==='#join')mode(true);
+f.onsubmit=e=>{e.preventDefault();const em=document.getElementById('em').value.trim();
+  if(!/.+@.+\..+/.test(em)){BH.toast('Enter an email (any email works in the prototype)');return;}
+  const name=(nm.value.trim())||em.split('@')[0];
+  BH.LS.set('user',{name,email:em});
+  if(up)BH.LS.set('privacy',{name:v1.checked,horde:v2.checked,selling:v3.checked});
+  location.href='dashboard.html';};
+</script></body></html>

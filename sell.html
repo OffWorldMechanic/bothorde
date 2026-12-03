@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell a bot — BotHorde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="hdr"></div><main><div class="wrap">
+<div class="page-head"><h2 class="tag">Sell a bot</h2>
+  <p class="sub">List your own bot file on BotHorde. UI mock only: nothing you add here is uploaded anywhere.</p></div>
+<div class="notice" id="gate"></div>
+<div class="two">
+<form class="panel" id="sf" novalidate>
+  <div class="notice pinkn" style="margin-top:0"><b>You keep 75% of every sale.</b> BotHorde keeps 25%. Every listing needs <b>BotHorde approval</b> before it goes live. Payouts are gathered monthly.</div>
+  <label for="zip">Bot file (.zip)</label><input id="zip" type="file" accept=".zip,application/zip">
+  <label for="ic">Icon (PNG or JPG, optional)</label><input id="ic" type="file" accept="image/*"><img class="drop-prev" id="prev" alt="Icon preview">
+  <label for="nm">Bot name</label><input id="nm" type="text" maxlength="40" placeholder="e.g. Plumbing Pro">
+  <label for="cat">Category</label><select id="cat"><option value="bots">Bots and Bot Teams</option><option value="guardian">Guardian Bots</option></select>
+  <label for="fg">Figure type <span class="fine">(your bot's pedestal figurine)</span></label><select id="fg"><option value="helper">Helper (round head + antenna)</option><option value="mechanic">Mechanic (wrench)</option><option value="finance">Finance (tablet + coin)</option><option value="sales">Sales (megaphone)</option></select>
+  <p class="fine" style="margin:6px 0 0">Guardians use the chess king or queen. Final figure art comes from the BotHorde art team.</p>
+  <label for="ds">Short description <span class="fine" id="cnt">0/140</span></label><textarea id="ds" maxlength="140" placeholder="One or two lines on what your bot does."></textarea>
+  <label for="pr">Your price (USD)</label><input id="pr" type="number" min="1" step="0.5" value="3">
+  <div class="split" id="split"></div>
+  <button class="btn pink" style="margin-top:18px">Submit for review (mock)</button>
+</form>
+<div>
+  <h3 style="margin-top:0">My listings</h3>
+  <div class="list" id="ls"></div>
+  <p class="fine">Pending review: BotHorde is checking the file. Live: visible in the shop.</p>
+</div></div>
+</div></main><div id="ftr"></div>
+<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script>
+<script>
+BH.layout('sell');
+const u=BH.user(),m=BH.isMember();
+gate.innerHTML=(u&&m)?'✅ Signed in with an active membership (mock). You can submit listings.':`Selling needs an account and a ${BH.money(BH.MEMBERSHIP.price)}/mo membership. <a href="signin.html#join">Create an account</a>${u?' · then start membership on your <a href="dashboard.html">dashboard</a>':''}. You can still try the form below.`;
+let L=BH.LS.get('listings',null);
+if(!L){L=[{n:'Pirate Pete Persona',p:2,s:'live',cat:'bots',img:'',sample:1},{n:'Cowboy Coach',p:3,s:'pending',cat:'bots',img:'',sample:1}];BH.LS.set('listings',L);}
+let iconData='';
+function money(x){return '$'+x.toFixed(2);}
+function split(){const p=Math.max(0,parseFloat(pr.value)||0);split_.innerHTML=`Buyer pays <b>${money(p)}</b> · You get <b>${money(p*.75)}</b> (75%) · BotHorde <b>${money(p*.25)}</b> (25%)`;}
+const split_=document.getElementById('split');pr.oninput=split;split();
+ds.oninput=()=>cnt.textContent=ds.value.length+'/140';
+ic.onchange=()=>{const f=ic.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{iconData=r.result;prev.src=iconData;prev.style.display='block';};r.readAsDataURL(f);};
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function draw(){
+  ls.innerHTML=L.length?L.map((x,i)=>`<div class="li"><div class="ic">${x.img?`<img src="${x.img}" alt="">`:BH.robot({name:x.n,fig:x.fig||['helper','mechanic','finance'][i%3],rarity:'common',r:0,art:{c1:['#ff7a00','#1f8bff','#ff2d95'][i%3],c2:['#ffd400','#7a1fff','#19e3ff'][i%3],eye:'#19e3ff'}},'li'+i)}</div>
+   <div><h3>${esc(x.n)}</h3><div class="meta">${BH.CATS[x.cat].name} · ${money(x.p)} · you earn ${money(x.p*.75)}${x.sample?' · sample':''}</div></div>
+   <div><span class="state ${x.s}">${x.s==='live'?'Live':'Pending review'}</span> <button class="btn small ghost" data-rm="${i}" aria-label="Remove ${esc(x.n)}">Remove</button></div></div>`).join(''):'<div class="empty">No listings yet.</div>';
+}
+ls.onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;L.splice(+b.dataset.rm,1);BH.LS.set('listings',L);draw();BH.toast('Listing removed (mock)');};
+sf.onsubmit=e=>{e.preventDefault();
+  if(!nm.value.trim()){BH.toast('Give your bot a name');nm.focus();return;}
+  if(!(parseFloat(pr.value)>=1)){BH.toast('Minimum price is $1');return;}
+  L.unshift({n:nm.value.trim(),p:parseFloat(pr.value),s:'pending',cat:cat.value,fig:fg.value,img:iconData.length<150000?iconData:''});
+  BH.LS.set('listings',L);draw();sf.reset();prev.style.display='none';iconData='';split();cnt.textContent='0/140';BH.toast('Submitted — Pending review (mock)');};
+draw();
+</script></body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout — BotHorde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="hdr"></div><main><div class="wrap">
+<div class="panel checkout" id="co"></div>
+</div></main><div id="ftr"></div>
+<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script>
+<script>
+BH.layout('');
+const b=BH.byId(new URLSearchParams(location.search).get('bot'))||BH.BOTS[0];
+const co=document.getElementById('co');
+function draw(){
+  const owned=BH.LS.get('owned',[]).includes(b.id), member=BH.isMember(), user=BH.user();
+  co.innerHTML=`<div class="art" style="width:230px;margin:0 auto 6px;max-width:100%">${BH.tcard(b,'k','')}</div>
+   <div class="soon">Checkout coming soon</div>
+   <p>Payments aren't connected in this prototype. Nothing is charged. Below is a mock of what comes next.</p>
+   ${owned?'':`<div class="gate"><b>Step 1 · Membership</b> ${member?'<span class="pill on">Active (mock)</span>':'<span class="pill off">Needed</span>'}<br><span class="fine">Buying needs a ${BH.money(BH.MEMBERSHIP.price)}/mo BotHorde membership. Browsing stays free.</span>
+     ${user?'':'<br><a href="signin.html#join">Create an account</a> first (mock).'}
+     ${member||!user?'':'<div style="margin-top:10px"><button class="btn small" id="mem">Start membership (mock)</button></div>'}</div>`}
+   ${owned?'':`<button class="btn pink" id="buy" ${(member&&user)?'':'disabled'}>Simulate buying ${b.name} · ${BH.money(b.price)}</button>`}
+   ${owned?`<div class="dl-box"><b>✅ Purchase complete (mock)</b><p class="fine">After a real purchase, your bot file (zip) would be ready to download right here and in your Dashboard. This button downloads a tiny placeholder text file, not a real bot.</p><button class="btn" id="dl">Download placeholder file</button></div>`:''}
+   <p style="margin-top:18px"><a href="index.html#browse">← Keep browsing</a></p>`;
+  const m=document.getElementById('mem');if(m)m.onclick=()=>{BH.LS.set('member',true);BH.toast('Membership started (mock)');draw();};
+  const bu=document.getElementById('buy');if(bu)bu.onclick=()=>{const o=BH.LS.get('owned',[]);if(!o.includes(b.id))o.push(b.id);BH.LS.set('owned',o);draw();};
+  const dl=document.getElementById('dl');if(dl)dl.onclick=()=>{const u=URL.createObjectURL(new Blob([`BotHorde PROTOTYPE placeholder for "${b.name}".\nThis is sample data, not a real bot file.\n`],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download=b.id+'-PLACEHOLDER.txt';a.click();URL.revokeObjectURL(u);};
+}
+draw();BH.observeCards(co);
+</script></body></html>
