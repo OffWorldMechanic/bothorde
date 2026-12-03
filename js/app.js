@@ -106,7 +106,7 @@
       </nav></div></header>`;
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
-      <div class="f-brand"><a class="logo" href="index.html" style="font-size:24px">Bot<span>Horde</span></a>
+      <div class="f-brand"><a class="logo" href="index.html">Bot<span>Horde</span></a>
         <p>BotHorde is how you harness a horde of bots in Grok Bot. Browsing is free. Launching December 4, 2026.</p>
         <p class="fine">Checkout opens at launch. Nothing can be bought yet.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>

@@ -3,11 +3,17 @@
   font-style:normal;font-weight:400;font-display:swap;
   src:url('../fonts/permanent-marker.woff2') format('woff2');
 }
+@font-face{
+  font-family:'Rubik Spray Paint';
+  font-style:normal;font-weight:400;font-display:swap;
+  src:url('../fonts/rubik-spray-paint.woff2') format('woff2');
+}
 :root{
   --ink:#14110f; --brick:#2a1712; --brick2:#3a211a; --paper:#f4ead8;
   --pink:#ff2d95; --cyan:#19e3ff; --lime:#b6ff00; --yellow:#ffd400; --orange:#ff6a00; --purple:#a56bff;
   --card:#1d1613; --line:#4a3128; --muted:#b9a99a;
   --tag:'Permanent Marker','Rubik Spray Paint','Marker Felt','Comic Sans MS',Impact,cursive;
+  --brand:'Rubik Spray Paint',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --body:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -30,8 +36,8 @@ img,svg{max-width:100%}
 .proto-bar{background:var(--yellow);color:var(--ink);text-align:center;font-size:13px;font-weight:700;padding:5px 10px;letter-spacing:.02em}
 header.site{position:sticky;top:0;z-index:50;background:rgba(20,17,15,.88);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink);box-shadow:0 3px 0 var(--pink)}
 header.site .wrap{display:flex;align-items:center;gap:20px;padding:10px 0}
-.logo{font-family:var(--tag);font-size:30px;line-height:1;text-decoration:none;color:var(--yellow);position:relative;
-  text-shadow:2px 2px 0 var(--ink),3px 3px 0 var(--pink),5px 5px 0 var(--ink);transform:rotate(-2deg);display:inline-block}
+.logo{font-family:var(--brand);text-transform:none;font-size:30px;line-height:1.15;text-decoration:none;color:var(--yellow);position:relative;
+  text-shadow:2px 2px 0 var(--ink),3px 3px 0 var(--pink),5px 5px 0 var(--ink);transform:rotate(-2deg);display:inline-block;padding:2px 4px 8px 2px;overflow:visible}
 .logo span{color:var(--cyan)}
 .logo::after{content:"";position:absolute;left:12px;bottom:-9px;width:5px;height:11px;border-radius:0 0 4px 4px;background:var(--yellow)}
 nav.main{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -69,7 +75,7 @@ nav.main .cta:hover{background:var(--orange);color:#fff}
   background:radial-gradient(circle,rgba(255,45,149,.38) 0,rgba(255,45,149,.18) 35%,transparent 62%),
   repeating-radial-gradient(circle,transparent 0 22px,rgba(25,227,255,.22) 22px 24px);
   border:4px dashed var(--yellow);box-shadow:0 0 60px rgba(255,45,149,.35),inset 0 0 50px rgba(255,212,0,.15)}
-.floor::after{content:"BOTHORDE";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--tag);font-size:calc(var(--floor,640px)/9);color:rgba(255,212,0,.5);letter-spacing:.08em}
+.floor::after{content:"BotHorde";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--brand);text-transform:none;font-size:calc(var(--floor,640px)/9);color:rgba(255,212,0,.5);letter-spacing:.04em}
 .item{position:absolute;left:50%;top:44%;width:var(--isz,130px);height:calc(var(--isz,130px)*1.18);margin:calc(var(--isz,130px)*-.6) 0 0 calc(var(--isz,130px)*-.5);
   background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;will-change:transform,opacity}
 .tile{display:block;width:100%;aspect-ratio:1;border-radius:18px;border:4px solid var(--ink);
@@ -208,7 +214,7 @@ h2.tag::after,.hero h1::after{content:"";position:absolute;left:2%;right:2%;top:
 .hero h1{text-shadow:3px 3px 0 var(--neon-m),6px 6px 0 var(--ink),0 0 40px rgba(255,122,0,.35)}
 .hero h1 em{background:linear-gradient(90deg,var(--neon-o),var(--yellow) 45%,var(--neon-b));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px var(--ink);text-shadow:none;filter:drop-shadow(4px 4px 0 var(--ink)) drop-shadow(0 0 18px rgba(255,122,0,.5))}
 .hero{padding-bottom:22px}
-.logo{background:linear-gradient(180deg,var(--yellow),var(--neon-o));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px var(--ink);text-shadow:none;filter:drop-shadow(2px 2px 0 var(--neon-m)) drop-shadow(4px 4px 0 var(--ink))}
+.logo{background:linear-gradient(180deg,var(--yellow),var(--neon-o));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px var(--ink);text-shadow:none;filter:drop-shadow(2px 2px 0 var(--neon-m)) drop-shadow(4px 4px 0 var(--ink))}
 .logo span{background:linear-gradient(180deg,#8fe3ff,var(--neon-b));-webkit-background-clip:text;background-clip:text;color:transparent}
 header.site{box-shadow:0 3px 0 var(--neon-o),0 6px 0 var(--neon-b)}
 nav.main .cta{background:linear-gradient(90deg,var(--neon-m),var(--neon-o))}
