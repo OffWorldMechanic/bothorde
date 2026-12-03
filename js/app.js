@@ -81,6 +81,10 @@
     clearTimeout(BH._tt); BH._tt = setTimeout(() => t.classList.remove('show'), 2600);
   };
 
+  /* Header hint only (no network): is there a stored Supabase session in this browser? */
+  BH.signedIn = function () {
+    try { const v = JSON.parse(localStorage.getItem('sb-zfejbroayaodtutktvvz-auth-token') || 'null'); return !!(v && v.access_token); } catch (e) { return false; }
+  };
   BH.layout = function (page) {
     const u = BH.user();
     const link = (href, label, key, cls) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}${cls ? ' class="' + cls + '"' : ''}>${label}</a>`;
@@ -97,7 +101,7 @@
         ${link('safety.html', 'Safety', 'safety')}
         ${link('faq.html', 'FAQ', 'faq')}
         ${link('designers.html', 'Designers', 'designers')}
-        ${link('login.html', 'Sign in', 'login')}
+        ${BH.signedIn() ? link('console.html', 'My console', 'console') : link('login.html', 'Sign in', 'login')}
         <a href="index.html#early" class="cta" id="navEarly">Get early access</a>
       </nav></div></header>`;
     document.getElementById('ftr').outerHTML = `
@@ -132,12 +136,12 @@
   BH.tcard = (b, uid, attrs) => `<div class="tcard r-${BH.esc(b.rarity)}" style="--tc:${BH.esc(BH.tc(b))}" ${attrs || ''}>
     <div class="tc-in">
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
-      <div class="tc-art">${BH.robot(b, uid + b.id)}<span class="sample">SAMPLE</span></div>
+      <div class="tc-art">${BH.robot(b, uid + b.id)}${b.sample === false ? '' : '<span class="sample">SAMPLE</span>'}</div>
       <div class="tc-type"><span>${BH.esc(BH.ROLES[b.role] || b.role)} · ${BH.esc(b.rarity)}</span><span class="rt new">New, not yet rated</span></div>
       <p class="tc-desc">${BH.esc(b.desc)}</p>
       <div class="stats">${BH.stats(b).map(([n, v]) => `<div class="stat"><span>${BH.esc(n)}</span><div class="bar"><i style="--v:${Number(v) || 0}"></i></div><em>${BH.esc(v)}</em></div>`).join('')}</div>
       <p class="tc-req">${BH.grokBadge('requires')}</p>
-      <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.badge(true)}</div>
+      <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.isKen(b) ? BH.badge(true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>
     </div><span class="holo"></span></div>`;
   BH.cardHTML = b => BH.tcard(b, 'c', `role="button" tabindex="0" data-id="${BH.esc(b.id)}" aria-label="Open ${BH.esc(b.name)}"`);
 
@@ -183,7 +187,7 @@
         <div class="bc-side">
           <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>
           <h3>${BH.esc(b.name)}</h3>
-          <div class="by">${BH.badge(false, true)}</div>
+          <div class="by">${BH.isKen(b) ? BH.badge(false, true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>
           <p class="req-note">${BH.grokBadge('requires')} ${BH.grokBadge('works')}</p>
           <p>${BH.esc(b.desc)}</p>
           ${b.knows ? `<div class="spec"><h4>Knows</h4><p>${BH.esc(b.knows)}</p></div>` : ''}

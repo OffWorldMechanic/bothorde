@@ -726,3 +726,11 @@ input[type=text],input[type=email],input[type=password],input[type=number],selec
 .launch-count{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:999px;border:1px solid #ffb066;color:#ffb066;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .launch-count:empty{display:none}
 .sale-final{margin:8px 0 0;font-weight:700}
+/* Live accounts (Supabase) */
+.captcha-slot{margin:14px 0 4px;min-height:65px}
+.captcha-slot[hidden],.captcha-off{display:none!important}
+.by-name{font-weight:600}
+.auth-submit[disabled],.btn[disabled]{opacity:.6;cursor:progress}
+.console-loading{opacity:.7}
+.dl-sha{word-break:break-all}
+.console-grid[hidden],.console-jump[hidden],.empty-deck[hidden]{display:none!important}

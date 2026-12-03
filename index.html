@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zfejbroayaodtutktvvz.supabase.co; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' https://*.beehiiv.com https://api.beehiiv.com; frame-src 'self' https://*.beehiiv.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zfejbroayaodtutktvvz.supabase.co; font-src 'self'; media-src 'self'; connect-src 'self' https://zfejbroayaodtutktvvz.supabase.co; form-action 'self' https://*.beehiiv.com https://api.beehiiv.com; frame-src 'self' https://*.beehiiv.com; upgrade-insecure-requests">
 <title>BotHorde — Harness a horde of bots in Grok Bot</title>
 <link rel="canonical" href="https://bothorde.com/">
 <meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website">
@@ -160,7 +160,7 @@
 </div>
 </main>
 <div id="ftr"></div>
-<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script><script src="js/ring.js"></script>
+<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script><script src="js/ring.js"></script><script src="js/sb.js"></script><script src="js/catalog-live.js"></script>
 <script>
   BH.layout('home');
   document.getElementById('sellArt').innerHTML = BH.robot(BH.byId('chef-bot'), 'sellart');
@@ -206,7 +206,7 @@
   function refresh(resetRing) {
     const L = list();
     grid.innerHTML = L.length ? L.map(BH.cardHTML).join('') : '<div class="empty" style="grid-column:1/-1">No bots match. Try a different search.</div>';
-    $('count').textContent = `Showing ${L.length} of ${BH.BOTS.length} sample bots`;
+    $('count').textContent = `Showing ${L.length} of ${BH.BOTS.length} ${BH.catalogSource === 'live' ? '' : 'sample '}bots`;
     BH.observeCards(grid); if (resetRing) ring.set(L.slice(0, 16));
   }
   BH.tiltInit(grid);
@@ -230,6 +230,8 @@
   let t; $('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => refresh(true), 150); });
   ['cat', 'role', 'sort'].forEach(i => $(i).addEventListener('change', () => refresh(true)));
   document.addEventListener('bh-rated', () => { refresh(false); ring.redraw(); });
+  document.addEventListener('bh-catalog', () => { refresh(true); if (pb && BH.byId(pb) && !document.getElementById('botcard')) BH.openCard(pb); });
+  if (BH.catalogSource === 'live') refresh(true);
   grid.addEventListener('click', e => { const c = e.target.closest('.tcard'); if (c) BH.openCard(c.dataset.id); });
   grid.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.tcard'); if (c) { e.preventDefault(); BH.openCard(c.dataset.id); } } });
   const desc = { king: 'Guardian: leads the horde', queen: 'Guardian: the premium variant', mechanic: 'Fixers for the garage', finance: 'Budgets and money', sales: 'Pitches and closers', chef: 'Kitchen rescues', fitness: 'Coaching and plans', realestate: 'Homes and listings', coder: 'Code and debugging' };

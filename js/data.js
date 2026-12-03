@@ -388,6 +388,8 @@ BH.safeImg = function (u) {
 };
 BH.safeColor = c => (typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c)) ? c : '#ff2d95';
 BH.byId = id => BH.BOTS.find(b => b.id === id);
+/* Ken Fox Customs badge only on Ken's own bots (all static sample bots are his). */
+BH.isKen = b => !!b && b.author === 'Ken Fox Customs';
 BH.money = n => '$' + Number(n).toFixed(Number.isInteger(+n) ? 0 : 2);
 BH.STATNAMES = { guardian: ['Command', 'Routing', 'Memory'], bots: ['Know-how', 'Personality', 'Versatility'] };
 BH.stats = function (b) {

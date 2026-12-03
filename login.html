@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zfejbroayaodtutktvvz.supabase.co; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zfejbroayaodtutktvvz.supabase.co; font-src 'self'; media-src 'self'; connect-src 'self' https://zfejbroayaodtutktvvz.supabase.co; form-action 'self'; frame-src https://challenges.cloudflare.com; upgrade-insecure-requests">
 <meta name="robots" content="noindex">
 <title>Sign in — BotHorde</title>
-<meta name="description" content="Sign in to your BotHorde account. This page is a design preview.">
+<meta name="description" content="Sign in to your BotHorde account or create one. For ages 13 and up.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -20,9 +20,9 @@
 <main>
   <div class="wrap">
     <div class="panel narrow auth-card">
-      <p class="preview-banner">Preview: forms don’t send or save anything. This is a design prototype, not a real account.</p>
       <h1 id="authTitle" class="auth-title">Sign in</h1>
-      <p class="auth-lead" id="authLead">Use your BotHorde email. Real accounts open with the store.</p>
+      <p class="auth-lead" id="authLead">Sign in with your BotHorde email and password.</p>
+      <p class="auth-note" id="authStatus" hidden role="status"></p>
       <p class="auth-badge"><span data-gb-badge="requires"></span></p>
 
       <div id="view-signin">
@@ -31,7 +31,7 @@
           <input id="si-email" name="email" type="email" autocomplete="username" inputmode="email" required maxlength="254" spellcheck="false">
           <label for="si-password">Password</label>
           <div class="pw-wrap">
-            <input id="si-password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128">
+            <input id="si-password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128">
             <button type="button" class="pw-toggle" data-pw="si-password" aria-controls="si-password" aria-pressed="false">Show</button>
           </div>
           <p class="auth-error" id="si-error" hidden role="alert">Email or password is incorrect.</p>
@@ -48,16 +48,16 @@
           <input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" spellcheck="false">
           <label for="su-password">Password</label>
           <div class="pw-wrap">
-            <input id="su-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+            <input id="su-password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128">
             <button type="button" class="pw-toggle" data-pw="su-password" aria-controls="su-password" aria-pressed="false">Show</button>
           </div>
-          <p class="fine pw-hint">Use 12 or more characters. Don’t reuse a password from another site.</p>
+          <p class="fine pw-hint">Use 10 or more characters. Don’t reuse a password from another site.</p>
           <label for="su-password2">Confirm password</label>
           <div class="pw-wrap">
-            <input id="su-password2" name="password2" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+            <input id="su-password2" name="password2" type="password" autocomplete="new-password" required minlength="10" maxlength="128">
             <button type="button" class="pw-toggle" data-pw="su-password2" aria-controls="su-password2" aria-pressed="false">Show</button>
           </div>
-          <p class="fine" id="designerNote" hidden>After you continue, this preview opens the Designer studio. Nothing is saved, and listings stay in review until a real account exists.</p>
+          <p class="fine" id="designerNote" hidden>After you confirm your email, open the Designer studio in your console to request designer access. Every listing is reviewed before it goes live.</p>
           <label class="check-label" for="su-age">
             <input id="su-age" name="age" type="checkbox" required>
             <span>I confirm I am 13 or older. Sign-up is for ages 13 and up.</span>
@@ -72,12 +72,33 @@
         <form id="form-forgot" method="post" action="login.html" novalidate>
           <label for="fp-email">Email</label>
           <input id="fp-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" spellcheck="false">
-          <p class="fine">If an account exists for that email, we’ll send a reset link. This preview does not send email.</p>
-          <p class="auth-note" id="fp-note" hidden role="status">If an account exists for that email, we’ll send a reset link. This preview does not send email.</p>
+          <p class="fine">If an account exists for that email, we’ll send a reset link.</p>
+          <p class="auth-error" id="fp-error" hidden role="alert"></p>
+          <p class="auth-note" id="fp-note" hidden role="status">If an account exists for that email, we’ve sent a reset link. Check your inbox and spam folder.</p>
           <button class="btn pink auth-submit" type="submit">Send reset link</button>
         </form>
         <p class="auth-switch"><button type="button" class="text-btn" data-auth-view="signin">Back to sign in</button></p>
       </div>
+
+      <div id="view-reset" hidden>
+        <form id="form-reset" method="post" action="login.html" novalidate>
+          <label for="rp-password">New password</label>
+          <div class="pw-wrap">
+            <input id="rp-password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128">
+            <button type="button" class="pw-toggle" data-pw="rp-password" aria-controls="rp-password" aria-pressed="false">Show</button>
+          </div>
+          <label for="rp-password2">Confirm new password</label>
+          <div class="pw-wrap">
+            <input id="rp-password2" name="password2" type="password" autocomplete="new-password" required minlength="10" maxlength="128">
+            <button type="button" class="pw-toggle" data-pw="rp-password2" aria-controls="rp-password2" aria-pressed="false">Show</button>
+          </div>
+          <p class="fine pw-hint">Use 10 or more characters.</p>
+          <p class="auth-error" id="rp-error" hidden role="alert"></p>
+          <button class="btn pink auth-submit" type="submit">Save new password</button>
+        </form>
+      </div>
+
+      <div id="captcha" class="captcha-slot" hidden></div>
 
       <div class="auth-social">
         <p class="auth-social-label">Other ways to sign in</p>
@@ -90,6 +111,9 @@
 <script src="js/data.js"></script>
 <script src="js/robot.js"></script>
 <script src="js/app.js"></script>
+<script src="js/vendor/supabase-js-2.119.2.min.js"></script>
+<script src="js/sb.js"></script>
+<script src="js/turnstile.js"></script>
 <script src="js/login.js"></script>
 </body>
 </html>
