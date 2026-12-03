@@ -16,6 +16,22 @@
   })();
   BH.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* Reusable Grok Bot account badge. Swap the mark by changing BH.GROK_LOGO. */
+  BH.grokBadge = function (kind) {
+    const labels = { works: 'Works with Grok Bot', requires: 'Requires a Grok Bot account' };
+    const text = labels[kind] || String(kind || 'Requires a Grok Bot account');
+    const src = BH.GROK_LOGO || '';
+    const srcset = BH.GROK_LOGO_SRCSET ? ` srcset="${BH.esc(BH.GROK_LOGO_SRCSET)}" sizes="2.25em"` : '';
+    const mark = src ? `<img class="gb-mark" src="${BH.esc(src)}"${srcset} alt="" width="36" height="36" decoding="async">` : '';
+    return `<span class="gb-badge" data-kind="${BH.esc(kind || 'requires')}" role="img" aria-label="${BH.esc(text)}"><span class="gb-3d">${mark}<span class="gb-shine" aria-hidden="true"></span></span><span class="gb-text">${BH.esc(text)}</span></span>`;
+  };
+  BH.mountGrokBadges = function (root) {
+    (root || document).querySelectorAll('[data-gb-badge]').forEach(el => {
+      el.outerHTML = BH.grokBadge(el.getAttribute('data-gb-badge') || 'requires');
+    });
+  };
+
+
   /* EARLY ACCESS: saves locally always; also POSTs to BH.EARLY_ACCESS_URL (hidden iframe, no keys) when it is set */
   BH.joined = () => (LS.get('waitlist', [])).length > 0;
   BH.waitlistAdd = function (rec) {
@@ -98,6 +114,7 @@
     mb.onclick = () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); };
     const ne = document.getElementById('navEarly');
     if (ne) ne.onclick = e => { const t = document.getElementById('early'); if (t) { e.preventDefault(); nav.classList.remove('open'); t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#early'); } };
+    BH.mountGrokBadges();
   };
 
   /* collectible card (shared by grid + modal) */
@@ -106,10 +123,10 @@
     <div class="tc-in">
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
       <div class="tc-art">${BH.robot(b, uid + b.id)}<span class="sample">SAMPLE</span></div>
-      <div class="tc-type"><span>${BH.esc(BH.ROLES[b.role] || b.role)} · ${b.rarity}</span><span class="rt">★ ${BH.ratingOf(b).avg.toFixed(1)} <small>(${BH.ratingOf(b).n})</small></span></div>
+      <div class="tc-type"><span>${BH.esc(BH.ROLES[b.role] || b.role)} · ${b.rarity}</span><span class="rt new">New, not yet rated</span></div>
       <p class="tc-desc">${BH.esc(b.desc)}</p>
       <div class="stats">${BH.stats(b).map(([n, v]) => `<div class="stat"><span>${n}</span><div class="bar"><i style="--v:${v}"></i></div><em>${v}</em></div>`).join('')}</div>
-      <p class="tc-req">Requires a Grok Bot account</p>
+      <p class="tc-req">${BH.grokBadge('requires')}</p>
       <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.badge(true)}</div>
     </div><span class="holo"></span></div>`;
   BH.cardHTML = b => BH.tcard(b, 'c', `role="button" tabindex="0" data-id="${b.id}" aria-label="Open ${b.name}"`);
@@ -135,10 +152,10 @@
   };
 
   function ratingBox(b) {
-    const r = BH.ratingOf(b), u = BH.user();
+    const r = BH.ratingOf(b);
     const row = r.mine ? `<div class="stars-row done" aria-label="Your rating">${[1,2,3,4,5].map(i => `<span class="${i <= r.mine ? 'on' : ''}">★</span>`).join('')}</div><span class="fine">You rated ${r.mine}★. Ratings can't be changed once given.</span>`
-      : `<div class="stars-row pick" role="group" aria-label="Rate this file">${[5,4,3,2,1].map(i => `<button type="button" data-star="${i}" aria-label="Rate ${i} star${i > 1 ? 's' : ''}">★</button>`).join('')}</div><span class="fine">Tap a star to rate. Stars only, no text. Preview: saved in this browser; real ratings are one per account once the store opens.</span>`;
-    return `<div class="rate"><div><b class="avg">★ ${r.avg.toFixed(1)}</b> <span class="fine">${r.n} ratings${b.sample ? ' (sample)' : ''}</span></div>${row}</div>`;
+      : `<div class="stars-row pick" role="group" aria-label="Rate this file">${[5,4,3,2,1].map(i => `<button type="button" data-star="${i}" aria-label="Rate ${i} star${i > 1 ? 's' : ''}">★</button>`).join('')}</div><span class="fine">Tap a star to rate. Stars only, no text. Ratings from real buyers will appear here once the store opens.</span>`;
+    return `<div class="rate"><div><b class="avg">New, not yet rated</b></div>${row}</div>`;
   }
 
   /* bot card modal */
@@ -157,7 +174,7 @@
           <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.CATS[b.cat].name}</span>
           <h3>${BH.esc(b.name)}</h3>
           <div class="by">${BH.badge(false, true)}</div>
-          <p class="req-note">Requires a Grok Bot account. Works with Grok Bot.</p>
+          <p class="req-note">${BH.grokBadge('requires')} ${BH.grokBadge('works')}</p>
           <p>${BH.esc(b.desc)}</p>
           ${b.knows ? `<div class="spec"><h4>Knows</h4><p>${BH.esc(b.knows)}</p></div>` : ''}
           ${b.personality ? `<div class="spec"><h4>Personality</h4><p>${BH.esc(b.personality)}</p></div>` : ''}

@@ -48,7 +48,7 @@ ds.oninput=()=>cnt.textContent=ds.value.length+'/140';
 ic.onchange=()=>{const f=ic.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{iconData=r.result;prev.src=iconData;prev.style.display='block';};r.readAsDataURL(f);};
 const esc=BH.esc, safeSrc=u=>/^(data:image\/|assets\/)/.test(u||'')?u:'';
 function draw(){
-  ls.innerHTML=L.length?L.map((x,i)=>`<div class="li"><div class="ic">${x.img&&safeSrc(x.img)?`<img src="${safeSrc(x.img)}" alt="">`:BH.robot({name:x.n,fig:x.fig||['helper','mechanic','finance'][i%3],rarity:'common',r:0,art:{c1:['#ff7a00','#1f8bff','#ff2d95'][i%3],c2:['#ffd400','#7a1fff','#19e3ff'][i%3],eye:'#19e3ff'}},'li'+i)}</div>
+  ls.innerHTML=L.length?L.map((x,i)=>`<div class="li"><div class="ic">${x.img&&safeSrc(x.img)?`<img src="${safeSrc(x.img)}" alt="">`:BH.robot({name:x.n,topic:x.topic||['home','work','creative'][i%3],rarity:'common',art:{c1:['#ff7a00','#1f8bff','#ff2d95'][i%3],c2:['#ffd400','#7a1fff','#19e3ff'][i%3],eye:'#19e3ff'}},'li'+i)}</div>
    <div><h3>${esc(x.n)}</h3><div class="meta">${BH.CATS[x.cat].name} · ${money(x.p)} · you earn ${money(x.p*.75)}${x.sample?' · sample':''}</div></div>
    <div><span class="state ${x.s}">${x.s==='live'?'Live':'Pending review'}</span> <button class="btn small ghost" data-rm="${i}" aria-label="Remove ${esc(x.n)}">Remove</button></div></div>`).join(''):'<div class="empty">No listings yet.</div>';
 }

@@ -4,6 +4,9 @@ window.BH = window.BH || {};
    (e.g. a Beehiiv subscribe form). While this is '' the form only saves emails in THIS browser (localStorage 'bh_waitlist'). */
 BH.EARLY_ACCESS_URL = '';
 BH.SITE = 'https://bothorde.com';
+/* Grok Bot account badge mark. Change this one path to swap in a different logo later. */
+BH.GROK_LOGO = 'assets/grok-bot-account-badge-3d-128.png';
+BH.GROK_LOGO_SRCSET = 'assets/grok-bot-account-badge-3d-64.png 64w, assets/grok-bot-account-badge-3d-128.png 128w';
 BH.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 BH.CATS = {
   guardian: { name: 'Guardian Bots', price: 5, blurb: 'The manager bot. Drop it on your main bot and it runs the rest of your horde.' },
@@ -381,12 +384,13 @@ BH.stats = function (b) {
 };
 BH.ROLES = {"king": "Guardian · King", "queen": "Guardian · Queen", "mechanic": "Mechanic", "finance": "Finance", "sales": "Sales", "chef": "Chef", "fitness": "Fitness", "realestate": "Real Estate", "coder": "Coder", "historian": "Historian", "tutor": "Tutor", "home": "Home & Life", "creative": "Creative", "fun": "Fun"};
 /* Ratings: 1-5 stars only, no text. Preview: stored in this browser. */
+/* Sample r/n on bot records are ignored. Public cards stay "New, not yet rated"
+   until real store ratings exist. Personal in-browser ratings are still stored. */
 BH.ratingOf = function (b) {
-  if (!b.id) return { avg: b.r || 0, n: 0, mine: 0 };
+  if (!b || !b.id) return { avg: 0, n: 0, mine: 0, unrated: true };
   const all = JSON.parse(localStorage.getItem('bh_ratings') || '{}'), u = JSON.parse(localStorage.getItem('bh_user') || 'null') || { email: 'guest' };
   const mine = all[u.email] ? all[u.email][b.id] || 0 : 0;
-  const n = (b.n || 0) + (mine ? 1 : 0), avg = n ? ((b.r || 0) * (b.n || 0) + mine) / n : 0;
-  return { avg: +avg.toFixed(2), n, mine };
+  return { avg: 0, n: 0, mine, unrated: true };
 };
 BH.rate = function (id, stars) {
   const u = JSON.parse(localStorage.getItem('bh_user') || 'null') || { email: 'guest' };

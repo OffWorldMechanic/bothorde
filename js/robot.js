@@ -1,72 +1,73 @@
-/* Procedural figurines on a round pedestal. Guardians = chess king / queen. Every other bot = custom robot figure
-   (mechanic with wrench, finance with tablet + coin, sales with megaphone, helper with round head + antenna).
-   All figures share one height and one pedestal; gold star rating sits on the pedestal. Placeholder art. */
+/* 3D chess-piece statues on a round pedestal. Used only as a FALLBACK when a bot
+   has no Art statue (bot.img). Guardians = king / queen; other bots get a pawn,
+   rook, bishop or knight by category, in that bot's palette, with a small
+   category emblem. Gold stars sit on the pedestal (empty until a real rating). */
 (function () {
   const O = '#14110f';
   const mix = (hex, to, t) => { const a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
     const f = (sh) => Math.round(((a >> sh) & 255) * (1 - t) + ((b >> sh) & 255) * t);
     return '#' + [16, 8, 0].map(sh => f(sh).toString(16).padStart(2, '0')).join(''); };
   const star = (cx, cy, R) => { let p = []; for (let k = 0; k < 10; k++) { const r = k % 2 ? R * 0.45 : R, a = -Math.PI / 2 + k * Math.PI / 5; p.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); } return p.join(' '); };
-  BH.starRow = function (rating, id) { /* standalone star row (html/svg-free use) */
-    return '';
-  };
+  BH.starRow = function () { return ''; };
 
-  function figure(fig, a, G, eyes) {
-    const body = `url(#${G}b)`, trim = `url(#${G}t)`, st = `stroke="${O}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
-    const eye = a.eye;
-    const legs = `<rect x="45" y="80" width="11" height="18" rx="3" fill="${trim}" ${st}/><rect x="64" y="80" width="11" height="18" rx="3" fill="${trim}" ${st}/><rect x="41" y="94" width="19" height="6" rx="3" fill="${body}" ${st}/><rect x="60" y="94" width="19" height="6" rx="3" fill="${body}" ${st}/>`;
-    const face = (cy, w) => `<rect x="${60 - w / 2}" y="${cy - 6}" width="${w}" height="13" rx="6" fill="#0d0a09"/><circle cx="${52}" cy="${cy}" r="3.8" fill="${eye}"/><circle cx="${68}" cy="${cy}" r="3.8" fill="${eye}"/>`;
-    const arm = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${mix(a.c2, '#ffffff', .15)}" stroke-width="5.5" stroke-linecap="round"/>`;
-    if (fig === 'king' || fig === 'queen') {
-      const crown = fig === 'king'
-        ? `<path d="M57 3h6v6h6v6h-6v6h-6v-6h-6V9h6z" fill="${a.c1}" ${st}/><path d="M43 36l-3-10 10 6 10-12 10 12 10-6-3 10z" fill="${trim}" ${st}/>`
-        : `<g fill="${a.c1}" ${st}><circle cx="38" cy="14" r="4.5"/><circle cx="49" cy="8" r="4.5"/><circle cx="60" cy="5" r="4.5"/><circle cx="71" cy="8" r="4.5"/><circle cx="82" cy="14" r="4.5"/></g><path d="M40 36L36 18l11 9 7-14 6 12 6-12 7 14 11-9-4 18z" fill="${trim}" ${st}/>`;
-      const sh = fig === 'king' ? 'M47 38h26c0 14 8 24 12 36 3 8 5 16 6 24H29c1-8 3-16 6-24 4-12 12-22 12-36z' : 'M49 38h22c-1 14 8 22 12 36 3 8 5 16 6 24H31c1-8 3-16 6-24 4-14 13-22 12-36z';
-      return `${crown}<path d="${sh}" fill="${body}" ${st}/><ellipse cx="60" cy="39" rx="17" ry="5.5" fill="${trim}" ${st}/><rect x="39" y="68" width="42" height="8" rx="4" fill="${trim}" ${st}/><path d="M48 92h24" stroke="${mix(a.c1, '#ffffff', .5)}" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`;
-    }
-    let s = '';
-    const torso = (x = 41, w = 38) => `<rect x="${x}" y="50" width="${w}" height="34" rx="13" fill="${body}" ${st}/><circle cx="60" cy="67" r="5" fill="${eye}" stroke="${O}" stroke-width="2.4"/>`;
-    if (fig === 'helper') {
-      s += `${legs}${arm(41, 58, 31, 76)}${arm(79, 58, 89, 76)}${torso()}`;
-      s += `<path d="M60 14V8" stroke="${O}" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="7" r="5" fill="${eye}" stroke="${O}" stroke-width="3"/>`;
-      s += `<circle cx="60" cy="33" r="20" fill="${body}" ${st}/>${face(34, 30)}<path d="M54 42q6 4 12 0" stroke="${eye}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
-      s += `<circle cx="38" cy="34" r="3.5" fill="${trim}" ${st}/><circle cx="82" cy="34" r="3.5" fill="${trim}" ${st}/>`;
-    } else if (fig === 'mechanic') {
-      s += `${legs}${arm(79, 58, 91, 44)}${arm(41, 58, 31, 76)}${torso(40, 40)}<path d="M46 52l6 20M74 52l-6 20" stroke="${O}" stroke-width="3" opacity=".55"/>`;
-      s += `<rect x="43" y="22" width="34" height="27" rx="6" fill="${body}" ${st}/>${face(37, 26)}`;
-      s += `<path d="M41 27Q41 8 60 8Q79 8 79 27z" fill="${a.c1}" ${st}/><rect x="37" y="25" width="46" height="6" rx="3" fill="${trim}" ${st}/><circle cx="60" cy="15" r="3.5" fill="#fff6a8" stroke="${O}" stroke-width="2"/>`;
-      s += `<g transform="rotate(24 96 40)"><rect x="93" y="24" width="7" height="38" rx="3" fill="#cfd6df" ${st}/><path d="M87 26v-12a4 4 0 0 1 4-4h3v9h4v-9h3a4 4 0 0 1 4 4v12z" fill="#e5eaf1" ${st}/></g>`;
-    } else if (fig === 'finance') {
-      s += `${legs}${arm(79, 58, 91, 46)}${arm(41, 60, 33, 72)}${torso(40, 40)}<path d="M60 52l-5 7 5 20 5-20z" fill="${a.c1}" ${st}/>`;
-      s += `<rect x="42" y="16" width="36" height="32" rx="8" fill="${body}" ${st}/>${face(33, 28)}<circle cx="68" cy="33" r="7.5" fill="none" stroke="${a.c1}" stroke-width="2.6"/><path d="M72 39l5 7" stroke="${a.c1}" stroke-width="2.4"/>`;
-      s += `<path d="M60 16V10" stroke="${O}" stroke-width="4" stroke-linecap="round"/><rect x="52" y="7" width="16" height="6" rx="3" fill="${trim}" ${st}/>`;
-      s += `<g transform="rotate(-12 28 66)"><rect x="14" y="52" width="24" height="30" rx="4" fill="#1d2330" ${st}/><rect x="18" y="56" width="16" height="20" rx="2" fill="#0b3a2c"/><path d="M20 72v-5M25 72v-9M30 72v-13" stroke="${a.c1}" stroke-width="3" stroke-linecap="round"/></g>`;
-      s += `<g><circle cx="98" cy="32" r="10.5" fill="#ffd400" ${st}/><circle cx="98" cy="32" r="7" fill="none" stroke="#c98f00" stroke-width="1.6"/><text x="98" y="36.5" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="12" fill="#8a5a00">$</text></g>`;
-    } else if (fig === 'sales') {
-      s += `${legs}${arm(41, 60, 33, 70)}${arm(79, 58, 88, 60)}${torso(40, 40)}<path d="M60 52l-4 6 4 14 4-14z" fill="${a.c1}" ${st}/>`;
-      s += `<rect x="42" y="18" width="36" height="31" rx="9" fill="${body}" ${st}/>${face(34, 28)}`;
-      s += `<path d="M41 34Q39 12 60 12Q81 12 79 34" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M41 34Q39 12 60 12Q81 12 79 34" fill="none" stroke="${trim}" stroke-width="2.4" stroke-linecap="round"/><rect x="36" y="30" width="7" height="12" rx="3" fill="${a.c1}" ${st}/><path d="M38 42q0 8 10 9" stroke="${O}" stroke-width="2.4" fill="none"/>`;
-      s += `<g ${st}><path d="M85 52L104 40V70L85 62z" fill="${a.c1}"/><rect x="78" y="53" width="9" height="11" rx="2" fill="#cfd6df"/></g><path d="M108 47q5 8 0 16M112 43q8 12 0 24" stroke="${a.c1}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>`;
-    }
-    return s;
+  const PIECE_OF = { history: 'rook', learning: 'bishop', home: 'pawn', work: 'rook', creative: 'bishop', auto: 'knight', fun: 'knight', guardians: 'king' };
+  function pieceKind(bot) {
+    if (bot.role === 'king' || bot.fig === 'king') return 'king';
+    if (bot.role === 'queen' || bot.fig === 'queen') return 'queen';
+    if (PIECE_OF[bot.topic]) return PIECE_OF[bot.topic];
+    const fig = bot.fig || '';
+    if (fig === 'mechanic' || fig === 'truckmech') return 'knight';
+    if (fig === 'finance') return 'rook';
+    if (fig === 'sales' || fig === 'coder' || fig === 'chef') return 'bishop';
+    return 'pawn';
   }
 
-  /* Procedural figures are the FALLBACK for bots without an image. New roles map onto the closest drawn figure. */
-  const FALLBACK = { truckmech: 'mechanic', chef: 'helper', fitness: 'sales', realtor: 'finance', coder: 'helper' };
+  /* Staunton-style silhouettes, centered at x=60, standing on the pedestal at y=100. */
+  function sil(kind) {
+    if (kind === 'pawn') return 'M60 8c7.5 0 13.5 6 13.5 13.5S67.5 35 60 35 46.5 29 46.5 21.5 52.5 8 60 8zM44 38c0-3 4-5 16-5s16 2 16 5v4c0 2-4 4-8 5v20c6 2 12 6 14 12 1 3 1 6 1 9H39c0-3 0-6 1-9 2-6 8-10 14-12V47c-4-1-8-3-8-5zM34 90c0-2 6-4 26-4s26 2 26 4v10c0 2-8 4-26 4s-26-2-26-4z';
+    if (kind === 'rook') return 'M36 8h10v10h6V8h16v10h6V8h10v18H36V8zM40 26h40v6H40zM42 32h36v46H42zM38 78h44v6H38zM32 88c0-2 6-4 28-4s28 2 28 4v12c0 2-8 4-28 4s-28-2-28-4z';
+    if (kind === 'bishop') return 'M60 6c2.4 0 4.4 2 4.4 4.4S62.4 15 60 15s-4.4-2-4.4-4.6S57.6 6 60 6zM60 16c12 8 18 20 16 34-1 8-6 14-10 18l-4-22-2 22c-4-4-9-10-10-18-2-14 4-26 16-34zm-3 10.5c-1 4-1 9 0 14.5h6c1-5.5 1-10.5 0-14.5zM46 70c2-3 7-5 14-5s12 2 14 5c8 3 14 9 15 18 1 4 1 7 1 9H30c0-2 0-5 1-9 1-9 7-15 15-18zM32 94c0-2 6-4 28-4s28 2 28 4v6c0 2-8 4-28 4s-28-2-28-4z';
+    if (kind === 'knight') return 'M36 100v-10c0-6 4-10 12-12 1-8 2-16 2-22C42 54 34 44 36 30c2-10 10-18 22-22 4-1 8 0 10 4 1-3 5-6 10-5 4 1 6 5 6 9 0 2-1 4-2 6 9 5 18 14 20 26 1 7-3 12-10 14-3 1-7 0-10-2-2 5-5 10-8 14l5 3c8 3 14 9 15 17v16z';
+    if (kind === 'king') return 'M57 2h6v6h6v6h-6v6h-6V14h-6V8h6zM40 22l4-10 8 6 8-10 8 10 8-6 4 10zM38 24h44c0 2-2 5-6 7v8c10 4 18 16 20 32 1 8 1 16 1 21H23c0-5 0-13 1-21 2-16 10-28 20-32v-8c-4-2-6-5-6-7zM32 92c0-2 6-4 28-4s28 2 28 4v8c0 2-8 4-28 4s-28-2-28-4z';
+    /* queen */
+    return 'M28 20l4-12 8 8 8-14 8 14 8-14 8 14 8-8 4 12zM36 24h48c-1 10 2 16 6 28 3 10 5 20 5 28H25c0-8 2-18 5-28 4-12 7-18 6-28zM32 84c0-2 6-4 28-4s28 2 28 4h-2c0 3-6 6-26 6s-26-3-26-6zM32 92c0-2 6-4 28-4s28 2 28 4v8c0 2-8 4-28 4s-28-2-28-4z';
+  }
 
-  /* IMAGE MODES (bot.img = 2D render or user-uploaded icon):
-       'statue'    Art's full statue render (already has its own pedestal); a dynamic gold-star plate sits on its base.
-       'billboard' flat image on a framed panel standing on the procedural pedestal.
-       'medallion' round image in a glowing rim on the procedural pedestal (good for user icons). */
+  function emblem(topic, a) {
+    const ink = mix(a.c1, '#000000', .55), hi = mix(a.c1, '#ffffff', .4);
+    const st = `fill="${ink}" stroke="${hi}" stroke-width=".7" stroke-linejoin="round"`;
+    if (topic === 'history') return `<g transform="translate(60 62)" ${st}><path d="M-7-3.5c0-2 2-3 3.2-3h7.6c1.2 0 3.2 1 3.2 3v7c0 2-2 3-3.2 3h-7.6c-1.2 0-3.2-1-3.2-3z"/><circle cx="-6.2" cy="0" r="2.3"/><circle cx="6.2" cy="0" r="2.3"/></g>`;
+    if (topic === 'learning') return `<g transform="translate(60 62)" ${st}><path d="M0-1L-8-4v9l8 3 8-3v-9z"/><path d="M0-1v9" fill="none"/></g>`;
+    if (topic === 'home') return `<g transform="translate(60 62)" ${st}><path d="M0-6L8 1v8H3V5H-3v4h-5V1z"/></g>`;
+    if (topic === 'work') return `<g transform="translate(60 62)" ${st}><rect x="-6.5" y="-3" width="13" height="9" rx="1.4"/><path d="M-3-3v-2h6v2" fill="none"/></g>`;
+    if (topic === 'creative') return `<g transform="translate(60 62)" ${st}><path d="M-5 6l2-9 9-3-3 9z"/><path d="M-5 6c2-1 5 0 6 3" fill="none"/></g>`;
+    if (topic === 'auto') return `<g transform="translate(60 62)" ${st}><circle cx="0" cy="0" r="3.2"/><circle cx="0" cy="0" r="6.2" fill="none"/><path d="M0-6.2v-2M0 6.2v2M6.2 0h2M-6.2 0h-2M4.4-4.4l1.4-1.4M-4.4 4.4l-1.4 1.4M4.4 4.4l1.4 1.4M-4.4-4.4l-1.4-1.4" fill="none"/></g>`;
+    if (topic === 'fun') return `<g transform="translate(60 62)" ${st}><path d="M0-6.5L6 0 0 6.5-6 0z"/></g>`;
+    if (topic === 'guardians' || topic === 'king' || topic === 'queen') return `<g transform="translate(60 64)" ${st}><path d="M0-6L5-2v8H-5V-2z"/></g>`;
+    return '';
+  }
+
+  function figure(kind, a, G, topic) {
+    const d = sil(kind);
+    return `<g>
+      <clipPath id="${G}clip"><path d="${d}"/></clipPath>
+      <path d="${d}" fill="url(#${G}b)" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="${d}" fill="url(#${G}sh)" opacity=".4"/>
+      <path d="${d}" fill="none" stroke="url(#${G}rim)" stroke-width="1.4" stroke-linejoin="round" opacity=".7"/>
+      <ellipse cx="48" cy="36" rx="7" ry="18" fill="url(#${G}gloss)" opacity=".75" clip-path="url(#${G}clip)"/>
+      ${emblem(topic, a)}
+    </g>`;
+  }
+
   function starDefs(G, rating) {
     return [0, 1, 2, 3, 4].map(k => { const f = Math.max(0, Math.min(1, rating - k));
       return `<linearGradient id="${G}s${k}"><stop offset="${f}" stop-color="#ffd400"/><stop offset="${f}" stop-color="#4a3d33"/></linearGradient>`; }).join('');
   }
   function starPolys(G, y, R, gap) {
-    return [0, 1, 2, 3, 4].map(k => `<polygon points="${star(60 + (k - 2) * gap, y, R)}" fill="url(#${G}s${k})" stroke="${O}" stroke-width="1.2" stroke-linejoin="round"/>`).join('');
+    return [0, 1, 2, 3, 4].map(k => `<polygon points="${star(60 + (k - 2) * gap, y, R)}" fill="url(#${G}s${k})" stroke="#ffd400" stroke-width="1.15" stroke-linejoin="round"/>`).join('');
   }
   function imageBot(bot, G, tc, rating, mode) {
-    const label = `${BH.esc(bot.name || 'Bot')} figurine, rated ${rating.toFixed(1)} of 5 stars`, img = bot.img;
+    const label = `${BH.esc(bot.name || 'Bot')} statue${rating ? ', rated ' + rating.toFixed(1) + ' of 5 stars' : ', new, not yet rated'}`, img = bot.img;
     if (mode === 'statue') {
       return `<svg viewBox="0 0 120 120" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><defs>${starDefs(G, rating)}</defs>
 <image href="${img}" x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid slice"/>
@@ -82,33 +83,28 @@
   }
 
   BH.robot = function (bot, uid) {
-    const a = bot.art || { c1: '#ff7a00', c2: '#1f8bff', eye: '#19e3ff' }, fig = FALLBACK[bot.fig] || bot.fig || 'helper';
-    if (bot.img) {
-      const G0 = 'f' + String(uid || bot.id || 'x').replace(/\W/g, '');
-      const tc0 = (BH.RARITY && BH.RARITY[bot.rarity]) || '#ff7a00';
-      const rt0 = BH.ratingOf ? BH.ratingOf(bot).avg : (bot.r || 0);
-      return imageBot(bot, G0, tc0, rt0, bot.imgMode || 'statue');
-    }
+    const a = bot.art || { c1: '#ff7a00', c2: '#1f8bff', eye: '#19e3ff' };
+    const kind = pieceKind(bot);
     const G = 'f' + String(uid || bot.id || 'x').replace(/\W/g, '');
     const tc = (BH.RARITY && BH.RARITY[bot.rarity]) || '#ff7a00';
-    const rating = BH.ratingOf ? BH.ratingOf(bot).avg : (bot.r || 0);
-    const stars = [0, 1, 2, 3, 4].map(k => {
-      const f = Math.max(0, Math.min(1, rating - k)), cx = 60 + (k - 2) * 15.5;
-      return `<linearGradient id="${G}s${k}"><stop offset="${f}" stop-color="#ffd400"/><stop offset="${f}" stop-color="#4a3d33"/></linearGradient><polygon points="${star(cx, 112, 7.4)}" fill="url(#${G}s${k})" stroke="${O}" stroke-width="1.3" stroke-linejoin="round"/>`;
-    }).join('');
-    const team = bot.team ? `<g transform="translate(-8 18) scale(.62)" opacity=".95"><g>${figure('helper', a, G, 0)}</g></g><g transform="translate(54 18) scale(.62)" opacity=".95">${figure('helper', a, G, 0)}</g>` : '';
-    return `<svg viewBox="0 0 120 130" role="img" aria-label="${BH.esc(bot.name || 'Bot')} figurine, rated ${rating.toFixed(1)} of 5 stars" xmlns="http://www.w3.org/2000/svg">
+    const ro = BH.ratingOf ? BH.ratingOf(bot) : { avg: 0, n: 0, unrated: true };
+    const rating = ro.unrated || !ro.n ? 0 : ro.avg;
+    if (bot.img) return imageBot(bot, G, tc, rating, bot.imgMode || 'statue');
+    const label = `${BH.esc(bot.name || 'Bot')} chess statue, new, not yet rated`;
+    return `<svg viewBox="0 0 120 130" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
 <defs>
- <linearGradient id="${G}b" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${mix(a.c2, '#000000', .45)}"/><stop offset=".28" stop-color="${mix(a.c1, '#ffffff', .35)}"/><stop offset=".55" stop-color="${a.c1}"/><stop offset="1" stop-color="${mix(a.c2, '#000000', .5)}"/></linearGradient>
- <linearGradient id="${G}t" x1="0" x2="1"><stop offset="0" stop-color="${mix(a.c2, '#000000', .55)}"/><stop offset=".35" stop-color="${mix(a.c2, '#ffffff', .25)}"/><stop offset="1" stop-color="${mix(a.c2, '#000000', .6)}"/></linearGradient>
+ <linearGradient id="${G}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${mix(a.c2, '#000000', .55)}"/><stop offset=".22" stop-color="${mix(a.c1, '#ffffff', .42)}"/><stop offset=".48" stop-color="${a.c1}"/><stop offset=".72" stop-color="${mix(a.c1, a.c2, .35)}"/><stop offset="1" stop-color="${mix(a.c2, '#000000', .6)}"/></linearGradient>
+ <linearGradient id="${G}sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".15"/><stop offset=".45" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".55"/></linearGradient>
+ <linearGradient id="${G}rim" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="${mix(a.eye || '#ffffff', '#ffffff', .7)}"/><stop offset=".45" stop-color="${mix(a.c1, '#ffffff', .2)}" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+ <radialGradient id="${G}gloss" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".4" stop-color="#ffffff" stop-opacity=".2"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
  <linearGradient id="${G}p" x1="0" x2="1"><stop offset="0" stop-color="#14100e"/><stop offset=".3" stop-color="#4b3b33"/><stop offset=".6" stop-color="#2a201b"/><stop offset="1" stop-color="#0e0b0a"/></linearGradient>
+ ${starDefs(G, rating)}
 </defs>
 <ellipse cx="60" cy="121" rx="46" ry="6" fill="#000" opacity=".35"/>
-${team}
-${figure(fig, a, G)}
+${figure(kind, a, G, bot.topic || bot.role || kind)}
 <path d="M18 102v14c0 6 19 9 42 9s42-3 42-9v-14z" fill="url(#${G}p)" stroke="${O}" stroke-width="3"/>
 <ellipse cx="60" cy="102" rx="42" ry="9" fill="#2d2420" stroke="${O}" stroke-width="3"/><ellipse cx="60" cy="102" rx="36" ry="6.2" fill="none" stroke="${tc}" stroke-width="2" opacity=".9"/>
-${stars}
+${starPolys(G, 112, 7.4, 15.5)}
 </svg>`;
   };
   BH.piece = BH.robot;

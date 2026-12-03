@@ -26,8 +26,8 @@
     <h1 id="h1">Build your Horde.<br><em>Only wake who you need.</em></h1>
     <p class="lead">BotHorde is how you harness a horde of bots in Grok Bot. Pick a preconfigured, specialized horde, then choose which specialists to include. Your Guardian runs one group chat and only wakes who you need.</p>
     <div class="cta-row"><a class="btn pink" href="#early">Get early access</a><a class="btn ghost" href="#hordes">Pick a horde</a></div>
-    <p class="works-badge">Works with Grok Bot</p>
-    <p class="fine hero-note">Requires a Grok Bot account. Store opens soon. Browsing is free. #BotHorde</p>
+    <p class="hero-badges"><span data-gb-badge="works"></span></p>
+    <p class="fine hero-note"><span data-gb-badge="requires"></span> Store opens soon. Browsing is free. #BotHorde</p>
   </div>
 </section>
 <div class="wrap">
@@ -59,13 +59,13 @@
 
   <section class="block" id="explore">
     <h2 class="tag">Explore the horde</h2>
-    <p class="sub">Spin the ring, search, or filter. Every figure is a bot file with its star rating on the pedestal.</p>
+    <p class="sub">Spin the ring, search, or filter. Every figure is a bot file. New listings show gold stars and “New, not yet rated” until real buyers rate them.</p>
     <form class="toolbar" id="tb" role="search" onsubmit="return false">
       <label class="sr" for="q">Search bots</label>
       <input id="q" type="search" placeholder="Search the horde: mechanic, finance, sales…" autocomplete="off">
       <select id="cat" aria-label="Category"><option value="all">All categories</option><option value="guardian">Guardian Bots · $5</option><option value="bots">Bots and Bot Teams · $2</option></select>
       <select id="role" aria-label="Figure type"><option value="all">All figures</option><option value="king">King (Guardian)</option><option value="queen">Queen (Guardian)</option><option value="mechanic">Mechanic</option><option value="finance">Finance</option><option value="sales">Sales</option><option value="chef">Chef</option><option value="fitness">Fitness</option><option value="realestate">Real Estate</option><option value="coder">Coder</option><option value="historian">Historian</option><option value="tutor">Tutor</option><option value="home">Home &amp; Life</option><option value="creative">Creative</option><option value="fun">Fun</option></select>
-      <select id="sort" aria-label="Sort"><option value="top">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">A to Z</option></select>
+      <select id="sort" aria-label="Sort"><option value="top">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">A to Z</option></select>
     </form>
     <div class="quick" id="quick" role="group" aria-label="Quick picks">
       <button class="chip" type="button" data-q="" aria-pressed="true">All</button>
@@ -78,7 +78,6 @@
       <button class="chip" type="button" data-topic="auto" aria-pressed="false">Cars and trucks</button>
       <button class="chip" type="button" data-topic="fun" aria-pressed="false">Fun</button>
       <button class="chip" type="button" data-q="food" aria-pressed="false">Food</button>
-      <button class="chip" type="button" data-top="1" aria-pressed="false">4★ and up</button>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="stage-wrap">
@@ -125,7 +124,7 @@
 
   <section class="block" id="browse">
     <h2 class="tag">Browse the horde</h2>
-    <p class="sub">Browsing bots and cards is free for everyone. Tap any card for details, ratings and a share link. The store opens soon, and early access members hear first. Ratings are stars only.</p>
+    <p class="sub">Browsing bots and cards is free for everyone. Tap any card for details and a share link. The store opens soon, and early access members hear first. New bots show “New, not yet rated” until real buyers rate them.</p>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -170,11 +169,11 @@
     return q.split(/\s+/).every(w => hay.includes(w) || (w.endsWith('s') && hay.includes(w.slice(0, -1))));
   }
   function list() {
-    const q = $('q').value.trim().toLowerCase(), top = BH._top, topic = BH._topic, c = $('cat').value, r = $('role').value, so = $('sort').value;
+    const q = $('q').value.trim().toLowerCase(), topic = BH._topic, c = $('cat').value, r = $('role').value, so = $('sort').value;
     const L = BH.BOTS.filter(b => (c === 'all' || b.cat === c) && (r === 'all' || b.role === r) &&
       (!topic || b.topic === topic) &&
-      (!top || BH.ratingOf(b).avg >= 4) && matches(b, q));
-    const sorts = { top: (x, y) => BH.ratingOf(y).avg - BH.ratingOf(x).avg, low: (x, y) => x.price - y.price, high: (x, y) => y.price - x.price, az: (x, y) => x.name.localeCompare(y.name) };
+      matches(b, q));
+    const sorts = { top: (x, y) => BH.BOTS.indexOf(x) - BH.BOTS.indexOf(y), low: (x, y) => x.price - y.price, high: (x, y) => y.price - x.price, az: (x, y) => x.name.localeCompare(y.name) };
     return L.sort(sorts[so]);
   }
   BH.earlyForm($('earlyForm'), { source: 'home' });
