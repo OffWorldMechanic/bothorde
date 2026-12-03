@@ -149,7 +149,7 @@
      refuses real (non-test) bots while its Stripe key is a test key (403 checkout_not_open). */
   const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-  BH.CHECKOUT_OPEN = false;
+  BH.CHECKOUT_OPEN = true;
   BH.checkoutBtn = (b, small) => {
     const cls = 'btn' + (small ? ' small' : '');
     const slug = b && typeof b.id === 'string' ? b.id : '';
