@@ -169,7 +169,7 @@
           <h3>${BH.esc(h.name)}</h3>
           <p class="fine">${BH.esc(h.blurb || '')}</p>
           <p class="fine">${n} bots${g ? ' · starts with ' + BH.esc(g.name) : ''}${owned ? ' · In your deck (download each bot above)' : ''}</p>
-          <div class="deck-actions">${owned ? '' : `<button type="button" class="btn small checkout-soon" disabled aria-disabled="true">Checkout opens soon</button>`}</div>
+          <div class="deck-actions">${owned ? '' : `<button type="button" class="btn small checkout-soon" disabled aria-disabled="true">Coming soon</button>`}</div>
         </div>
       </article>`;
     }).join('');
@@ -262,7 +262,7 @@
     } finally { btn.disabled = false; }
   }
 
-  const BUY_NOTE = 'Checkout isn’t open yet, so nothing was charged. A purchase only shows in My Deck after our server confirms payment with Stripe.';
+  const BUY_NOTE = 'A purchase only shows in My Deck after our server confirms payment with Stripe.';
 
   document.addEventListener('click', ev => {
     const dl = ev.target.closest('[data-dl]');

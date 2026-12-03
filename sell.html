@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css"></head><body>
 <div id="hdr"></div><main><div class="wrap">
 <div class="page-head"><h1 class="tag">Sell a bot</h1>
-  <p class="sub">Preview of the seller tools that open with the store. Nothing you add here is uploaded anywhere. New here? <a href="login.html#designer">Become a Designer</a> and get Icon Bot to make your icon.</p></div>
+  <p class="sub">Preview of the seller tools. Selling your own bots is coming soon. Nothing you add here is uploaded anywhere. New here? <a href="login.html#designer">Become a Designer</a> and get Icon Bot to make your icon.</p></div>
 <div class="notice" id="gate"></div>
 <div class="two">
 <form class="panel" id="sf" novalidate>
@@ -37,7 +37,7 @@
 <script src="js/data.js"></script><script src="js/listings.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script>
 <script>
 BH.layout('sell');
-gate.innerHTML='<b>Selling opens with the store.</b> Join early access and we\'ll tell you the day it opens. You can try the preview form below: it stays in this browser.<div id="gateForm" style="margin-top:12px"></div>';BH.earlyForm(document.getElementById('gateForm'),{source:'sell',extra:()=>({interest:'seller'})});
+gate.innerHTML='<b>Selling your own bots is coming soon.</b> Join the list and we\'ll tell you when Designer sign-ups open. You can try the preview form below: it stays in this browser.<div id="gateForm" style="margin-top:12px"></div>';BH.earlyForm(document.getElementById('gateForm'),{source:'sell',cta:'Join the list',extra:()=>({interest:'seller'})});
 let L=BH.LS.get('listings',null);
 if(!L){L=[];}
 let iconData='';

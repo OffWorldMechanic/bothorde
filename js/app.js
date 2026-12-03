@@ -52,9 +52,9 @@
   BH.earlyForm = function (el, opts) {
     opts = opts || {}; const id = 'ea' + Math.random().toString(36).slice(2, 7);
     el.innerHTML = `<form class="ea-form" novalidate><label class="sr" for="${id}">Email address</label>
-      <div class="ea-row"><input id="${id}" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button class="btn pink" type="submit">${opts.cta || 'Get early access'}</button></div>
-      <p class="fine ea-note">${opts.note || 'Requires a Grok Bot account. For ages 13 and up. One email when the store opens. No spam, unsubscribe any time.'} <a href="privacy.html">Privacy</a></p>
-      <p class="ea-ok" role="status" hidden>✅ You're on the list. We'll email you when the BotHorde store opens.</p></form>`;
+      <div class="ea-row"><input id="${id}" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button class="btn pink" type="submit">${opts.cta || 'Get updates'}</button></div>
+      <p class="fine ea-note">${opts.note || 'Requires a Grok Bot account. For ages 13 and up. Occasional updates, no spam, unsubscribe any time.'} <a href="privacy.html">Privacy</a></p>
+      <p class="ea-ok" role="status" hidden>✅ You're on the list. We'll email you with BotHorde updates.</p></form>`;
     const f = el.querySelector('form'), ok = el.querySelector('.ea-ok'), row = el.querySelector('.ea-row');
     f.onsubmit = e => {
       e.preventDefault(); const em = f.email.value.trim();
@@ -89,7 +89,7 @@
     const u = BH.user();
     const link = (href, label, key, cls) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}${cls ? ' class="' + cls + '"' : ''}>${label}</a>`;
     document.getElementById('hdr').outerHTML = `
-    <div class="proto-bar"><span class="pb-t">Launching December 4, 2026 · checkout not open yet</span> · <a href="index.html#early">Get early access</a></div>
+    <div class="proto-bar"><span class="pb-t">Now open · buy by card through Stripe</span> · <a href="index.html#explore">Browse the bots</a></div>
     <header class="site"><div class="wrap">
       <a class="logo" href="index.html" aria-label="BotHorde home">Bot<span>Horde</span></a>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn">☰</button>
@@ -102,13 +102,12 @@
         ${link('faq.html', 'FAQ', 'faq')}
         ${link('designers.html', 'Designers', 'designers')}
         ${BH.signedIn() ? link('console.html', 'My console', 'console') : link('login.html', 'Sign in', 'login')}
-        <a href="index.html#early" class="cta" id="navEarly">Get early access</a>
+        <a href="index.html#explore" class="cta" id="navEarly">Browse the bots</a>
       </nav></div></header>`;
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
       <div class="f-brand"><a class="logo" href="index.html">Bot<span>Horde</span></a>
-        <p>BotHorde is how you harness a horde of bots in Grok Bot. Browsing is free. Launching December 4, 2026.</p>
-        <p class="fine">Checkout opens at launch. Nothing can be bought yet.</p>
+        <p>BotHorde is how you harness a horde of bots in Grok Bot. The store is open. Browse and buy by card through Stripe.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
         <p class="fine">Questions? <a href="mailto:help@bothorde.com">help@bothorde.com</a></p>
@@ -118,7 +117,7 @@
       <nav class="f-links" aria-label="Help"><b>Help</b>
         <a href="install.html">Install guide</a><a href="faq.html">FAQ</a><a href="pricing.html">Pricing</a><a href="about.html">About BotHorde</a><a href="mailto:help@bothorde.com">help@bothorde.com</a></nav>
       <nav class="f-links" aria-label="Explore"><b>Explore</b>
-        <a href="index.html#explore">Browse bots</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="login.html#designer">Become a Designer</a><a href="login.html">Sign in</a><a href="index.html#early">Get early access</a></nav>
+        <a href="index.html#explore">Browse bots</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="login.html#designer">Become a Designer</a><a href="login.html">Sign in</a><a href="index.html#early">Get updates</a></nav>
     </div></footer>`;
     const mb = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
     mb.onclick = () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); };
@@ -127,7 +126,7 @@
       mb.setAttribute('aria-expanded', 'false');
     }));
     const ne = document.getElementById('navEarly');
-    if (ne) ne.onclick = e => { const t = document.getElementById('early'); if (t) { e.preventDefault(); nav.classList.remove('open'); t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#early'); } };
+    if (ne) ne.onclick = e => { const t = document.getElementById('explore'); if (t) { e.preventDefault(); nav.classList.remove('open'); t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#explore'); } };
     BH.mountGrokBadges();
   };
 
@@ -135,7 +134,7 @@
   BH.gem = b => `<span class="gem g-${BH.esc(b.rarity)}" title="${BH.esc(b.rarity)}"><i></i></span>`;
   /* Security review gate: listings with review 'in_review' are shown but never purchasable or downloadable. */
   /* Listings are built only from revisions Security cleared (review 'cleared_security').
-     A bot still under review is listed, but nothing on the site is purchasable until checkout opens. */
+     A bot still under review is listed, but is not purchasable. */
   BH.inReview = b => !!b && b.review === 'in_review';
   BH.revLabel = b => b && /^\d+\.\d+\.\d+$/.test(b.revision || '') ? 'r' + b.revision : '';
   BH.shaOk = b => !!b && /^[0-9a-f]{64}$/.test(b.sha256 || '');
@@ -247,7 +246,7 @@
   function ratingBox(b) {
     const r = BH.ratingOf(b);
     const row = r.mine ? `<div class="stars-row done" aria-label="Your rating">${[1,2,3,4,5].map(i => `<span class="${i <= r.mine ? 'on' : ''}">★</span>`).join('')}</div><span class="fine">You rated ${r.mine}★. Ratings can't be changed once given.</span>`
-      : `<div class="stars-row pick" role="group" aria-label="Rate this file">${[5,4,3,2,1].map(i => `<button type="button" data-star="${i}" aria-label="Rate ${i} star${i > 1 ? 's' : ''}">★</button>`).join('')}</div><span class="fine">Tap a star to rate. Stars only, no text. Ratings from real buyers will appear here once the store opens.</span>`;
+      : `<div class="stars-row pick" role="group" aria-label="Rate this file">${[5,4,3,2,1].map(i => `<button type="button" data-star="${i}" aria-label="Rate ${i} star${i > 1 ? 's' : ''}">★</button>`).join('')}</div><span class="fine">Tap a star to rate. Stars only, no text. Ratings from real buyers will appear here.</span>`;
     return `<div class="rate"><div><b class="avg">New, not yet rated</b></div>${row}</div>`;
   }
 
@@ -283,7 +282,7 @@
             ${BH.checkoutBtn(b)}
             <button class="btn ghost" type="button" data-share="${BH.esc(b.id)}">↗ Share</button></div>
           <p class="fine sale-final">All sales are final — digital download.</p>
-          <p class="fine">Launching December 4, 2026. Checkout opens soon. Requires a Grok Bot account. Join early access and we'll email you when ${BH.esc(b.name)} is available. #BotHorde</p>
+          <p class="fine">Now open. Buy by card through Stripe. Requires a Grok Bot account. #BotHorde</p>
         </div>
       </div>`;
     if (!d.open) d.showModal();
@@ -308,7 +307,7 @@
     if (note && extra && extra.horde) {
       const H = (BH.HORDES || []).find(h => h.id === extra.horde);
       const names = (extra.picks || []).map(id => (BH.byId(id) || {}).name).filter(Boolean);
-      note.textContent = 'Requires a Grok Bot account. For ages 13 and up. Reserving ' + (H ? H.name : extra.horde) + (names.length ? ' with ' + names.join(', ') : '') + '. One email when the store opens.';
+      note.textContent = 'Requires a Grok Bot account. For ages 13 and up. Reserving ' + (H ? H.name : extra.horde) + (names.length ? ' with ' + names.join(', ') : '') + '. One email with updates.';
     }
   };
   BH.renderHordes = function (root) {
@@ -337,7 +336,7 @@
         <div class="hcard-foot">
           <span class="price big" data-price>${BH.money(price)}</span>
           <span class="fine" data-count>${1 + start.length} of 6 in the chat</span>
-          <button type="button" class="btn pink" data-go>Get early access</button>
+          <button type="button" class="btn pink" data-go disabled aria-disabled="true">Coming soon</button>
         </div>
       </article>`;
     }).join('');
