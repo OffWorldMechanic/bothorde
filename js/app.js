@@ -251,7 +251,9 @@
         <header class="hcard-top">
           <div class="hcard-g">${BH.robot(g, 'hg' + h.id)}</div>
           <div><p class="eyebrow">Sample horde</p><h3>${BH.esc(h.name)}</h3><p>${BH.esc(h.blurb)}</p>
+            <details class="pack tight"><summary>Guardian and chat size</summary>
             <p class="fine">Guardian included: ${BH.esc(g.name)} (${BH.money(g.price)}). Tick specialists to include, up to ${BH.MAX_SPECIALISTS}. All bots share your one computer; idle bots stay dormant until the Guardian calls them.</p>
+            </details>
           </div>
         </header>
         <fieldset class="hpicks"><legend class="sr">Specialists in ${BH.esc(h.name)}</legend>${picks}</fieldset>

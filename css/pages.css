@@ -186,3 +186,27 @@
 @media (max-width:760px){
   .plain-strip li+li{border-top-color:var(--line)}
 }
+
+
+/* ================= BRIGHT CHEERFUL THEME ================= */
+.phero{background:var(--paper);border-bottom-color:var(--line)}
+.phero::after{background:linear-gradient(90deg,rgba(247,240,230,.88) 0,rgba(247,240,230,.7) 42%,rgba(247,240,230,.2) 75%,rgba(247,240,230,.06)),linear-gradient(0deg,rgba(247,240,230,.55) 0,rgba(247,240,230,0) 32%)}
+.phero h1{color:var(--ink);text-shadow:3px 3px 0 #ff2d95,6px 6px 0 #fff6e8}
+.phero .lead{color:var(--ink);text-shadow:none}
+.phero.plain{background:radial-gradient(ellipse at 20% 0,rgba(255,45,149,.12),transparent 60%),radial-gradient(ellipse at 90% 30%,rgba(31,139,255,.12),transparent 55%),var(--paper)}
+@media (max-width:760px){
+  .phero::after{background:linear-gradient(0deg,rgba(247,240,230,.75) 0,rgba(247,240,230,.1) 60%)}
+}
+.faq details>div,.price-card ul,.box p,.box li,.guide p,.story p{color:var(--muted)}
+.faq summary,.price-card h3{color:var(--ink)}
+.price-card .amt{color:#7a3e00;text-shadow:2px 2px 0 #fff6e8}
+.sec-h{color:#7a3e00;text-shadow:none}
+.crumbs,.crumbs a{color:var(--muted)}
+
+.launch-line{color:#7a3e00;text-shadow:none}
+.launch-count{border-color:#c56a20;color:#7a3e00}
+
+.jump a{color:var(--ink);border-color:var(--line)}
+.jump a:hover{color:#7a3e00;border-color:#c56a20}
+
+.plain-strip b,.pipe b,.guide h3,.stepper output,.box h3,.earn label{color:var(--ink)}
