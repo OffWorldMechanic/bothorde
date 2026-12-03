@@ -216,7 +216,7 @@
 
   /* animated "how it works": Guardian calls specialists into the group chat, then sends them back to sleep (max 6 members) */
   (function () {
-    const g = BH.byId('king-guardian'), others = BH.BOTS.filter(b => b.id !== g.id);
+    const g = BH.byId('king-guardian'), others = ['import-mechanic','truck-mechanic','finance-bot','sales-bot','chef-bot','fitness-coach','real-estate-bot','coder-bot'].map(BH.byId);
     const SC = [
       { you: 'My car is making a grinding noise.', call: ['import-mechanic'], bot: 'Calling in the Import Mechanic…' },
       { you: 'Help me budget this month and pitch two new clients.', call: ['finance-bot', 'sales-bot'], bot: 'Bringing in Finance Bot and Sales Bot…' },
