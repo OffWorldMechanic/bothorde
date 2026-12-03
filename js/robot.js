@@ -4,6 +4,9 @@
    category emblem. Gold stars sit on the pedestal (empty until a real rating). */
 (function () {
   const O = '#14110f';
+  /* Never trust bot data in markup: images must be same-site paths or base64 images, colors must be #rrggbb. */
+  const okImg = u => (typeof u === 'string' && /^(assets\/[\w\/.-]+\.(jpe?g|png|webp)|data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+)$/.test(u)) ? u : '';
+  const okHex = (c, d) => (typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c)) ? c : d;
   const mix = (hex, to, t) => { const a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
     const f = (sh) => Math.round(((a >> sh) & 255) * (1 - t) + ((b >> sh) & 255) * t);
     return '#' + [16, 8, 0].map(sh => f(sh).toString(16).padStart(2, '0')).join(''); };
@@ -67,7 +70,7 @@
     return [0, 1, 2, 3, 4].map(k => `<polygon points="${star(60 + (k - 2) * gap, y, R)}" fill="url(#${G}s${k})" stroke="#ffd400" stroke-width="1.15" stroke-linejoin="round"/>`).join('');
   }
   function imageBot(bot, G, tc, rating, mode) {
-    const label = `${BH.esc(bot.name || 'Bot')} statue${rating ? ', rated ' + rating.toFixed(1) + ' of 5 stars' : ', new, not yet rated'}`, img = bot.img;
+    const label = `${BH.esc(bot.name || 'Bot')} statue${rating ? ', rated ' + rating.toFixed(1) + ' of 5 stars' : ', new, not yet rated'}`, img = okImg(bot.img);
     if (mode === 'statue') {
       return `<svg viewBox="0 0 120 120" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><defs>${starDefs(G, rating)}</defs>
 <image href="${img}" x="0" y="0" width="120" height="120" preserveAspectRatio="xMidYMid slice"/>
@@ -83,13 +86,13 @@
   }
 
   BH.robot = function (bot, uid) {
-    const a = bot.art || { c1: '#ff7a00', c2: '#1f8bff', eye: '#19e3ff' };
+    const a0 = bot.art || {}, a = { c1: okHex(a0.c1, '#ff7a00'), c2: okHex(a0.c2, '#1f8bff'), eye: okHex(a0.eye, '#19e3ff') };
     const kind = pieceKind(bot);
     const G = 'f' + String(uid || bot.id || 'x').replace(/\W/g, '');
-    const tc = (BH.RARITY && BH.RARITY[bot.rarity]) || '#ff7a00';
+    const tc = okHex(BH.RARITY && Object.prototype.hasOwnProperty.call(BH.RARITY, bot.rarity) ? BH.RARITY[bot.rarity] : '', '#ff7a00');
     const ro = BH.ratingOf ? BH.ratingOf(bot) : { avg: 0, n: 0, unrated: true };
     const rating = ro.unrated || !ro.n ? 0 : ro.avg;
-    if (bot.img) return imageBot(bot, G, tc, rating, bot.imgMode || 'statue');
+    if (okImg(bot.img)) return imageBot(bot, G, tc, rating, bot.imgMode || 'statue');
     const label = `${BH.esc(bot.name || 'Bot')} chess statue, new, not yet rated`;
     return `<svg viewBox="0 0 120 130" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
 <defs>

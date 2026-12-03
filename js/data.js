@@ -373,7 +373,10 @@ BH.HORDES = [
 
 BH.RARITY = { common: '#19e3ff', rare: '#b6ff00', epic: '#ff2d95', legendary: '#ffd400' };
 BH.MEMBERSHIP = { price: 4 };
-BH.tc = b => BH.RARITY[b.rarity] || '#ff2d95';
+BH.tc = b => (Object.prototype.hasOwnProperty.call(BH.RARITY, b.rarity) && BH.RARITY[b.rarity]) || '#ff2d95';
+/* Only same-site image paths or inline data images may reach an src/href. */
+BH.safeImg = u => (typeof u === 'string' && /^(assets\/[\w\/.-]+\.(jpe?g|png|webp)|data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+)$/.test(u)) ? u : '';
+BH.safeColor = c => (typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c)) ? c : '#ff2d95';
 BH.byId = id => BH.BOTS.find(b => b.id === id);
 BH.money = n => '$' + Number(n).toFixed(Number.isInteger(+n) ? 0 : 2);
 BH.STATNAMES = { guardian: ['Command', 'Routing', 'Memory'], bots: ['Know-how', 'Personality', 'Versatility'] };

@@ -92,9 +92,10 @@
         ${link('index.html', 'Browse', 'home')}
         ${link('index.html#hordes', 'Hordes', 'hordes')}
         <a href="index.html#explore" class="nav-search" id="navSearch" aria-label="Search bots">🔍 Search</a>
-        ${link('index.html#how', 'How it works', 'how')}
+        ${link('pricing.html', 'Pricing', 'pricing')}
+        ${link('safety.html', 'Safety', 'safety')}
+        ${link('faq.html', 'FAQ', 'faq')}
         ${link('designers.html', 'Designers', 'designers')}
-        ${link('sell.html', 'Sell a bot', 'sell')}
         ${link('login.html', 'Sign in', 'login')}
         <a href="index.html#early" class="cta" id="navEarly">Get early access</a>
       </nav></div></header>`;
@@ -105,9 +106,12 @@
         <p class="fine">Early access preview: the bots shown are sample bots by Ken Fox Customs. Accounts and checkout open at launch.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
-        <p class="fine">Questions? <a href="mailto:help@bothorde.com">help@bothorde.com</a></p></div>
+        <p class="fine">Questions? <a href="mailto:help@bothorde.com">help@bothorde.com</a></p>
+        <p class="fine">For AI agents: <a href="bots.json">bots.json</a> catalog · <a href="llms.txt">llms.txt</a></p></div>
       <nav class="f-links" aria-label="Footer"><b>Trust</b>
-        <a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="seller-terms.html">Seller Terms</a><a href="seller-terms.html#review">How bots are reviewed</a></nav>
+        <a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="seller-terms.html">Seller Terms</a><a href="safety.html">How we keep bots safe</a><a href="/.well-known/security.txt">Report a security issue</a></nav>
+      <nav class="f-links" aria-label="Help"><b>Help</b>
+        <a href="install.html">Install guide</a><a href="faq.html">FAQ</a><a href="pricing.html">Pricing</a><a href="about.html">About BotHorde</a><a href="mailto:help@bothorde.com">help@bothorde.com</a></nav>
       <nav class="f-links" aria-label="Explore"><b>Explore</b>
         <a href="index.html#explore">Browse bots</a><a href="index.html#hordes">Hordes</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="login.html#designer">Become a Designer</a><a href="login.html">Sign in</a><a href="index.html#early">Get early access</a></nav>
     </div></footer>`;
@@ -123,18 +127,18 @@
   };
 
   /* collectible card (shared by grid + modal) */
-  BH.gem = b => `<span class="gem g-${b.rarity}" title="${b.rarity}"><i></i></span>`;
-  BH.tcard = (b, uid, attrs) => `<div class="tcard r-${b.rarity}" style="--tc:${BH.tc(b)}" ${attrs || ''}>
+  BH.gem = b => `<span class="gem g-${BH.esc(b.rarity)}" title="${BH.esc(b.rarity)}"><i></i></span>`;
+  BH.tcard = (b, uid, attrs) => `<div class="tcard r-${BH.esc(b.rarity)}" style="--tc:${BH.tc(b)}" ${attrs || ''}>
     <div class="tc-in">
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
       <div class="tc-art">${BH.robot(b, uid + b.id)}<span class="sample">SAMPLE</span></div>
-      <div class="tc-type"><span>${BH.esc(BH.ROLES[b.role] || b.role)} · ${b.rarity}</span><span class="rt new">New, not yet rated</span></div>
+      <div class="tc-type"><span>${BH.esc(BH.ROLES[b.role] || b.role)} · ${BH.esc(b.rarity)}</span><span class="rt new">New, not yet rated</span></div>
       <p class="tc-desc">${BH.esc(b.desc)}</p>
       <div class="stats">${BH.stats(b).map(([n, v]) => `<div class="stat"><span>${n}</span><div class="bar"><i style="--v:${v}"></i></div><em>${v}</em></div>`).join('')}</div>
       <p class="tc-req">${BH.grokBadge('requires')}</p>
       <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.badge(true)}</div>
     </div><span class="holo"></span></div>`;
-  BH.cardHTML = b => BH.tcard(b, 'c', `role="button" tabindex="0" data-id="${b.id}" aria-label="Open ${b.name}"`);
+  BH.cardHTML = b => BH.tcard(b, 'c', `role="button" tabindex="0" data-id="${BH.esc(b.id)}" aria-label="Open ${BH.esc(b.name)}"`);
 
   /* tilt + holo shimmer on pointer devices */
   BH.tiltInit = function (root) {
@@ -174,7 +178,7 @@
     }
     d.innerHTML = `<button class="bc-x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button>
       <div class="bc-body">
-        ${BH.tcard(b, 'm', 'aria-label="' + b.name + ' card"')}
+        ${BH.tcard(b, 'm', 'aria-label="' + BH.esc(b.name) + ' card"')}
         <div class="bc-side">
           <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.CATS[b.cat].name}</span>
           <h3>${BH.esc(b.name)}</h3>
@@ -192,7 +196,7 @@
           <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li><li>Give it to your Guardian to set this bot up in Grok Bot</li><li>Its own memory and skills; shares your one computer</li></ul>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
             <a class="btn pink" href="index.html#early" data-early>Get early access</a>
-            <button class="btn ghost" type="button" data-share="${b.id}">↗ Share</button></div>
+            <button class="btn ghost" type="button" data-share="${BH.esc(b.id)}">↗ Share</button></div>
           <p class="fine">The store opens soon. Requires a Grok Bot account. Join early access and we'll email you when ${BH.esc(b.name)} can go in your deck. Sample bot, preview listing. #BotHorde</p>
         </div>
       </div>`;
@@ -231,12 +235,12 @@
       state[h.id] = start.slice();
       const picks = specs.map(b => {
         const on = start.includes(b.id);
-        return `<label class="hpick"><input type="checkbox" ${on ? 'checked' : ''} data-h="${h.id}" data-id="${b.id}">
+        return `<label class="hpick"><input type="checkbox" ${on ? 'checked' : ''} data-h="${BH.esc(h.id)}" data-id="${BH.esc(b.id)}">
           <span class="hp-art">${BH.robot(b, 'h' + h.id + b.id)}</span>
           <span class="hp-meta"><b>${BH.esc(b.name)}</b><em>${BH.money(b.price)}</em></span></label>`;
       }).join('');
       const price = g.price + start.length * BH.CATS.bots.price;
-      return `<article class="hcard" data-horde="${h.id}">
+      return `<article class="hcard" data-horde="${BH.esc(h.id)}">
         <header class="hcard-top">
           <div class="hcard-g">${BH.robot(g, 'hg' + h.id)}</div>
           <div><p class="eyebrow">Sample horde</p><h3>${BH.esc(h.name)}</h3><p>${BH.esc(h.blurb)}</p>

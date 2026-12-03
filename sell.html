@@ -18,7 +18,7 @@
 <form class="panel" id="sf" novalidate>
   <div class="notice pinkn" style="margin-top:0"><b>You keep 75% of every sale.</b> BotHorde keeps 25%. Every listing needs <b>BotHorde approval</b> before it goes live. Payouts are gathered monthly.</div>
   <label for="zip">Bot file (.zip)</label><input id="zip" type="file" accept=".zip,application/zip">
-  <label for="ic">Icon (PNG or JPG, optional)</label><input id="ic" type="file" accept="image/*"><img class="drop-prev" id="prev" alt="Icon preview">
+  <label for="ic">Icon (PNG or JPG, optional)</label><input id="ic" type="file" accept="image/png,image/jpeg,image/webp"><img class="drop-prev" id="prev" alt="Icon preview">
   <label for="nm">Bot name</label><input id="nm" type="text" maxlength="40" placeholder="e.g. Plumbing Pro">
   <label for="cat">Category</label><select id="cat"><option value="bots">Bots and Bot Teams</option><option value="guardian">Guardian Bots</option></select>
   <label for="fg">Figure type <span class="fine">(your bot's pedestal figurine)</span></label><select id="fg"><option value="helper">Helper (round head + antenna)</option><option value="mechanic">Mechanic (wrench)</option><option value="finance">Finance (tablet + coin)</option><option value="sales">Sales (megaphone)</option></select>
@@ -41,16 +41,16 @@ gate.innerHTML='<b>Selling opens with the store.</b> Join early access and we\'l
 let L=BH.LS.get('listings',null);
 if(!L){L=[{n:'Pirate Pete Persona',p:2,s:'live',cat:'bots',img:'',sample:1},{n:'Cowboy Coach',p:3,s:'pending',cat:'bots',img:'',sample:1}];BH.LS.set('listings',L);}
 let iconData='';
-function money(x){return '$'+x.toFixed(2);}
+function money(x){return '$'+(Number(x)||0).toFixed(2);}
 function split(){const p=Math.max(0,parseFloat(pr.value)||0);split_.innerHTML=`Buyer pays <b>${money(p)}</b> · You get <b>${money(p*.75)}</b> (75%) · BotHorde <b>${money(p*.25)}</b> (25%)`;}
 const split_=document.getElementById('split');pr.oninput=split;split();
 ds.oninput=()=>cnt.textContent=ds.value.length+'/140';
 ic.onchange=()=>{const f=ic.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{iconData=r.result;prev.src=iconData;prev.style.display='block';};r.readAsDataURL(f);};
-const esc=BH.esc, safeSrc=u=>/^(data:image\/|assets\/)/.test(u||'')?u:'';
+const esc=BH.esc, safeSrc=u=>esc(BH.safeImg(u||''));
 function draw(){
   ls.innerHTML=L.length?L.map((x,i)=>`<div class="li"><div class="ic">${x.img&&safeSrc(x.img)?`<img src="${safeSrc(x.img)}" alt="">`:BH.robot({name:x.n,topic:x.topic||['home','work','creative'][i%3],rarity:'common',art:{c1:['#ff7a00','#1f8bff','#ff2d95'][i%3],c2:['#ffd400','#7a1fff','#19e3ff'][i%3],eye:'#19e3ff'}},'li'+i)}</div>
-   <div><h3>${esc(x.n)}</h3><div class="meta">${BH.CATS[x.cat].name} · ${money(x.p)} · you earn ${money(x.p*.75)}${x.sample?' · sample':''}</div></div>
-   <div><span class="state ${x.s}">${x.s==='live'?'Live':'Pending review'}</span> <button class="btn small ghost" data-rm="${i}" aria-label="Remove ${esc(x.n)}">Remove</button></div></div>`).join(''):'<div class="empty">No listings yet.</div>';
+   <div><h3>${esc(x.n)}</h3><div class="meta">${esc((Object.prototype.hasOwnProperty.call(BH.CATS,x.cat)?BH.CATS[x.cat]:BH.CATS.bots).name)} · ${money(x.p)} · you earn ${money(x.p*.75)}${x.sample?' · sample':''}</div></div>
+   <div><span class="state ${x.s==='live'?'live':'pending'}">${x.s==='live'?'Live':'Pending review'}</span> <button class="btn small ghost" data-rm="${i}" aria-label="Remove ${esc(x.n)}">Remove</button></div></div>`).join(''):'<div class="empty">No listings yet.</div>';
 }
 ls.onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;L.splice(+b.dataset.rm,1);BH.LS.set('listings',L);draw();BH.toast('Listing removed');};
 sf.onsubmit=e=>{e.preventDefault();
