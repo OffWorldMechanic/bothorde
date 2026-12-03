@@ -182,7 +182,7 @@
       <div class="deck-art">${BH.robot(b, 'buy' + b.id)}</div>
       <h3>${BH.esc(b.name)}</h3>
       <p class="fine">${b.cat === 'guardian' ? 'Guardian' : 'Horde Member'} · ${BH.money(b.price)}</p>
-      <button type="button" class="btn small checkout-soon" disabled aria-disabled="true">Checkout opens soon</button>
+      ${BH.checkoutBtn(b, true)}
     </article>`).join('');
   }
 

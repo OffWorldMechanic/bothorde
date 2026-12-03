@@ -144,7 +144,75 @@
             ${BH.revLabel(b) ? `<p><b>Revision:</b> ${BH.esc(BH.revLabel(b))}${b.review === 'cleared_security' ? ' <span class="ok-tag">Security cleared</span>' : ''}</p>` : ''}
             ${BH.shaOk(b) ? `<p><b>SHA-256 of the zip:</b></p><code class="sha">${BH.esc(b.sha256)}</code><p class="fine">After you download, compare this fingerprint with your file to confirm it is the reviewed version.</p>` : ''}
           </div>` : '';
-  BH.checkoutBtn = () => '<button class="btn checkout-soon" type="button" disabled aria-disabled="true">Checkout opens soon</button>';
+  /* Checkout switch. false = every Buy button is a disabled "Checkout opens soon".
+     Go-live: live Stripe keys in Supabase, then set BH.CHECKOUT_OPEN = true. The server also
+     refuses real (non-test) bots while its Stripe key is a test key (403 checkout_not_open). */
+  const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  BH.CHECKOUT_OPEN = false;
+  BH.checkoutBtn = (b, small) => {
+    const cls = 'btn' + (small ? ' small' : '');
+    const slug = b && typeof b.id === 'string' ? b.id : '';
+    if (BH.CHECKOUT_OPEN !== true || !SLUG_RE.test(slug))
+      return '<button class="' + cls + ' checkout-soon" type="button" disabled aria-disabled="true">Checkout opens soon</button>';
+    const db = UUID_RE.test(b.dbId || '') ? ' data-buy-bot="' + BH.esc(b.dbId) + '"' : '';
+    return '<button class="' + cls + '" type="button" data-buy-slug="' + BH.esc(slug) + '"' + db + '>Buy' + (small ? '' : ' — ' + BH.esc(BH.money(b.price))) + '</button>';
+  };
+  const STRIPE_CHECKOUT = /^https:\/\/checkout\.stripe\.com\//;
+  const BUY_ERRORS = {
+    sign_in_required: 'Please sign in to buy.',
+    confirm_your_email_first: 'Please confirm your email first. Check your inbox for the link we sent.',
+    checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
+    not_for_sale: 'This bot isn’t available to buy right now.',
+    already_owned: 'You already own this bot. It’s in your console deck.',
+    checkout_unavailable: 'Checkout is unavailable right now. Please try again in a minute.'
+  };
+  function sessionToken() {
+    try { const v = JSON.parse(localStorage.getItem('sb-zfejbroayaodtutktvvz-auth-token') || 'null'); return v && typeof v.access_token === 'string' ? v.access_token : ''; } catch (e) { return ''; }
+  }
+  /* Database id for a listing: from the live catalog (dbId) or looked up by slug (public read, RLS). */
+  async function resolveBotId(btn) {
+    const have = btn.getAttribute('data-buy-bot') || '';
+    if (UUID_RE.test(have)) return have;
+    const slug = btn.getAttribute('data-buy-slug') || '';
+    if (!SLUG_RE.test(slug)) return '';
+    const res = await fetch(BH.SB_URL + '/rest/v1/bots?select=id&slug=eq.' + encodeURIComponent(slug) + '&status=eq.approved&limit=1', {
+      headers: { apikey: BH.SB_KEY, Accept: 'application/json' }, credentials: 'omit', cache: 'no-store'
+    });
+    if (!res.ok) return '';
+    const rows = await res.json();
+    const id = Array.isArray(rows) && rows[0] && rows[0].id;
+    if (!UUID_RE.test(id || '')) return '';
+    btn.setAttribute('data-buy-bot', id);
+    return id;
+  }
+
+  /* Same flow as the proven hidden test page: signed-in buyer -> deployed create-checkout -> Stripe Checkout. */
+  BH.startCheckout = async function (btn) {
+    if (BH.CHECKOUT_OPEN !== true) return;
+    const token = sessionToken();
+    if (!token) { location.assign('login.html?msg=signin'); return; }
+    btn.disabled = true;
+    try {
+      const botId = await resolveBotId(btn);
+      if (!botId) { BH.toast(BUY_ERRORS.not_for_sale); return; }
+      const res = await fetch(BH.SB_URL + '/functions/v1/create-checkout', {
+        method: 'POST',
+        headers: { apikey: BH.SB_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bot_id: botId }), credentials: 'omit', cache: 'no-store'
+      });
+      let body = null; try { body = await res.json(); } catch (e) {}
+      if (res.status === 401) { location.assign('login.html?msg=signin'); return; }
+      const url = body && typeof body.url === 'string' ? body.url : '';
+      if (!res.ok || !STRIPE_CHECKOUT.test(url)) { BH.toast(BUY_ERRORS[body && body.error] || 'Could not start checkout. Please try again.'); return; }
+      location.assign(url);
+    } catch (e) { BH.toast('Couldn’t reach checkout. Check your connection and try again.'); }
+    finally { btn.disabled = false; }
+  };
+  document.addEventListener('click', ev => {
+    const btn = ev.target.closest && ev.target.closest('[data-buy-slug]');
+    if (btn) { ev.preventDefault(); BH.startCheckout(btn); }
+  });
   BH.tcard = (b, uid, attrs) => `<div class="tcard r-${BH.esc(b.rarity)}" style="--tc:${BH.esc(BH.tc(b))}" ${attrs || ''}>
     <div class="tc-in">
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
@@ -212,7 +280,7 @@
           ${BH.fileInfo(b)}
           <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li>${b.cat === 'guardian' ? '<li>A Guardian goes on the main bot on your Grok Bot account</li>' : '<li>A Horde Member is dropped into your Guardian\'s chat, and your Guardian creates it as a regular bot</li>'}<li>Its own memory and skills; shares your one computer</li></ul>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
-            ${BH.checkoutBtn()}
+            ${BH.checkoutBtn(b)}
             <button class="btn ghost" type="button" data-share="${BH.esc(b.id)}">↗ Share</button></div>
           <p class="fine sale-final">All sales are final — digital download.</p>
           <p class="fine">Launching December 4, 2026. Checkout opens soon. Requires a Grok Bot account. Join early access and we'll email you when ${BH.esc(b.name)} is available. #BotHorde</p>
