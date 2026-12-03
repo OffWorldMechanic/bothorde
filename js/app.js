@@ -305,7 +305,7 @@
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
       <div class="tc-art">${BH.robot(b, uid + b.id)}</div>${BH.revTag(b)}
       <div class="tc-type"><span>${BH.esc(b.kind || BH.ROLES[b.role] || b.role)}${b.specialty ? '<span class="spec">' + BH.esc(b.specialty) + '</span>' : ''}</span><span class="rt new">New, not yet rated</span></div>
-      <p class="tc-desc">${BH.esc(b.short || b.desc)}</p>
+      <p class="tc-desc">${BH.esc(b.short || "")}</p>
       <p class="tc-req">${BH.grokBadge('requires')}</p>
       <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.isKen(b) ? BH.badge(true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>
     </div><span class="holo"></span></div>`;
@@ -355,7 +355,7 @@
           <h3>${BH.esc(b.name)}</h3>
           <div class="by">${BH.isKen(b) ? BH.badge(false, true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>
           <p class="req-note">${BH.grokBadge('requires')} ${BH.grokBadge('works')}</p>
-          <p>${BH.esc(b.desc)}</p>
+          ${(b.desc || "").split(/\n\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p class="bc-pitch">${BH.esc(p)}</p>`).join("")}
           ${b.knows ? `<div class="spec"><h4>Knows</h4><p>${BH.esc(b.knows)}</p></div>` : ''}
           ${b.personality ? `<div class="spec"><h4>Personality</h4><p>${BH.esc(b.personality)}</p></div>` : ''}
           ${b.rules && b.rules.length ? `<div class="spec"><h4>House rules</h4><ul>${b.rules.map(r => '<li>' + BH.esc(r) + '</li>').join('')}</ul></div>` : ''}

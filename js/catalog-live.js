@@ -5,7 +5,7 @@
 (function () {
   if (!window.BH || !BH.SB_URL || !BH.SB_KEY || !Array.isArray(BH.BOTS)) return;
   const COLS = 'id,slug,name,description,category,tier,price_cents,designer_name,icon_path';
-  const CACHE_KEY = 'bh_catalog_v1', TTL = 5 * 60 * 1000;
+  const CACHE_KEY = 'bh_catalog_v2', TTL = 5 * 60 * 1000;
   BH.STATIC_BOTS = BH.BOTS.slice();
   BH.catalogSource = 'static';
 
