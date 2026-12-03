@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BotHorde: the marketplace for Grok Bot bot files">
 
 <meta name="description" content="Sign up as a BotHorde Designer: get Icon Bot to make your custom icon, build your own bot files, and sell them on BotHorde.">
-<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css"></head><body>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"></head><body>
 <div id="hdr"></div><main><div class="wrap">
 <div class="page-head"><h2 class="tag">Become a Designer</h2>
   <p class="sub">Build your own bots, give each one a custom icon, and sell them on BotHorde. You keep 75% of every sale. Designer sign-ups open with the store, and early access members hear first. #BotHorde</p>
@@ -25,6 +25,30 @@
   <div class="perk"><div class="pi" aria-hidden="true">⭐</div><span class="tagfree">Free perk</span><h3>Designer Pick, weekly</h3><p>Each week one designer's bot gets the featured spot at the front of the 3D ring on the home page.</p></div>
   <div class="perk"><div class="pi" aria-hidden="true">🎨</div><span class="tagfree">Free perk</span><h3>Icon Bot is free</h3><p>Every designer account includes Icon Bot at no charge, to make a custom statue icon for each of your bots.</p></div>
 </div>
+<section class="block" id="earn" aria-labelledby="eh">
+  <div class="dw">
+    <div>
+      <h2 class="tag" id="eh">Run the numbers</h2>
+      <p class="sub">You set the price. You keep 75% of every sale, paid out monthly. Slide to see what a bot could earn.</p>
+      <div class="earn">
+        <div>
+          <label for="earnPrice">Your price <span class="val" id="earnPriceV">$2</span></label>
+          <input id="earnPrice" type="range" min="1" max="20" step="1" value="2">
+          <label for="earnSales">Sales in a month <span class="val" id="earnSalesV">100</span></label>
+          <input id="earnSales" type="range" min="0" max="1000" step="10" value="100">
+        </div>
+        <div class="payout" aria-live="polite"><span class="per">You'd earn</span><span class="big" id="earnBig">$150</span><span class="per">that month</span>
+          <div class="sbar" aria-hidden="true"><span></span><span></span></div><p class="fine" id="earnLine"></p></div>
+      </div>
+      <p class="fine" style="margin-top:12px">Example math only, not a forecast or a promise of sales. It uses the 75% Designer share from the draft <a href="seller-terms.html">Seller Terms</a>; final payout details are confirmed before uploads open.</p>
+    </div>
+    <picture><source type="image/webp" srcset="assets/pages/designers-wanted-420.webp 420w, assets/pages/designers-wanted-720.webp 720w" sizes="340px"><img src="assets/pages/designers-wanted-420.jpg" srcset="assets/pages/designers-wanted-420.jpg 420w, assets/pages/designers-wanted-720.jpg 720w" sizes="340px" width="420" height="447" alt="Designers wanted: a hooded graffiti robot spray-paints a second robot statue in orange and blue." loading="lazy" decoding="async"></picture>
+  </div>
+</section>
+<section class="block" aria-labelledby="rv">
+  <h2 class="tag" id="rv">What review looks for</h2>
+  <p class="sub">Buyers trust the shop because every bot is checked. Make yours pass first time: a zip with a skill and a README in plain text, nothing else; honest house rules; the BotHorde safety baseline; and no hidden instructions. Read <a href="safety.html">how we keep bots safe</a>.</p>
+</section>
 <div class="two" style="margin-top:28px">
 <form class="panel" id="df" novalidate>
   <h3 style="margin-top:0">Join the Designer list</h3>
@@ -53,4 +77,5 @@ document.getElementById('df').onsubmit=e=>{e.preventDefault();
  if(!n)return BH.toast('Add a designer name');
  BH.waitlistAdd({email:em,source:'designers',interest:'designer',designer_name:n,kinds:document.getElementById('dsp').value.slice(0,200)});
  BH.LS.set('designer',{name:n,icon:document.getElementById('dicon').checked});BH.toast("You're on the Designer list");draw();};
-</script></body></html>
+</script><script src="js/pages.js"></script>
+</body></html>

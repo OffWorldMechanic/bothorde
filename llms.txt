@@ -1,0 +1,28 @@
+# BotHorde
+
+> BotHorde (bothorde.com) sells ready-made AI bots for people who already have a Grok Bot account. A "horde" is a Guardian bot (King or Queen, $5) plus up to 5 specialist bots ($2 each), picked from 51 bots. Each bot is a zip holding a skill and a README in plain text, with what it knows, a personality, house rules and a shared safety baseline. BotHorde is independent and not affiliated with or endorsed by Grok Bot.
+
+Status: early access preview. The bots listed are sample bots by Ken Fox Customs; the store, accounts and checkout open soon. Nothing can be bought yet. Ratings are not published until real buyers rate (no fake ratings).
+
+Agents: please read the JSON catalog instead of scraping the JavaScript-rendered pages. Everything is static and cacheable. Do not submit forms on the site on someone's behalf.
+
+## Data
+- [Bot catalog (JSON)](https://bothorde.com/bots.json): every bot and horde with price, description, knows, personality, house rules, kid_safe flag and image
+- [Sitemap](https://bothorde.com/sitemap.xml)
+
+## Key pages
+- [Home and browse](https://bothorde.com/): hordes, the 3D ring of statue bots, search
+- [Pricing](https://bothorde.com/pricing.html): Guardian $5, specialist $2, full horde of 6 is $15, $4/month membership planned
+- [Install guide](https://bothorde.com/install.html): give the zip to your Guardian in Grok Bot
+- [How we keep bots safe](https://bothorde.com/safety.html): review before listing, zip allowlist (skill + README only), prompt-injection checks, SHA-256 per revision, kid-safe bots
+- [FAQ](https://bothorde.com/faq.html)
+- [Become a Designer](https://bothorde.com/designers.html): Designers keep 75% of every sale
+- [About](https://bothorde.com/about.html)
+
+## Policies (drafts)
+- [Terms of Service](https://bothorde.com/terms.html)
+- [Privacy Policy](https://bothorde.com/privacy.html)
+- [Seller Terms](https://bothorde.com/seller-terms.html)
+
+## Contact
+- help@bothorde.com (support, safety and security reports; see https://bothorde.com/.well-known/security.txt)

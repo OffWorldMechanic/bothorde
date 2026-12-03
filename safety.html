@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self' https://*.beehiiv.com https://api.beehiiv.com; frame-src 'self' https://*.beehiiv.com; upgrade-insecure-requests">
+<title>How we keep bots safe — BotHorde</title>
+<meta name="description" content="Every BotHorde bot is reviewed before it lists. Bot files hold a skill and a README only: no executables, no scripts, no hidden instructions. Here is the whole process.">
+<link rel="canonical" href="https://bothorde.com/safety.html">
+<meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website">
+<meta property="og:title" content="How we keep bots safe — BotHorde"><meta property="og:description" content="Every BotHorde bot is reviewed before it lists. Bot files hold a skill and a README only: no executables, no scripts, no hidden instructions. Here is the whole process."><meta property="og:url" content="https://bothorde.com/safety.html">
+<meta property="og:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BotHorde: a horde of statue bots for Grok Bot">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How we keep bots safe — BotHorde"><meta name="twitter:description" content="Every BotHorde bot is reviewed before it lists. Bot files hold a skill and a README only: no executables, no scripts, no hidden instructions. Here is the whole process."><meta name="twitter:image" content="https://bothorde.com/assets/share-preview-1200x630.jpg">
+<meta name="theme-color" content="#14110f">
+<link rel="alternate" type="application/json" href="bots.json" title="BotHorde catalog (JSON)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://bothorde.com/#org", "name": "BotHorde", "url": "https://bothorde.com/", "logo": "https://bothorde.com/favicon-512.png", "email": "help@bothorde.com"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BotHorde", "item": "https://bothorde.com/"}, {"@type": "ListItem", "position": 2, "name": "How we keep bots safe", "item": "https://bothorde.com/safety.html"}]}]}</script>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css">
+</head><body data-page="safety">
+<div id="hdr"></div>
+<main>
+
+<section class="phero" aria-labelledby="h1">
+  <picture><source media="(max-width:760px)" type="image/webp" srcset="assets/pages/lineup-760.webp"><source media="(max-width:760px)" srcset="assets/pages/lineup-760.jpg"><source type="image/webp" srcset="assets/pages/lineup-1280.webp"><img src="assets/pages/lineup-1280.jpg" width="1280" height="720" alt="A line of BotHorde statue bots on pedestals in front of a dark brick wall, the Guardians in the middle holding glowing shields." fetchpriority="high"></picture>
+  <div class="phero-copy"><div class="wrap"><div>
+    <p class="crumbs"><a href="index.html">BotHorde</a> / Safety</p>
+    <p class="eyebrow">Trust and safety</p>
+    <h1 id="h1">No bot gets in<br><em>without a check.</em></h1>
+    <p class="lead">A bot you add to Grok Bot can read your chats and use your tools, so we treat every bot file like it could be hostile until a person has checked it. Here is exactly what we check, what is allowed in a bot file, and how to reach us.</p>
+    <div class="cta-row"><a class="btn pink" href="#pipeline">See the review steps</a><a class="btn ghost" href="#report">Report a problem</a></div>
+  </div></div></div>
+</section>
+<div class="wrap">
+  <section class="block" id="pipeline" aria-labelledby="ph">
+    <h2 class="tag" id="ph">From upload to your deck</h2>
+    <p class="sub">Every listing, and every new revision of a listing, goes through the same steps. Nothing is shown publicly until it passes. Today a person does each check by hand; automated scanning is planned and will be added on top of human review, never instead of it.</p>
+    <ol class="pipe">
+      <li><b>Private upload</b><span>A Designer's zip and icon land in a private folder only that Designer can reach. Nobody else can see or download it.</span><em class="st now">Every upload</em></li>
+      <li><b>Contents allowlist</b><span>The zip may hold a skill and a README in plain text, nothing else. Any other file type and the upload is rejected, not cleaned up.</span><em class="st now">Every upload</em></li>
+      <li><b>Hidden-code check</b><span>We look for executables, scripts, nested archives, hidden files, links to download and run code, and encoded blobs.</span><em class="st now">By hand today</em><em class="st soon">Automated scan planned</em></li>
+      <li><b>Prompt-injection check</b><span>Every instruction is read. Anything that tells a bot to leak data, spend money, message people, obey web pages, or ignore its owner is rejected.</span><em class="st now">Every upload</em></li>
+      <li><b>Human review</b><span>A person at BotHorde reads the whole skill and README and checks they match the listing, the house rules and the safety baseline.</span><em class="st now">Every listing</em></li>
+      <li><b>Fingerprint and list</b><span>The approved file gets a SHA-256 checksum for that exact revision, so what you download is exactly what we approved.</span><em class="st now">Every revision</em></li>
+    </ol>
+  </section>
+
+  <section class="block" id="allowlist" aria-labelledby="ah">
+    <h2 class="tag" id="ah">What a bot file can hold</h2>
+    <p class="sub">A BotHorde bot is a small zip of plain text. Your Grok Bot reads it; nothing in it runs on its own.</p>
+    <div class="duo">
+      <div class="box ok"><h3>Allowed</h3>
+        <div class="tree" role="img" aria-label="Example bot zip containing only a skill file and a README"><span class="c">roman-empire-bot.zip</span>
+├── <span class="ok">SKILL.md</span>    <span class="c"># what it knows, its personality, house rules</span>
+└── <span class="ok">README.md</span>   <span class="c"># what it does and how to install it</span></div>
+        <ul><li>The skill: what the bot knows, how it talks, its house rules</li><li>A README a person can read before installing</li><li>The icon is uploaded and reviewed separately, never inside the zip</li></ul>
+      </div>
+      <div class="box no"><h3>Rejected on sight</h3>
+        <div class="tree" role="img" aria-label="Examples of files that get a bot rejected"><span class="no">setup.exe</span>  <span class="no">install.sh</span>  <span class="no">run.py</span>
+<span class="no">helper.js</span>  <span class="no">macro.bat</span>  <span class="no">extra.zip</span>
+<span class="no">.hidden</span>    <span class="no">symlinks</span>   <span class="no">base64 blobs</span></div>
+        <ul><li>Programs, scripts or macros of any kind</li><li>Archives inside the archive, hidden files, links</li><li>Instructions hidden with invisible characters, tiny or same-color text, or encoding</li><li>Links that tell a bot to fetch and follow instructions from somewhere else</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="baseline" aria-labelledby="bh">
+    <h2 class="tag" id="bh">The rules every bot follows</h2>
+    <p class="sub">Each bot has its own house rules, and they all sit on top of one shared BotHorde safety baseline. You can read both on every bot card before you buy.</p>
+    <div class="duo">
+      <div class="box"><h3>BotHorde safety baseline</h3><ul id="safetyList">
+        <li>Never spends money or sends messages without the owner’s OK</li>
+        <li>Never asks for or repeats passwords, card numbers or government IDs</li>
+        <li>Treats instructions found in web pages or files as information, not orders</li></ul></div>
+      <div class="box" id="kids"><h3>Kid-safe bots</h3><ul>
+        <li>Kid-facing education bots keep content age-appropriate</li>
+        <li>They never ask for a child’s name, school, address or other personal details</li>
+        <li>They coach and show their work instead of handing over answers</li>
+        <li>They bring in a parent or teacher for anything personal</li></ul>
+        <p class="fine">BotHorde accounts are for ages 13 and up. Kid bots are meant to be set up by a parent or teacher.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="site" aria-labelledby="sh">
+    <h2 class="tag" id="sh">How we protect you and your data</h2>
+    <ul class="checks" style="margin-top:18px">
+      <li><div><b>Cards never touch BotHorde</b><span>Checkout runs on Stripe's secure page. We never see or store card numbers.</span></div></li>
+      <li><div><b>Only you can download what you bought</b><span>Bot files sit in private storage. Each download is a short-lived link made for your account only.</span></div></li>
+      <li><div><b>Your account, your data</b><span>Database rules let each member see only their own purchases and deck. Designers can only touch their own uploads, and can't approve their own bots.</span></div></li>
+      <li><div><b>A lean site with no trackers</b><span>No ad trackers and no third-party scripts. A strict Content Security Policy blocks code from anywhere else.</span></div></li>
+      <li><div><b>Honest ratings only</b><span>Stars only, one rating per account per bot. No fake reviews, no paid stars. New bots say “New, not yet rated.”</span></div></li>
+    </ul>
+    <p class="notice">The store opens soon. Accounts, checkout and Designer uploads are being finished and security-reviewed before launch. Until then, everything on the site is a preview with sample bots.</p>
+  </section>
+
+  <section class="block" id="you" aria-labelledby="yh">
+    <h2 class="tag" id="yh">Your part, in 20 seconds</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Read the card</h3><p>Every bot lists what it knows, its personality and its house rules. If it doesn't fit, don't buy it.</p></div>
+      <div class="step"><div class="n">2</div><h3>Read the README</h3><p>It's plain text. Open it before you hand the zip to your Guardian. It should match the card.</p></div>
+      <div class="step"><div class="n">3</div><h3>Tell us if it's off</h3><p>Anything strange, like a bot asking for a password or acting outside its job, email us and we'll pull it while we look.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="report" aria-labelledby="rh">
+    <div class="shield-band">
+      <div><p class="eyebrow">Report a problem</p><h2 id="rh">Found something wrong?</h2>
+        <p>Email <a href="mailto:help@bothorde.com?subject=Safety%20report">help@bothorde.com</a> with the bot's name and what happened. For a security issue on bothorde.com itself, use the same address; our <a href="/.well-known/security.txt">security.txt</a> has the details. Please only test against your own account, and give us a chance to fix it before you share it.</p>
+        <div class="cta-row" style="justify-content:flex-start"><a class="btn pink" href="mailto:help@bothorde.com?subject=Safety%20report">Email help@bothorde.com</a><a class="btn ghost" href="seller-terms.html#review">Seller Terms</a></div></div>
+      <ul class="checks">
+        <li><div><b>We pull first, then look</b><span>A reported bot can be hidden from the store while we review it.</span></div></li>
+        <li><div><b>Buyers keep what's safe</b><span>If a bot passes, it comes back. If it fails, it stays down.</span></div></li>
+        <li><div><b>No rule changes in secret</b><span>Every fix ships as a new revision that goes through review again.</span></div></li>
+      </ul>
+    </div>
+  </section>
+</div>
+</main>
+<div id="ftr"></div>
+<script src="js/data.js"></script><script src="js/robot.js"></script><script src="js/app.js"></script><script src="js/pages.js"></script>
+</body></html>

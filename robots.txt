@@ -1,6 +1,10 @@
+# BotHorde welcomes search engines and AI agents.
+# Machine-readable catalog: https://bothorde.com/bots.json  ·  About this site for LLMs: https://bothorde.com/llms.txt
 User-agent: *
+Allow: /
 Disallow: /dashboard.html
 Disallow: /login.html
 Disallow: /console.html
 Disallow: /checkout.html
+
 Sitemap: https://bothorde.com/sitemap.xml

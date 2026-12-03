@@ -1,0 +1,5 @@
+Contact: mailto:help@bothorde.com
+Expires: 2027-11-30T23:59:00.000Z
+Preferred-Languages: en
+Canonical: https://bothorde.com/.well-known/security.txt
+Policy: https://bothorde.com/safety.html#report
