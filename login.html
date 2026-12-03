@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="robots" content="noindex">
+<title>Sign in — BotHorde</title>
+<meta name="description" content="Sign in to your BotHorde account. This page is a design preview.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+  <div class="wrap">
+    <div class="panel narrow auth-card">
+      <p class="preview-banner">Preview: this is a design prototype. Forms do not send or save anything.</p>
+      <h1 id="authTitle" class="auth-title">Sign in</h1>
+      <p class="auth-lead" id="authLead">Use your BotHorde email. Real accounts open with the store.</p>
+      <p class="auth-badge"><span data-gb-badge="requires"></span></p>
+
+      <div id="view-signin">
+        <form id="form-signin" method="post" action="login.html" novalidate>
+          <label for="si-email">Email</label>
+          <input id="si-email" name="email" type="email" autocomplete="username" inputmode="email" required maxlength="254" spellcheck="false">
+          <label for="si-password">Password</label>
+          <div class="pw-wrap">
+            <input id="si-password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128">
+            <button type="button" class="pw-toggle" data-pw="si-password" aria-controls="si-password" aria-pressed="false">Show</button>
+          </div>
+          <p class="auth-error" id="si-error" hidden role="alert">Email or password is incorrect.</p>
+          <button class="btn pink auth-submit" type="submit">Sign in</button>
+        </form>
+        <p class="auth-switch"><button type="button" class="text-btn" data-auth-view="forgot">Forgot password?</button></p>
+        <p class="auth-switch">New to BotHorde? <button type="button" class="text-btn" data-auth-view="signup">Create an account</button></p>
+      </div>
+
+      <div id="view-signup" hidden>
+        <form id="form-signup" method="post" action="login.html" novalidate>
+          <label for="su-email">Email</label>
+          <input id="su-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" spellcheck="false">
+          <label for="su-password">Password</label>
+          <div class="pw-wrap">
+            <input id="su-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+            <button type="button" class="pw-toggle" data-pw="su-password" aria-controls="su-password" aria-pressed="false">Show</button>
+          </div>
+          <p class="fine pw-hint">Use 12 or more characters. Don’t reuse a password from another site.</p>
+          <label for="su-password2">Confirm password</label>
+          <div class="pw-wrap">
+            <input id="su-password2" name="password2" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+            <button type="button" class="pw-toggle" data-pw="su-password2" aria-controls="su-password2" aria-pressed="false">Show</button>
+          </div>
+          <label class="check-label" for="su-age">
+            <input id="su-age" name="age" type="checkbox" required>
+            <span>I confirm I am 13 or older. Sign-up is for ages 13 and up.</span>
+          </label>
+          <p class="auth-error" id="su-error" hidden role="alert">Please check the form and try again.</p>
+          <button class="btn pink auth-submit" type="submit">Create account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <button type="button" class="text-btn" data-auth-view="signin">Sign in</button></p>
+      </div>
+
+      <div id="view-forgot" hidden>
+        <form id="form-forgot" method="post" action="login.html" novalidate>
+          <label for="fp-email">Email</label>
+          <input id="fp-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" spellcheck="false">
+          <p class="fine">If an account exists for that email, we’ll send a reset link. This preview does not send email.</p>
+          <p class="auth-note" id="fp-note" hidden role="status">If an account exists for that email, we’ll send a reset link. This preview does not send email.</p>
+          <button class="btn pink auth-submit" type="submit">Send reset link</button>
+        </form>
+        <p class="auth-switch"><button type="button" class="text-btn" data-auth-view="signin">Back to sign in</button></p>
+      </div>
+
+      <div class="auth-social">
+        <p class="auth-social-label">Other ways to sign in</p>
+        <button type="button" class="btn ghost auth-social-btn" disabled>Social sign-in · coming soon</button>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="ftr"></div>
+<script src="js/data.js"></script>
+<script src="js/robot.js"></script>
+<script src="js/app.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

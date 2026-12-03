@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="robots" content="noindex">
+<title>Member console — BotHorde</title>
+<meta name="description" content="Your BotHorde member console. This page is a design preview.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+  <div class="wrap console">
+    <p class="preview-banner">Preview mode: this is a sample console with sample data. Nothing here is a real account, payment or download.</p>
+    <header class="console-head">
+      <h1 class="auth-title">Member console</h1>
+      <p class="sub">Scroll your deck, check revisions, buy bots and packs, or open the designer tools. All sample data.</p>
+    </header>
+    <nav class="console-jump" aria-label="Console sections">
+      <a href="#deck">My Deck</a>
+      <a href="#bundles">Bundles</a>
+      <a href="#buy">Buy</a>
+      <a href="#purchases">Purchases</a>
+      <a href="#designer">Designer</a>
+      <a href="#account">Account</a>
+    </nav>
+
+    <div class="console-grid">
+      <div class="console-main">
+        <section class="panel c-sec" id="deck" aria-labelledby="deck-h">
+          <h2 id="deck-h">My Deck</h2>
+          <p class="fine">Bots appear here only after our server confirms payment with Stripe. This preview uses sample bots.</p>
+          <p class="fine checksum-help">To verify a download, compare the SHA-256 fingerprint shown here with the one you compute on the zip (<code>sha256sum</code> on Mac or Linux, or <code>Get-FileHash</code> in PowerShell).</p>
+          <div class="empty-deck" id="emptyDeck" hidden>
+            <div class="art-slot" data-art="emptyDeck" aria-hidden="true"></div>
+            <p>Your deck is empty. Buy a bot or a horde pack and it will show up here after payment is confirmed.</p>
+          </div>
+          <div class="deck-list" id="deckGrid"></div>
+          <p class="auth-note" id="deckNote" hidden role="status"></p>
+        </section>
+
+        <section class="panel c-sec" id="bundles" aria-labelledby="bundles-h">
+          <h2 id="bundles-h">Horde bundles</h2>
+          <p class="fine">Six packs you can buy or re-download as a group. Cover art slots are ready for Art’s pack images.</p>
+          <div class="pack-grid" id="packGrid"></div>
+          <p class="auth-note" id="packNote" hidden role="status"></p>
+        </section>
+
+        <section class="panel c-sec" id="buy" aria-labelledby="buy-h">
+          <h2 id="buy-h">Buy bots and packs</h2>
+          <p class="checkout-label">Secure checkout by Stripe</p>
+          <p class="fine">A purchase only shows in My Deck after our server confirms payment with Stripe, not when your browser says it paid. This preview does not charge a card.</p>
+          <div class="buy-grid" id="buyGrid"></div>
+          <p class="auth-note" id="buyNote" hidden role="status"></p>
+        </section>
+
+        <section class="panel c-sec" id="purchases" aria-labelledby="purchases-h">
+          <h2 id="purchases-h">Purchases</h2>
+          <p class="fine">Preview sample only. Real receipts will come from Stripe. Support: <a href="mailto:help@bothorde.com">help@bothorde.com</a>.</p>
+          <ul class="purchase-list" id="purchaseList"></ul>
+        </section>
+
+        <section class="panel c-sec" id="designer" aria-labelledby="designer-h">
+          <h2 id="designer-h">Designer studio</h2>
+          <p class="fine">Sign up to sell bots you made. Designer tools stay in this console, with their own menus.</p>
+          <p class="designer-badge-row"><span class="art-slot badge-slot" data-art="badgeDesigner" aria-hidden="true"></span> <span class="sample-pill">Founding Designer</span> <span class="fine">Preview badge — Art’s designer badge will drop in here.</span></p>
+
+          <div class="designer-menus" aria-label="Designer menus">
+            <article class="des-block">
+              <h3>My listings</h3>
+              <ul class="listing-list" id="listingList"></ul>
+            </article>
+            <article class="des-block">
+              <h3>Upload a bot or a new revision</h3>
+              <p class="fine review-note">Every upload and every new revision is reviewed and scanned before it lists.</p>
+              <form id="form-upload" method="post" action="console.html" novalidate>
+                <label for="up-name">Bot name</label>
+                <input id="up-name" name="name" type="text" maxlength="80" autocomplete="off">
+                <label for="up-zip">Bot zip (skill plus README, no hidden executables)</label>
+                <input id="up-zip" name="zip" type="file" accept=".zip,application/zip">
+                <label for="up-icon">Icon image</label>
+                <input id="up-icon" name="icon" type="file" accept="image/png,image/jpeg,image/webp">
+                <label for="up-notes">What’s new in this revision</label>
+                <textarea id="up-notes" name="notes" rows="3" maxlength="500"></textarea>
+                <p class="auth-note" id="up-note" hidden role="status">Preview: nothing was uploaded. In production, the zip and icon go to the review queue.</p>
+                <button class="btn small pink" type="submit">Send to review</button>
+              </form>
+            </article>
+            <article class="des-block">
+              <h3>Review status</h3>
+              <p class="fine" id="reviewStatus">Preview: one listing is in review, one is live. Nothing is listed until BotHorde approves it.</p>
+            </article>
+            <article class="des-block">
+              <h3>Earnings</h3>
+              <p class="fine">You keep 75% of each sale. This preview shows sample totals, not real payouts.</p>
+              <p class="mem-price" id="earnings">$0.00</p>
+              <p class="fine">Payouts are monthly, once the store is live.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <aside class="console-side">
+        <section class="panel c-sec" id="membership" aria-labelledby="mem-h">
+          <h2 id="mem-h">Membership</h2>
+          <p class="mem-price">$4/mo</p>
+          <p>Membership is coming soon. It will be needed to buy, sell and trade. You are not billed in this preview.</p>
+          <span class="state soon-tag">Coming soon</span>
+        </section>
+
+        <section class="panel c-sec" id="account" aria-labelledby="acct-h">
+          <h2 id="acct-h">Account and security</h2>
+          <p><span class="fine">Sign-in email</span><br><strong id="acctEmail">preview@bothorde.com</strong> <span class="sample-pill">Sample</span></p>
+
+          <form id="form-pw" method="post" action="console.html" novalidate>
+            <p class="fine">Change password</p>
+            <label class="sr" for="pw-username">Sign-in email</label>
+            <input id="pw-username" class="sr" type="email" name="username" autocomplete="username" value="preview@bothorde.com" readonly>
+            <label for="pw-current">Current password</label>
+            <div class="pw-wrap">
+              <input id="pw-current" name="current" type="password" autocomplete="current-password" required minlength="12" maxlength="128">
+              <button type="button" class="pw-toggle" data-pw="pw-current" aria-controls="pw-current" aria-pressed="false">Show</button>
+            </div>
+            <label for="pw-new">New password</label>
+            <div class="pw-wrap">
+              <input id="pw-new" name="new" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+              <button type="button" class="pw-toggle" data-pw="pw-new" aria-controls="pw-new" aria-pressed="false">Show</button>
+            </div>
+            <p class="fine pw-hint">Use 12 or more characters.</p>
+            <p class="auth-note" id="pw-note" hidden role="status">Preview: passwords are never stored or sent.</p>
+            <button class="btn small" type="submit">Update password</button>
+          </form>
+
+          <div class="twofa">
+            <h3>Two-factor sign-in</h3>
+            <p class="fine">Add an authenticator app or a security key when real accounts open. Not available in this preview.</p>
+            <button type="button" class="btn ghost small" disabled>Set up two-factor · coming soon</button>
+          </div>
+
+          <p><a class="btn ghost small" id="signOut" href="login.html">Sign out</a></p>
+        </section>
+
+        <section class="panel c-sec" id="support" aria-labelledby="support-h">
+          <h2 id="support-h">Support</h2>
+          <p>Questions? <a href="mailto:help@bothorde.com">help@bothorde.com</a></p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="ftr"></div>
+<script src="js/data.js"></script>
+<script src="js/robot.js"></script>
+<script src="js/app.js"></script>
+<script src="js/console.js"></script>
+</body>
+</html>

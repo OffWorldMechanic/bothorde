@@ -1,4 +1,6 @@
 User-agent: *
 Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /console.html
 Disallow: /checkout.html
 Sitemap: https://bothorde.com/sitemap.xml
