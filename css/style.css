@@ -632,7 +632,8 @@ footer.site .disclaimer{color:var(--muted);margin-top:8px;max-width:36em}
   .purchase-list li .fine{grid-column:1/-1}
 }
 .btn.tiny{padding:3px 8px;font-size:11px;font-weight:800}
-.console-jump{display:flex;flex-wrap:wrap;gap:8px 12px;margin:8px 0 22px;position:sticky;top:8px;z-index:5;background:rgba(15,12,11,.92);border:2px solid var(--line);border-radius:12px;padding:8px 12px;backdrop-filter:blur(8px)}
+.c-sec{scroll-margin-top:132px}
+.console-jump{display:flex;flex-wrap:wrap;gap:8px 12px;margin:8px 0 22px;position:sticky;top:58px;z-index:40;background:rgba(15,12,11,.92);border:2px solid var(--line);border-radius:12px;padding:8px 12px;backdrop-filter:blur(8px)}
 .console-jump a{font-size:13px;font-weight:800;color:var(--cyan);text-decoration:none}
 .console-jump a:hover{color:var(--yellow)}
 .checksum-help{margin-top:8px}
@@ -654,10 +655,13 @@ footer.site .disclaimer{color:var(--muted);margin-top:8px;max-width:36em}
 .art-slot{display:inline-block}
 .art-slot.has-art img{display:block;object-fit:contain}
 .badge-slot{width:28px;height:28px;vertical-align:middle}
+.designer-badge-row .badge-slot{width:40px;height:40px}
+.designer-badge-row .badge-slot.has-art img{width:40px;height:40px}
 .badge-slot:not(.has-art){display:none}
 .empty-deck{margin-top:12px;padding:18px;border:2px dashed var(--line);border-radius:14px;text-align:center;background:#120e0c}
-.empty-deck .art-slot{display:block;max-width:280px;margin:0 auto 12px;min-height:80px}
-.empty-deck .art-slot.has-art img{width:100%;height:auto}
+.empty-deck .art-slot{display:block;max-width:560px;margin:0 auto 12px;min-height:80px}
+.empty-deck .art-slot.has-art{min-height:0}
+.empty-deck .art-slot.has-art img{width:100%;height:auto;border-radius:10px}
 .pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:14px}
 .pack-card{background:#120e0c;border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .pack-card.owned{border-color:var(--cyan)}
@@ -686,5 +690,6 @@ input[type=file]{padding:8px}
   .deck-art{height:140px}
   .sha-row,.deck-actions{justify-content:center}
   .deck-body h3{font-size:20px}
-  .console-jump{top:0;border-radius:0;margin-left:-16px;margin-right:-16px;padding:8px 16px}
+  .c-sec{scroll-margin-top:148px}
+  .console-jump{top:56px;border-radius:0;margin-left:-16px;margin-right:-16px;padding:8px 16px}
 }

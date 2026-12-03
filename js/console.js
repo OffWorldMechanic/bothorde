@@ -5,8 +5,7 @@
   /* Swap these paths when Art delivers bothorde-console-art.zip
      (pack covers, new-revision badge, Designer badge, empty-deck illustration). */
   BH.CONSOLE_ART = BH.CONSOLE_ART || {
-    /* Set ready to true after unzipping Art’s files into assets/console/. */
-    ready: false,
+    ready: true,
     packs: {
       garage: 'assets/console/pack-garage.jpg',
       business: 'assets/console/pack-business.jpg',
@@ -15,9 +14,11 @@
       history: 'assets/console/pack-history.jpg',
       study: 'assets/console/pack-study.jpg'
     },
-    badgeRevision: 'assets/console/badge-revision.png',
-    badgeDesigner: 'assets/console/badge-designer.png',
-    emptyDeck: 'assets/console/empty-deck.png'
+    badgeRevision: 'assets/console/badge-revision-256.png',
+    badgeRevisionSrcset: 'assets/console/badge-revision-64.png 64w, assets/console/badge-revision-256.png 256w',
+    badgeDesigner: 'assets/console/badge-designer-256.png',
+    badgeDesignerSrcset: 'assets/console/badge-designer-64.png 64w, assets/console/badge-designer-256.png 256w',
+    emptyDeck: 'assets/console/empty-deck.jpg'
   };
 
   const PACK_ORDER = ['garage', 'business', 'home-life', 'builder', 'history', 'study'];
@@ -129,15 +130,41 @@
 
   function tryArt() {
     if (!BH.CONSOLE_ART.ready) return;
+    const artMap = {
+      emptyDeck: { src: BH.CONSOLE_ART.emptyDeck },
+      badgeRevision: {
+        src: BH.CONSOLE_ART.badgeRevision,
+        srcset: BH.CONSOLE_ART.badgeRevisionSrcset,
+        sizes: '28px'
+      },
+      badgeDesigner: {
+        src: BH.CONSOLE_ART.badgeDesigner,
+        srcset: BH.CONSOLE_ART.badgeDesignerSrcset,
+        sizes: '40px'
+      }
+    };
+    document.querySelectorAll('[data-art]').forEach(el => {
+      const a = artMap[el.getAttribute('data-art')];
+      if (!a || !a.src) return;
+      el.setAttribute('data-src', a.src);
+      if (a.srcset) el.setAttribute('data-srcset', a.srcset);
+      if (a.sizes) el.setAttribute('data-sizes', a.sizes);
+    });
     document.querySelectorAll('[data-src]').forEach(slot => {
       const src = slot.getAttribute('data-src');
       if (!src) return;
       const img = new Image();
+      img.alt = '';
+      const srcset = slot.getAttribute('data-srcset');
+      const sizes = slot.getAttribute('data-sizes');
+      if (srcset) img.srcset = srcset;
+      if (sizes) img.sizes = sizes;
+      const wide = slot.classList.contains('pack-cover') || slot.id === 'emptyDeck' || slot.getAttribute('data-art') === 'emptyDeck';
+      img.width = wide ? 1200 : 64;
+      img.height = wide ? 675 : 64;
       img.onload = () => {
+        if (slot.querySelector(':scope > img')) return;
         slot.classList.add('has-art');
-        img.alt = '';
-        img.width = slot.classList.contains('pack-cover') ? 640 : 96;
-        img.height = slot.classList.contains('pack-cover') ? 360 : 96;
         slot.prepend(img);
       };
       img.src = src;
@@ -148,11 +175,7 @@
   const grid = document.getElementById('deckGrid');
   const showEmpty = location.hash === '#empty';
 
-  if (empty) {
-    const src = BH.CONSOLE_ART.emptyDeck || '';
-    empty.setAttribute('data-src', src);
-    if (showEmpty) empty.hidden = false;
-  }
+  if (empty && showEmpty) empty.hidden = false;
 
   if (grid && !showEmpty) {
     grid.innerHTML = DECK.map(item => {
@@ -163,7 +186,7 @@
       return `<article class="deck-item${newer ? ' has-update' : ''}">
         <div class="deck-art">${BH.robot(b, 'deck' + b.id)}</div>
         <div class="deck-body">
-          <h3>${BH.esc(b.name)} ${newer ? `<span class="rev-badge" data-src="${BH.esc(BH.CONSOLE_ART.badgeRevision || '')}">New revision</span>` : ''}</h3>
+          <h3>${BH.esc(b.name)} ${newer ? `<span class="rev-badge" data-art="badgeRevision" data-src="${BH.esc(BH.CONSOLE_ART.badgeRevision || '')}" data-srcset="${BH.esc(BH.CONSOLE_ART.badgeRevisionSrcset || '')}" data-sizes="28px">New revision</span>` : ''}</h3>
           <p class="rev-line">You have <strong>r${BH.esc(item.have)}</strong>${newer ? ` · latest is <strong>r${BH.esc(item.latest)}</strong>` : ' · you’re on the latest'}</p>
           ${current ? shaRow(current.sha, b.name + ' r' + item.have) : ''}
           <div class="deck-actions">

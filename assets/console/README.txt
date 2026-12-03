@@ -1,4 +1,4 @@
-Drop Art’s bothorde-console-art.zip files here, using these names:
+Art’s console files live here under these names:
 
   pack-garage.jpg
   pack-business.jpg
@@ -6,11 +6,13 @@ Drop Art’s bothorde-console-art.zip files here, using these names:
   pack-builder.jpg
   pack-history.jpg
   pack-study.jpg
-  badge-revision.png
-  badge-designer.png
-  empty-deck.png
+  empty-deck.jpg
+  badge-revision-64.png
+  badge-revision-256.png
+  badge-designer-64.png
+  badge-designer-256.png
 
-The console looks for these exact paths (see BH.CONSOLE_ART in js/console.js).
-Until the files are here, the page shows typography placeholders.
-
-Set BH.CONSOLE_ART.ready to true in js/console.js after the files are in place, so the console loads them instead of the typography placeholders.
+These came from bothorde-console-art.zip (the -1200 pack covers and
+empty-deck image, compressed; badges at 64 and 256 px). Paths are in
+BH.CONSOLE_ART in js/console.js. Keep ready set to true while the
+files are present.
