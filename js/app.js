@@ -149,11 +149,13 @@
   const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   BH.CHECKOUT_OPEN = true;
+  /* buyable:false in bots.json / js/listings.js: shown on the wheels, not for sale yet (waiting on zip upload + DB rows). Flip to true (or delete the flag) in both files after upload + db-after-upload.sql. Default is buyable. */
+  BH.isBuyable = b => !!b && b.buyable !== false;
   BH.checkoutBtn = (b, small) => {
     const cls = 'btn' + (small ? ' small' : '');
     const slug = b && typeof b.id === 'string' ? b.id : '';
-    if (BH.CHECKOUT_OPEN !== true || !SLUG_RE.test(slug))
-      return '<button class="' + cls + ' checkout-soon" type="button" disabled aria-disabled="true">Checkout opens soon</button>';
+    if (BH.CHECKOUT_OPEN !== true || !SLUG_RE.test(slug) || !BH.isBuyable(b))
+      return '<button class="' + cls + ' checkout-soon" type="button" disabled aria-disabled="true">Opening soon</button>';
     const db = UUID_RE.test(b.dbId || '') ? ' data-buy-bot="' + BH.esc(b.dbId) + '"' : '';
     const gd = b.cat === 'guardian' ? ' data-buy-guardian="1"' : '';
     return '<button class="' + cls + '" type="button" data-buy-slug="' + BH.esc(slug) + '"' + db + gd + '>Buy' + (small ? '' : ' ' + BH.esc(BH.money(b.price))) + '</button>';

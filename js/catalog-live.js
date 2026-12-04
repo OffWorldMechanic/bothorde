@@ -33,6 +33,8 @@
       price, author, sample: false,
       icon_path: BH.iconUrl(row.icon_path) ? row.icon_path : null,
       img: known ? known.img : null,
+      /* Keep buyable:false from the static listing until it is flipped after zip upload + SQL. */
+      buyable: !(known && known.buyable === false),
       /* Rows here are status=approved in the database, so they are cleared for sale
          even if the static launch listing is still marked in_review. */
       review: 'approved'

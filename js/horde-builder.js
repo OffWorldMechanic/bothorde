@@ -218,8 +218,10 @@
     save.textContent = p.save > 0 ? `You save ${money(p.save)}` : '';
     $('hbNext').textContent = nextTierText(p.n);
     const buy = $('hbBuy');
-    buy.disabled = p.n < 1;
-    buy.textContent = p.n >= MIN_BUY ? `Buy your horde ${money(p.total)}` : (p.n === 1 ? `Buy this bot ${money(p.total)}` : 'Buy your horde');
+    const blocked = horde.some(s => { const b = botOf(s); return b && typeof BH.isBuyable === 'function' && !BH.isBuyable(b); });
+    buy.disabled = p.n < 1 || blocked;
+    buy.textContent = blocked ? 'Opening soon' : (p.n >= MIN_BUY ? `Buy your horde ${money(p.total)}` : (p.n === 1 ? `Buy this bot ${money(p.total)}` : 'Buy your horde'));
+    if (blocked) say('Some bots in your horde aren’t for sale yet. You can leave them in the horde, or remove them to check out the rest.');
     $('hbClear').disabled = p.n === 0;
     $('hbEmpty').hidden = p.n > 0;
     root.classList.toggle('has-bots', p.n > 0);
@@ -347,6 +349,7 @@
      including the Guardian free-bot picker). create-checkout's horde mode needs 2+ bots. */
   function buySingle(btn) {
     const b = botOf(horde[0]); if (!b) return;
+    if (typeof BH.isBuyable === 'function' && !BH.isBuyable(b)) { say('This bot isn’t for sale yet. Opening soon.'); return; }
     const proxy = document.createElement('button');
     proxy.type = 'button'; proxy.hidden = true;
     proxy.setAttribute('data-buy-slug', b.id);
@@ -357,6 +360,10 @@
   }
   async function buyHorde() {
     const btn = $('hbBuy');
+    if (horde.some(s => { const b = botOf(s); return b && typeof BH.isBuyable === 'function' && !BH.isBuyable(b); })) {
+      say('Some bots in your horde aren’t for sale yet. Remove them to check out, or wait until they open.');
+      return;
+    }
     if (horde.length === 1) { buySingle(btn); return; }
     if (horde.length < MIN_BUY) return;
     const token = sessionToken();

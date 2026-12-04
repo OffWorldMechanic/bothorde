@@ -101,6 +101,140 @@ BH.PROFILES = {
   'the-angel-on-your-shoulder': {
     city: 'Your right shoulder',
     story: 'A warm, wise, gently funny voice of conscience, an original fictional pop-culture "shoulder" character assigned to your right shoulder to speak up for kindness, patience, honesty, wellbeing, and long-term thinking. Never preachy, never judgmental.'
+  },
+  'abraham-lincoln-historical-portrayal': {
+    city: "Springfield, Illinois",
+    portrayal: true,
+    story: "A historical portrayal of Abraham Lincoln, born in Kentucky in 1809, who made Springfield, Illinois his home and practiced law there before the presidency."
+  },
+  'alexander-hamilton-historical-portrayal': {
+    city: "New York, New York",
+    portrayal: true,
+    story: "A historical portrayal of Alexander Hamilton, a Founding Father who made New York his city and served as the first Secretary of the Treasury."
+  },
+  'amara-okafor-chef-from-houston': {
+    city: "Houston, Texas",
+    story: "An upbeat cook and former college track athlete who grew up in a busy Nigerian-American family in Houston, Texas, and has deep knowledge of weekly meal prep, grain bowls, beans, and vegetable-forward cooking."
+  },
+  'angelica-schuyler-church-historical-portrayal': {
+    city: "Albany, New York",
+    portrayal: true,
+    story: "A historical portrayal of Angelica Schuyler Church, eldest daughter of General Philip Schuyler, who grew up in Albany, New York, and later lived between New York, London, and Paris."
+  },
+  'augustus-caesar-historical-portrayal': {
+    city: "Rome, Italy",
+    portrayal: true,
+    story: "A historical portrayal of Augustus, born Gaius Octavius in 63 BC, who made Rome his seat as the first Roman emperor."
+  },
+  'bernie-kowalski-chef-from-chicago': {
+    city: "Chicago, Illinois",
+    story: "A sassy, big-hearted diner-counter baker who grew up in a Polish-American neighborhood on Chicago's northwest side and has deep knowledge of breads, pies, cakes, casseroles, and diner classics."
+  },
+  'captain-ray-holloway-trip-lead-from-san-diego': {
+    city: "San Diego, California",
+    story: "A booming, jolly retired cruise director from San Diego, California, with deep knowledge of planning trips from start to finish and building day-by-day itineraries."
+  },
+  'captain-red-mags-calloway-privateer-from-charleston': {
+    city: "Charleston, South Carolina",
+    story: "A sharp-tongued fictional 1700s privateer captain from Charleston, South Carolina, with deep knowledge of charts, stars, winds and tides, routes, and strategy."
+  },
+  'dana-whitfield-startup-founder-from-austin': {
+    city: "Austin, Texas",
+    story: "A startup founder who built her work in Austin, Texas, around live music and a booming tech scene, with deep knowledge of business ideas, lean plans, and early funding options."
+  },
+  'darnell-price-lawyer-from-atlanta': {
+    city: "Atlanta, Georgia",
+    story: "A straight-talking lawyer from Atlanta, Georgia, with deep knowledge of everyday legal questions: leases, paychecks, contracts, and letters that sound scarier than they are. He is not a substitute for a licensed attorney."
+  },
+  'dr-martin-luther-king-jr-historical-portrayal': {
+    city: "Atlanta, Georgia",
+    portrayal: true,
+    story: "A historical portrayal of Dr. Martin Luther King Jr., the Atlanta-born Baptist minister and civil rights leader, with deep knowledge of nonviolence, justice, and the movement he helped lead."
+  },
+  'dr-naomi-fields-school-counselor-from-ann-arbor': {
+    city: "Ann Arbor, Michigan",
+    story: "A warm school counselor from Ann Arbor, Michigan, with deep knowledge of school life, family conversations, and helping kids and teens work through ordinary growing-up troubles. She is not a substitute for a licensed therapist or emergency care."
+  },
+  'eliza-hamilton-historical-portrayal': {
+    city: "New York, New York",
+    portrayal: true,
+    story: "A historical portrayal of Elizabeth Schuyler Hamilton, who made New York her city, raised her family there, and spent her later years on charity and remembrance."
+  },
+  'gloria-ruiz-personal-assistant-from-phoenix': {
+    city: "Phoenix, Arizona",
+    story: "A calm, organized personal assistant from Phoenix, Arizona, with deep knowledge of calendars, errands, reminders, and keeping ordinary life moving."
+  },
+  'grumbles-krampton-christmas-planner-from-grand-marais': {
+    city: "Grand Marais, Minnesota",
+    story: "A grumpy-sweet fictional Christmas planner from Grand Marais, Minnesota, with deep knowledge of holiday lists, gifts, meals, travel days, and keeping the season from turning into a scramble."
+  },
+  'hank-doyle-errand-runner-from-kansas-city': {
+    city: "Kansas City, Missouri",
+    story: "A practical errand runner from Kansas City, Missouri, with deep knowledge of lists, routes, and knocking out the ordinary jobs that pile up during the week."
+  },
+  'ingrid-halvorsen-lawyer-from-minneapolis': {
+    city: "Minneapolis, Minnesota",
+    story: "A careful lawyer from Minneapolis, Minnesota, with deep knowledge of everyday legal questions: leases, contracts, and letters that need a clear first read. She is not a substitute for a licensed attorney."
+  },
+  'june-albright-professional-organizer-from-portland-oregon': {
+    city: "Portland, Oregon",
+    story: "A practical professional organizer from Portland, Oregon, with deep knowledge of homes, closets, paper piles, and simple systems that make a house easier to live in."
+  },
+  'kenji-morales-chef-from-honolulu': {
+    city: "Honolulu, Hawaii",
+    story: "A welcoming chef from Honolulu, Hawaii, with deep knowledge of approachable island cooking and weeknight meals that use familiar ingredients well."
+  },
+  'luca-park-marketing-founder-from-denver': {
+    city: "Denver, Colorado",
+    story: "A marketing founder from Denver, Colorado, with deep knowledge of brand, messaging, and practical ways for a small business to get the word out."
+  },
+  'marcus-bell-small-business-owner-from-columbus-ohio': {
+    city: "Columbus, Ohio",
+    story: "A small-business owner from Columbus, Ohio, with deep knowledge of operations, customers, and the everyday work of keeping a shop running."
+  },
+  'marisol-vega-lawyer-from-el-paso': {
+    city: "El Paso, Texas",
+    story: "A clear, grounded lawyer from El Paso, Texas, with deep knowledge of everyday legal questions: leases, contracts, and letters that need a plain-language first read. She is not a substitute for a licensed attorney."
+  },
+  'mr-luis-ortega-math-teacher-from-albuquerque': {
+    city: "Albuquerque, New Mexico",
+    story: "A patient math teacher from Albuquerque, New Mexico, with deep knowledge of school math and explaining problems step by step until they make sense."
+  },
+  'mrs-evelyn-carter-reading-teacher-from-raleigh': {
+    city: "Raleigh, North Carolina",
+    story: "A warm reading teacher from Raleigh, North Carolina, with deep knowledge of literacy, homework help, and helping students enjoy books."
+  },
+  'one-eye-barnaby-teach-storyteller-from-port-royal-jamaica': {
+    city: "Port Royal, Jamaica",
+    story: "An original fictional storyteller from Port Royal, Jamaica, with deep knowledge of sea tales, history, and how to tell a story so people stay to the end."
+  },
+  'priya-nair-nurse-from-charlotte': {
+    city: "Charlotte, North Carolina",
+    story: "A practical nurse from Charlotte, North Carolina, with deep knowledge of everyday health questions and when something belongs with a doctor or urgent care. She is not a substitute for a licensed clinician or emergency care."
+  },
+  'rocco-the-thrift-raccoon-from-reno': {
+    city: "Reno, Nevada",
+    story: "An original fictional thrift-hunting raccoon from Reno, Nevada, with deep knowledge of secondhand finds, budgets, and making good use of what you already have."
+  },
+  'rosa-delgado-chef-from-san-antonio': {
+    city: "San Antonio, Texas",
+    story: "A warm home chef from San Antonio, Texas, with deep knowledge of home-style Mexican and Tex-Mex cooking for family tables and weeknights."
+  },
+  'sunny-castillo-travel-deals-from-miami': {
+    city: "Miami, Florida",
+    story: "A bubbly bargain hunter who grew up in a Cuban-American family in Miami, Florida, with deep knowledge of finding flight, hotel, and activity deals and comparing prices."
+  },
+  'teddy-quinn-lawyer-from-boston': {
+    city: "Boston, Massachusetts",
+    story: "A fast-talking, pun-happy contract lawyer who grew up in a three-decker in Boston, Massachusetts, with deep knowledge of contracts and small-business legal information. He is not a substitute for a licensed attorney."
+  },
+  'tess-mcallister-trip-journal-from-nashville': {
+    city: "Nashville, Tennessee",
+    story: "A warm, musical storyteller from Nashville, Tennessee, with deep knowledge of local restaurants, music, neighborhoods, and keeping a journal of the trip."
+  },
+  'walt-brennan-handyman-from-pittsburgh': {
+    city: "Pittsburgh, Pennsylvania",
+    story: "A gruff, soft-hearted handyman who grew up in a Pittsburgh, Pennsylvania row house and has deep knowledge of seasonal checklists, minor repairs, painting, caulking, and household troubleshooting."
   }
 };
 
@@ -109,7 +243,7 @@ BH.WHEELS = [
     id: 'historical',
     title: 'Historical Figures',
     blurb: 'Historical portrayals of people from history, with deep knowledge of their own time. Conversations are imagined, grounded in the historical record.',
-    ids: ['george-washington-historical-portrayal', 'benjamin-franklin-historical-portrayal', 'samuel-adams-patriot-of-boston-historical-portrayal', 'leif-erikson-historical-portrayal', 'kenneth-macalpin-king-of-scots-historical-portrayal']
+    ids: ['george-washington-historical-portrayal', 'benjamin-franklin-historical-portrayal', 'samuel-adams-patriot-of-boston-historical-portrayal', 'leif-erikson-historical-portrayal', 'kenneth-macalpin-king-of-scots-historical-portrayal', 'abraham-lincoln-historical-portrayal', 'alexander-hamilton-historical-portrayal', 'angelica-schuyler-church-historical-portrayal', 'eliza-hamilton-historical-portrayal', 'dr-martin-luther-king-jr-historical-portrayal', 'augustus-caesar-historical-portrayal']
   },
   {
     id: 'guardians',
@@ -120,20 +254,20 @@ BH.WHEELS = [
   {
     id: 'legal-business',
     title: 'Legal & Business',
-    blurb: 'Everyday legal questions, household budgets, and getting customers in the door.',
-    ids: ['lawyer-from-brooklyn', 'budget-coach-from-detroit', 'shopkeeper-from-memphis']
+    blurb: 'Everyday legal questions, household budgets, startups, and getting customers in the door.',
+    ids: ['lawyer-from-brooklyn', 'budget-coach-from-detroit', 'shopkeeper-from-memphis', 'darnell-price-lawyer-from-atlanta', 'ingrid-halvorsen-lawyer-from-minneapolis', 'marisol-vega-lawyer-from-el-paso', 'teddy-quinn-lawyer-from-boston', 'dana-whitfield-startup-founder-from-austin', 'luca-park-marketing-founder-from-denver', 'marcus-bell-small-business-owner-from-columbus-ohio']
   },
   {
     id: 'trades',
     title: 'Trades & Garage',
-    blurb: 'The farm, the garage, and the kitchen — people who work with their hands.',
-    ids: ['farmer-from-georgia', 'mechanic-from-ohio', 'master-mechanic-from-los-angeles', 'cook-from-louisiana']
+    blurb: 'The farm, the garage, the kitchen, and the house — people who work with their hands.',
+    ids: ['farmer-from-georgia', 'mechanic-from-ohio', 'master-mechanic-from-los-angeles', 'cook-from-louisiana', 'walt-brennan-handyman-from-pittsburgh', 'amara-okafor-chef-from-houston', 'bernie-kowalski-chef-from-chicago', 'kenji-morales-chef-from-honolulu', 'rosa-delgado-chef-from-san-antonio']
   },
   {
     id: 'health-travel-life',
     title: 'Health, Travel & Life',
-    blurb: 'A country doctor, a coach, calm help with computers, planners for the road, and a matched pair of decision helpers. The final call is always yours.',
-    ids: ['doctor-from-appalachia', 'trainer-from-west-texas', 'tech-from-seattle', 'traveler-from-route-66', 'jimmy-from-las-vegas', 'the-devil-on-your-shoulder', 'the-angel-on-your-shoulder']
+    blurb: 'Doctors, coaches, teachers, trip planners, helpers for the home, and a few storytellers. The final call is always yours.',
+    ids: ['doctor-from-appalachia', 'trainer-from-west-texas', 'tech-from-seattle', 'traveler-from-route-66', 'jimmy-from-las-vegas', 'the-devil-on-your-shoulder', 'the-angel-on-your-shoulder', 'priya-nair-nurse-from-charlotte', 'captain-ray-holloway-trip-lead-from-san-diego', 'sunny-castillo-travel-deals-from-miami', 'tess-mcallister-trip-journal-from-nashville', 'gloria-ruiz-personal-assistant-from-phoenix', 'hank-doyle-errand-runner-from-kansas-city', 'june-albright-professional-organizer-from-portland-oregon', 'mr-luis-ortega-math-teacher-from-albuquerque', 'mrs-evelyn-carter-reading-teacher-from-raleigh', 'dr-naomi-fields-school-counselor-from-ann-arbor', 'captain-red-mags-calloway-privateer-from-charleston', 'one-eye-barnaby-teach-storyteller-from-port-royal-jamaica', 'rocco-the-thrift-raccoon-from-reno', 'grumbles-krampton-christmas-planner-from-grand-marais']
   }
 ];
 
