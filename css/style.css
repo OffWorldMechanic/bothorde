@@ -910,3 +910,10 @@ footer.site .logo-img{height:76px}
 /* Side / back figures: hide their name chips so labels don't pile up; the front figures keep theirs. */
 .wheels .item.side .lbl{opacity:0}
 .wheels .item .lbl{transition:opacity .25s}
+
+/* Explore area: minimal. One short heading, one compact search; filters/chips/count stay in the DOM for scripts but are hidden. */
+.legacy-filters{display:none!important}
+#explore>.tag{margin-bottom:10px}
+#explore .toolbar{margin:0 0 18px;display:block}
+#explore .toolbar input{width:100%;max-width:420px}
+#explore .hb{margin-top:10px}

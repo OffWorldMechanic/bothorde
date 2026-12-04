@@ -58,7 +58,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     dirty = true; items = slots.map(b => {
       // Pick-mode wheels: a plain div holding two sibling buttons (the figure = check into horde, the small i = open card).
       const el = document.createElement(pickMode ? 'div' : 'button');
-      el.className = 'item' + (b.soon ? ' soon-item' : '');
+      el.className = 'item' + (b.soon ? ' soon-item' : '') + ((BH.hasFig && BH.hasFig(b)) ? ' stacked' : '');
       if (!b.soon) el.dataset.botId = b.id;
       el.style.setProperty('--tc', BH.tc(b));
       const nm = BH.esc(b.name.replace(' (Preview)', ''));
@@ -73,7 +73,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       const gem = b.soon ? '' : BH.gem(b);
       const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span>` : '';
       const uid = 'r' + b.id + '-' + Math.random().toString(36).slice(2, 7);
-      const fig = (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid }) : BH.robot(thumb(b), uid);
+      const fig = (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid, mode: 'wheel', small: !!lite }) : BH.robot(thumb(b), uid);
       const tile = `<span class="tile">${fig}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${priceBit}</span>`;
       if (pickMode && !b.soon) {
         el.innerHTML = `<button type="button" class="pick-btn" aria-pressed="false" aria-label="${nm}, ${BH.money(b.price)} — tap to check it into your horde">${tile}</button><button type="button" class="info-btn" data-info="${BH.esc(b.id)}" aria-label="Open ${nm} card" title="Open card">i</button>`;
@@ -127,7 +127,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       el.style.pointerEvents = c < -0.25 ? 'none' : 'auto';
       el.tabIndex = c > 0.5 ? 0 : -1;
       if (pickMode) { el.classList.toggle('back', c < 0.15); el.classList.toggle('side', c < 0.72); }
-      const near = c > 0.25;
+      const near = c > 0.6;
       if (el.dataset.animNear !== (near ? '1' : '0')) {
         el.dataset.animNear = near ? '1' : '0';
         if (typeof BH.animFront === 'function') BH.animFront(el, near);

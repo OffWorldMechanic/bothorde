@@ -1,81 +1,95 @@
-/* Animated icons for wheels and the horde crowd.
-   Art: drop a file in assets/anim/ named exactly after the bot slug, then add one line to BH.ANIM_ICONS.
-   Preferred: assets/anim/<slug>.webp  (animated WebP, transparent).
-   Also accepted: assets/anim/<slug>.webm or .mp4 (muted, looping, playsinline; still icon is the poster).
-   If a slug is missing from the map, the still statue (assets/real/<slug>-512.webp or -256.webp) is used.
-   Phone-friendly: videos lazy-load and only play when visible / near the front of a wheel.
-   prefers-reduced-motion always uses the still. */
+/* Layered, animated statue icons (Art, Dec 4 2026): figure-only stills + alpha WebM loops, with a shared pedestal and stars layer.
+   Layers share one 512 canvas: pedestal, then stars, then figure (feet on y=418). Halve every value for the 256 files.
+   Files, named by site bot id:  assets/fig/<id>-512.webp / -256.webp   (figure only, transparent; also the poster/fallback)
+                                 assets/anim/<id>.webm                  (VP9 + alpha, 2 s, 24 fps, seamless loop)
+                                 assets/layers/pedestal-512|256.webp, stars-512|256.webp
+   Bots not in BH.FIG_IDS keep their existing single image (pedestal baked in).
+   Safari / iOS cannot show alpha WebM, so they, reduced-motion and data-saver users get the still figure only.
+   Videos are created on demand, only while a figure is near the front of a wheel and on screen, with a global cap, then removed. */
 (function () {
   if (!window.BH) return;
-  BH.ASSET_V = BH.ASSET_V || '202612041125';
-  /* slug -> path under the site root. Add entries when Art's files land. */
-  BH.ANIM_ICONS = {
-    /* 'guardian-alpha': 'assets/anim/guardian-alpha.webp', */
-  };
-
-  const ANIM_RE = /^assets\/anim\/[A-Za-z0-9._-]+\.(webp|webm|mp4)$/;
+  BH.ASSET_V = BH.ASSET_V || '202612041215';
+  BH.FIG_IDS = ["abraham-lincoln-historical-portrayal", "alexander-hamilton-historical-portrayal", "amara-okafor-chef-from-houston", "angelica-schuyler-church-historical-portrayal", "augustus-caesar-historical-portrayal", "benjamin-franklin-historical-portrayal", "bernie-kowalski-chef-from-chicago", "captain-ray-holloway-trip-lead-from-san-diego", "captain-red-mags-calloway-privateer-from-charleston", "dana-whitfield-startup-founder-from-austin", "darnell-price-lawyer-from-atlanta", "dr-martin-luther-king-jr-historical-portrayal", "dr-naomi-fields-school-counselor-from-ann-arbor", "eliza-hamilton-historical-portrayal", "george-washington-historical-portrayal", "gloria-ruiz-personal-assistant-from-phoenix", "grumbles-krampton-christmas-planner-from-grand-marais", "guardian-alpha", "guardian-hargrave", "guardian-onkel-adler", "guardian-sloane", "hank-doyle-errand-runner-from-kansas-city", "ingrid-halvorsen-lawyer-from-minneapolis", "june-albright-professional-organizer-from-portland-oregon", "kenji-morales-chef-from-honolulu", "luca-park-marketing-founder-from-denver", "marcus-bell-small-business-owner-from-columbus-ohio", "marisol-vega-lawyer-from-el-paso", "mr-luis-ortega-math-teacher-from-albuquerque", "mrs-evelyn-carter-reading-teacher-from-raleigh", "one-eye-barnaby-teach-storyteller-from-port-royal-jamaica", "priya-nair-nurse-from-charlotte", "rocco-the-thrift-raccoon-from-reno", "rosa-delgado-chef-from-san-antonio", "sunny-castillo-travel-deals-from-miami", "teddy-quinn-lawyer-from-boston", "tess-mcallister-trip-journal-from-nashville", "walt-brennan-handyman-from-pittsburgh"];
+  const FIG = new Set(BH.FIG_IDS);
+  const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const ua = navigator.userAgent || '';
+  const webkit = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || /^((?!chrome|android|crios|fxios|edg|opr).)*safari/i.test(ua);
+  let vp9 = false;
+  try { const t = document.createElement('video'); vp9 = !!(t.canPlayType && t.canPlayType('video/webm; codecs="vp9"')); } catch (e) {}
+  const saver = !!(navigator.connection && navigator.connection.saveData);
+  BH.ALPHA_WEBM = vp9 && !webkit;
+  const phone = () => matchMedia('(max-width:760px)').matches;
+  const v = () => '?v=' + BH.ASSET_V;
+  BH.hasFig = b => !!(b && FIG.has(b.id) && ID_RE.test(b.id));
+  const canAnim = () => BH.ALPHA_WEBM && !reduce.matches && !saver;
+  BH.canAnim = canAnim;
 
-  BH.animFor = function (slug) {
-    const p = BH.ANIM_ICONS && BH.ANIM_ICONS[slug];
-    if (typeof p !== 'string' || p.indexOf('..') !== -1 || !ANIM_RE.test(p)) return null;
-    const v = BH.ASSET_V ? ((p.indexOf('?') >= 0 ? '&' : '?') + 'v=' + BH.ASSET_V) : '';
-    return { src: p + v, kind: /\.(webm|mp4)$/i.test(p) ? 'video' : 'img' };
-  };
+  function starsClip(bot) {
+    const r = BH.ratingOf ? BH.ratingOf(bot) : null;
+    if (!r || r.unrated || !(r.n > 0) || !(r.avg > 0)) return '';     // no real rating, no stars
+    const x0 = 150, x1 = 366, edge = x0 + (Math.min(5, r.avg) / 5) * (x1 - x0);
+    return `<img class="bh-stars" src="assets/layers/stars-512.webp${v()}" alt="" aria-hidden="true" style="clip-path:inset(0 ${(100 - edge / 5.12).toFixed(2)}% 0 0)">`;
+  }
 
+  /* mode 'wheel': pedestal + (stars if rated) + figure.  mode 'crowd': figure only, no pedestal, no stars. */
   BH.figureHTML = function (bot, opts) {
     opts = opts || {};
-    const still = BH.safeImg(bot.img) || BH.iconUrl(bot.icon_path) || '';
+    if (!BH.hasFig(bot)) {
+      if (opts.mode === 'crowd') {
+        const still = BH.safeImg(bot.img) || BH.iconUrl(bot.icon_path) || '';
+        if (still) return `<span class="bh-fw bh-old"><img class="bh-fig-img" src="${BH.esc(still)}" alt="${BH.esc((bot.name || 'Bot').replace(' (Preview)', ''))}" decoding="async" draggable="false"></span>`;
+      }
+      return BH.robot(bot, opts.uid);
+    }
+    const size = opts.small ? 256 : 512;
     const alt = BH.esc((bot.name || 'Bot').replace(' (Preview)', ''));
-    const anim = (!reduce.matches && still && typeof BH.animFor === 'function') ? BH.animFor(bot.id) : null;
-    if (anim && anim.kind === 'video') {
-      return `<video class="bh-fig-media" muted loop playsinline preload="none" poster="${BH.esc(still)}" data-anim-src="${BH.esc(anim.src)}" aria-label="${alt}"></video>`;
-    }
-    if (anim && anim.kind === 'img') {
-      return `<img class="bh-fig-media" src="${BH.esc(anim.src)}" alt="${alt}" width="256" height="256" decoding="async" loading="lazy">`;
-    }
-    if (opts.plain && still) {
-      return `<img class="bh-fig-media" src="${BH.esc(still)}" alt="${alt}" width="256" height="256" decoding="async" loading="lazy">`;
-    }
-    return BH.robot(bot, opts.uid);
+    const fw = `<span class="bh-fw" data-anim="assets/anim/${bot.id}.webm${v()}"><img class="bh-fig-img" src="assets/fig/${bot.id}-${size}.webp${v()}" alt="${alt}" decoding="async" draggable="false"></span>`;
+    if (opts.mode === 'crowd') return fw;
+    return `<span class="bh-stack"><img class="bh-ped" src="assets/layers/pedestal-${size}.webp${v()}" alt="" aria-hidden="true" decoding="async">${starsClip(bot)}${fw}</span>`;
   };
 
-  /* Play/pause looping videos only when they are on screen (and, for wheels, near the front). */
-  let io;
-  function ensureIO() {
-    if (io || !('IntersectionObserver' in window)) return io;
-    io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        const v = en.target;
-        const src = v.getAttribute('data-anim-src');
-        if (!src) return;
-        if (en.isIntersecting && v.dataset.animOff !== '1') {
-          if (v.getAttribute('src') !== src) v.src = src;
-          v.play().catch(() => {});
-        } else {
-          v.pause();
-        }
-      });
-    }, { rootMargin: '80px', threshold: 0.15 });
-    return io;
+  /* ---- on-demand video, capped ---- */
+  const playing = new Set();
+  const cap = () => (phone() ? 10 : 22);
+  function stop(fw) {
+    const vd = fw.querySelector('video');
+    if (vd) { vd.pause(); vd.removeAttribute('src'); vd.load(); vd.remove(); }
+    fw.classList.remove('vid-on');
+    playing.delete(fw);
   }
+  function start(fw) {
+    if (playing.has(fw)) return;
+    [...playing].forEach(f => { if (!f.isConnected) playing.delete(f); });
+    if (playing.size >= cap()) return;
+    const src = fw.getAttribute('data-anim');
+    if (!src) return;
+    const vd = document.createElement('video');
+    vd.className = 'bh-vid'; vd.muted = true; vd.defaultMuted = true; vd.loop = true; vd.playsInline = true; vd.preload = 'auto';
+    vd.setAttribute('muted', ''); vd.setAttribute('playsinline', ''); vd.setAttribute('aria-hidden', 'true'); vd.tabIndex = -1;
+    vd.addEventListener('loadedmetadata', () => { try { vd.currentTime = Math.random() * (vd.duration || 2); } catch (e) {} }, { once: true });
+    vd.addEventListener('playing', () => fw.classList.add('vid-on'), { once: true });
+    vd.addEventListener('error', () => stop(fw), { once: true });
+    vd.src = src;
+    fw.appendChild(vd);
+    playing.add(fw);
+    const p = vd.play(); if (p && p.catch) p.catch(() => stop(fw));
+  }
+  function sync(fw) {
+    const want = canAnim() && fw.isConnected && fw.dataset.near === '1' && fw.dataset.vis !== '0' && !document.hidden;
+    if (want) start(fw); else if (playing.has(fw)) stop(fw);
+  }
+  let io; const seen = new WeakSet();
   BH.animWatch = function (root) {
-    const box = root || document;
-    const obs = ensureIO();
-    if (!obs) return;
-    box.querySelectorAll('video.bh-fig-media[data-anim-src]').forEach(v => obs.observe(v));
+    if (!canAnim() || !root) return;
+    if (!io && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(es => es.forEach(e => { e.target.dataset.vis = e.isIntersecting ? '1' : '0'; sync(e.target); }), { rootMargin: '60px' });
+    }
+    root.querySelectorAll('.bh-fw[data-anim]').forEach(fw => { if (!seen.has(fw)) { seen.add(fw); if (io) io.observe(fw); } });
   };
+  /* near = true: this figure may animate (front of a wheel / front of the crowd). */
   BH.animFront = function (el, on) {
-    if (!el) return;
-    el.querySelectorAll('video.bh-fig-media').forEach(v => {
-      v.dataset.animOff = on ? '' : '1';
-      const src = v.getAttribute('data-anim-src');
-      if (on && src) {
-        if (v.getAttribute('src') !== src) v.src = src;
-        v.play().catch(() => {});
-      } else {
-        v.pause();
-      }
-    });
+    if (!el || !canAnim()) return;
+    el.querySelectorAll('.bh-fw[data-anim]').forEach(fw => { fw.dataset.near = on ? '1' : '0'; sync(fw); });
   };
 })();

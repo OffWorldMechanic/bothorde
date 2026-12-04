@@ -54,19 +54,19 @@
   }
 
   /* ---------- markup ---------- */
-  const AV = (BH.ASSET_V) ? String(BH.ASSET_V) : '202612041125';
+  const AV = String(BH.ASSET_V || '202612041215');
   root.innerHTML = `
-    <div class="hb-head">
-      <h2 class="tag" id="hb-h">Build your horde</h2>
-      <p class="hb-lede">Tap a bot on the wheels below to add it to your crowd.</p>
-    </div>
+    <div class="hb-head"><h2 class="tag" id="hb-h">Your horde</h2></div>
     <div class="hb-stage" id="hbStage">
-      <div class="hb-crowd" id="hbCrowd"></div>
-      <div class="hb-park" aria-hidden="true">
-        <div class="hb-park-bed"></div>
-        <img src="assets/horde-park-front.webp?v=${AV}" srcset="assets/horde-park-front.webp?v=${AV} 960w, assets/horde-park-front-2x.webp?v=${AV} 1920w" sizes="(max-width: 580px) 100vw, 580px" width="960" height="335" alt="">
+      <div class="hb-world" aria-hidden="true">
+        <img class="hb-world-img" src="assets/world/horde-world-720.webp?v=${AV}" srcset="assets/world/horde-world-720.webp?v=${AV} 720w, assets/world/horde-world-1280.webp?v=${AV} 1280w" sizes="(max-width: 760px) 100vw, 1100px" width="1280" height="720" alt="" decoding="async">
+        <i class="hb-sweep"></i><i class="hb-dust d1"></i><i class="hb-dust d2"></i><i class="hb-dust d3"></i><i class="hb-dust d4"></i><i class="hb-dust d5"></i>
+        <img class="hb-mark" src="images/C-wildstyle-256.png?v=${AV}" width="256" height="130" alt="">
+        <i class="hb-floor"></i>
       </div>
-      <p class="hb-empty" id="hbEmpty"><span>Your crowd gathers here.</span><span>Tap any bot on the wheels below to check it in, or add a whole group pack.</span></p>
+      <div class="hb-crowd" id="hbCrowd"></div>
+      <div class="hb-fog" aria-hidden="true"></div>
+      <p class="hb-empty" id="hbEmpty">Tap bots below to build your horde</p>
     </div>
     <div class="hb-receipt" id="hbReceipt" hidden>
       <ul class="hb-lines" id="hbLines" aria-label="Bots in your horde"></ul>
@@ -89,21 +89,18 @@
   const crowd = $('hbCrowd'), stage = $('hbStage');
 
   /* ---------- crowd layout: overlapping ranks, Guardians bigger, front and center ---------- */
+  function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
   function layout() {
     const W = stage.clientWidth || 600;
     const mobile = W < 560;
-    const parkW = Math.min(W, 580);
-    const parkH = parkW * (335 / 960);
     const bots = horde.map(botOf).filter(Boolean);
     const n = bots.length;
-    const minClear = parkH * 0.78 + 40;
-    const size = Math.max(minClear, Math.min(mobile ? 168 : 230, parkH * 1.25, W / (mobile ? 2.1 : 3.8)));
-    const spacing = size * (mobile ? 0.56 : 0.54);
-    const perRow = Math.max(mobile ? 3 : 4, Math.floor((W - size * 0.5) / spacing));
+    const size = Math.max(112, Math.min(mobile ? 160 : 210, W / (mobile ? 2.4 : 4.2)));
+    const spacing = size * 0.46;
+    const perRow = Math.max(3, Math.floor((W - size * 0.4) / spacing));
     const guardians = bots.filter(isGuardian), members = bots.filter(b => !isGuardian(b));
 
-    // Front rank (bottom, in front): as many Guardians as fit, centered, with members on both sides.
-    // Guardians that don't fit, and the other members, fill the ranks behind, alternating sides around the Guardians.
+    // Front rank: Guardians centered, members to both sides. Back ranks are staggered half a step and sit higher and smaller.
     const half = Math.floor((perRow - 1) / 2);
     const frontG = guardians.slice(0, 2 * half + 1);
     const sides = [];
@@ -112,46 +109,50 @@
     const left = sides.filter((_, k) => k % 2 === 0), right = sides.filter((_, k) => k % 2 === 1);
     const ranks = [left.reverse().concat(frontG, right)];
     const rest = guardians.slice(frontG.length).concat(members.slice(mi));
-    for (let k = 0; k < rest.length; k += perRow) {
-      const chunk = rest.slice(k, k + perRow);
+    const backCap = Math.max(2, perRow - 1);
+    for (let k = 0; k < rest.length; k += backCap) {
+      const chunk = rest.slice(k, k + backCap);
       const gs = chunk.filter(isGuardian), ms = chunk.filter(b => !isGuardian(b));
       const l = [], r = [];
       ms.forEach((b, j) => (j % 2 === 0 ? r : l).push(b));
       ranks.push(l.reverse().concat(gs, r));
     }
 
-    const rowStep = size * (mobile ? 0.32 : 0.30);
-    const foot = parkH * 0.22;
-    const H = n
-      ? Math.round(Math.max(parkH + 10, foot + size * 1.08 + Math.max(0, ranks.length - 1) * rowStep))
-      : Math.round(parkH + (mobile ? 58 : 76));
+    const rowStep = size * 0.2;
+    const foot = size * 0.1;                                  // feet sit this far above the stage floor
+    const lift = size * 0.184;                                // empty canvas under the feet (feet at y 418 of 512)
+    const H = n ? Math.round(foot + size * 0.92 + (ranks.length - 1) * rowStep + 12) : Math.round(mobile ? 150 : 190);
     stage.style.setProperty('--hb-size', size + 'px');
-    stage.style.setProperty('--hb-park-h', parkH + 'px');
     crowd.style.height = H + 'px';
+    stage.style.minHeight = H + 'px';
+    const animCap = mobile ? 6 : 12;
+    let animN = 0;
 
     ranks.forEach((rank, r) => {
       const m = rank.length;
-      const scaleRow = r === 0 ? 1 : Math.max(0.72, 1 - r * 0.1);
+      const scaleRow = r === 0 ? 1 : Math.max(0.7, 1 - r * 0.1);
       rank.forEach((b, j) => {
         const el = nodes.get(b.id); if (!el) return;
-        const s = scaleRow * (isGuardian(b) ? 1.16 : 1);
-        const x = (j - (m - 1) / 2) * spacing;
-        const bottom = foot + r * rowStep;
+        const hh = hash(b.id);
+        const s = scaleRow * (isGuardian(b) ? 1.14 : 1);
+        const stagger = (r > 0 && m % 2 === ranks[0].length % 2) ? spacing * 0.5 * (r % 2 ? 1 : -1) : 0;   // back ranks sit half a step off the rank in front
+        const x = (j - (m - 1) / 2) * spacing + stagger + (hh - 0.5) * spacing * 0.22;
+        const bottom = foot - lift * s + r * rowStep + (hash(b.id + 'y') - 0.5) * size * 0.05;
         el.style.setProperty('--x', x.toFixed(1) + 'px');
         el.style.setProperty('--b', bottom.toFixed(1) + 'px');
         el.style.setProperty('--s', s.toFixed(3));
-        el.style.setProperty('--bob', ((j * 0.19 + r * 0.37) % 1.6).toFixed(2) + 's');
+        el.style.setProperty('--bob', (-hh * 3.2).toFixed(2) + 's');
         el.style.zIndex = String(100 - r * 10 - Math.abs(j - (m - 1) / 2));
+        if (typeof BH.animFront === 'function') BH.animFront(el, animN++ < animCap);
       });
     });
   }
 
   function figureHTML(b) {
-    const src = ((stage.clientWidth || 600) < 560 && b.img)
-      ? Object.assign({}, b, { img: String(b.img).replace('-512.webp', '-256.webp') })
-      : b;
+    const small = (stage.clientWidth || 600) < 560;
+    const src = (small && b.img) ? Object.assign({}, b, { img: String(b.img).replace('-512.webp', '-256.webp') }) : b;
     const fig = (typeof BH.figureHTML === 'function')
-      ? BH.figureHTML(src, { uid: 'hb' + b.id })
+      ? BH.figureHTML(src, { uid: 'hb' + b.id, mode: 'crowd', small })
       : BH.robot(src, 'hb' + b.id);
     return `<span class="hb-fig">${fig}</span>`;
   }
