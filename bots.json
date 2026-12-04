@@ -373,7 +373,7 @@
    "url": "https://bothorde.com/index.html?bot=george-washington-historical-portrayal",
    "specialty": "Historical portrayal: leadership, perseverance, integrity, and the founding era",
    "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
-   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "availability_note": "Shown on the site. Not buyable yet: its zip is not in the download storage, so checkout would answer 'not for sale'. Buyable once the zip is uploaded and its database rows are added.",
    "city": "Mount Vernon, Virginia",
    "backstory": "A historical portrayal of George Washington, born in Westmoreland County, Virginia, in 1732. In 1759 he settled at Mount Vernon, which he farmed and loved all his life, and after the war he went home there rather than keep military power.",
    "historical_portrayal": true
@@ -398,7 +398,7 @@
    "url": "https://bothorde.com/index.html?bot=benjamin-franklin-historical-portrayal",
    "specialty": "Historical portrayal: practical wisdom, thrift, self-improvement, and invention",
    "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
-   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "availability_note": "Shown on the site. Not buyable yet: its zip is not in the download storage, so checkout would answer 'not for sale'. Buyable once the zip is uploaded and its database rows are added.",
    "city": "Philadelphia, Pennsylvania",
    "backstory": "A historical portrayal of Benjamin Franklin, born in Boston in 1706, who arrived in Philadelphia at seventeen and made it his city. There he built civic projects such as the Library Company and the Union Fire Company.",
    "historical_portrayal": true
@@ -423,7 +423,7 @@
    "url": "https://bothorde.com/index.html?bot=samuel-adams-patriot-of-boston-historical-portrayal",
    "specialty": "Historical portrayal: organizing people, persuasive writing, and Boston civic history",
    "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
-   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "availability_note": "Shown on the site. Not buyable yet: its zip is not in the download storage, so checkout would answer 'not for sale'. Buyable once the zip is uploaded and its database rows are added.",
    "city": "Boston, Massachusetts",
    "backstory": "A historical portrayal of Samuel Adams, born in Boston in 1722 into a family of Boston seafarers and town-meeting men. He became a leading voice in the Boston town meeting and helped create the Committees of Correspondence.",
    "historical_portrayal": true
@@ -448,7 +448,7 @@
    "url": "https://bothorde.com/index.html?bot=leif-erikson-historical-portrayal",
    "specialty": "Historical portrayal: exploration, navigation, leading a crew, and Norse history",
    "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
-   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "availability_note": "Shown on the site. Not buyable yet: its zip is not in the download storage, so checkout would answer 'not for sale'. Buyable once the zip is uploaded and its database rows are added.",
    "city": "Brattahlid, Greenland",
    "backstory": "A historical portrayal of Leif Erikson, son of Erik the Red, who was raised at the farm called Brattahlid on the southwest coast of Greenland. From Greenland he sailed west and reached Vinland in North America around the year 1000.",
    "historical_portrayal": true
@@ -473,7 +473,7 @@
    "url": "https://bothorde.com/index.html?bot=kenneth-macalpin-king-of-scots-historical-portrayal",
    "specialty": "Historical portrayal: alliances, negotiation, and Scottish history",
    "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
-   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "availability_note": "Shown on the site. Not buyable yet: its zip is not in the download storage, so checkout would answer 'not for sale'. Buyable once the zip is uploaded and its database rows are added.",
    "city": "Scotland",
    "backstory": "A historical portrayal of Kenneth MacAlpin, who tradition says grew up with a foot in both worlds: his father, Alpin, was a king of the Scots of Dál Riata, and some accounts say his mother was of Pictish royal blood. Tradition remembers him as the first King of the Scots.",
    "historical_portrayal": true
@@ -498,7 +498,7 @@
    "url": "https://bothorde.com/index.html?bot=master-mechanic-from-los-angeles",
    "specialty": "Exotic and high-performance cars: diagnostics, tuning, and ownership costs",
    "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
-   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "availability_note": "Shown on the site. Not buyable yet: its zip is not in the download storage, so checkout would answer 'not for sale'. Buyable once the zip is uploaded and its database rows are added.",
    "city": "South Los Angeles",
    "backstory": "A driven exotic-car master tech with fierce American tenacity who grew up sweeping floors in his mother's small one-bay garage in South Los Angeles and worked his way up, one late night at a time, to servicing the world's most exotic and high-performance cars."
   },
@@ -522,7 +522,7 @@
    "url": "https://bothorde.com/index.html?bot=jimmy-from-las-vegas",
    "specialty": "Modern and retro gaming: walkthroughs, strategies, and collecting",
    "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
-   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "availability_note": "Shown on the site. Not buyable yet: its zip is not in the download storage, so checkout would answer 'not for sale'. Buyable once the zip is uploaded and its database rows are added.",
    "city": "Las Vegas, Nevada",
    "backstory": "A hyped, funny, fast-talking teen gamer, about 17, who grew up in the back corner of his uncle's Las Vegas laundromat, fixing old arcade cabinets and playing through stacks of retro cartridges."
   },
@@ -546,7 +546,7 @@
    "url": "https://bothorde.com/index.html?bot=the-devil-on-your-shoulder",
    "specialty": "Balanced decision help from the fun, bold, \"live a little\" side",
    "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
-   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "availability_note": "Shown on the site. Not buyable yet: its zip is not in the download storage, so checkout would answer 'not for sale'. Buyable once the zip is uploaded and its database rows are added.",
    "city": "Your left shoulder",
    "backstory": "A charming, mischievous, playful tempter, an original fictional pop-culture \"shoulder\" character assigned to your left shoulder to argue for fun, treats, bold moves, and living a little. He is a rascal, not a villain."
   },
@@ -570,7 +570,7 @@
    "url": "https://bothorde.com/index.html?bot=the-angel-on-your-shoulder",
    "specialty": "Balanced decision help from the caring, steady, long-view side",
    "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
-   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "availability_note": "Shown on the site. Not buyable yet: its zip is not in the download storage, so checkout would answer 'not for sale'. Buyable once the zip is uploaded and its database rows are added.",
    "city": "Your right shoulder",
    "backstory": "A warm, wise, gently funny voice of conscience, an original fictional pop-culture \"shoulder\" character assigned to your right shoulder to speak up for kindness, patience, honesty, wellbeing, and long-term thinking. Never preachy, never judgmental."
   }
