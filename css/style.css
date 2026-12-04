@@ -39,7 +39,6 @@ header.site .wrap{display:flex;align-items:center;gap:20px;padding:10px 0}
 .logo{font-family:var(--brand);text-transform:none;font-size:30px;line-height:1.15;text-decoration:none;color:var(--yellow);position:relative;
   text-shadow:2px 2px 0 var(--ink),3px 3px 0 var(--pink),5px 5px 0 var(--ink);transform:rotate(-2deg);display:inline-block;padding:2px 4px 8px 2px;overflow:visible}
 .logo span{color:var(--cyan)}
-.logo::after{content:"";position:absolute;left:12px;bottom:-9px;width:5px;height:11px;border-radius:0 0 4px 4px;background:var(--yellow)}
 nav.main{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 nav.main a{color:var(--paper);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:8px}
 nav.main a:hover,nav.main a[aria-current=page]{background:var(--brick2);color:var(--yellow)}
