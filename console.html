@@ -8,12 +8,13 @@
 <meta name="robots" content="noindex">
 <title>Member console — BotHorde</title>
 <meta name="description" content="Your BotHorde member console: your deck, downloads, purchases and designer tools.">
-<link rel="icon" href="favicon.ico?v=202612040846" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=202612040846">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=202612040846">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612040846">
+<link rel="icon" href="favicon.ico?v=202612040850" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=202612040850">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=202612040850">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612040850">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="css/style.css?v=202612040846">
+<link rel="stylesheet" href="css/style.css?v=202612040850">
+<link rel="stylesheet" href="css/console.css?v=202612040850">
 </head>
 <body>
 <div id="hdr"></div>
@@ -39,6 +40,11 @@
           <h2 id="deck-h">My Deck</h2>
           <p class="fine">Bots appear here only after our server confirms payment with Stripe.</p>
           <p class="fine checksum-help">To verify a download, compare the SHA-256 fingerprint shown after you click Download with the one you compute on the zip (<code>sha256sum</code> on Mac or Linux, or <code>Get-FileHash</code> in PowerShell).</p>
+          <div class="deck-horde" id="deckHordeBar" hidden>
+            <button type="button" class="btn deck-horde-btn" id="dlHorde" data-dl-horde>Download my whole horde</button>
+            <p class="fine deck-horde-hint">One zip with every bot you own, even if you have 40 or more.</p>
+            <p class="horde-progress" id="hordeProgress" hidden role="status"></p>
+          </div>
           <div class="empty-deck" id="emptyDeck" hidden>
             <div class="art-slot" data-art="emptyDeck" aria-hidden="true"></div>
             <p>Your deck is empty. Buy a bot or a horde pack and it will show up here after payment is confirmed.</p>
@@ -170,12 +176,14 @@
   </div>
 </main>
 <div id="ftr"></div>
-<script src="js/data.js?v=202612040846"></script><script src="js/listings.js?v=202612040846"></script>
-<script src="js/profiles.js?v=202612040846"></script>
-<script src="js/robot.js?v=202612040846"></script>
-<script src="js/app.js?v=202612040846"></script>
+<script src="js/data.js?v=202612040850"></script><script src="js/listings.js?v=202612040850"></script>
+<script src="js/profiles.js?v=202612040850"></script>
+<script src="js/robot.js?v=202612040850"></script>
+<script src="js/app.js?v=202612040850"></script>
 <script src="js/vendor/supabase-js-2.119.2.min.js"></script>
-<script src="js/sb.js?v=202612040846"></script>
-<script src="js/console.js?v=202612040846"></script>
+<script src="js/sb.js?v=202612040850"></script>
+<script src="js/vendor/fflate-0.8.2.min.js"></script>
+<script src="js/horde-zip.js?v=202612040850"></script>
+<script src="js/console.js?v=202612040850"></script>
 </body>
 </html>

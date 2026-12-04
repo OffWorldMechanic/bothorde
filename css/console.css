@@ -1,0 +1,32 @@
+/* Member console: deck download actions. Dark theme. */
+.deck-horde{
+  margin:16px 0 4px;
+  padding:16px 18px;
+  background:#120e0c;
+  border:2px solid var(--yellow);
+  border-radius:14px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 16px;
+}
+.deck-horde-btn{
+  font-size:18px;
+  padding:14px 22px;
+  min-height:48px;
+  justify-content:center;
+}
+.deck-horde-hint{margin:0;flex:1 1 200px;color:var(--paper)}
+.horde-progress{
+  flex:1 1 100%;
+  margin:0;
+  font-weight:800;
+  font-size:18px;
+  color:var(--lime);
+}
+.deck-actions .btn[data-dl]{min-width:132px;justify-content:center}
+@media (max-width:800px){
+  .deck-horde{justify-content:center;text-align:center}
+  .deck-horde-btn{width:100%}
+  .horde-progress{font-size:16px}
+}
