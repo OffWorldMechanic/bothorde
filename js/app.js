@@ -156,7 +156,7 @@
       return '<button class="' + cls + ' checkout-soon" type="button" disabled aria-disabled="true">Checkout opens soon</button>';
     const db = UUID_RE.test(b.dbId || '') ? ' data-buy-bot="' + BH.esc(b.dbId) + '"' : '';
     const gd = b.cat === 'guardian' ? ' data-buy-guardian="1"' : '';
-    return '<button class="' + cls + '" type="button" data-buy-slug="' + BH.esc(slug) + '"' + db + gd + '>Buy' + (small ? '' : ' — ' + BH.esc(BH.money(b.price))) + '</button>';
+    return '<button class="' + cls + '" type="button" data-buy-slug="' + BH.esc(slug) + '"' + db + gd + '>Buy' + (small ? '' : ' ' + BH.esc(BH.money(b.price))) + '</button>';
   };
   const STRIPE_CHECKOUT = /^https:\/\/checkout\.stripe\.com\//;
   const BUY_ERRORS = {
@@ -251,7 +251,7 @@
           <button class="btn" type="button" data-deal-go disabled>Continue to checkout</button>
           <button class="btn ghost" type="button" data-deal-cancel>Cancel</button>
         </div>
-        <p class="fine sale-final">All sales are final — digital download.</p>
+        <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
       </div>`;
     d.setAttribute('aria-labelledby', 'deal-h');
     // The dialog's buttons carry the Guardian's slug/id so startCheckout buys the Guardian (and disables these buttons).
@@ -370,8 +370,8 @@
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
             ${BH.checkoutBtn(b)}
             <button class="btn ghost" type="button" data-share="${BH.esc(b.id)}">↗ Share</button></div>
-          <p class="fine sale-final">All sales are final — digital download.</p>
-          <p class="fine">Now open. Buy by card through Stripe. Requires a Grok Bot account. #BotHorde</p>
+          <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
+          <p class="fine">Secure card checkout by Stripe. You'll need a Grok Bot account to use your bots.</p>
         </div>
       </div>`;
     if (!d.open) d.showModal();
