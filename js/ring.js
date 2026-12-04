@@ -241,8 +241,8 @@ BH.mountPacks = function (root) {
     </header>
     <div class="pack-grid">${packs.map(p => {
       const known = (p.members || []).map(id => BH.byId(id)).filter(Boolean);
-      const faces = known.map(b => `<span class="pack-face" title="${BH.esc(b.name)}">${BH.robot(b, 'pk' + b.id)}</span>`).join('');
-      const names = known.map(b => BH.esc(b.name) + (b.cat === 'guardian' ? ' (Guardian)' : '')).join(' · ');
+      const faces = known.map(b => `<span class="pack-face" title="${BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name))}">${(typeof BH.figureHTML === 'function') ? BH.figureHTML(b, { uid: 'pk' + b.id, mode: 'wheel', small: true }) : BH.robot(b, 'pk' + b.id)}</span>`).join('');
+      const names = known.map(b => BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name)) + (b.cat === 'guardian' ? ' (Guardian)' : '')).join(' · ');
       const open = !!(BH.packActive && BH.packActive[p.id] === true);
       const price = `<p class="pack-price"><span class="pack-deal">${BH.esc(BH.money(p.price))}</span> <s class="pack-was">was ${BH.esc(BH.money(p.was))}</s> <span class="fine">25% off</span></p>`;
       const buy = open
