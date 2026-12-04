@@ -1,0 +1,29 @@
+# Daily ping so the free-plan Supabase project is not paused after 7 idle days,
+# and a cheap check that bothorde.com is still up. Uses only the public
+# publishable API key already shipped in js/sb.js (never a secret).
+name: Keepalive
+
+on:
+  schedule:
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Supabase (public packs) and bothorde.com
+        env:
+          # Public publishable key from js/sb.js (BH.SB_KEY). Not a secret.
+          SB_KEY: sb_publishable_3P50yY6h0tGxpL4oITNbiA_SKyWQ2FF
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /tmp/packs.json -w "%{http_code}" \
+            -H "apikey: ${SB_KEY}" \
+            "https://zfejbroayaodtutktvvz.supabase.co/rest/v1/packs?select=slug&limit=1")
+          echo "supabase HTTP ${code}"
+          test "${code}" = "200"
+          site=$(curl -sS -o /dev/null -w "%{http_code}" "https://bothorde.com/")
+          echo "bothorde.com HTTP ${site}"
+          test "${site}" = "200"

@@ -66,8 +66,8 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       if (!b.soon) el.dataset.botId = b.id;
       el.style.setProperty('--tc', BH.tc(b));
       const nm = BH.esc(b.name.replace(' (Preview)', ''));
-      // Wheel labels: drop the ": Historical Portrayal" suffix so small labels don't pile up (the row is titled Historical Figures; cards keep the label).
-      const shortNm = pickMode ? nm.replace(/:\s*Historical Portrayal$/i, '') : nm;
+      // Wheel labels: drop the historical-portrayal suffix (cards keep it). If a name has a comma, use the short form before it so titles like "Kenneth MacAlpin, King of Scots" fit without an ellipsis.
+      const shortNm = pickMode ? nm.replace(/:\s*Historical Portrayal$/i, '').replace(/,.*$/, '').trim() : nm;
       const label = b.soon
         ? 'Coming soon'
         : (pickMode ? `${nm}, ${BH.money(b.price)} — tap to check it into your horde` : `${nm}${b.city ? ', from ' + BH.esc(b.city) : ''}, ${BH.money(b.price)} — open bot card`);

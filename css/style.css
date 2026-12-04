@@ -883,9 +883,9 @@ footer.site .logo-img{height:76px}
 .wheels .pick-btn:hover .tile svg,.wheels .pick-btn:focus-visible .tile svg{filter:drop-shadow(0 0 10px rgba(255,212,0,.55)) drop-shadow(0 6px 5px rgba(0,0,0,.55))}
 .wheels .pick-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:10px}
 /* Labels sit on a small dark chip on the pedestal so they stay readable over the oval and neighbours. */
-.wheels .item .lbl{margin:calc(var(--isz,130px)*-.2) auto 0;white-space:normal;line-height:1.05;width:max-content;max-width:104%;
-  padding:1px 5px 2px;border-radius:7px;background:rgba(14,11,10,.72);position:relative;z-index:2;font-size:calc(var(--isz,130px)*.105)}
-.wheels .item .lbl-name{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.wheels .item .lbl{margin:calc(var(--isz,130px)*-.2) auto 0;white-space:normal;line-height:1.1;width:max-content;max-width:120%;
+  padding:1px 5px 2px;border-radius:7px;background:rgba(14,11,10,.72);position:relative;z-index:2;font-size:calc(var(--isz,130px)*.1)}
+.wheels .item .lbl-name{display:block;overflow:visible;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
 .wheels .item .lbl-price{display:block;color:#b6ff00;font-weight:800}
 /* Check-mark badge on a selected figure */
 .pick-check{position:absolute;top:0;right:10%;width:32%;aspect-ratio:1;max-width:42px;border-radius:50%;display:none;place-items:center;
