@@ -72,7 +72,9 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       const priceBit = b.soon ? '' : `<b class="lbl-price">${BH.money(b.price)}</b>`;
       const gem = b.soon ? '' : BH.gem(b);
       const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span>` : '';
-      const tile = `<span class="tile">${BH.robot(thumb(b), 'r' + b.id + '-' + Math.random().toString(36).slice(2, 7))}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${priceBit}</span>`;
+      const uid = 'r' + b.id + '-' + Math.random().toString(36).slice(2, 7);
+      const fig = (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid }) : BH.robot(thumb(b), uid);
+      const tile = `<span class="tile">${fig}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${priceBit}</span>`;
       if (pickMode && !b.soon) {
         el.innerHTML = `<button type="button" class="pick-btn" aria-pressed="false" aria-label="${nm}, ${BH.money(b.price)} — tap to check it into your horde">${tile}</button><button type="button" class="info-btn" data-info="${BH.esc(b.id)}" aria-label="Open ${nm} card" title="Open card">i</button>`;
         el.querySelector('.pick-btn').addEventListener('click', () => {
@@ -93,6 +95,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     if (!list.length && nowName) { nowName.textContent = 'No bots match your search'; if (nowCity) nowCity.textContent = ''; }
     size();
     render();
+    if (typeof BH.animWatch === 'function') BH.animWatch(ring);
   }
   function size() {
     const w = stage.clientWidth;
@@ -124,6 +127,11 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       el.style.pointerEvents = c < -0.25 ? 'none' : 'auto';
       el.tabIndex = c > 0.5 ? 0 : -1;
       if (pickMode) { el.classList.toggle('back', c < 0.15); el.classList.toggle('side', c < 0.72); }
+      const near = c > 0.25;
+      if (el.dataset.animNear !== (near ? '1' : '0')) {
+        el.dataset.animNear = near ? '1' : '0';
+        if (typeof BH.animFront === 'function') BH.animFront(el, near);
+      }
       if (c > best) { best = c; bi = i; }
     });
     if (bi !== front && bi >= 0) { front = bi; caption(slots[bi]); }

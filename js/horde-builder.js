@@ -54,35 +54,35 @@
   }
 
   /* ---------- markup ---------- */
+  const AV = (BH.ASSET_V) ? String(BH.ASSET_V) : '202612041125';
   root.innerHTML = `
-    <div class="hb-bar">
-      <div class="hb-title">
-        <h2 class="tag" id="hb-h">Build your horde</h2>
-        <p class="hb-count" id="hbCount">0 bots</p>
-      </div>
-      <div class="hb-total" aria-live="polite">
-        <span class="hb-total-lbl">Your horde</span>
-        <span class="hb-price" id="hbPrice">$0</span>
-        <span class="hb-side">
-          <span class="hb-tier" id="hbTier">No discount yet</span>
-          <span class="hb-was" id="hbWas" hidden></span>
-          <span class="hb-save" id="hbSave" hidden></span>
-        </span>
-      </div>
-      <div class="hb-actions">
-        <button class="btn hb-buy" type="button" id="hbBuy" disabled>Buy your horde</button>
-        <button class="btn hb-clear" type="button" id="hbClear" disabled>✕ Clear horde</button>
-      </div>
+    <div class="hb-head">
+      <h2 class="tag" id="hb-h">Build your horde</h2>
+      <p class="hb-lede">Tap a bot on the wheels below to add it to your crowd.</p>
     </div>
     <div class="hb-stage" id="hbStage">
       <div class="hb-crowd" id="hbCrowd"></div>
+      <div class="hb-park" aria-hidden="true">
+        <div class="hb-park-bed"></div>
+        <img src="assets/horde-park-front.webp?v=${AV}" srcset="assets/horde-park-front.webp?v=${AV} 960w, assets/horde-park-front-2x.webp?v=${AV} 1920w" sizes="(max-width: 580px) 100vw, 580px" width="960" height="335" alt="">
+      </div>
       <p class="hb-empty" id="hbEmpty"><span>Your crowd gathers here.</span><span>Tap any bot on the wheels below to check it in, or add a whole group pack.</span></p>
     </div>
-    <ul class="hb-chips" id="hbChips" aria-label="Bots in your horde"></ul>
-    <div class="hb-foot">
-      <p class="hb-next" id="hbNext">3+ bots 10% off · 5+ bots 20% off · 10+ bots 30% off</p>
-      <p class="hb-msg fine" id="hbMsg" role="status" aria-live="polite"></p>
-      <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
+    <div class="hb-receipt" id="hbReceipt" hidden>
+      <ul class="hb-lines" id="hbLines" aria-label="Bots in your horde"></ul>
+      <div class="hb-sum">
+        <div class="hb-row" id="hbSubRow"><span>Subtotal</span><b id="hbWas">$0</b></div>
+        <div class="hb-row hb-disc" id="hbDisc" hidden><span id="hbTier"></span><b id="hbSave"></b></div>
+        <div class="hb-row hb-total-row"><span>Total · <span id="hbCount">0 bots</span></span><b class="hb-price" id="hbPrice">$0</b></div>
+        <p class="hb-note" id="hbNote" hidden>A Guardian includes one free regular bot — you’ll pick it at checkout.</p>
+        <p class="hb-next" id="hbNext">3+ bots 10% off · 5+ bots 20% off · 10+ bots 30% off</p>
+        <div class="hb-actions">
+          <button class="btn hb-buy" type="button" id="hbBuy" disabled>Buy your horde</button>
+          <button class="btn hb-clear" type="button" id="hbClear" disabled>Clear horde</button>
+        </div>
+        <p class="hb-msg fine" id="hbMsg" role="status" aria-live="polite"></p>
+        <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
+      </div>
     </div>`;
 
   const $ = id => document.getElementById(id);
@@ -92,10 +92,13 @@
   function layout() {
     const W = stage.clientWidth || 600;
     const mobile = W < 560;
+    const parkW = Math.min(W, 580);
+    const parkH = parkW * (335 / 960);
     const bots = horde.map(botOf).filter(Boolean);
     const n = bots.length;
-    const size = Math.max(mobile ? 74 : 104, Math.min(mobile ? 92 : 150, W / (mobile ? 3.6 : 7)));
-    const spacing = size * (mobile ? 0.78 : 0.7);
+    const minClear = parkH * 0.78 + 40;
+    const size = Math.max(minClear, Math.min(mobile ? 168 : 230, parkH * 1.25, W / (mobile ? 2.1 : 3.8)));
+    const spacing = size * (mobile ? 0.56 : 0.54);
     const perRow = Math.max(mobile ? 3 : 4, Math.floor((W - size * 0.5) / spacing));
     const guardians = bots.filter(isGuardian), members = bots.filter(b => !isGuardian(b));
 
@@ -117,10 +120,14 @@
       ranks.push(l.reverse().concat(gs, r));
     }
 
-    const rowStep = size * (mobile ? 1.02 : 0.58);
-    const H = Math.round(size * 1.3 + (ranks.length - 1) * rowStep + 18);
+    const rowStep = size * (mobile ? 0.32 : 0.30);
+    const foot = parkH * 0.22;
+    const H = n
+      ? Math.round(Math.max(parkH + 10, foot + size * 1.08 + Math.max(0, ranks.length - 1) * rowStep))
+      : Math.round(parkH + (mobile ? 58 : 76));
     stage.style.setProperty('--hb-size', size + 'px');
-    crowd.style.height = (n ? H : (mobile ? 120 : 150)) + 'px';
+    stage.style.setProperty('--hb-park-h', parkH + 'px');
+    crowd.style.height = H + 'px';
 
     ranks.forEach((rank, r) => {
       const m = rank.length;
@@ -129,28 +136,37 @@
         const el = nodes.get(b.id); if (!el) return;
         const s = scaleRow * (isGuardian(b) ? 1.16 : 1);
         const x = (j - (m - 1) / 2) * spacing;
-        const bottom = 8 + r * rowStep;
+        const bottom = foot + r * rowStep;
         el.style.setProperty('--x', x.toFixed(1) + 'px');
         el.style.setProperty('--b', bottom.toFixed(1) + 'px');
         el.style.setProperty('--s', s.toFixed(3));
+        el.style.setProperty('--bob', ((j * 0.19 + r * 0.37) % 1.6).toFixed(2) + 's');
         el.style.zIndex = String(100 - r * 10 - Math.abs(j - (m - 1) / 2));
       });
     });
   }
 
   function figureHTML(b) {
-    return `<span class="hb-fig" title="${BH.esc(b.name)}">${BH.robot(b, 'hb' + b.id)}</span>`;
+    const src = ((stage.clientWidth || 600) < 560 && b.img)
+      ? Object.assign({}, b, { img: String(b.img).replace('-512.webp', '-256.webp') })
+      : b;
+    const fig = (typeof BH.figureHTML === 'function')
+      ? BH.figureHTML(src, { uid: 'hb' + b.id })
+      : BH.robot(src, 'hb' + b.id);
+    return `<span class="hb-fig">${fig}</span>`;
   }
 
   function makeNode(b) {
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'hb-bot' + (isGuardian(b) ? ' guardian' : '');
     el.dataset.slug = b.id;
-    el.setAttribute('role', 'img');
-    el.setAttribute('aria-label', b.name + (isGuardian(b) ? ' (Guardian)' : ''));
+    el.setAttribute('data-hb-remove', b.id);
+    el.setAttribute('aria-label', 'Remove ' + b.name + ' from your horde');
     el.innerHTML = figureHTML(b);
     crowd.appendChild(el);
     nodes.set(b.id, el);
+    if (typeof BH.animWatch === 'function') BH.animWatch(el);
     return el;
   }
 
@@ -196,27 +212,40 @@
   }
 
   function renderChips() {
-    const ul = $('hbChips');
-    ul.innerHTML = horde.map(botOf).filter(Boolean).map(b => `<li class="hb-chip${isGuardian(b) ? ' guardian' : ''}"><span>${BH.esc(b.name.replace(' (Preview)', ''))}</span><b>${BH.esc(money(centsOf(b)))}</b><button type="button" data-hb-remove="${BH.esc(b.id)}" aria-label="Remove ${BH.esc(b.name)} from your horde">✕</button></li>`).join('');
-    ul.hidden = !horde.length;
+    const ul = $('hbLines');
+    ul.innerHTML = horde.map(botOf).filter(Boolean).map(b => {
+      const raw = BH.safeImg(b.img) || '';
+      const thumb = raw.replace('-512.webp', '-256.webp');
+      const nm = b.name.replace(' (Preview)', '');
+      const img = thumb ? `<img src="${BH.esc(thumb)}" alt="" width="40" height="40" decoding="async">` : `<span></span>`;
+      return `<li class="hb-line${isGuardian(b) ? ' guardian' : ''}">${img}<span class="hb-line-name">${BH.esc(nm)}</span><b class="hb-line-price">${BH.esc(money(centsOf(b)))}</b><button type="button" data-hb-remove="${BH.esc(b.id)}" aria-label="Remove ${BH.esc(nm)} from your horde">✕</button></li>`;
+    }).join('');
   }
 
   function renderTotals() {
     renderChips();
     const p = priceOf(horde);
+    $('hbReceipt').hidden = p.n === 0;
     $('hbCount').textContent = `${p.n} bot${p.n === 1 ? '' : 's'}`;
     countUp($('hbPrice'), shownCents, p.total);
     shownCents = p.total;
-    const tier = $('hbTier');
-    tier.textContent = p.pct ? `${p.pct}% off` : (p.n ? 'No discount yet' : 'Bigger horde, bigger discount');
-    tier.classList.toggle('on', p.pct > 0);
-    if (p.pct > shownTier && !reduce.matches) { tier.classList.remove('pop'); void tier.offsetWidth; tier.classList.add('pop'); }
+    const disc = $('hbDisc'), tier = $('hbTier'), save = $('hbSave'), was = $('hbWas'), sub = $('hbSubRow');
+    was.textContent = money(p.was);
+    sub.hidden = !(p.save > 0);
+    if (p.save > 0) {
+      disc.hidden = false;
+      tier.textContent = `${p.pct}% horde discount`;
+      save.textContent = '−' + money(p.save);
+    } else {
+      disc.hidden = true;
+      tier.textContent = '';
+      save.textContent = '';
+    }
     shownTier = p.pct;
-    const was = $('hbWas'), save = $('hbSave');
-    was.hidden = !(p.save > 0); save.hidden = !(p.save > 0);
-    was.innerHTML = p.save > 0 ? `was <s>${BH.esc(money(p.was))}</s>` : '';
-    save.textContent = p.save > 0 ? `You save ${money(p.save)}` : '';
-    $('hbNext').textContent = nextTierText(p.n);
+    $('hbNext').textContent = p.n ? nextTierText(p.n) : '3+ bots 10% off · 5+ bots 20% off · 10+ bots 30% off';
+    const note = $('hbNote');
+    const only = p.n === 1 && isGuardian(botOf(horde[0]));
+    if (note) note.hidden = !only;
     const buy = $('hbBuy');
     const blocked = horde.some(s => { const b = botOf(s); return b && typeof BH.isBuyable === 'function' && !BH.isBuyable(b); });
     buy.disabled = p.n < 1 || blocked;

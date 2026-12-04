@@ -877,10 +877,10 @@ footer.site .logo-img{height:76px}
 .wheels .tile{background:none;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible;aspect-ratio:auto}
 .wheels .stage.lite .item .tile{box-shadow:none}
 .wheels .tile::after{display:none}
-.wheels .tile svg{border-radius:0;display:block;width:100%;height:auto;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))}
+.wheels .tile svg,.wheels .tile img,.wheels .tile video,.wheels .tile .bh-fig-media{border-radius:0;display:block;width:100%;height:auto;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))}
 .wheels .tile .gem{display:none}
 .wheels .item:hover .tile,.wheels .item:focus-visible .tile,.wheels .pick-btn:hover .tile{transform:none}
-.wheels .pick-btn:hover .tile svg,.wheels .pick-btn:focus-visible .tile svg{filter:drop-shadow(0 0 10px rgba(255,212,0,.55)) drop-shadow(0 6px 5px rgba(0,0,0,.55))}
+.wheels .pick-btn:hover .tile svg,.wheels .pick-btn:focus-visible .tile svg,.wheels .pick-btn:hover .tile .bh-fig-media,.wheels .pick-btn:focus-visible .tile .bh-fig-media{filter:drop-shadow(0 0 10px rgba(255,212,0,.55)) drop-shadow(0 6px 5px rgba(0,0,0,.55))}
 .wheels .pick-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:10px}
 /* Labels sit on a small dark chip on the pedestal so they stay readable over the oval and neighbours. */
 .wheels .item .lbl{margin:calc(var(--isz,130px)*-.2) auto 0;white-space:normal;line-height:1.1;width:max-content;max-width:120%;
@@ -891,7 +891,7 @@ footer.site .logo-img{height:76px}
 .pick-check{position:absolute;top:0;right:10%;width:32%;aspect-ratio:1;max-width:42px;border-radius:50%;display:none;place-items:center;
   background:#b6ff00;color:#14110f;border:3px solid var(--ink);font-weight:900;font-size:calc(var(--isz,130px)*.2);line-height:1;box-shadow:2px 2px 0 var(--ink);z-index:3}
 .item.picked .pick-check{display:grid}
-.item.picked .tile svg{filter:drop-shadow(0 0 12px rgba(182,255,0,.8)) drop-shadow(0 6px 5px rgba(0,0,0,.55))}
+.item.picked .tile svg,.item.picked .tile .bh-fig-media{filter:drop-shadow(0 0 12px rgba(182,255,0,.8)) drop-shadow(0 6px 5px rgba(0,0,0,.55))}
 .item.picked .lbl{box-shadow:0 0 0 2px #b6ff00}
 /* Small "i": open the bot card (front-half figures only) */
 .wheels .info-btn{position:absolute;top:2%;left:12%;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;padding:0;
