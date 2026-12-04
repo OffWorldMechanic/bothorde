@@ -11,7 +11,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bothorde.com/#org","name":"BotHorde","url":"https://bothorde.com/","logo":"https://bothorde.com/images/C-wildstyle-mark-512.png","description":"BotHorde is how you harness a horde of bots in Grok Bot. For people who already have a Grok Bot account."},{"@type":"WebSite","@id":"https://bothorde.com/#website","url":"https://bothorde.com/","name":"BotHorde","publisher":{"@id":"https://bothorde.com/#org"},"potentialAction":{"@type":"SearchAction","target":"https://bothorde.com/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 
 <meta name="description" content="BotHorde is how you harness a horde of bots in Grok Bot. For people who already have a Grok Bot account: pick a preconfigured horde, customize its specialists, and only wake who you need. #BotHorde">
-<link rel="icon" href="favicon.ico?v=202612041735" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=202612041735"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=202612041735"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612041735"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css?v=202612041735"><link rel="stylesheet" href="css/pages.css?v=202612041735"><link rel="stylesheet" href="css/horde.css?v=202612041735"><link rel="alternate" type="application/json" href="bots.json" title="BotHorde catalog (JSON)">
+<link rel="icon" href="favicon.ico?v=202612041830" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=202612041830"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=202612041830"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612041830"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css?v=202612041830"><link rel="stylesheet" href="css/pages.css?v=202612041830"><link rel="stylesheet" href="css/horde.css?v=202612041830"><link rel="alternate" type="application/json" href="bots.json" title="BotHorde catalog (JSON)">
 </head><body>
 <div id="hdr"></div>
 <main>
@@ -47,14 +47,6 @@
     <li><span class="k" aria-hidden="true">03</span><b>Drop it into Grok Bot</b><p>Each bot is a small zip. Hand it to your Guardian and it sets the bot up. No code. <a href="install.html">Install guide</a></p></li>
   </ol>
 
-  <section class="block early" id="early" aria-labelledby="eh">
-    <div class="early-in">
-      <div><p class="eyebrow">Updates</p><h2 id="eh">Stay in the horde.</h2>
-        <p class="sub" style="margin-bottom:0">The store is open now. Browse. Purchases through Stripe. Leave your email if you want updates from BotHorde. Requires a Grok Bot account. Sign-up is for ages 13 and up.</p></div>
-      <div id="earlyForm"></div>
-    </div>
-  </section>
-
   <section class="block teaser" aria-label="BotHorde teaser">
     <div class="teaser-box"><video id="teaser" muted loop playsinline preload="none" poster="assets/teaser-poster.jpg" width="720" height="406" aria-label="The Guardian raises its hand and the summoned bots light up in the ring. #BotHorde"></video></div>
   </section>
@@ -85,6 +77,15 @@
     <section class="hb" id="hordeBuilder" aria-labelledby="hb-h"></section>
 
     <div class="wheels" id="wheels"></div>
+
+    <!-- Email sign-up sits right under the wheels (Ken, t162u) -->
+    <section class="block early" id="early" aria-labelledby="eh">
+    <div class="early-in">
+      <div><p class="eyebrow">Updates</p><h2 id="eh">Stay in the horde.</h2>
+        <p class="sub" style="margin-bottom:0">The store is open now. Browse. Purchases through Stripe. Leave your email if you want updates from BotHorde. Requires a Grok Bot account. Sign-up is for ages 13 and up.</p></div>
+      <div id="earlyForm"></div>
+    </div>
+  </section>
 
     <section class="packs" id="packs" aria-labelledby="ph-packs"></section>
 
@@ -140,7 +141,7 @@
 </div>
 </main>
 <div id="ftr"></div>
-<script src="js/data.js?v=202612041735"></script><script src="js/listings.js?v=202612041735"></script><script src="js/profiles.js?v=202612041735"></script><script src="js/robot.js?v=202612041735"></script><script src="js/anim-icons.js?v=202612041735"></script><script src="js/app.js?v=202612041735"></script><script src="js/ring.js?v=202612041735"></script><script src="js/sb.js?v=202612041735"></script><script src="js/catalog-live.js?v=202612041735"></script><script src="js/horde-builder.js?v=202612041735"></script>
+<script src="js/data.js?v=202612041830"></script><script src="js/listings.js?v=202612041830"></script><script src="js/profiles.js?v=202612041830"></script><script src="js/robot.js?v=202612041830"></script><script src="js/anim-icons.js?v=202612041830"></script><script src="js/app.js?v=202612041830"></script><script src="js/ring.js?v=202612041830"></script><script src="js/sb.js?v=202612041830"></script><script src="js/catalog-live.js?v=202612041830"></script><script src="js/horde-builder.js?v=202612041830"></script>
 <script>
   BH.layout('home');
   const sellArt = document.getElementById('sellArt'); if (sellArt && BH.byId('farmer-from-georgia')) { sellArt.innerHTML = BH.robot(BH.byId('farmer-from-georgia'), 'sellart'); sellArt.style.cssText = 'width:84px;height:90px;flex:none'; }
@@ -258,5 +259,5 @@
     else { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!timers.length) run(); } else { timers.forEach(clearTimeout); timers = []; } }, { threshold: .2 }); io.observe($('flow')); render([]); }
   })();
 </script>
-<script src="js/pages.js?v=202612041735"></script>
+<script src="js/pages.js?v=202612041830"></script>
 </body></html>

@@ -4,11 +4,14 @@
                                  assets/anim/<id>.webm                  (VP9 + alpha, 2 s, 24 fps, seamless loop)
                                  assets/layers/pedestal-512|256.webp, stars-512|256.webp
    Bots not in BH.FIG_IDS keep their existing single image (pedestal baked in).
-   Safari / iOS cannot show alpha WebM, so they, reduced-motion and data-saver users get the still figure only.
+                                 assets/animp/<id>.webp                 (animated WebP + alpha, 256 px, 12 fps, loops; made by tools/make-anim-webp.sh)
+   Chrome/Android/Firefox play the alpha WebM in a <video>. Safari / iOS cannot show alpha WebM, so they get the animated WebP in an <img>
+   (no shadow filters on animated layers, a static shadow instead, to keep iPhones smooth). The still stays as the fallback if either fails.
+   Reduced-motion and data-saver users get the still figure only.
    Videos are created on demand, only while a figure is near the front of a wheel and on screen, with a global cap, then removed. */
 (function () {
   if (!window.BH) return;
-  BH.ASSET_V = BH.ASSET_V || '202612041735';
+  BH.ASSET_V = BH.ASSET_V || '202612041830';
   BH.FIG_IDS = ["abraham-lincoln-historical-portrayal", "alexander-hamilton-historical-portrayal", "amara-okafor-chef-from-houston", "angelica-schuyler-church-historical-portrayal", "augustus-caesar-historical-portrayal", "benjamin-franklin-historical-portrayal", "bernie-kowalski-chef-from-chicago", "captain-ray-holloway-trip-lead-from-san-diego", "captain-red-mags-calloway-privateer-from-charleston", "dana-whitfield-startup-founder-from-austin", "darnell-price-lawyer-from-atlanta", "dr-martin-luther-king-jr-historical-portrayal", "dr-naomi-fields-school-counselor-from-ann-arbor", "eliza-hamilton-historical-portrayal", "george-washington-historical-portrayal", "gloria-ruiz-personal-assistant-from-phoenix", "grumbles-krampton-christmas-planner-from-grand-marais", "guardian-alpha", "guardian-hargrave", "guardian-onkel-adler", "guardian-sloane", "hank-doyle-errand-runner-from-kansas-city", "ingrid-halvorsen-lawyer-from-minneapolis", "june-albright-professional-organizer-from-portland-oregon", "kenji-morales-chef-from-honolulu", "luca-park-marketing-founder-from-denver", "marcus-bell-small-business-owner-from-columbus-ohio", "marisol-vega-lawyer-from-el-paso", "mr-luis-ortega-math-teacher-from-albuquerque", "mrs-evelyn-carter-reading-teacher-from-raleigh", "one-eye-barnaby-teach-storyteller-from-port-royal-jamaica", "priya-nair-nurse-from-charlotte", "rocco-the-thrift-raccoon-from-reno", "rosa-delgado-chef-from-san-antonio", "sunny-castillo-travel-deals-from-miami", "teddy-quinn-lawyer-from-boston", "tess-mcallister-trip-journal-from-nashville", "walt-brennan-handyman-from-pittsburgh"];
   const FIG = new Set(BH.FIG_IDS);
   const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -19,10 +22,13 @@
   try { const t = document.createElement('video'); vp9 = !!(t.canPlayType && t.canPlayType('video/webm; codecs="vp9"')); } catch (e) {}
   const saver = !!(navigator.connection && navigator.connection.saveData);
   BH.ALPHA_WEBM = vp9 && !webkit;
+  BH.ANIM_WEBP = !BH.ALPHA_WEBM && ('createImageBitmap' in window || webkit);   // Safari 14+/iOS 14+ play animated WebP with alpha
+  let webpBroken = false, webpFails = 0;                                                        // an image failed to load: stop trying
+  if (BH.ANIM_WEBP) document.documentElement.classList.add('bh-webp');
   const phone = () => matchMedia('(max-width:760px)').matches;
   const v = () => '?v=' + BH.ASSET_V;
   BH.hasFig = b => !!(b && FIG.has(b.id) && ID_RE.test(b.id));
-  const canAnim = () => BH.ALPHA_WEBM && !reduce.matches && !saver;
+  const canAnim = () => (BH.ALPHA_WEBM || (BH.ANIM_WEBP && !webpBroken)) && !reduce.matches && !saver;
   BH.canAnim = canAnim;
 
   function starsClip(bot) {
@@ -44,17 +50,19 @@
     }
     const size = opts.small ? 256 : 512;
     const alt = BH.esc((bot.name || 'Bot').replace(' (Preview)', ''));
-    const fw = `<span class="bh-fw" data-anim="assets/anim/${bot.id}.webm${v()}"><img class="bh-fig-img" src="assets/fig/${bot.id}-${size}.webp${v()}" alt="${alt}" decoding="async" draggable="false"></span>`;
+    const fw = `<span class="bh-fw" data-anim="assets/anim/${bot.id}.webm${v()}" data-animp="assets/animp/${bot.id}.webp${v()}"><img class="bh-fig-img" src="assets/fig/${bot.id}-${size}.webp${v()}" alt="${alt}" decoding="async" draggable="false"></span>`;
     if (opts.mode === 'crowd') return fw;
     return `<span class="bh-stack"><img class="bh-ped" src="assets/layers/pedestal-${size}.webp${v()}" alt="" aria-hidden="true" decoding="async">${starsClip(bot)}${fw}</span>`;
   };
 
   /* ---- on-demand video, capped ---- */
   const playing = new Set();
-  const cap = () => (phone() ? 10 : 22);
+  const cap = () => (BH.ANIM_WEBP ? (phone() ? 8 : 16) : (phone() ? 10 : 22));
   function stop(fw) {
     const vd = fw.querySelector('video');
     if (vd) { vd.pause(); vd.removeAttribute('src'); vd.load(); vd.remove(); }
+    const im = fw.querySelector('img.bh-vid');
+    if (im) { im.onload = im.onerror = null; im.removeAttribute('src'); im.remove(); }   // frees the decoded frames
     fw.classList.remove('vid-on');
     playing.delete(fw);
   }
@@ -62,6 +70,19 @@
     if (playing.has(fw)) return;
     [...playing].forEach(f => { if (!f.isConnected) playing.delete(f); });
     if (playing.size >= cap()) return;
+    if (!BH.ALPHA_WEBM) {                       // iOS / Safari: animated WebP in an <img>
+      const ps = fw.getAttribute('data-animp');
+      if (!ps || webpBroken) return;
+      const im = document.createElement('img');
+      im.className = 'bh-vid'; im.alt = ''; im.decoding = 'async'; im.draggable = false;
+      im.setAttribute('aria-hidden', 'true');
+      im.onload = () => { if (im.naturalWidth > 0 && playing.has(fw)) fw.classList.add('vid-on'); else stop(fw); };
+      im.onerror = () => { if (++webpFails >= 3) webpBroken = true; stop(fw); };
+      playing.add(fw);
+      fw.appendChild(im);
+      im.src = ps;
+      return;
+    }
     const src = fw.getAttribute('data-anim');
     if (!src) return;
     const vd = document.createElement('video');
@@ -79,6 +100,10 @@
     const want = canAnim() && fw.isConnected && fw.dataset.near === '1' && fw.dataset.vis !== '0' && !document.hidden;
     if (want) start(fw); else if (playing.has(fw)) stop(fw);
   }
+  /* Tab hidden or page leaving: drop every animation (iOS keeps decoded frames alive otherwise). */
+  const stopAll = () => [...playing].forEach(stop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); else document.querySelectorAll('.bh-fw[data-near="1"]').forEach(sync); });
+  addEventListener('pagehide', stopAll);
   let io; const seen = new WeakSet();
   BH.animWatch = function (root) {
     if (!canAnim() || !root) return;
