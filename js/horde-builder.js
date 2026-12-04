@@ -54,20 +54,9 @@
   }
 
   /* ---------- markup ---------- */
-  const AV = String(BH.ASSET_V || '202612041215');
+  const AV = String(BH.ASSET_V || '202612041725');
   root.innerHTML = `
     <div class="hb-head"><h2 class="tag" id="hb-h">Your horde</h2></div>
-    <div class="hb-stage" id="hbStage">
-      <div class="hb-world" aria-hidden="true">
-        <img class="hb-world-img" src="assets/world/horde-world-720.webp?v=${AV}" srcset="assets/world/horde-world-720.webp?v=${AV} 720w, assets/world/horde-world-1280.webp?v=${AV} 1280w" sizes="(max-width: 760px) 100vw, 1100px" width="1280" height="720" alt="" decoding="async">
-        <i class="hb-sweep"></i><i class="hb-dust d1"></i><i class="hb-dust d2"></i><i class="hb-dust d3"></i><i class="hb-dust d4"></i><i class="hb-dust d5"></i>
-        <img class="hb-mark" src="images/C-wildstyle-256.png?v=${AV}" width="256" height="130" alt="">
-        <i class="hb-floor"></i>
-      </div>
-      <div class="hb-crowd" id="hbCrowd"></div>
-      <div class="hb-fog" aria-hidden="true"></div>
-      <p class="hb-empty" id="hbEmpty">Tap bots below to build your horde</p>
-    </div>
     <div class="hb-receipt" id="hbReceipt" hidden>
       <ul class="hb-lines" id="hbLines" aria-label="Bots in your horde"></ul>
       <div class="hb-sum">
@@ -83,6 +72,17 @@
         <p class="hb-msg fine" id="hbMsg" role="status" aria-live="polite"></p>
         <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
       </div>
+    </div>
+    <div class="hb-stage" id="hbStage">
+      <div class="hb-world" aria-hidden="true">
+        <img class="hb-world-img" src="assets/world/horde-world-720.webp?v=${AV}" srcset="assets/world/horde-world-720.webp?v=${AV} 720w, assets/world/horde-world-1280.webp?v=${AV} 1280w" sizes="(max-width: 760px) 100vw, 1100px" width="1280" height="720" alt="" decoding="async">
+        <i class="hb-sweep"></i><i class="hb-dust d1"></i><i class="hb-dust d2"></i><i class="hb-dust d3"></i><i class="hb-dust d4"></i><i class="hb-dust d5"></i>
+        <img class="hb-mark" src="images/C-wildstyle-256.png?v=${AV}" width="256" height="130" alt="">
+        <i class="hb-floor"></i>
+      </div>
+      <div class="hb-crowd" id="hbCrowd"></div>
+      <div class="hb-fog" aria-hidden="true"></div>
+      <p class="hb-empty" id="hbEmpty">Tap bots below to build your horde</p>
     </div>`;
 
   const $ = id => document.getElementById(id);
