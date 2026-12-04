@@ -189,21 +189,29 @@ BH.mountWheels = function (root, onOpen) {
 BH.mountPacks = function (root) {
   if (!root) return;
   const packs = BH.PACKS || [];
+  const anyOpen = packs.some(p => BH.packActive && BH.packActive[p.id] === true);
   root.innerHTML = `<header class="packs-head">
       <h2 class="tag" id="ph-packs">Group packs</h2>
-      <p class="sub">Group packs bundle a Guardian with the bots that team up with it. These packs are coming soon. Pack prices aren\'t set yet, so packs can\'t be bought yet.</p>
+      <p class="sub">Group packs bundle a Guardian with the bots that team up with it. Every pack is 25% off the price of the bots inside.${anyOpen ? '' : ' Pack buying opens shortly.'}</p>
     </header>
     <div class="pack-grid">${packs.map(p => {
       const known = (p.members || []).map(id => BH.byId(id)).filter(Boolean);
       const faces = known.map(b => `<span class="pack-face" title="${BH.esc(b.name)}">${BH.robot(b, 'pk' + b.id)}</span>`).join('');
       const names = known.map(b => BH.esc(b.name) + (b.cat === 'guardian' ? ' (Guardian)' : '')).join(' · ');
-      return `<article class="pack-card soon" id="pack-${BH.esc(p.id)}">
+      const open = !!(BH.packActive && BH.packActive[p.id] === true);
+      const price = `<p class="pack-price"><span class="pack-deal">${BH.esc(BH.money(p.price))}</span> <s class="pack-was">was ${BH.esc(BH.money(p.was))}</s> <span class="fine">25% off</span></p>`;
+      const buy = open
+        ? `<button class="btn" type="button" data-buy-pack="${BH.esc(p.id)}">Buy ${BH.esc(BH.money(p.price))}</button>`
+        : `<button class="btn checkout-soon" type="button" disabled aria-disabled="true">Buy opens shortly</button>`;
+      return `<article class="pack-card${open ? '' : ' soon'}" id="pack-${BH.esc(p.id)}">
         <div class="pack-faces">${faces}</div>
         <div class="pack-body">
-          <span class="soon-tag">Coming soon</span>
           <h3>${BH.esc(p.name)}</h3>
           <p class="pack-blurb">${BH.esc(p.blurb)}</p>
           <p class="pack-members"><b>In this pack (${known.length} bots):</b> ${names}</p>
+          ${price}
+          <div class="pack-actions">${buy}</div>
+          <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
         </div>
       </article>`;
     }).join('')}</div>`;

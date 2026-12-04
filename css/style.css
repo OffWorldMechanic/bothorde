@@ -843,3 +843,16 @@ html,body{overflow-x:hidden}
 /* review-7 packs: stack the member faces above the text so 3-5 bots don't cover the contents list */
 .pack-card{grid-template-columns:1fr}
 .pack-faces{justify-content:center;flex-wrap:wrap;row-gap:6px}
+
+/* ===== New BotHorde logo (Ken's pick: option C, wild-style wordmark over chess pieces) replaces the text logo ===== */
+a.logo{background:none;-webkit-text-stroke:0;filter:none;transform:none;padding:0;line-height:0;flex:none}
+.logo-img{display:block;height:64px;width:auto;max-width:100%}
+footer.site .logo-img{height:76px}
+@media (max-width:480px){
+  .logo-img{height:48px}
+  footer.site .logo-img{height:60px}
+  header.site .wrap{gap:10px}
+}
+.pack-was{color:var(--muted);margin-left:6px}
+.pack-actions{margin:4px 0 8px}
+.pack-actions .btn{min-width:200px;justify-content:center}

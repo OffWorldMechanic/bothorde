@@ -149,33 +149,38 @@ BH.WHEELS = [
   }
 ];
 
-/* Display-only packs: the three Security-cleared packs (review-7, r1.0.1). Pack prices are not
-   agreed, so packs show their contents as coming soon, with no price and no Buy button.
-   Not wired to checkout, Stripe, or Supabase. */
+/* Group packs: the three Security-cleared packs (review-7, r1.0.1).
+   Ken: packs are 25% off the bots inside. Founders $8.25 (was $11), Garage $6.75 (was $9),
+   Home & Money $9.75 (was $13). The price charged is always the one in Supabase public.packs;
+   the values below are only what the card shows. A pack's Buy button turns on only when
+   public.packs.active is true for it (read live), so activating a pack needs no site change. */
 BH.PACKS = [
   {
     id: 'founders',
+    price: 8.25,
+    was: 11,
     name: 'Founders Pack',
     revision: '1.0.1',
     blurb: 'Guardian Hargrave with three historical portrayals of American founders.',
     members: ['guardian-hargrave', 'george-washington-historical-portrayal', 'benjamin-franklin-historical-portrayal', 'samuel-adams-patriot-of-boston-historical-portrayal'],
-    soon: true
   },
   {
     id: 'garage',
+    price: 6.75,
+    was: 9,
     name: 'Garage Pack',
     revision: '1.0.1',
     blurb: 'Guardian Alpha with two mechanics: Mechanic From Ohio for everyday car and home repair, and Master Mechanic From Los Angeles for exotic and high-performance cars.',
     members: ['guardian-alpha', 'mechanic-from-ohio', 'master-mechanic-from-los-angeles'],
-    soon: true
   },
   {
     id: 'home-and-money',
+    price: 9.75,
+    was: 13,
     name: 'Home & Money Pack',
     revision: '1.0.1',
     blurb: 'Guardian Alpha with four everyday specialists for the home and the household budget.',
     members: ['guardian-alpha', 'budget-coach-from-detroit', 'shopkeeper-from-memphis', 'cook-from-louisiana', 'mechanic-from-ohio'],
-    soon: true
   }
 ];
 

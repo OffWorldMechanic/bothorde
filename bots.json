@@ -596,10 +596,11 @@
     "Benjamin Franklin: Historical Portrayal",
     "Samuel Adams, Patriot of Boston: Historical Portrayal"
    ],
-   "status": "coming_soon",
+   "status": "listed_buy_opens_shortly",
    "purchasable": false,
-   "price": null,
-   "price_note": "Pack price not set yet. Coming soon; cannot be bought yet."
+   "price": 8.25,
+   "price_note": "$8.25 (was $11 bought separately, 25% off). Buy opens shortly.",
+   "separate_price": 11
   },
   {
    "id": "garage",
@@ -616,10 +617,11 @@
     "Mechanic From Ohio",
     "Master Mechanic From Los Angeles"
    ],
-   "status": "coming_soon",
+   "status": "listed_buy_opens_shortly",
    "purchasable": false,
-   "price": null,
-   "price_note": "Pack price not set yet. Coming soon; cannot be bought yet."
+   "price": 6.75,
+   "price_note": "$6.75 (was $9 bought separately, 25% off). Buy opens shortly.",
+   "separate_price": 9
   },
   {
    "id": "home-and-money",
@@ -640,10 +642,11 @@
     "Cook From Louisiana",
     "Mechanic From Ohio"
    ],
-   "status": "coming_soon",
+   "status": "listed_buy_opens_shortly",
    "purchasable": false,
-   "price": null,
-   "price_note": "Pack price not set yet. Coming soon; cannot be bought yet."
+   "price": 9.75,
+   "price_note": "$9.75 (was $13 bought separately, 25% off). Buy opens shortly.",
+   "separate_price": 13
   }
  ],
  "wheels": [
@@ -713,5 +716,6 @@
    ]
   }
  ],
- "brand": "BotHorde is a premium crew of characters: funny, they team up in group chats, and they grow with you through training."
+ "brand": "BotHorde is a premium crew of characters: funny, they team up in group chats, and they grow with you through training.",
+ "pack_note": "Packs are 25% off the bots inside. Pack buying opens shortly: a pack opens once all of its bots' download files are uploaded."
 }

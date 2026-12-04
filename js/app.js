@@ -91,7 +91,7 @@
     document.getElementById('hdr').outerHTML = `
     <div class="proto-bar"><span class="pb-t">Now open · buy by card through Stripe</span> · <a href="index.html#explore">Browse the bots</a></div>
     <header class="site"><div class="wrap">
-      <a class="logo" href="index.html" aria-label="BotHorde home">Bot<span>Horde</span></a>
+      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612040815" srcset="images/C-wildstyle-256.png?v=202612040815 256w, images/C-wildstyle-512.png?v=202612040815 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn">☰</button>
       <nav class="main" id="mainNav">
         ${link('index.html', 'Browse', 'home')}
@@ -106,7 +106,7 @@
       </nav></div></header>`;
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
-      <div class="f-brand"><a class="logo" href="index.html">Bot<span>Horde</span></a>
+      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612040815" srcset="images/C-wildstyle-256.png?v=202612040815 256w, images/C-wildstyle-512.png?v=202612040815 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
         <p>BotHorde is how you harness a horde of bots in Grok Bot. The store is open. Browse and buy by card through Stripe.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
@@ -293,6 +293,62 @@
       msg.textContent = 'Couldn’t load the free bot list. Check your connection and try again.';
     }
   }
+  /* PACKS: a pack Buy button posts { pack_slug }. The server takes the price from public.packs and refuses
+     inactive packs. No free-bot picker for packs (the Guardian free-bot deal is for single Guardian buys). */
+  const PACK_ERRORS = Object.assign({}, BUY_ERRORS, {
+    not_for_sale: 'This pack isn’t available to buy right now.',
+    already_owned: 'You already own this pack. Its bots are in your console deck.'
+  });
+  BH.startPackCheckout = async function (btn) {
+    if (BH.CHECKOUT_OPEN !== true) return;
+    const token = sessionToken();
+    if (!token) { location.assign('login.html?msg=signin'); return; }
+    const slug = btn.getAttribute('data-buy-pack') || '';
+    if (!SLUG_RE.test(slug)) return;
+    btn.disabled = true;
+    try {
+      const res = await fetch(BH.SB_URL + '/functions/v1/create-checkout', {
+        method: 'POST',
+        headers: { apikey: BH.SB_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pack_slug: slug }), credentials: 'omit', cache: 'no-store'
+      });
+      let body = null; try { body = await res.json(); } catch (e) {}
+      if (res.status === 401) { location.assign('login.html?msg=signin'); return; }
+      const url = body && typeof body.url === 'string' ? body.url : '';
+      if (!res.ok || !STRIPE_CHECKOUT.test(url)) { BH.toast(PACK_ERRORS[body && body.error] || 'Could not start checkout. Please try again.'); return; }
+      location.assign(url);
+    } catch (e) { BH.toast('Couldn’t reach checkout. Check your connection and try again.'); }
+    finally { btn.disabled = false; }
+  };
+  document.addEventListener('click', ev => {
+    const pb = ev.target.closest && ev.target.closest('[data-buy-pack]');
+    if (!pb) return;
+    ev.preventDefault();
+    BH.startPackCheckout(pb);
+  });
+
+  /* PACKS: which packs are open for buying comes live from public.packs.active (public read). */
+  BH.loadPackStatus = async function () {
+    if (!document.getElementById('packs') || typeof BH.mountPacks !== 'function') return;
+    try {
+      const res = await fetch(BH.SB_URL + '/rest/v1/packs?select=slug,price_cents,list_price_cents,active', {
+        headers: { apikey: BH.SB_KEY, Accept: 'application/json' }, credentials: 'omit', cache: 'no-store'
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      const active = {};
+      (Array.isArray(rows) ? rows : []).forEach(r => {
+        if (!r || typeof r.slug !== 'string') return;
+        active[r.slug] = r.active === true;
+        const p = (BH.PACKS || []).find(x => x.id === r.slug);
+        if (p && Number.isInteger(r.price_cents)) { p.price = r.price_cents / 100; if (Number.isInteger(r.list_price_cents)) p.was = r.list_price_cents / 100; }
+      });
+      BH.packActive = active;
+      BH.mountPacks(document.getElementById('packs'));
+    } catch (e) { /* packs stay "Buy opens shortly" */ }
+  };
+  document.addEventListener('DOMContentLoaded', () => BH.loadPackStatus());   // ring.js (mountPacks) loads after app.js
+
   document.addEventListener('click', ev => {
     const btn = ev.target.closest && ev.target.closest('[data-buy-slug]');
     if (!btn || btn.closest('#dealpick')) return;   // the deal picker's own buttons handle their clicks
