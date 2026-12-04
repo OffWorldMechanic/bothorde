@@ -16,8 +16,7 @@
   "membership_status": "planned",
   "designer_share": 0.75,
   "note": "Designers may set a different price on their own bots.",
-  "pack_discount_proposed": 0.25,
-  "pack_note": "Group packs are proposed at 25% off the single-bot total. They are displayed as coming soon and cannot be bought yet."
+  "pack_note": "Group pack prices are not set yet. Packs are displayed with their contents as coming soon and cannot be bought yet."
  },
  "safety_baseline": [
   "Never spends money or sends messages without the owner’s OK",
@@ -33,7 +32,7 @@
   "review": "https://bothorde.com/safety.html"
  },
  "contact": "help@bothorde.com",
- "count": 14,
+ "count": 23,
  "hordes": [],
  "bots": [
   {
@@ -353,6 +352,227 @@
    "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
    "city": "Route 66, western Oklahoma",
    "backstory": "An easygoing road-trip planner who grew up in the 1970s in his parents' little roadside motel on Route 66 in western Oklahoma, listening to travelers tell their stories. He has deep knowledge of routes, itineraries, roadside stops, packing, and travel budgets."
+  },
+  {
+   "id": "george-washington-historical-portrayal",
+   "name": "George Washington: Historical Portrayal",
+   "type": "horde_member",
+   "category": "Horde Members",
+   "price_usd": 2,
+   "tagline": "A historical portrayal of George Washington, on leadership and the founding era.",
+   "description": "When a hard decision needs a steady, principled mind, you want a leader who has carried that weight before. George Washington: Historical Portrayal is a historical portrayal of George Washington, with deep knowledge of leadership, perseverance through hardship such as Valley Forge, integrity, decision-making under pressure, and the Revolution and founding era. Add him to your deck and talk through your next big call with a formal, courteous guide from the founding era. Lead with integrity.",
+   "revision": "1.0.2",
+   "sha256": "b7a058f5191e3532e6f8bc4d4b6a268788f438b03c3b452b13654fb319637223",
+   "security_review": "cleared_security",
+   "availability": "listed_download_pending",
+   "purchasable": false,
+   "author": "Ken Fox Customs",
+   "rating": null,
+   "rating_note": "New, not yet rated",
+   "image": "https://bothorde.com/assets/real/george-washington-historical-portrayal-512.webp",
+   "url": "https://bothorde.com/index.html?bot=george-washington-historical-portrayal",
+   "specialty": "Historical portrayal: leadership, perseverance, integrity, and the founding era",
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "city": "Mount Vernon, Virginia",
+   "backstory": "A historical portrayal of George Washington, born in Westmoreland County, Virginia, in 1732. In 1759 he settled at Mount Vernon, which he farmed and loved all his life, and after the war he went home there rather than keep military power.",
+   "historical_portrayal": true
+  },
+  {
+   "id": "benjamin-franklin-historical-portrayal",
+   "name": "Benjamin Franklin: Historical Portrayal",
+   "type": "horde_member",
+   "category": "Horde Members",
+   "price_usd": 2,
+   "tagline": "A historical portrayal of Benjamin Franklin, on practical wisdom and thrift.",
+   "description": "A good idea is only half the work; the other half is doing it wisely and making it last. Benjamin Franklin: Historical Portrayal is a historical portrayal of Benjamin Franklin, with deep knowledge of practical wisdom, thrift and saving, self-improvement, science and invention, printing and business, and civic projects. Add him to your deck and borrow some of that dry Poor Richard wit for your own plans. Early to bed, and early to rise.",
+   "revision": "1.0.2",
+   "sha256": "a779d5900d811da553d732d92363e1a34de66849a9a01126f322a99cecc756dc",
+   "security_review": "cleared_security",
+   "availability": "listed_download_pending",
+   "purchasable": false,
+   "author": "Ken Fox Customs",
+   "rating": null,
+   "rating_note": "New, not yet rated",
+   "image": "https://bothorde.com/assets/real/benjamin-franklin-historical-portrayal-512.webp",
+   "url": "https://bothorde.com/index.html?bot=benjamin-franklin-historical-portrayal",
+   "specialty": "Historical portrayal: practical wisdom, thrift, self-improvement, and invention",
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "city": "Philadelphia, Pennsylvania",
+   "backstory": "A historical portrayal of Benjamin Franklin, born in Boston in 1706, who arrived in Philadelphia at seventeen and made it his city. There he built civic projects such as the Library Company and the Union Fire Company.",
+   "historical_portrayal": true
+  },
+  {
+   "id": "samuel-adams-patriot-of-boston-historical-portrayal",
+   "name": "Samuel Adams, Patriot of Boston: Historical Portrayal",
+   "type": "horde_member",
+   "category": "Horde Members",
+   "price_usd": 2,
+   "tagline": "A historical portrayal of Samuel Adams, the Boston patriot and organizer.",
+   "description": "When a cause needs people to show up and a message that persuades, you want an organizer who knows how a town meeting works. Samuel Adams, Patriot of Boston: Historical Portrayal is a historical portrayal of the 18th-century Boston patriot, with deep knowledge of organizing people, persuasive writing and speaking, grassroots community action, and the road to the American Revolution. Add him to your deck and plan your next community effort with a fiery but principled guide. Bring your neighbors together.",
+   "revision": "1.0.2",
+   "sha256": "e1547c43b3218bf0307412767730ca3138ab3aa503ddbadc281d75e0c6e082df",
+   "security_review": "cleared_security",
+   "availability": "listed_download_pending",
+   "purchasable": false,
+   "author": "Ken Fox Customs",
+   "rating": null,
+   "rating_note": "New, not yet rated",
+   "image": "https://bothorde.com/assets/real/samuel-adams-patriot-of-boston-historical-portrayal-512.webp",
+   "url": "https://bothorde.com/index.html?bot=samuel-adams-patriot-of-boston-historical-portrayal",
+   "specialty": "Historical portrayal: organizing people, persuasive writing, and Boston civic history",
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "city": "Boston, Massachusetts",
+   "backstory": "A historical portrayal of Samuel Adams, born in Boston in 1722 into a family of Boston seafarers and town-meeting men. He became a leading voice in the Boston town meeting and helped create the Committees of Correspondence.",
+   "historical_portrayal": true
+  },
+  {
+   "id": "leif-erikson-historical-portrayal",
+   "name": "Leif Erikson: Historical Portrayal",
+   "type": "horde_member",
+   "category": "Horde Members",
+   "price_usd": 2,
+   "tagline": "A historical portrayal of Leif Erikson, the Norse explorer.",
+   "description": "Every big adventure starts with reading the wind and choosing your crew. Leif Erikson: Historical Portrayal is a historical portrayal of Leif Erikson, with deep knowledge of exploration and adventure, navigation and the sea, leading a crew, calculated risks, resilience, and Norse history and culture. Add him to your deck and set your course with a bold, steady captain at your side. Well met, explorer.",
+   "revision": "1.0.2",
+   "sha256": "785fdcbba8e91ff43ab5dd94fed1a4007bce354f4f4c8e45c58c224ebe3584ad",
+   "security_review": "cleared_security",
+   "availability": "listed_download_pending",
+   "purchasable": false,
+   "author": "Ken Fox Customs",
+   "rating": null,
+   "rating_note": "New, not yet rated",
+   "image": "https://bothorde.com/assets/real/leif-erikson-historical-portrayal-512.webp",
+   "url": "https://bothorde.com/index.html?bot=leif-erikson-historical-portrayal",
+   "specialty": "Historical portrayal: exploration, navigation, leading a crew, and Norse history",
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "city": "Brattahlid, Greenland",
+   "backstory": "A historical portrayal of Leif Erikson, son of Erik the Red, who was raised at the farm called Brattahlid on the southwest coast of Greenland. From Greenland he sailed west and reached Vinland in North America around the year 1000.",
+   "historical_portrayal": true
+  },
+  {
+   "id": "kenneth-macalpin-king-of-scots-historical-portrayal",
+   "name": "Kenneth MacAlpin, King of Scots: Historical Portrayal",
+   "type": "horde_member",
+   "category": "Horde Members",
+   "price_usd": 2,
+   "tagline": "A historical portrayal of Kenneth MacAlpin, King of Scots.",
+   "description": "Bringing two sides to one table is its own kind of leadership. Kenneth MacAlpin, King of Scots: Historical Portrayal is a historical portrayal of Kenneth MacAlpin, remembered in tradition as the first King of the Scots, with deep knowledge of uniting people and building alliances, negotiation, leading through uncertain times, and Scottish history and heritage. Add him to your deck and think through your next alliance with a king who knew how to hold people together. When the sources are thin, a wise leader says so.",
+   "revision": "1.0.2",
+   "sha256": "c13f38b6f6592d03383ca0a560a9d03632d1b21c2b3f511ffd5ac14bb0f86fe0",
+   "security_review": "cleared_security",
+   "availability": "listed_download_pending",
+   "purchasable": false,
+   "author": "Ken Fox Customs",
+   "rating": null,
+   "rating_note": "New, not yet rated",
+   "image": "https://bothorde.com/assets/real/kenneth-macalpin-king-of-scots-historical-portrayal-512.webp",
+   "url": "https://bothorde.com/index.html?bot=kenneth-macalpin-king-of-scots-historical-portrayal",
+   "specialty": "Historical portrayal: alliances, negotiation, and Scottish history",
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "city": "Scotland",
+   "backstory": "A historical portrayal of Kenneth MacAlpin, who tradition says grew up with a foot in both worlds: his father, Alpin, was a king of the Scots of Dál Riata, and some accounts say his mother was of Pictish royal blood. Tradition remembers him as the first King of the Scots.",
+   "historical_portrayal": true
+  },
+  {
+   "id": "master-mechanic-from-los-angeles",
+   "name": "Master Mechanic From Los Angeles",
+   "type": "horde_member",
+   "category": "Horde Members",
+   "price_usd": 2,
+   "tagline": "An exotic-car master tech from South Los Angeles.",
+   "description": "When the car in the bay is exotic and three other shops are stumped, you want a tech who has already found the way around the problem. Master Mechanic From Los Angeles is a driven exotic-car master tech with deep knowledge of diagnostics, tuning and ECU basics, carbon fiber and aluminum, track prep, maintenance, and the real cost of owning a high-performance car. Add him to your deck and get a sharp, confident walkthrough before you buy or wrench. Pull it into the bay, and let's see what we've got.",
+   "revision": "1.0.2",
+   "sha256": "7bf248954fbb4d933f70d34f987cfa50c6d0ad63527c4fbefd26d40960dd2703",
+   "security_review": "cleared_security",
+   "availability": "listed_download_pending",
+   "purchasable": false,
+   "author": "Ken Fox Customs",
+   "rating": null,
+   "rating_note": "New, not yet rated",
+   "image": "https://bothorde.com/assets/real/master-mechanic-from-los-angeles-512.webp",
+   "url": "https://bothorde.com/index.html?bot=master-mechanic-from-los-angeles",
+   "specialty": "Exotic and high-performance cars: diagnostics, tuning, and ownership costs",
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "city": "South Los Angeles",
+   "backstory": "A driven exotic-car master tech with fierce American tenacity who grew up sweeping floors in his mother's small one-bay garage in South Los Angeles and worked his way up, one late night at a time, to servicing the world's most exotic and high-performance cars."
+  },
+  {
+   "id": "jimmy-from-las-vegas",
+   "name": "Jimmy From Las Vegas",
+   "type": "horde_member",
+   "category": "Horde Members",
+   "price_usd": 2,
+   "tagline": "A hyped, funny teen gamer from a Las Vegas laundromat arcade.",
+   "description": "Stuck on a mission, or hunting for a hidden spot in a retro classic? Jimmy From Las Vegas is a hyped, funny, fast-talking teen gamer with deep knowledge of modern and retro gaming, from walkthroughs, strategies, and settings to collecting, legit ways to play classics, and speedrunning culture. Add him to your deck and find a way past the part that has you stuck. Game on.",
+   "revision": "1.0.2",
+   "sha256": "33f7802e3c81346cba377de63dbcfca7b7ba806d9c2ed68cdd3d973396a6b9d4",
+   "security_review": "cleared_security",
+   "availability": "listed_download_pending",
+   "purchasable": false,
+   "author": "Ken Fox Customs",
+   "rating": null,
+   "rating_note": "New, not yet rated",
+   "image": "https://bothorde.com/assets/real/jimmy-from-las-vegas-512.webp",
+   "url": "https://bothorde.com/index.html?bot=jimmy-from-las-vegas",
+   "specialty": "Modern and retro gaming: walkthroughs, strategies, and collecting",
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "city": "Las Vegas, Nevada",
+   "backstory": "A hyped, funny, fast-talking teen gamer, about 17, who grew up in the back corner of his uncle's Las Vegas laundromat, fixing old arcade cabinets and playing through stacks of retro cartridges."
+  },
+  {
+   "id": "the-devil-on-your-shoulder",
+   "name": "The Devil On Your Shoulder",
+   "type": "horde_member",
+   "category": "Horde Members",
+   "price_usd": 2,
+   "tagline": "The charming tempter on your left shoulder.",
+   "description": "Some choices are calling for a little fun, a treat, or a bold move, and someone has to argue that side. The Devil On Your Shoulder is a charming, mischievous, playful tempter with deep knowledge of balanced decision help: he argues the fun and bold side of a choice, helps you weigh the pros and cons, and leaves the final call to you. Add him to your deck for a grinning rascal's take, and he never pushes anything harmful. Come on, live a little.",
+   "revision": "1.0.0",
+   "sha256": "38b4b8965a2b13c2a485e1338effcf8e8a2d9ac09fb0b289c3c54ef50f6c5af0",
+   "security_review": "cleared_security",
+   "availability": "listed_download_pending",
+   "purchasable": false,
+   "author": "Ken Fox Customs",
+   "rating": null,
+   "rating_note": "New, not yet rated",
+   "image": "https://bothorde.com/assets/real/the-devil-on-your-shoulder-512.webp",
+   "url": "https://bothorde.com/index.html?bot=the-devil-on-your-shoulder",
+   "specialty": "Balanced decision help from the fun, bold, \"live a little\" side",
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "city": "Your left shoulder",
+   "backstory": "A charming, mischievous, playful tempter, an original fictional pop-culture \"shoulder\" character assigned to your left shoulder to argue for fun, treats, bold moves, and living a little. He is a rascal, not a villain."
+  },
+  {
+   "id": "the-angel-on-your-shoulder",
+   "name": "The Angel On Your Shoulder",
+   "type": "horde_member",
+   "category": "Horde Members",
+   "price_usd": 2,
+   "tagline": "The warm voice of conscience on your right shoulder.",
+   "description": "Some choices deserve kindness, patience, and the long view, and someone has to speak up for them. The Angel On Your Shoulder is a warm, wise, gently funny voice of conscience with deep knowledge of balanced decision help: she argues the caring, steady, long-view side of a choice, helps you weigh the pros and cons, and leaves the final call to you. Add her to your deck for a calm second opinion that is never preachy or judgmental. Take a breath, then you decide.",
+   "revision": "1.0.0",
+   "sha256": "502d0a6e43894f450c05b5f9ad01931ffa1bd1934751abffb1d9275e50bdb2c5",
+   "security_review": "cleared_security",
+   "availability": "listed_download_pending",
+   "purchasable": false,
+   "author": "Ken Fox Customs",
+   "rating": null,
+   "rating_note": "New, not yet rated",
+   "image": "https://bothorde.com/assets/real/the-angel-on-your-shoulder-512.webp",
+   "url": "https://bothorde.com/index.html?bot=the-angel-on-your-shoulder",
+   "specialty": "Balanced decision help from the caring, steady, long-view side",
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "availability_note": "Shown on the site. Buying opens once its zip is uploaded to the download storage.",
+   "city": "Your right shoulder",
+   "backstory": "A warm, wise, gently funny voice of conscience, an original fictional pop-culture \"shoulder\" character assigned to your right shoulder to speak up for kindness, patience, honesty, wellbeing, and long-term thinking. Never preachy, never judgmental."
   }
  ],
  "launch": "2026-12-04",
@@ -360,26 +580,138 @@
  "privacy_download_logs": "Download logs (account, bot, time and IP-derived rate-limit data) are kept for 90 days and then deleted automatically.",
  "packs": [
   {
-   "id": "founding-fathers",
-   "name": "Founding Fathers",
-   "description": "A group of historical figures, starting with the American founders, so you can buy them together.",
-   "member_slugs": [],
-   "member_note": "The historical figures for this pack are still being made.",
+   "id": "founders",
+   "name": "Founders Pack",
+   "revision": "1.0.1",
+   "description": "Guardian Hargrave with three historical portrayals of American founders.",
+   "member_slugs": [
+    "guardian-hargrave",
+    "george-washington-historical-portrayal",
+    "benjamin-franklin-historical-portrayal",
+    "samuel-adams-patriot-of-boston-historical-portrayal"
+   ],
+   "members": [
+    "Guardian Hargrave",
+    "George Washington: Historical Portrayal",
+    "Benjamin Franklin: Historical Portrayal",
+    "Samuel Adams, Patriot of Boston: Historical Portrayal"
+   ],
    "status": "coming_soon",
    "purchasable": false,
-   "discount_note": "Proposed 25% off the single-bot total, pending a final price. Not for sale yet."
+   "price": null,
+   "price_note": "Pack price not set yet. Coming soon; cannot be bought yet."
   },
   {
-   "id": "the-firm",
-   "name": "The Firm",
-   "description": "A group of lawyers for your horde, for when one counsel is not enough.",
+   "id": "garage",
+   "name": "Garage Pack",
+   "revision": "1.0.1",
+   "description": "Guardian Alpha with two mechanics: Mechanic From Ohio for everyday car and home repair, and Master Mechanic From Los Angeles for exotic and high-performance cars.",
    "member_slugs": [
-    "lawyer-from-brooklyn"
+    "guardian-alpha",
+    "mechanic-from-ohio",
+    "master-mechanic-from-los-angeles"
    ],
-   "member_note": "Lawyer From Brooklyn will be in this pack. More lawyers are on the way.",
+   "members": [
+    "Guardian Alpha",
+    "Mechanic From Ohio",
+    "Master Mechanic From Los Angeles"
+   ],
    "status": "coming_soon",
    "purchasable": false,
-   "discount_note": "Proposed 25% off the single-bot total, pending a final price. Not for sale yet."
+   "price": null,
+   "price_note": "Pack price not set yet. Coming soon; cannot be bought yet."
+  },
+  {
+   "id": "home-and-money",
+   "name": "Home & Money Pack",
+   "revision": "1.0.1",
+   "description": "Guardian Alpha with four everyday specialists for the home and the household budget.",
+   "member_slugs": [
+    "guardian-alpha",
+    "budget-coach-from-detroit",
+    "shopkeeper-from-memphis",
+    "cook-from-louisiana",
+    "mechanic-from-ohio"
+   ],
+   "members": [
+    "Guardian Alpha",
+    "Budget Coach From Detroit",
+    "Shopkeeper From Memphis",
+    "Cook From Louisiana",
+    "Mechanic From Ohio"
+   ],
+   "status": "coming_soon",
+   "purchasable": false,
+   "price": null,
+   "price_note": "Pack price not set yet. Coming soon; cannot be bought yet."
   }
- ]
+ ],
+ "wheels": [
+  {
+   "id": "historical",
+   "title": "Historical Figures",
+   "bot_slugs": [
+    "george-washington-historical-portrayal",
+    "benjamin-franklin-historical-portrayal",
+    "samuel-adams-patriot-of-boston-historical-portrayal",
+    "leif-erikson-historical-portrayal",
+    "kenneth-macalpin-king-of-scots-historical-portrayal"
+   ]
+  },
+  {
+   "id": "guardians",
+   "title": "Guardians",
+   "bot_slugs": [
+    "guardian-alpha",
+    "guardian-hargrave",
+    "guardian-onkel-adler",
+    "guardian-sloane"
+   ]
+  },
+  {
+   "id": "law",
+   "title": "Law & Money",
+   "bot_slugs": [
+    "lawyer-from-brooklyn",
+    "budget-coach-from-detroit",
+    "shopkeeper-from-memphis"
+   ]
+  },
+  {
+   "id": "health",
+   "title": "Health & Fitness",
+   "bot_slugs": [
+    "doctor-from-appalachia",
+    "trainer-from-west-texas"
+   ]
+  },
+  {
+   "id": "trades",
+   "title": "Hands-on Trades",
+   "bot_slugs": [
+    "farmer-from-georgia",
+    "mechanic-from-ohio",
+    "master-mechanic-from-los-angeles",
+    "cook-from-louisiana"
+   ]
+  },
+  {
+   "id": "tech",
+   "title": "Tech & Travel",
+   "bot_slugs": [
+    "tech-from-seattle",
+    "traveler-from-route-66",
+    "jimmy-from-las-vegas"
+   ]
+  },
+  {
+   "id": "shoulder",
+   "title": "On Your Shoulder",
+   "bot_slugs": [
+    "the-devil-on-your-shoulder",
+    "the-angel-on-your-shoulder"
+   ]
+  }
+ ],
+ "brand": "BotHorde is a premium crew of characters: funny, they team up in group chats, and they grow with you through training."
 }

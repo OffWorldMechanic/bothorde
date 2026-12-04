@@ -835,3 +835,11 @@ html,body{overflow-x:hidden}
   .pack-faces{justify-content:center}
   .ring-ctl .now{min-width:0;flex:1}
 }
+/* review-7 listing: historical-portrayal label and BotHorde features in the bot card */
+.portrayal-tag{display:inline-block;margin-right:6px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--cyan);border-radius:999px;padding:2px 7px}
+.features .premium-line{font-weight:700;color:#f1e6d6}
+.features ul{margin:6px 0;padding-left:18px}
+.features li{margin:4px 0}
+/* review-7 packs: stack the member faces above the text so 3-5 bots don't cover the contents list */
+.pack-card{grid-template-columns:1fr}
+.pack-faces{justify-content:center;flex-wrap:wrap;row-gap:6px}

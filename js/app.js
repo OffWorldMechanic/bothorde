@@ -304,7 +304,7 @@
     <div class="tc-in">
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
       <div class="tc-art">${BH.robot(b, uid + b.id)}</div>${BH.revTag(b)}
-      <div class="tc-type"><span>${BH.esc(b.kind || BH.ROLES[b.role] || b.role)}${b.specialty ? '<span class="spec">' + BH.esc(b.specialty) + '</span>' : ''}</span><span class="rt new">New, not yet rated</span></div>
+      <div class="tc-type"><span>${b.portrayal ? '<span class="portrayal-tag">Historical portrayal</span>' : ''}${BH.esc(b.kind || BH.ROLES[b.role] || b.role)}${b.specialty ? '<span class="spec">' + BH.esc(b.specialty) + '</span>' : ''}</span><span class="rt new">New, not yet rated</span></div>
       ${b.city ? `<p class="tc-home">Home: ${BH.esc(b.city)}</p>` : ''}
       ${b.story ? `<p class="tc-story">${BH.esc(b.story)}</p>` : ''}
       <p class="tc-desc">${BH.esc(b.desc || b.short || "")}</p>
@@ -370,6 +370,7 @@
           ${ratingBox(b)}
           ${BH.fileInfo(b)}
           ${b.cat === 'guardian' ? `<p class="deal-note"><b>Deal:</b> get any regular bot free with your Guardian</p>` : ''}
+          ${typeof BH.featuresHTML === 'function' ? BH.featuresHTML() : ''}
           <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li>${b.cat === 'guardian' ? '<li>A Guardian goes on the main bot on your Grok Bot account</li>' : '<li>A Horde Member is dropped into your Guardian\'s chat, and your Guardian creates it as a regular bot</li>'}<li>Its own memory and skills; shares your one computer</li></ul>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
             ${BH.checkoutBtn(b)}

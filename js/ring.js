@@ -189,26 +189,21 @@ BH.mountWheels = function (root, onOpen) {
 BH.mountPacks = function (root) {
   if (!root) return;
   const packs = BH.PACKS || [];
-  const off = Math.round((BH.PACK_DISCOUNT || 0) * 100);
   root.innerHTML = `<header class="packs-head">
       <h2 class="tag" id="ph-packs">Group packs</h2>
-      <p class="sub">Buy a set of bots together and pay less than buying each one on its own. Packs are proposed at ${off}% off the single-bot total, pending a final price. These packs are coming soon and cannot be bought yet.</p>
+      <p class="sub">Group packs bundle a Guardian with the bots that team up with it. These packs are coming soon. Pack prices aren\'t set yet, so packs can\'t be bought yet.</p>
     </header>
     <div class="pack-grid">${packs.map(p => {
       const known = (p.members || []).map(id => BH.byId(id)).filter(Boolean);
       const faces = known.map(b => `<span class="pack-face" title="${BH.esc(b.name)}">${BH.robot(b, 'pk' + b.id)}</span>`).join('');
-      const ghostN = p.soon ? Math.max(2, 3 - known.length) : 0;
-      const ghosts = BH.soonPlaceholders(ghostN, p.id).map((b, i) => `<span class="pack-face pack-ghost" title="Coming soon">${BH.robot(b, 'pkg' + p.id + i)}</span>`).join('');
-      const names = BH.esc(p.memberNote || (known.length ? known.map(b => b.name).join(', ') : 'Members of this pack are still being made.'));
+      const names = known.map(b => BH.esc(b.name) + (b.cat === 'guardian' ? ' (Guardian)' : '')).join(' · ');
       return `<article class="pack-card soon" id="pack-${BH.esc(p.id)}">
-        <div class="pack-faces">${faces}${ghosts}</div>
+        <div class="pack-faces">${faces}</div>
         <div class="pack-body">
           <span class="soon-tag">Coming soon</span>
           <h3>${BH.esc(p.name)}</h3>
           <p class="pack-blurb">${BH.esc(p.blurb)}</p>
-          <p class="pack-members">${names}</p>
-          <p class="pack-price"><span class="pack-deal">${off}% off</span> the single-bot total, once the pack is for sale. <span class="fine">(Proposed.)</span></p>
-          <button class="btn" type="button" disabled>Coming soon</button>
+          <p class="pack-members"><b>In this pack (${known.length} bots):</b> ${names}</p>
         </div>
       </article>`;
     }).join('')}</div>`;

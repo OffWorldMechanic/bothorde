@@ -11,7 +11,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bothorde.com/#org","name":"BotHorde","url":"https://bothorde.com/","logo":"https://bothorde.com/favicon-512.png","description":"BotHorde is how you harness a horde of bots in Grok Bot. For people who already have a Grok Bot account."},{"@type":"WebSite","@id":"https://bothorde.com/#website","url":"https://bothorde.com/","name":"BotHorde","publisher":{"@id":"https://bothorde.com/#org"},"potentialAction":{"@type":"SearchAction","target":"https://bothorde.com/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 
 <meta name="description" content="BotHorde is how you harness a horde of bots in Grok Bot. For people who already have a Grok Bot account: pick a preconfigured horde, customize its specialists, and only wake who you need. #BotHorde">
-<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css?v=202612032045"><link rel="stylesheet" href="css/pages.css?v=202612032045"><link rel="alternate" type="application/json" href="bots.json" title="BotHorde catalog (JSON)">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css?v=202612040655"><link rel="stylesheet" href="css/pages.css?v=202612040655"><link rel="alternate" type="application/json" href="bots.json" title="BotHorde catalog (JSON)">
 </head><body>
 <div id="hdr"></div>
 <main>
@@ -61,6 +61,7 @@
 
   <section class="block" id="explore">
     <h2 class="tag">Explore the horde</h2>
+    <p class="sub premium-line">BotHorde is a premium crew of characters: funny, they team up in group chats, and they grow with you through training.</p>
     <p class="sub">Spin a row, search, or filter. Each row is a type of people, and every bot has a home city and a short backstory. New listings show “New, not yet rated” until real buyers rate them.</p>
     <form class="toolbar" id="tb" role="search" onsubmit="return false">
       <label class="sr" for="q">Search bots</label>
@@ -70,12 +71,13 @@
     </form>
     <div class="quick" id="quick" role="group" aria-label="Quick picks">
       <button class="chip" type="button" data-q="" aria-pressed="true">All</button>
-      <button class="chip" type="button" data-wheel="historical" aria-pressed="false">Historical Figures</button>
+      <button class="chip" type="button" data-wheel="historical" data-ids="george-washington-historical-portrayal,benjamin-franklin-historical-portrayal,samuel-adams-patriot-of-boston-historical-portrayal,leif-erikson-historical-portrayal,kenneth-macalpin-king-of-scots-historical-portrayal" aria-pressed="false">Historical Figures</button>
       <button class="chip" type="button" data-cat="guardian" data-wheel="guardians" aria-pressed="false">Guardians · $5</button>
       <button class="chip" type="button" data-wheel="law" data-ids="lawyer-from-brooklyn,budget-coach-from-detroit,shopkeeper-from-memphis" aria-pressed="false">Law &amp; Money</button>
       <button class="chip" type="button" data-wheel="health" data-ids="doctor-from-appalachia,trainer-from-west-texas" aria-pressed="false">Health &amp; Fitness</button>
-      <button class="chip" type="button" data-wheel="trades" data-ids="farmer-from-georgia,mechanic-from-ohio,cook-from-louisiana" aria-pressed="false">Hands-on Trades</button>
-      <button class="chip" type="button" data-wheel="tech" data-ids="tech-from-seattle,traveler-from-route-66" aria-pressed="false">Tech &amp; Travel</button>
+      <button class="chip" type="button" data-wheel="trades" data-ids="farmer-from-georgia,mechanic-from-ohio,master-mechanic-from-los-angeles,cook-from-louisiana" aria-pressed="false">Hands-on Trades</button>
+      <button class="chip" type="button" data-wheel="tech" data-ids="tech-from-seattle,traveler-from-route-66,jimmy-from-las-vegas" aria-pressed="false">Tech &amp; Travel</button>
+      <button class="chip" type="button" data-wheel="shoulder" data-ids="the-devil-on-your-shoulder,the-angel-on-your-shoulder" aria-pressed="false">On Your Shoulder</button>
       <button class="chip" type="button" data-cat="bots" aria-pressed="false">Horde Members · $2</button>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
@@ -135,7 +137,7 @@
 </div>
 </main>
 <div id="ftr"></div>
-<script src="js/data.js?v=202612032045"></script><script src="js/listings.js?v=202612032045"></script><script src="js/profiles.js?v=202612032045"></script><script src="js/robot.js?v=202612032045"></script><script src="js/app.js?v=202612032045"></script><script src="js/ring.js?v=202612032045"></script><script src="js/sb.js?v=202612032045"></script><script src="js/catalog-live.js?v=202612032045"></script>
+<script src="js/data.js?v=202612040655"></script><script src="js/listings.js?v=202612040655"></script><script src="js/profiles.js?v=202612040655"></script><script src="js/robot.js?v=202612040655"></script><script src="js/app.js?v=202612040655"></script><script src="js/ring.js?v=202612040655"></script><script src="js/sb.js?v=202612040655"></script><script src="js/catalog-live.js?v=202612040655"></script>
 <script>
   BH.layout('home');
   const sellArt = document.getElementById('sellArt'); if (sellArt && BH.byId('farmer-from-georgia')) { sellArt.innerHTML = BH.robot(BH.byId('farmer-from-georgia'), 'sellart'); sellArt.style.cssText = 'width:84px;height:90px;flex:none'; }
@@ -197,7 +199,7 @@
     BH._top = !!c.dataset.top; BH._topic = c.dataset.topic || '';
     $('cat').value = c.dataset.cat || 'all';
     if (!c.dataset.top) $('q').value = c.dataset.q || '';
-    BH._wheelIds = c.dataset.ids ? c.dataset.ids.split(',') : (c.dataset.wheel === 'historical' ? [] : null);
+    BH._wheelIds = c.dataset.ids ? c.dataset.ids.split(',') : (c.dataset.wheel ? ((BH.WHEELS || []).find(w => w.id === c.dataset.wheel) || { ids: [] }).ids : null);
     press(c); refresh();
     const target = c.dataset.wheel ? document.getElementById('wheel-' + c.dataset.wheel) : document.getElementById('wheels');
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -248,5 +250,5 @@
     else { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!timers.length) run(); } else { timers.forEach(clearTimeout); timers = []; } }, { threshold: .2 }); io.observe($('flow')); render([]); }
   })();
 </script>
-<script src="js/pages.js?v=202612032045"></script>
+<script src="js/pages.js?v=202612040655"></script>
 </body></html>

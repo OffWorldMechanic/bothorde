@@ -60,6 +60,47 @@ BH.PROFILES = {
   'traveler-from-route-66': {
     city: 'Route 66, western Oklahoma',
     story: 'An easygoing road-trip planner who grew up in the 1970s in his parents\' little roadside motel on Route 66 in western Oklahoma, listening to travelers tell their stories. He has deep knowledge of routes, itineraries, roadside stops, packing, and travel budgets.'
+  },
+  'george-washington-historical-portrayal': {
+    city: 'Mount Vernon, Virginia',
+    portrayal: true,
+    story: 'A historical portrayal of George Washington, born in Westmoreland County, Virginia, in 1732. In 1759 he settled at Mount Vernon, which he farmed and loved all his life, and after the war he went home there rather than keep military power.'
+  },
+  'benjamin-franklin-historical-portrayal': {
+    city: 'Philadelphia, Pennsylvania',
+    portrayal: true,
+    story: 'A historical portrayal of Benjamin Franklin, born in Boston in 1706, who arrived in Philadelphia at seventeen and made it his city. There he built civic projects such as the Library Company and the Union Fire Company.'
+  },
+  'samuel-adams-patriot-of-boston-historical-portrayal': {
+    city: 'Boston, Massachusetts',
+    portrayal: true,
+    story: 'A historical portrayal of Samuel Adams, born in Boston in 1722 into a family of Boston seafarers and town-meeting men. He became a leading voice in the Boston town meeting and helped create the Committees of Correspondence.'
+  },
+  'leif-erikson-historical-portrayal': {
+    city: 'Brattahlid, Greenland',
+    portrayal: true,
+    story: 'A historical portrayal of Leif Erikson, son of Erik the Red, who was raised at the farm called Brattahlid on the southwest coast of Greenland. From Greenland he sailed west and reached Vinland in North America around the year 1000.'
+  },
+  'kenneth-macalpin-king-of-scots-historical-portrayal': {
+    city: 'Scotland',
+    portrayal: true,
+    story: 'A historical portrayal of Kenneth MacAlpin, who tradition says grew up with a foot in both worlds: his father, Alpin, was a king of the Scots of Dál Riata, and some accounts say his mother was of Pictish royal blood. Tradition remembers him as the first King of the Scots.'
+  },
+  'master-mechanic-from-los-angeles': {
+    city: 'South Los Angeles',
+    story: 'A driven exotic-car master tech with fierce American tenacity who grew up sweeping floors in his mother\'s small one-bay garage in South Los Angeles and worked his way up, one late night at a time, to servicing the world\'s most exotic and high-performance cars.'
+  },
+  'jimmy-from-las-vegas': {
+    city: 'Las Vegas, Nevada',
+    story: 'A hyped, funny, fast-talking teen gamer, about 17, who grew up in the back corner of his uncle\'s Las Vegas laundromat, fixing old arcade cabinets and playing through stacks of retro cartridges.'
+  },
+  'the-devil-on-your-shoulder': {
+    city: 'Your left shoulder',
+    story: 'A charming, mischievous, playful tempter, an original fictional pop-culture "shoulder" character assigned to your left shoulder to argue for fun, treats, bold moves, and living a little. He is a rascal, not a villain.'
+  },
+  'the-angel-on-your-shoulder': {
+    city: 'Your right shoulder',
+    story: 'A warm, wise, gently funny voice of conscience, an original fictional pop-culture "shoulder" character assigned to your right shoulder to speak up for kindness, patience, honesty, wellbeing, and long-term thinking. Never preachy, never judgmental.'
   }
 };
 
@@ -67,9 +108,8 @@ BH.WHEELS = [
   {
     id: 'historical',
     title: 'Historical Figures',
-    blurb: 'People from history, with deep knowledge of their own time. This row is coming soon from the designer.',
-    ids: [],
-    soon: true
+    blurb: 'Historical portrayals of people from history, with deep knowledge of their own time. Conversations are imagined, grounded in the historical record.',
+    ids: ['george-washington-historical-portrayal', 'benjamin-franklin-historical-portrayal', 'samuel-adams-patriot-of-boston-historical-portrayal', 'leif-erikson-historical-portrayal', 'kenneth-macalpin-king-of-scots-historical-portrayal']
   },
   {
     id: 'guardians',
@@ -93,37 +133,64 @@ BH.WHEELS = [
     id: 'trades',
     title: 'Hands-on Trades',
     blurb: 'The farm, the garage, and the kitchen — people who work with their hands.',
-    ids: ['farmer-from-georgia', 'mechanic-from-ohio', 'cook-from-louisiana']
+    ids: ['farmer-from-georgia', 'mechanic-from-ohio', 'master-mechanic-from-los-angeles', 'cook-from-louisiana']
   },
   {
     id: 'tech',
     title: 'Tech & Travel',
-    blurb: 'Calm help with computers and phones, plus an easygoing planner for the road.',
-    ids: ['tech-from-seattle', 'traveler-from-route-66']
+    blurb: 'Calm help with computers and phones, an easygoing planner for the road, and a hyped teen gamer.',
+    ids: ['tech-from-seattle', 'traveler-from-route-66', 'jimmy-from-las-vegas']
+  },
+  {
+    id: 'shoulder',
+    title: 'On Your Shoulder',
+    blurb: 'A matched pair of decision helpers: the charming tempter on your left shoulder and the warm voice of conscience on your right. The final call is always yours.',
+    ids: ['the-devil-on-your-shoulder', 'the-angel-on-your-shoulder']
   }
 ];
 
-/* Display-only packs. Proposed 25% off the single-bot total, pending Ken's OK.
+/* Display-only packs: the three Security-cleared packs (review-7, r1.0.1). Pack prices are not
+   agreed, so packs show their contents as coming soon, with no price and no Buy button.
    Not wired to checkout, Stripe, or Supabase. */
-BH.PACK_DISCOUNT = 0.25;
 BH.PACKS = [
   {
-    id: 'founding-fathers',
-    name: 'Founding Fathers',
-    blurb: 'A group of historical figures, starting with the American founders, so you can buy them together.',
-    members: [],
-    memberNote: 'The historical figures for this pack are still being made.',
+    id: 'founders',
+    name: 'Founders Pack',
+    revision: '1.0.1',
+    blurb: 'Guardian Hargrave with three historical portrayals of American founders.',
+    members: ['guardian-hargrave', 'george-washington-historical-portrayal', 'benjamin-franklin-historical-portrayal', 'samuel-adams-patriot-of-boston-historical-portrayal'],
     soon: true
   },
   {
-    id: 'the-firm',
-    name: 'The Firm',
-    blurb: 'A group of lawyers for your horde, for when one counsel is not enough.',
-    members: ['lawyer-from-brooklyn'],
-    memberNote: 'Lawyer From Brooklyn will be in this pack. More lawyers are on the way.',
+    id: 'garage',
+    name: 'Garage Pack',
+    revision: '1.0.1',
+    blurb: 'Guardian Alpha with two mechanics: Mechanic From Ohio for everyday car and home repair, and Master Mechanic From Los Angeles for exotic and high-performance cars.',
+    members: ['guardian-alpha', 'mechanic-from-ohio', 'master-mechanic-from-los-angeles'],
+    soon: true
+  },
+  {
+    id: 'home-and-money',
+    name: 'Home & Money Pack',
+    revision: '1.0.1',
+    blurb: 'Guardian Alpha with four everyday specialists for the home and the household budget.',
+    members: ['guardian-alpha', 'budget-coach-from-detroit', 'shopkeeper-from-memphis', 'cook-from-louisiana', 'mechanic-from-ohio'],
     soon: true
   }
 ];
+
+/* Premium brand line and listing features (from the cleared package READMEs). */
+BH.PREMIUM_LINE = 'BotHorde is a premium crew of characters: funny, they team up in group chats, and they grow with you through training.';
+BH.FEATURES = [
+  ['Trains with you', 'tell it to train for X minutes in a group chat and it studies its theme and saves new facts, fun facts and stories, so its theme knowledge grows the longer you have it.'],
+  ['Group chat crew', 'each bot has its own humor and voice, and they riff, compare notes and team up on your goals.'],
+  ['Quiet outside groups', 'banter is off outside group chats, to save usage. The Guardian proposes group chats and creates them only after you say yes.']
+];
+BH.featuresHTML = function () {
+  return '<div class="spec features"><h4>BotHorde features</h4><p class="premium-line">' + BH.esc(BH.PREMIUM_LINE) + '</p><ul>' +
+    BH.FEATURES.map(function (f) { return '<li><b>' + BH.esc(f[0]) + ':</b> ' + BH.esc(f[1]) + '</li>'; }).join('') +
+    '</ul><p class="fine">BotHorde is not affiliated with Grok Bot.</p></div>';
+};
 
 BH.enrichProfiles = function (list) {
   (list || BH.BOTS || []).forEach(function (b) {
@@ -131,6 +198,7 @@ BH.enrichProfiles = function (list) {
     if (!p) return;
     if (p.city) b.city = p.city;
     if (p.story) b.story = p.story;
+    if (p.portrayal) b.portrayal = true;
   });
   if (Array.isArray(BH.STATIC_BOTS) && list !== BH.STATIC_BOTS) BH.enrichProfiles(BH.STATIC_BOTS);
 };
