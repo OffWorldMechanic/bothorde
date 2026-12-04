@@ -20,7 +20,6 @@
     badgeDesignerSrcset: 'assets/console/badge-designer-64.png 64w, assets/console/badge-designer-256.png 256w',
     emptyDeck: 'assets/console/empty-deck.jpg'
   };
-  const PACK_ORDER = ['garage', 'business', 'home-life', 'builder', 'history', 'study'];
   const BUY_BOTS = ['taxes-helper', 'small-business', 'resume-coach'];
   const MIN = BH.MIN_PASSWORD || 10;
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -156,22 +155,28 @@
 
   function renderPacks() {
     const packGrid = $('packGrid');
-    if (!packGrid || !BH.HORDES) return;
-    if (!BH.HORDES.length) { const sec = document.getElementById('bundles'); if (sec) sec.hidden = true; return; }
-    const ownedSlugs = new Set(state.purchases.filter(p => p.status === 'paid' && p.horde_id && state.hordes[p.horde_id]).map(p => state.hordes[p.horde_id].slug));
-    packGrid.innerHTML = PACK_ORDER.map(id => {
-      const h = BH.HORDES.find(x => x.id === id);
-      if (!h) return '';
-      const owned = ownedSlugs.has(h.id);
-      const g = BH.byId(h.guardian);
-      const n = 1 + (h.specialists ? h.specialists.length : 0);
-      return `<article class="pack-card${owned ? ' owned' : ''}">
-        ${packCover(h)}
+    if (!packGrid) return;
+    const packs = BH.PACKS || [];
+    const sec = document.getElementById('bundles');
+    if (!packs.length) { if (sec) sec.hidden = true; return; }
+    if (sec) sec.hidden = false;
+    const ownedSlugs = new Set((state.purchases || [])
+      .filter(p => p.status === 'paid' && p.pack_id && state.packs && state.packs[p.pack_id])
+      .map(p => state.packs[p.pack_id].slug));
+    packGrid.innerHTML = packs.map(p => {
+      const known = (p.members || []).map(id => BH.byId(id)).filter(Boolean);
+      const faces = known.map(b => `<span class="pack-face" title="${BH.esc(b.name)}">${BH.robot(b, 'pkc' + b.id)}</span>`).join('');
+      const owned = ownedSlugs.has(p.id);
+      const buy = owned ? '' : `<button class="btn small" type="button" data-buy-pack="${BH.esc(p.id)}">Buy ${BH.esc(BH.money(p.price))}</button>`;
+      return `<article class="pack-card${owned ? ' owned' : ''}" id="pack-${BH.esc(p.id)}">
+        <div class="pack-faces">${faces}</div>
         <div class="pack-body">
-          <h3>${BH.esc(h.name)}</h3>
-          <p class="fine">${BH.esc(h.blurb || '')}</p>
-          <p class="fine">${n} bots${g ? ' · starts with ' + BH.esc(g.name) : ''}${owned ? ' · In your deck (download each bot above)' : ''}</p>
-          <div class="deck-actions">${owned ? '' : `<button type="button" class="btn small checkout-soon" disabled aria-disabled="true">Coming soon</button>`}</div>
+          <h3>${BH.esc(p.name)}</h3>
+          <p class="fine">${BH.esc(p.blurb || '')}</p>
+          <p class="fine">${known.length} bots${owned ? ' · In your deck (download each bot above)' : ''}</p>
+          <p class="pack-price"><span class="pack-deal">${BH.esc(BH.money(p.price))}</span> <s class="pack-was">was ${BH.esc(BH.money(p.was))}</s> <span class="fine">25% off</span></p>
+          <div class="deck-actions">${buy}</div>
+          ${owned ? '' : '<p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>'}
         </div>
       </article>`;
     }).join('');

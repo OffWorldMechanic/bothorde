@@ -91,7 +91,7 @@
     document.getElementById('hdr').outerHTML = `
     <div class="proto-bar"><span class="pb-t">Now open · buy by card through Stripe</span> · <a href="index.html#explore">Browse the bots</a></div>
     <header class="site"><div class="wrap">
-      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612040815" srcset="images/C-wildstyle-256.png?v=202612040815 256w, images/C-wildstyle-512.png?v=202612040815 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
+      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612040827" srcset="images/C-wildstyle-256.png?v=202612040827 256w, images/C-wildstyle-512.png?v=202612040827 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
       <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn">☰</button>
       <nav class="main" id="mainNav">
         ${link('index.html', 'Browse', 'home')}
@@ -106,7 +106,7 @@
       </nav></div></header>`;
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
-      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612040815" srcset="images/C-wildstyle-256.png?v=202612040815 256w, images/C-wildstyle-512.png?v=202612040815 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
+      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612040827" srcset="images/C-wildstyle-256.png?v=202612040827 256w, images/C-wildstyle-512.png?v=202612040827 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
         <p>BotHorde is how you harness a horde of bots in Grok Bot. The store is open. Browse and buy by card through Stripe.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
