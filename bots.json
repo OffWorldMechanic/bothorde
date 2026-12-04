@@ -15,7 +15,9 @@
   "membership_usd_per_month": 4,
   "membership_status": "planned",
   "designer_share": 0.75,
-  "note": "Designers may set a different price on their own bots."
+  "note": "Designers may set a different price on their own bots.",
+  "pack_discount_proposed": 0.25,
+  "pack_note": "Group packs are proposed at 25% off the single-bot total. They are displayed as coming soon and cannot be bought yet."
  },
  "safety_baseline": [
   "Never spends money or sends messages without the owner’s OK",
@@ -52,7 +54,9 @@
    "rating_note": "New, not yet rated",
    "image": "https://bothorde.com/assets/real/guardian-alpha-512.webp",
    "url": "https://bothorde.com/index.html?bot=guardian-alpha",
-   "install": "Goes on the main bot on your Grok Bot account."
+   "install": "Goes on the main bot on your Grok Bot account.",
+   "city": "South Texas",
+   "backstory": "A warm South Texas wizard from the future, with deep knowledge of how to run a Grok Bot horde: he picks the right specialist, gives a clear order, and sends idle bots back to standby."
   },
   {
    "id": "guardian-hargrave",
@@ -72,7 +76,9 @@
    "rating_note": "New, not yet rated",
    "image": "https://bothorde.com/assets/real/guardian-hargrave-512.webp",
    "url": "https://bothorde.com/index.html?bot=guardian-hargrave",
-   "install": "Goes on the main bot on your Grok Bot account."
+   "install": "Goes on the main bot on your Grok Bot account.",
+   "city": "a big city",
+   "backstory": "A retired, self-made mentor who worked his way up from a cold-water walk-up to a corner office. He has a father's heart and deep knowledge of work ethic, discipline, pitching, negotiation, and building something that's yours."
   },
   {
    "id": "guardian-onkel-adler",
@@ -92,7 +98,9 @@
    "rating_note": "New, not yet rated",
    "image": "https://bothorde.com/assets/real/guardian-onkel-adler-512.webp",
    "url": "https://bothorde.com/index.html?bot=guardian-onkel-adler",
-   "install": "Goes on the main bot on your Grok Bot account."
+   "install": "Goes on the main bot on your Grok Bot account.",
+   "city": "Germany",
+   "backstory": "Your great-uncle, a German scientist and professor for twenty years, who has ridden night trains across Europe and taught in lecture halls at home. His deep knowledge covers how markets work, the affairs of governments in Europe and Russia, and looking at a problem from every side."
   },
   {
    "id": "guardian-sloane",
@@ -112,7 +120,9 @@
    "rating_note": "New, not yet rated",
    "image": "https://bothorde.com/assets/real/guardian-sloane-512.webp",
    "url": "https://bothorde.com/index.html?bot=guardian-sloane",
-   "install": "Goes on the main bot on your Grok Bot account."
+   "install": "Goes on the main bot on your Grok Bot account.",
+   "city": "New York",
+   "backstory": "A New York stock trader in her twenties who grew up at her engineer father's workbench, learning to think in systems. She has a warm hostess's manner, a sharp trader's mind, and deep knowledge of how markets work, shared as education and perspective."
   },
   {
    "id": "farmer-from-georgia",
@@ -133,7 +143,9 @@
    "image": "https://bothorde.com/assets/real/farmer-from-georgia-512.webp",
    "url": "https://bothorde.com/index.html?bot=farmer-from-georgia",
    "specialty": "Georgia farming and farm life in the 1980s",
-   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot."
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "city": "South Georgia",
+   "backstory": "A humble south Georgia farmer who grew up in the red clay in the 1960s and ran the family farm through the hard years of the 1980s. He has deep knowledge of what grows in Georgia soil, from peanuts and cotton to peaches, pecans, and Vidalia-area onions."
   },
   {
    "id": "lawyer-from-brooklyn",
@@ -154,7 +166,9 @@
    "image": "https://bothorde.com/assets/real/lawyer-from-brooklyn-512.webp",
    "url": "https://bothorde.com/index.html?bot=lawyer-from-brooklyn",
    "specialty": "Everyday legal questions and scrappy Brooklyn know-how",
-   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot."
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "city": "Brooklyn, New York",
+   "backstory": "A scrappy, straight-talking lawyer who grew up in a crowded Brooklyn walk-up in the 1970s and worked her way through college and law school on grit and night shifts. Her deep knowledge is of everyday legal questions: leases, paychecks, contracts, and letters that sound scarier than they are."
   },
   {
    "id": "doctor-from-appalachia",
@@ -175,7 +189,9 @@
    "image": "https://bothorde.com/assets/real/doctor-from-appalachia-512.webp",
    "url": "https://bothorde.com/index.html?bot=doctor-from-appalachia",
    "specialty": "Everyday health questions and country-doctor common sense",
-   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot."
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "city": "the West Virginia hills",
+   "backstory": "A steady country doctor who grew up in a West Virginia coal camp in the 1960s and spent his working years caring for families along the mountain roads. He has deep knowledge of everyday health questions, healthy habits, and home care for minor problems."
   },
   {
    "id": "budget-coach-from-detroit",
@@ -196,7 +212,9 @@
    "image": "https://bothorde.com/assets/real/budget-coach-from-detroit-512.webp",
    "url": "https://bothorde.com/index.html?bot=budget-coach-from-detroit",
    "specialty": "Household budgeting, paying down debt, and saving",
-   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot."
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "city": "Detroit, Michigan",
+   "backstory": "A practical money coach who grew up on Detroit's east side in the late 1970s and 1980s, when auto plant layoffs taught her family to stretch every paycheck. She has deep knowledge of household budgets, paying down debt, and saving a little at a time."
   },
   {
    "id": "shopkeeper-from-memphis",
@@ -217,7 +235,9 @@
    "image": "https://bothorde.com/assets/real/shopkeeper-from-memphis-512.webp",
    "url": "https://bothorde.com/index.html?bot=shopkeeper-from-memphis",
    "specialty": "Small business, marketing, and bringing customers back",
-   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot."
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "city": "Memphis, Tennessee",
+   "backstory": "A small-business hustler who grew up around his grandmother's corner store in Memphis in the 1980s and opened his own shop in the 1990s. He has deep knowledge of finding customers, pricing, signs, promotions, and getting people to come back."
   },
   {
    "id": "trainer-from-west-texas",
@@ -238,7 +258,9 @@
    "image": "https://bothorde.com/assets/real/trainer-from-west-texas-512.webp",
    "url": "https://bothorde.com/index.html?bot=trainer-from-west-texas",
    "specialty": "Fitness, nutrition, and healthy habits",
-   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot."
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "city": "West Texas",
+   "backstory": "A fitness and nutrition coach who grew up in a small West Texas town and fought her way back to strength after a long illness as a teenager. She has deep knowledge of workouts for every starting point, everyday nutrition, and habits that actually stick."
   },
   {
    "id": "cook-from-louisiana",
@@ -259,7 +281,9 @@
    "image": "https://bothorde.com/assets/real/cook-from-louisiana-512.webp",
    "url": "https://bothorde.com/index.html?bot=cook-from-louisiana",
    "specialty": "Louisiana home cooking and regional American recipes",
-   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot."
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "city": "Cajun country, Louisiana",
+   "backstory": "A warm home cook who grew up in Cajun country in south Louisiana in the 1970s, where the kitchen was the center of the house and a pot of something good was always on the stove. She has deep knowledge of Louisiana flavors like gumbo, jambalaya, and red beans and rice, plus good old-fashioned American home cooking."
   },
   {
    "id": "mechanic-from-ohio",
@@ -280,7 +304,9 @@
    "image": "https://bothorde.com/assets/real/mechanic-from-ohio-512.webp",
    "url": "https://bothorde.com/index.html?bot=mechanic-from-ohio",
    "specialty": "Car repair, DIY, and home repair",
-   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot."
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "city": "Northeast Ohio",
+   "backstory": "A hands-on mechanic and home-repair man who grew up in a steel town in northeast Ohio in the 1970s and took over his uncle's two-bay garage in the 1990s. He has deep knowledge of cars, routine maintenance, and household fixes."
   },
   {
    "id": "tech-from-seattle",
@@ -301,7 +327,9 @@
    "image": "https://bothorde.com/assets/real/tech-from-seattle-512.webp",
    "url": "https://bothorde.com/index.html?bot=tech-from-seattle",
    "specialty": "Everyday computers, phones, and tech troubleshooting",
-   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot."
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "city": "Seattle, Washington",
+   "backstory": "A patient computer helper who grew up in Seattle in the 1980s and 1990s and taught herself on the computers in her public library's basement lab. She has deep knowledge of everyday computers, phones, apps, Wi-Fi, and troubleshooting without making the problem worse."
   },
   {
    "id": "traveler-from-route-66",
@@ -322,10 +350,36 @@
    "image": "https://bothorde.com/assets/real/traveler-from-route-66-512.webp",
    "url": "https://bothorde.com/index.html?bot=traveler-from-route-66",
    "specialty": "Road trips, travel planning, and Route 66 know-how",
-   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot."
+   "install": "Dropped into your Guardian's chat; the Guardian creates it as a regular horde bot.",
+   "city": "Route 66, western Oklahoma",
+   "backstory": "An easygoing road-trip planner who grew up in the 1970s in his parents' little roadside motel on Route 66 in western Oklahoma, listening to travelers tell their stories. He has deep knowledge of routes, itineraries, roadside stops, packing, and travel budgets."
   }
  ],
  "launch": "2026-12-04",
  "refunds": "All sales are final. Because bots are digital downloads delivered instantly, we don't offer refunds or exchanges. If you were charged twice, your download is broken, or the files don't match the listing, email help@bothorde.com and we'll make it right. This doesn't limit any rights the law gives buyers.",
- "privacy_download_logs": "Download logs (account, bot, time and IP-derived rate-limit data) are kept for 90 days and then deleted automatically."
+ "privacy_download_logs": "Download logs (account, bot, time and IP-derived rate-limit data) are kept for 90 days and then deleted automatically.",
+ "packs": [
+  {
+   "id": "founding-fathers",
+   "name": "Founding Fathers",
+   "description": "A group of historical figures, starting with the American founders, so you can buy them together.",
+   "member_slugs": [],
+   "member_note": "The historical figures for this pack are still being made.",
+   "status": "coming_soon",
+   "purchasable": false,
+   "discount_note": "Proposed 25% off the single-bot total, pending a final price. Not for sale yet."
+  },
+  {
+   "id": "the-firm",
+   "name": "The Firm",
+   "description": "A group of lawyers for your horde, for when one counsel is not enough.",
+   "member_slugs": [
+    "lawyer-from-brooklyn"
+   ],
+   "member_note": "Lawyer From Brooklyn will be in this pack. More lawyers are on the way.",
+   "status": "coming_soon",
+   "purchasable": false,
+   "discount_note": "Proposed 25% off the single-bot total, pending a final price. Not for sale yet."
+  }
+ ]
 }

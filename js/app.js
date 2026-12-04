@@ -305,6 +305,8 @@
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
       <div class="tc-art">${BH.robot(b, uid + b.id)}</div>${BH.revTag(b)}
       <div class="tc-type"><span>${BH.esc(b.kind || BH.ROLES[b.role] || b.role)}${b.specialty ? '<span class="spec">' + BH.esc(b.specialty) + '</span>' : ''}</span><span class="rt new">New, not yet rated</span></div>
+      ${b.city ? `<p class="tc-home">Home: ${BH.esc(b.city)}</p>` : ''}
+      ${b.story ? `<p class="tc-story">${BH.esc(b.story)}</p>` : ''}
       <p class="tc-desc">${BH.esc(b.desc || b.short || "")}</p>
       <p class="tc-req">${BH.grokBadge('requires')}</p>
       <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.isKen(b) ? BH.badge(true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>
@@ -353,8 +355,10 @@
         <div class="bc-side">
           <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>
           <h3>${BH.esc(b.name)}</h3>
+          ${b.city ? `<p class="bc-home">Home: ${BH.esc(b.city)}</p>` : ''}
           <div class="by">${BH.isKen(b) ? BH.badge(false, true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>
           <p class="req-note">${BH.grokBadge('requires')} ${BH.grokBadge('works')}</p>
+          ${b.story ? `<p class="bc-story">${BH.esc(b.story)}</p>` : ''}
           ${(b.desc || "").split(/\n\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p class="bc-pitch">${BH.esc(p)}</p>`).join("")}
           ${b.knows ? `<div class="spec"><h4>Knows</h4><p>${BH.esc(b.knows)}</p></div>` : ''}
           ${b.personality ? `<div class="spec"><h4>Personality</h4><p>${BH.esc(b.personality)}</p></div>` : ''}

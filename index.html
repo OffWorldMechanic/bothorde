@@ -11,7 +11,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bothorde.com/#org","name":"BotHorde","url":"https://bothorde.com/","logo":"https://bothorde.com/favicon-512.png","description":"BotHorde is how you harness a horde of bots in Grok Bot. For people who already have a Grok Bot account."},{"@type":"WebSite","@id":"https://bothorde.com/#website","url":"https://bothorde.com/","name":"BotHorde","publisher":{"@id":"https://bothorde.com/#org"},"potentialAction":{"@type":"SearchAction","target":"https://bothorde.com/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 
 <meta name="description" content="BotHorde is how you harness a horde of bots in Grok Bot. For people who already have a Grok Bot account: pick a preconfigured horde, customize its specialists, and only wake who you need. #BotHorde">
-<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css?v=202612031900"><link rel="stylesheet" href="css/pages.css?v=202612031900"><link rel="alternate" type="application/json" href="bots.json" title="BotHorde catalog (JSON)">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css?v=202612032045"><link rel="stylesheet" href="css/pages.css?v=202612032045"><link rel="alternate" type="application/json" href="bots.json" title="BotHorde catalog (JSON)">
 </head><body>
 <div id="hdr"></div>
 <main>
@@ -61,7 +61,7 @@
 
   <section class="block" id="explore">
     <h2 class="tag">Explore the horde</h2>
-    <p class="sub">Spin the ring, search, or filter. Every figure is a bot file. New listings show gold stars and “New, not yet rated” until real buyers rate them.</p>
+    <p class="sub">Spin a row, search, or filter. Each row is a type of people, and every bot has a home city and a short backstory. New listings show “New, not yet rated” until real buyers rate them.</p>
     <form class="toolbar" id="tb" role="search" onsubmit="return false">
       <label class="sr" for="q">Search bots</label>
       <input id="q" type="search" placeholder="Search the horde: guardian, farmer, mentor…" autocomplete="off">
@@ -70,23 +70,18 @@
     </form>
     <div class="quick" id="quick" role="group" aria-label="Quick picks">
       <button class="chip" type="button" data-q="" aria-pressed="true">All</button>
-      <button class="chip" type="button" data-cat="guardian" aria-pressed="false">Guardians · $5</button>
+      <button class="chip" type="button" data-wheel="historical" aria-pressed="false">Historical Figures</button>
+      <button class="chip" type="button" data-cat="guardian" data-wheel="guardians" aria-pressed="false">Guardians · $5</button>
+      <button class="chip" type="button" data-wheel="law" data-ids="lawyer-from-brooklyn,budget-coach-from-detroit,shopkeeper-from-memphis" aria-pressed="false">Law &amp; Money</button>
+      <button class="chip" type="button" data-wheel="health" data-ids="doctor-from-appalachia,trainer-from-west-texas" aria-pressed="false">Health &amp; Fitness</button>
+      <button class="chip" type="button" data-wheel="trades" data-ids="farmer-from-georgia,mechanic-from-ohio,cook-from-louisiana" aria-pressed="false">Hands-on Trades</button>
+      <button class="chip" type="button" data-wheel="tech" data-ids="tech-from-seattle,traveler-from-route-66" aria-pressed="false">Tech &amp; Travel</button>
       <button class="chip" type="button" data-cat="bots" aria-pressed="false">Horde Members · $2</button>
     </div>
     <p class="count" id="count" aria-live="polite"></p>
-    <div class="stage-wrap">
-      <div class="stage" id="stage" tabindex="0" aria-label="Rotating ring of bots. Drag, scroll or use arrow keys to rotate; press an icon to open its card.">
-        <div class="floor"></div>
-        <div class="ring3d"></div>
-      </div>
-      <div class="ring-ctl">
-        <button class="btn round" id="ringPrev" aria-label="Previous bot">◀</button>
-        <div class="now" id="ringNow" aria-live="polite">&nbsp;</div>
-        <button class="btn round" id="ringNext" aria-label="Next bot">▶</button>
-        <button class="btn pink small" id="ringOpen">View card</button>
-      </div>
-      <p class="hint">Drag, swipe or scroll over the ring to spin it · tap a figure to open its card</p>
-    </div>
+    <div class="wheels" id="wheels"></div>
+
+    <section class="packs" id="packs" aria-labelledby="ph-packs"></section>
 
     <div class="grid" id="grid"></div>
 
@@ -140,7 +135,7 @@
 </div>
 </main>
 <div id="ftr"></div>
-<script src="js/data.js?v=202612031900"></script><script src="js/listings.js?v=202612031900"></script><script src="js/robot.js?v=202612031900"></script><script src="js/app.js?v=202612031900"></script><script src="js/ring.js?v=202612031900"></script><script src="js/sb.js?v=202612031900"></script><script src="js/catalog-live.js?v=202612031900"></script>
+<script src="js/data.js?v=202612032045"></script><script src="js/listings.js?v=202612032045"></script><script src="js/profiles.js?v=202612032045"></script><script src="js/robot.js?v=202612032045"></script><script src="js/app.js?v=202612032045"></script><script src="js/ring.js?v=202612032045"></script><script src="js/sb.js?v=202612032045"></script><script src="js/catalog-live.js?v=202612032045"></script>
 <script>
   BH.layout('home');
   const sellArt = document.getElementById('sellArt'); if (sellArt && BH.byId('farmer-from-georgia')) { sellArt.innerHTML = BH.robot(BH.byId('farmer-from-georgia'), 'sellart'); sellArt.style.cssText = 'width:84px;height:90px;flex:none'; }
@@ -166,13 +161,15 @@
   };
   function matches(b, q) {
     if (!q) return true;
-    const hay = (b.name + ' ' + b.desc + ' ' + (b.knows||'') + ' ' + (b.personality||'') + ' ' + (BH.ROLES[b.role]||'') + ' ' + b.role + ' ' + (b.topic||'') + ' ' + (SYN[b.role]||'') + ' ' + (SYN[b.topic]||'') + ' ' + BH.CATS[b.cat].name + ' ' + b.rarity).toLowerCase();
+    const hay = (b.name + ' ' + b.desc + ' ' + (b.city||'') + ' ' + (b.story||'') + ' ' + (b.knows||'') + ' ' + (b.personality||'') + ' ' + (BH.ROLES[b.role]||'') + ' ' + b.role + ' ' + (b.topic||'') + ' ' + (SYN[b.role]||'') + ' ' + (SYN[b.topic]||'') + ' ' + BH.CATS[b.cat].name + ' ' + b.rarity).toLowerCase();
     return q.split(/\s+/).every(w => hay.includes(w) || (w.endsWith('s') && hay.includes(w.slice(0, -1))));
   }
   function list() {
     const q = $('q').value.trim().toLowerCase(), topic = BH._topic, c = $('cat').value, so = $('sort').value;
+    const ids = BH._wheelIds;
     const L = BH.BOTS.filter(b => (c === 'all' || b.cat === c) &&
       (!topic || b.topic === topic) &&
+      (!ids || ids.includes(b.id)) &&
       matches(b, q));
     const sorts = { top: (x, y) => BH.BOTS.indexOf(x) - BH.BOTS.indexOf(y), low: (x, y) => x.price - y.price, high: (x, y) => y.price - x.price, az: (x, y) => x.name.localeCompare(y.name) };
     return L.sort(sorts[so]);
@@ -180,12 +177,17 @@
   BH.earlyForm($('earlyForm'), { source: 'home' });
   (function () { const v = $('teaser'); if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { v.controls = true; return; }
     v.src = 'assets/bothorde-teaser.mp4'; new IntersectionObserver(es => { es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .4 }).observe(v); })();
-  const ring = BH.initRing($('stage'), list().slice(0, 16), BH.openCard);
-  function refresh(resetRing) {
+  BH.enrichProfiles();
+  let wheels = BH.mountWheels($('wheels'), BH.openCard);
+  BH.mountPacks($('packs'));
+  function refresh() {
     const L = list();
-    grid.innerHTML = L.length ? L.map(BH.cardHTML).join('') : '<div class="empty" style="grid-column:1/-1">No bots match. Try a different search.</div>';
+    const emptyMsg = (BH._wheelIds && BH._wheelIds.length === 0)
+      ? 'This group is coming soon.'
+      : 'No bots match. Try a different search.';
+    grid.innerHTML = L.length ? L.map(BH.cardHTML).join('') : '<div class="empty" style="grid-column:1/-1">' + emptyMsg + '</div>';
     $('count').textContent = `Showing ${L.length} of ${BH.BOTS.length} bot${BH.BOTS.length === 1 ? '' : 's'}`;
-    BH.observeCards(grid); if (resetRing) ring.set(L.slice(0, 16));
+    BH.observeCards(grid);
   }
   BH.tiltInit(grid);
   refresh(false);
@@ -195,7 +197,10 @@
     BH._top = !!c.dataset.top; BH._topic = c.dataset.topic || '';
     $('cat').value = c.dataset.cat || 'all';
     if (!c.dataset.top) $('q').value = c.dataset.q || '';
-    press(c); refresh(true); document.getElementById('stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    BH._wheelIds = c.dataset.ids ? c.dataset.ids.split(',') : (c.dataset.wheel === 'historical' ? [] : null);
+    press(c); refresh();
+    const target = c.dataset.wheel ? document.getElementById('wheel-' + c.dataset.wheel) : document.getElementById('wheels');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('navSearch').onclick = e => { e.preventDefault(); document.getElementById('explore').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('q').focus(), 400); };
   const pq = new URLSearchParams(location.search).get('q');
@@ -203,13 +208,13 @@
   if (pb && BH.byId(pb)) setTimeout(() => BH.openCard(pb), 80);
   const ph = new URLSearchParams(location.search).get('horde');
   if (ph) { const el = document.getElementById('explore'); if (el) el.scrollIntoView(); }
-  if (pq) { $('q').value = pq; press(null); refresh(true); }
-  $('q').addEventListener('input', () => press($('q').value ? null : chips[0]));
-  let t; $('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => refresh(true), 150); });
-  ['cat', 'sort'].forEach(i => $(i).addEventListener('change', () => refresh(true)));
-  document.addEventListener('bh-rated', () => { refresh(false); ring.redraw(); });
-  document.addEventListener('bh-catalog', () => { refresh(true); if (pb && BH.byId(pb) && !document.getElementById('botcard')) BH.openCard(pb); });
-  if (BH.catalogSource === 'live') refresh(true);
+  if (pq) { $('q').value = pq; press(null); refresh(); }
+  $('q').addEventListener('input', () => { if ($('q').value) { BH._wheelIds = null; press(null); } else { BH._wheelIds = null; $('cat').value = 'all'; press(chips[0]); } });
+  let t; $('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => refresh(), 150); });
+  ['cat', 'sort'].forEach(i => $(i).addEventListener('change', () => refresh()));
+  document.addEventListener('bh-rated', () => { refresh(); if (wheels) wheels.redraw(); });
+  document.addEventListener('bh-catalog', () => { BH.enrichProfiles(); wheels = BH.mountWheels($('wheels'), BH.openCard); BH.mountPacks($('packs')); refresh(); if (pb && BH.byId(pb) && !document.getElementById('botcard')) BH.openCard(pb); });
+  if (BH.catalogSource === 'live') refresh();
   grid.addEventListener('click', e => { const c = e.target.closest('.tcard'); if (c) BH.openCard(c.dataset.id); });
   grid.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.tcard'); if (c) { e.preventDefault(); BH.openCard(c.dataset.id); } } });
 
@@ -243,5 +248,5 @@
     else { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!timers.length) run(); } else { timers.forEach(clearTimeout); timers = []; } }, { threshold: .2 }); io.observe($('flow')); render([]); }
   })();
 </script>
-<script src="js/pages.js?v=202612031900"></script>
+<script src="js/pages.js?v=202612032045"></script>
 </body></html>

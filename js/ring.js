@@ -1,7 +1,32 @@
 /* Draggable / scrollable 3D ring using plain CSS 3D transforms (no libraries, very light).
-   Returns { set(bots) } so search and filters can swap what is on the ring. */
-BH.initRing = function (stage, initial, onOpen) {
-  const ring = stage.querySelector('.ring3d'), now = document.getElementById('ringNow');
+   Returns { set(bots), redraw() } so a row can swap what is on the ring.
+   Each ring is scoped to its own .stage-wrap, so several rows can spin at once. */
+BH.soonPlaceholders = function (n, theme) {
+  const pal = ['#d4c4a8', '#c4a574', '#e8d5a3', '#9a8a6a', '#f0e6c8', '#b08d57'];
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    out.push({
+      id: 'soon-' + theme + '-' + (i + 1),
+      name: 'Coming soon',
+      price: 0,
+      soon: true,
+      rarity: 'epic',
+      cat: 'bots',
+      topic: 'history',
+      fig: 'helper',
+      role: 'historian',
+      art: { c1: pal[i % pal.length], c2: '#3a2a18', eye: '#ffd400' }
+    });
+  }
+  return out;
+};
+
+BH.initRing = function (stage, initial, onOpen, opts) {
+  opts = opts || {};
+  const wrap = stage.closest('.stage-wrap') || stage.parentElement;
+  const ring = stage.querySelector('.ring3d');
+  const nowName = wrap.querySelector('.now-name') || wrap.querySelector('.now');
+  const nowCity = wrap.querySelector('.now-city');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* LITE mode (phones / coarse pointers / low-core devices): smaller 240px images, no per-item filters, render only when something moves */
   const lite = matchMedia('(max-width:760px), (pointer:coarse)').matches || (navigator.hardwareConcurrency || 8) <= 4;
@@ -10,21 +35,41 @@ BH.initRing = function (stage, initial, onOpen) {
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; dirty = true; }, { rootMargin: '120px' }).observe(stage);
   const thumb = b => (lite && b.img) ? Object.assign({}, b, { img: (b.img.indexOf('assets/real/') === 0 ? b.img.replace('-512.webp', '-256.webp') : b.img.replace('assets/bots/', 'assets/bots/t/')) }) : b;
   let bots = [], items = [], step = 60;
-  let angle = 0, vel = reduce ? 0 : -420, dragging = false, lastX = 0, lastT = 0, moved = 0, idleAt = 0, R = 300, front = -1;
+  let angle = opts.start || 0, vel = reduce ? 0 : -420, dragging = false, lastX = 0, lastT = 0, moved = 0, idleAt = 0, R = 300, front = -1;
   const auto = reduce ? 0 : 7; // deg / second
+  const soonRow = !!opts.soon;
+
+  function caption(b) {
+    if (!b) return;
+    const name = (b.soon || soonRow) ? (opts.caption ? opts.caption + ' · coming soon' : 'Coming soon') : b.name.replace(' (Preview)', '');
+    const price = (b.soon || soonRow) ? '' : ' · ' + BH.money(b.price);
+    if (nowName) nowName.textContent = name + price;
+    if (nowCity) nowCity.textContent = (b.soon || soonRow) ? '' : (b.city || '');
+  }
 
   function build(list) {
     bots = list; ring.innerHTML = ''; front = -1;
-    step = 360 / Math.max(list.length, 6);
+    step = 360 / Math.max(list.length, 1);
     dirty = true; items = list.map(b => {
       const el = document.createElement('button');
-      el.className = 'item'; el.style.setProperty('--tc', BH.tc(b));
-      el.setAttribute('aria-label', `${BH.esc(b.name)}, ${BH.money(b.price)} — open bot card`);
-      el.innerHTML = `<span class="tile">${BH.robot(thumb(b), 'r' + b.id)}${BH.gem(b)}</span><span class="lbl">${BH.esc(b.name.replace(' (Preview)', ''))}<br><b>${BH.money(b.price)}</b></span>`;
-      el.addEventListener('click', () => { if (moved > 6) return; onOpen(b.id); });
+      el.className = 'item' + (b.soon ? ' soon-item' : '');
+      el.style.setProperty('--tc', BH.tc(b));
+      const label = b.soon
+        ? 'Coming soon'
+        : `${BH.esc(b.name)}${b.city ? ', from ' + BH.esc(b.city) : ''}, ${BH.money(b.price)} — open bot card`;
+      el.setAttribute('aria-label', label);
+      if (b.soon) el.setAttribute('aria-disabled', 'true');
+      const priceBit = b.soon ? '' : `<br><b>${BH.money(b.price)}</b>`;
+      const gem = b.soon ? '' : BH.gem(b);
+      el.innerHTML = `<span class="tile">${BH.robot(thumb(b), 'r' + b.id)}${gem}</span><span class="lbl">${BH.esc(b.name.replace(' (Preview)', ''))}${priceBit}</span>`;
+      el.addEventListener('click', () => {
+        if (moved > 6) return;
+        if (b.soon || soonRow) { if (BH.toast) BH.toast('This group is coming soon.'); return; }
+        onOpen(b.id);
+      });
       ring.appendChild(el); return el;
     });
-    if (!list.length && now) now.textContent = 'No bots match your search';
+    if (!list.length && nowName) { nowName.textContent = 'No bots match your search'; if (nowCity) nowCity.textContent = ''; }
     render();
   }
   function size() {
@@ -51,7 +96,7 @@ BH.initRing = function (stage, initial, onOpen) {
       el.tabIndex = c > 0.5 ? 0 : -1;
       if (c > best) { best = c; bi = i; }
     });
-    if (bi !== front && bi >= 0) { front = bi; const b = bots[bi]; if (now) now.textContent = `${b.name.replace(' (Preview)', '')} · ${BH.money(b.price)}`; }
+    if (bi !== front && bi >= 0) { front = bi; caption(bots[bi]); }
   }
   let last = performance.now();
   function tick(t) {
@@ -75,7 +120,11 @@ BH.initRing = function (stage, initial, onOpen) {
   const end = () => { if (!dragging) return; dragging = false; stage.classList.remove('drag'); bump(); setTimeout(() => { moved = 0; }, 0); };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
   stage.addEventListener('wheel', e => {
-    e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    /* With stacked rows, let a vertical page-scroll pass through. Sideways swipes still spin the ring. */
+    if (!horiz && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    const d = horiz ? e.deltaX : e.deltaY;
     vel = Math.max(-260, Math.min(260, vel + d * 0.6)); bump();
   }, { passive: false });
   stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') rotateBy(1); else if (e.key === 'ArrowRight') rotateBy(-1); });
@@ -84,9 +133,83 @@ BH.initRing = function (stage, initial, onOpen) {
     vel = 0; const from = angle, t0 = performance.now(); dragging = true; bump();
     (function anim(t) { const k = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - k, 3); angle = from + (target - from) * e; if (k < 1) requestAnimationFrame(anim); else dragging = false; })(t0);
   }
-  document.getElementById('ringPrev')?.addEventListener('click', () => rotateBy(1));
-  document.getElementById('ringNext')?.addEventListener('click', () => rotateBy(-1));
-  document.getElementById('ringOpen')?.addEventListener('click', () => { if (bots[front]) onOpen(bots[front].id); });
+  wrap.querySelector('.ring-prev')?.addEventListener('click', () => rotateBy(1));
+  wrap.querySelector('.ring-next')?.addEventListener('click', () => rotateBy(-1));
+  wrap.querySelector('.ring-open')?.addEventListener('click', () => {
+    const b = bots[front];
+    if (!b) return;
+    if (b.soon || soonRow) { if (BH.toast) BH.toast('This group is coming soon.'); return; }
+    onOpen(b.id);
+  });
   build(initial); requestAnimationFrame(tick);
   return { set(list) { vel = reduce ? 0 : -200; angle = 0; build(list); bump(); } , redraw() { build(bots); } };
+};
+
+BH.mountWheels = function (root, onOpen) {
+  if (!root) return { redraw() {}, rings: [] };
+  root.innerHTML = '';
+  const rings = [];
+  (BH.WHEELS || []).forEach((w, idx) => {
+    const bots = (w.soon || !(w.ids || []).length)
+      ? BH.soonPlaceholders(6, w.id)
+      : w.ids.map(id => BH.byId(id)).filter(Boolean);
+    const soon = !!(w.soon || !bots.length || bots.every(b => b.soon));
+    const row = document.createElement('section');
+    row.className = 'wheel-row' + (soon ? ' soon' : '');
+    row.id = 'wheel-' + w.id;
+    row.setAttribute('aria-labelledby', 'wh-' + w.id);
+    const openLbl = soon ? 'Coming soon' : 'View card';
+    row.innerHTML = `<header class="wheel-head">
+        <h3 id="wh-${BH.esc(w.id)}">${BH.esc(w.title)}</h3>
+        ${soon ? '<span class="soon-tag">Coming soon</span>' : ''}
+        <p class="wheel-blurb">${BH.esc(w.blurb || '')}</p>
+      </header>
+      <div class="stage-wrap">
+        <div class="stage" tabindex="0" aria-label="${BH.esc(w.title)}: rotating ring of bots. Drag, swipe sideways or use arrow keys to rotate${soon ? '. This row is coming soon' : '; press a figure to open its card'}.">
+          <div class="floor"></div>
+          <div class="ring3d"></div>
+        </div>
+        <div class="ring-ctl">
+          <button class="btn round ring-prev" type="button" aria-label="Previous in ${BH.esc(w.title)}">◀</button>
+          <div class="now" aria-live="polite"><span class="now-name">&nbsp;</span><span class="now-city"></span></div>
+          <button class="btn round ring-next" type="button" aria-label="Next in ${BH.esc(w.title)}">▶</button>
+          <button class="btn pink small ring-open" type="button"${soon ? ' disabled' : ''}>${openLbl}</button>
+        </div>
+        <p class="hint">${soon ? 'A taste of the row to come · the figures are placeholders, not for sale' : 'Drag, swipe sideways or use the arrows to spin this row · tap a figure to open its card'}</p>
+      </div>`;
+    root.appendChild(row);
+    const stage = row.querySelector('.stage');
+    /* Stagger the idle spin so stacked rows don't turn in lockstep. */
+    const inst = BH.initRing(stage, bots, onOpen, { soon: soon, caption: w.title, start: idx * 22 });
+    rings.push({ wheel: w, inst: inst, row: row });
+  });
+  return { redraw() { rings.forEach(r => r.inst.redraw()); }, rings: rings };
+};
+
+BH.mountPacks = function (root) {
+  if (!root) return;
+  const packs = BH.PACKS || [];
+  const off = Math.round((BH.PACK_DISCOUNT || 0) * 100);
+  root.innerHTML = `<header class="packs-head">
+      <h2 class="tag" id="ph-packs">Group packs</h2>
+      <p class="sub">Buy a set of bots together and pay less than buying each one on its own. Packs are proposed at ${off}% off the single-bot total, pending a final price. These packs are coming soon and cannot be bought yet.</p>
+    </header>
+    <div class="pack-grid">${packs.map(p => {
+      const known = (p.members || []).map(id => BH.byId(id)).filter(Boolean);
+      const faces = known.map(b => `<span class="pack-face" title="${BH.esc(b.name)}">${BH.robot(b, 'pk' + b.id)}</span>`).join('');
+      const ghostN = p.soon ? Math.max(2, 3 - known.length) : 0;
+      const ghosts = BH.soonPlaceholders(ghostN, p.id).map((b, i) => `<span class="pack-face pack-ghost" title="Coming soon">${BH.robot(b, 'pkg' + p.id + i)}</span>`).join('');
+      const names = BH.esc(p.memberNote || (known.length ? known.map(b => b.name).join(', ') : 'Members of this pack are still being made.'));
+      return `<article class="pack-card soon" id="pack-${BH.esc(p.id)}">
+        <div class="pack-faces">${faces}${ghosts}</div>
+        <div class="pack-body">
+          <span class="soon-tag">Coming soon</span>
+          <h3>${BH.esc(p.name)}</h3>
+          <p class="pack-blurb">${BH.esc(p.blurb)}</p>
+          <p class="pack-members">${names}</p>
+          <p class="pack-price"><span class="pack-deal">${off}% off</span> the single-bot total, once the pack is for sale. <span class="fine">(Proposed.)</span></p>
+          <button class="btn" type="button" disabled>Coming soon</button>
+        </div>
+      </article>`;
+    }).join('')}</div>`;
 };

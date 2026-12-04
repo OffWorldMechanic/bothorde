@@ -795,3 +795,43 @@ dialog.dealpick{width:min(460px,calc(100% - 24px));position:fixed}
 .deal-body label{display:block;font-weight:700;margin:14px 0 6px}
 .deal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .deal-msg{min-height:1.2em;margin-top:8px}
+
+/* ===== Category wheels, home city, backstory, group packs ===== */
+html,body{overflow-x:hidden}
+.wheels{display:flex;flex-direction:column;gap:28px;margin:8px 0 10px;overflow-x:hidden;max-width:100%}
+.wheel-row{position:relative;overflow-x:hidden;padding:8px 0 4px}
+.wheel-head{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline;margin:0 0 4px}
+.wheel-head h3{margin:0;font-family:var(--tag);font-weight:400;font-size:clamp(24px,3.6vw,36px);color:var(--yellow);text-shadow:2px 2px 0 var(--ink),4px 4px 0 var(--pink);transform:rotate(-.6deg)}
+.wheel-blurb{grid-column:1/-1;margin:0;color:var(--muted);font-size:15px;max-width:720px}
+.soon-tag{display:inline-block;align-self:center;justify-self:start;width:max-content;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--yellow);border-radius:999px;padding:3px 10px;box-shadow:2px 2px 0 var(--ink)}
+.wheel-row.soon .floor{opacity:.55;filter:grayscale(.25)}
+.wheel-row.soon .item .lbl{color:#e6d8c4}
+.item.soon-item .tile{opacity:.9}
+.ring-ctl .now{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:220px}
+.ring-ctl .now-name{display:block}
+.ring-ctl .now-city{display:block;font-family:var(--body);font-size:13px;font-weight:700;color:var(--muted);text-shadow:none;letter-spacing:.01em}
+.tc-home,.bc-home{margin:0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}
+.tc-story,.bc-story{margin:0;color:#d8c8b6;font-size:13px;line-height:1.4}
+.bc-home{font-size:13px;margin:2px 0 0}
+.bc-story{font-size:15px;line-height:1.5;margin:8px 0 10px;max-width:40em}
+.packs{margin:36px 0 10px;overflow-x:hidden}
+.packs-head{margin:0 0 18px}
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.pack-card{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:linear-gradient(180deg,#241a15,#171110);border:3px dashed #6a5648;border-radius:18px;padding:16px 18px;box-shadow:5px 5px 0 var(--ink),5px 5px 0 2px var(--line)}
+.pack-faces{display:flex;align-items:flex-end;min-width:96px}
+.pack-face{width:72px;height:84px;flex:none;margin-right:-18px;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.45))}
+.pack-face:last-child{margin-right:0}
+.pack-ghost{width:56px;height:70px;align-self:center;opacity:.55;filter:grayscale(.35)}
+.pack-body h3{font-family:var(--tag);font-weight:400;font-size:28px;margin:8px 0 4px;color:var(--yellow);text-shadow:2px 2px 0 var(--ink)}
+.pack-blurb,.pack-members{margin:0 0 8px;color:var(--muted);font-size:14px}
+.pack-price{margin:0 0 12px;color:#d8c8b6;font-size:14px}
+.pack-deal{font-family:var(--tag);font-weight:400;font-size:20px;color:var(--lime);text-shadow:2px 2px 0 var(--ink)}
+.pack-card .btn[disabled]{cursor:not-allowed}
+@media (max-width:760px){
+  /* Keep the 1.5× phone ring sizing from 8599df9. Clip inside the stage, never the page. */
+  .wheels,.wheel-row,.stage-wrap,.packs{overflow-x:hidden;max-width:100%}
+  .wheel-head{grid-template-columns:1fr;gap:8px}
+  .pack-card{grid-template-columns:1fr}
+  .pack-faces{justify-content:center}
+  .ring-ctl .now{min-width:0;flex:1}
+}

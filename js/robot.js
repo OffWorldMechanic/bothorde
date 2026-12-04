@@ -99,7 +99,8 @@
     const ro = BH.ratingOf ? BH.ratingOf(bot) : { avg: 0, n: 0, unrated: true };
     const rating = ro.unrated || !ro.n ? 0 : ro.avg;
     if (BH.safeImg(bot.img) || (bot.icon_path && BH.iconUrl(bot.icon_path))) return imageBot(bot, G, tc, rating, bot.imgMode || 'statue');
-    const label = `${BH.esc(bot.name || 'Bot')} chess statue, new, not yet rated`;
+    const soon = !!bot.soon;
+    const label = soon ? 'Coming soon placeholder' : `${BH.esc(bot.name || 'Bot')} chess statue, new, not yet rated`;
     return `<svg viewBox="0 0 120 130" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="${G}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${mix(a.c2, '#000000', .55)}"/><stop offset=".22" stop-color="${mix(a.c1, '#ffffff', .42)}"/><stop offset=".48" stop-color="${a.c1}"/><stop offset=".72" stop-color="${mix(a.c1, a.c2, .35)}"/><stop offset="1" stop-color="${mix(a.c2, '#000000', .6)}"/></linearGradient>
@@ -107,13 +108,13 @@
  <linearGradient id="${G}rim" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="${mix(a.eye || '#ffffff', '#ffffff', .7)}"/><stop offset=".45" stop-color="${mix(a.c1, '#ffffff', .2)}" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
  <radialGradient id="${G}gloss" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset=".4" stop-color="#ffffff" stop-opacity=".2"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
  <linearGradient id="${G}p" x1="0" x2="1"><stop offset="0" stop-color="#14100e"/><stop offset=".3" stop-color="#4b3b33"/><stop offset=".6" stop-color="#2a201b"/><stop offset="1" stop-color="#0e0b0a"/></linearGradient>
- ${starDefs(G, rating)}
+ ${soon ? '' : starDefs(G, rating)}
 </defs>
 <ellipse cx="60" cy="121" rx="46" ry="6" fill="#000" opacity=".35"/>
 ${figure(kind, a, G, bot.topic || bot.role || kind)}
 <path d="M18 102v14c0 6 19 9 42 9s42-3 42-9v-14z" fill="url(#${G}p)" stroke="${O}" stroke-width="3"/>
 <ellipse cx="60" cy="102" rx="42" ry="9" fill="#2d2420" stroke="${O}" stroke-width="3"/><ellipse cx="60" cy="102" rx="36" ry="6.2" fill="none" stroke="${tc}" stroke-width="2" opacity=".9"/>
-${starPolys(G, 112, 7.4, 15.5)}
+${soon ? '' : starPolys(G, 112, 7.4, 15.5)}
 </svg>`;
   };
   BH.piece = BH.robot;
