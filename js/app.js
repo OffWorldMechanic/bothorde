@@ -305,7 +305,7 @@
       <div class="tc-top"><b class="tc-name">${BH.esc(b.name)}</b>${BH.gem(b)}</div>
       <div class="tc-art">${BH.robot(b, uid + b.id)}</div>${BH.revTag(b)}
       <div class="tc-type"><span>${BH.esc(b.kind || BH.ROLES[b.role] || b.role)}${b.specialty ? '<span class="spec">' + BH.esc(b.specialty) + '</span>' : ''}</span><span class="rt new">New, not yet rated</span></div>
-      <p class="tc-desc">${BH.esc(b.short || "")}</p>
+      <p class="tc-desc">${BH.esc(b.desc || b.short || "")}</p>
       <p class="tc-req">${BH.grokBadge('requires')}</p>
       <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.isKen(b) ? BH.badge(true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>
     </div><span class="holo"></span></div>`;
