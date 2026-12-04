@@ -29,7 +29,7 @@ BH.iconUrl = p => (typeof p === 'string' && BH.ICON_RE.test(p) && p.indexOf('..'
 /* Same-site art, a tightly-checked data image, or a URL built by BH.iconUrl. No SVG. */
 BH.safeImg = function (u) {
   if (typeof u !== 'string' || u.indexOf('..') !== -1) return '';
-  if (/^assets\/[A-Za-z0-9_\/.-]+\.(png|webp|jpe?g)$/.test(u)) return u;
+  if (/^assets\/[A-Za-z0-9_\/.-]+\.(png|webp|jpe?g)(\?v=\d+)?$/.test(u)) return u;
   if (/^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)) return u;
   if (u.indexOf(BH.ICON_BASE) === 0 && BH.iconUrl(u.slice(BH.ICON_BASE.length)) === u) return u;
   return '';

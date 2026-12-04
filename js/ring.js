@@ -91,6 +91,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       ring.appendChild(el); return el;
     });
     if (!list.length && nowName) { nowName.textContent = 'No bots match your search'; if (nowCity) nowCity.textContent = ''; }
+    size();
     render();
   }
   function size() {
@@ -100,6 +101,12 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     let isz = Math.max(92, Math.min(150, R * 0.44));
     /* Ken (t104u): the original wheel he wants is the one from before the 1.5× phone enlargement (8599df9). */
     if (mobile && !pickMode) { R *= 1.5; isz *= 1.5; }
+    /* Crowded rows (Health, Travel & Life has 13) overlap names on a 390px phone unless the ring is a little wider. */
+    const n = (slots && slots.length) ? slots.length : 6;
+    if (mobile && n > 8) {
+      const need = (isz * 1.15) / (Math.sin((360 / n) * Math.PI / 180) * 1.25);
+      R = Math.max(R, Math.min(220, need));
+    }
     stage.style.setProperty('--isz', isz + 'px');
     stage.style.setProperty('--floor', Math.round(R * 2.15) + 'px');
   }
