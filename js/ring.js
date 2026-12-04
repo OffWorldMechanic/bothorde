@@ -42,7 +42,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
 
   function caption(b) {
     if (!b) return;
-    const name = (b.soon || soonRow) ? (opts.caption ? opts.caption + ' · coming soon' : 'Coming soon') : b.name.replace(' (Preview)', '');
+    const name = (b.soon || soonRow) ? (opts.caption ? opts.caption + ' · coming soon' : 'Coming soon') : (n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name);
     const price = (b.soon || soonRow) ? '' : ' · ' + BH.money(b.price);
     if (nowName) nowName.textContent = name + price;
     if (nowCity) nowCity.textContent = (b.soon || soonRow) ? '' : (b.city || '');
@@ -61,7 +61,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       el.className = 'item' + (b.soon ? ' soon-item' : '') + ((BH.hasFig && BH.hasFig(b)) ? ' stacked' : '');
       if (!b.soon) el.dataset.botId = b.id;
       el.style.setProperty('--tc', BH.tc(b));
-      const nm = BH.esc(b.name.replace(' (Preview)', ''));
+      const nm = BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name));
       // Wheel labels: drop the historical-portrayal suffix (cards keep it). If a name has a comma, use the short form before it so titles like "Kenneth MacAlpin, King of Scots" fit without an ellipsis.
       const shortNm = pickMode ? nm.replace(/:\s*Historical Portrayal$/i, '').replace(/,.*$/, '').trim() : nm;
       const label = b.soon

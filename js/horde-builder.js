@@ -54,7 +54,7 @@
   }
 
   /* ---------- markup ---------- */
-  const AV = String(BH.ASSET_V || '202612041725');
+  const AV = String(BH.ASSET_V || '202612041735');
   root.innerHTML = `
     <div class="hb-head"><h2 class="tag" id="hb-h">Your horde</h2></div>
     <div class="hb-receipt" id="hbReceipt" hidden>
@@ -217,7 +217,7 @@
     ul.innerHTML = horde.map(botOf).filter(Boolean).map(b => {
       const raw = BH.safeImg(b.img) || '';
       const thumb = raw.replace('-512.webp', '-256.webp');
-      const nm = b.name.replace(' (Preview)', '');
+      const nm = (n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name);
       const img = thumb ? `<img src="${BH.esc(thumb)}" alt="" width="40" height="40" decoding="async">` : `<span></span>`;
       return `<li class="hb-line${isGuardian(b) ? ' guardian' : ''}">${img}<span class="hb-line-name">${BH.esc(nm)}</span><b class="hb-line-price">${BH.esc(money(centsOf(b)))}</b><button type="button" data-hb-remove="${BH.esc(b.id)}" aria-label="Remove ${BH.esc(nm)} from your horde">✕</button></li>`;
     }).join('');
