@@ -29,8 +29,10 @@ BH.initRing = function (stage, initial, onOpen) {
   }
   function size() {
     const w = stage.clientWidth;
+    const mobile = matchMedia('(max-width:760px)').matches;
     R = Math.max(150, Math.min(360, w * 0.33));
-    const isz = Math.max(92, Math.min(150, R * 0.44));
+    let isz = Math.max(92, Math.min(150, R * 0.44));
+    if (mobile) { R *= 1.5; isz *= 1.5; }
     stage.style.setProperty('--isz', isz + 'px');
     stage.style.setProperty('--floor', Math.round(R * 2.15) + 'px');
   }

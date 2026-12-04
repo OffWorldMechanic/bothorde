@@ -526,7 +526,9 @@ footer.site .hashtag b{color:#ffcf5a}
 @media (max-width:760px){
   header.site{backdrop-filter:none;background:#14110f}
   dialog.botcard::backdrop{backdrop-filter:none}
-  .stage{height:clamp(300px,82vw,360px)}
+  /* Phone ring is 1.5×: taller stage; figures/radius come from ring.js. Far side may clip inside .stage (overflow:hidden), not the page. */
+  .stage{height:clamp(450px,123vw,540px)}
+  .item .lbl{margin-top:14px}
   .early-in{padding:20px 16px}
   .ea-row .btn{width:100%;justify-content:center}
   .proto-bar{font-size:12px}
