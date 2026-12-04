@@ -1,0 +1,451 @@
+/* Build your horde: a buyer-built group of bots, shown as an animated crowd above the category wheels.
+   Ken's tiers (Dec 4 2026): 3+ bots 10% off, 5+ 20% off, 10+ 30% off, on the sum of the bots' unit prices.
+   Adding a pack adds its bots one by one; the horde tier then applies to the whole horde (never stacked on the pack's 25%).
+   The price shown here is a preview. create-checkout recomputes it server-side from the database and charges that. */
+(function () {
+  if (!window.BH) return;
+  const root = document.getElementById('hordeBuilder');
+  if (!root) return;
+
+  const KEY = 'horde_builder_v1';
+  const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  const MIN_BUY = 2, MAX_BOTS = 40;
+  const TIERS = [{ n: 10, pct: 30 }, { n: 5, pct: 20 }, { n: 3, pct: 10 }];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const STRIPE_CHECKOUT = /^https:\/\/checkout\.stripe\.com\//;
+
+  /* ---------- state ---------- */
+  let horde = load();
+  let owned = new Set();          // slugs the signed-in buyer already owns
+  let shownCents = 0, shownTier = 0;
+  const nodes = new Map();        // slug -> crowd element
+
+  function load() {
+    try {
+      const v = JSON.parse(localStorage.getItem('bh_' + KEY) || '[]');
+      return Array.isArray(v) ? [...new Set(v.filter(s => typeof s === 'string' && SLUG.test(s)))] : [];
+    } catch (e) { return []; }
+  }
+  function save() { try { localStorage.setItem('bh_' + KEY, JSON.stringify(horde)); } catch (e) {} }
+
+  const botOf = slug => BH.byId(slug);
+  const isGuardian = b => !!b && b.cat === 'guardian';
+  const centsOf = b => Math.round((Number(b && b.price) || (isGuardian(b) ? 5 : 2)) * 100);
+  const money = c => BH.money(c / 100);
+
+  function tierPct(n) { const t = TIERS.find(t => n >= t.n); return t ? t.pct : 0; }
+  function priceOf(slugs) {
+    const list = slugs.map(botOf).filter(Boolean);
+    const n = list.length;
+    const was = list.reduce((s, b) => s + centsOf(b), 0);
+    const pct = tierPct(n);
+    const total = Math.round(was * (100 - pct) / 100);
+    return { n, was, pct, total, save: was - total };
+  }
+  function nextTierText(n) {
+    const next = TIERS.slice().reverse().find(t => t.n > n);
+    if (!next) return 'Top tier: 30% off';
+    const need = next.n - n;
+    return `Add ${need} more bot${need === 1 ? '' : 's'} for ${next.pct}% off`;
+  }
+
+  /* ---------- markup ---------- */
+  root.innerHTML = `
+    <div class="hb-bar">
+      <div class="hb-title">
+        <h2 class="tag" id="hb-h">Build your horde</h2>
+        <p class="hb-count" id="hbCount">0 bots</p>
+      </div>
+      <div class="hb-total" aria-live="polite">
+        <span class="hb-total-lbl">Your horde</span>
+        <span class="hb-price" id="hbPrice">$0</span>
+        <span class="hb-side">
+          <span class="hb-tier" id="hbTier">No discount yet</span>
+          <span class="hb-was" id="hbWas" hidden></span>
+          <span class="hb-save" id="hbSave" hidden></span>
+        </span>
+      </div>
+      <div class="hb-actions">
+        <button class="btn hb-buy" type="button" id="hbBuy" disabled>Buy your horde</button>
+        <button class="btn hb-clear" type="button" id="hbClear" disabled>✕ Clear horde</button>
+      </div>
+    </div>
+    <div class="hb-stage" id="hbStage">
+      <div class="hb-crowd" id="hbCrowd"></div>
+      <p class="hb-empty" id="hbEmpty"><span>Your crowd gathers here.</span><span>Use “＋ Add to horde” on any bot in the rows below, or add a whole group pack.</span></p>
+    </div>
+    <ul class="hb-chips" id="hbChips" aria-label="Bots in your horde"></ul>
+    <div class="hb-foot">
+      <p class="hb-next" id="hbNext">3+ bots 10% off · 5+ bots 20% off · 10+ bots 30% off</p>
+      <p class="hb-msg fine" id="hbMsg" role="status" aria-live="polite"></p>
+      <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
+    </div>`;
+
+  const $ = id => document.getElementById(id);
+  const crowd = $('hbCrowd'), stage = $('hbStage');
+
+  /* ---------- crowd layout: overlapping ranks, Guardians bigger, front and center ---------- */
+  function layout() {
+    const W = stage.clientWidth || 600;
+    const mobile = W < 560;
+    const bots = horde.map(botOf).filter(Boolean);
+    const n = bots.length;
+    const size = Math.max(mobile ? 74 : 104, Math.min(mobile ? 92 : 150, W / (mobile ? 3.6 : 7)));
+    const spacing = size * (mobile ? 0.78 : 0.7);
+    const perRow = Math.max(mobile ? 3 : 4, Math.floor((W - size * 0.5) / spacing));
+    const guardians = bots.filter(isGuardian), members = bots.filter(b => !isGuardian(b));
+
+    // Front rank (bottom, in front): as many Guardians as fit, centered, with members on both sides.
+    // Guardians that don't fit, and the other members, fill the ranks behind, alternating sides around the Guardians.
+    const half = Math.floor((perRow - 1) / 2);
+    const frontG = guardians.slice(0, 2 * half + 1);
+    const sides = [];
+    let mi = 0;
+    while (frontG.length + sides.length < Math.min(perRow, n) && mi < members.length) sides.push(members[mi++]);
+    const left = sides.filter((_, k) => k % 2 === 0), right = sides.filter((_, k) => k % 2 === 1);
+    const ranks = [left.reverse().concat(frontG, right)];
+    const rest = guardians.slice(frontG.length).concat(members.slice(mi));
+    for (let k = 0; k < rest.length; k += perRow) {
+      const chunk = rest.slice(k, k + perRow);
+      const gs = chunk.filter(isGuardian), ms = chunk.filter(b => !isGuardian(b));
+      const l = [], r = [];
+      ms.forEach((b, j) => (j % 2 === 0 ? r : l).push(b));
+      ranks.push(l.reverse().concat(gs, r));
+    }
+
+    const rowStep = size * (mobile ? 1.02 : 0.58);
+    const H = Math.round(size * 1.3 + (ranks.length - 1) * rowStep + 18);
+    stage.style.setProperty('--hb-size', size + 'px');
+    crowd.style.height = (n ? H : (mobile ? 120 : 150)) + 'px';
+
+    ranks.forEach((rank, r) => {
+      const m = rank.length;
+      const scaleRow = r === 0 ? 1 : Math.max(0.72, 1 - r * 0.1);
+      rank.forEach((b, j) => {
+        const el = nodes.get(b.id); if (!el) return;
+        const s = scaleRow * (isGuardian(b) ? 1.16 : 1);
+        const x = (j - (m - 1) / 2) * spacing;
+        const bottom = 8 + r * rowStep;
+        el.style.setProperty('--x', x.toFixed(1) + 'px');
+        el.style.setProperty('--b', bottom.toFixed(1) + 'px');
+        el.style.setProperty('--s', s.toFixed(3));
+        el.style.zIndex = String(100 - r * 10 - Math.abs(j - (m - 1) / 2));
+      });
+    });
+  }
+
+  function figureHTML(b) {
+    return `<span class="hb-fig" title="${BH.esc(b.name)}">${BH.robot(b, 'hb' + b.id)}</span>`;
+  }
+
+  function makeNode(b) {
+    const el = document.createElement('div');
+    el.className = 'hb-bot' + (isGuardian(b) ? ' guardian' : '');
+    el.dataset.slug = b.id;
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', b.name + (isGuardian(b) ? ' (Guardian)' : ''));
+    el.innerHTML = figureHTML(b);
+    crowd.appendChild(el);
+    nodes.set(b.id, el);
+    return el;
+  }
+
+  /* Fly / hop from the source (the button or wheel figure that was tapped) into the crowd spot. */
+  function flyIn(el, from) {
+    if (reduce.matches || !from || typeof el.animate !== 'function') {
+      el.classList.add('pop'); setTimeout(() => el.classList.remove('pop'), 500); return;
+    }
+    const a = from.getBoundingClientRect();
+    const b = el.getBoundingClientRect();
+    const dx = (a.left + a.width / 2) - (b.left + b.width / 2);
+    const dy = (a.top + a.height / 2) - (b.top + b.height / 2);
+    const end = getComputedStyle(el).transform;
+    const base = end === 'none' ? '' : end;
+    el.animate([
+      { transform: `translate(${dx}px, ${dy}px) scale(.35)`, opacity: .2 },
+      { transform: `translate(${dx * .45}px, ${dy * .45 - 70}px) scale(.9)`, opacity: 1, offset: .55 },
+      { transform: `translate(0, -14px) ${base}`.trim(), offset: .82 },
+      { transform: base || 'none' }
+    ], { duration: 780, easing: 'cubic-bezier(.2,.8,.25,1)' });
+  }
+
+  function flyOut(el, done) {
+    if (reduce.matches || typeof el.animate !== 'function') { el.remove(); done && done(); return; }
+    const t = getComputedStyle(el).transform;
+    const base = t === 'none' ? '' : t;
+    const anim = el.animate([
+      { transform: base || 'none', opacity: 1 },
+      { transform: `translate(0, 40px) scale(.2) rotate(12deg)`, opacity: 0 }
+    ], { duration: 380, easing: 'ease-in' });
+    anim.onfinish = () => { el.remove(); done && done(); };
+  }
+
+  /* ---------- totals ---------- */
+  function countUp(el, from, to) {
+    if (reduce.matches || from === to) { el.textContent = money(to); return; }
+    const t0 = performance.now(), dur = 520;
+    (function step(t) {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = money(Math.round(from + (to - from) * e));
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function renderChips() {
+    const ul = $('hbChips');
+    ul.innerHTML = horde.map(botOf).filter(Boolean).map(b => `<li class="hb-chip${isGuardian(b) ? ' guardian' : ''}"><span>${BH.esc(b.name.replace(' (Preview)', ''))}</span><b>${BH.esc(money(centsOf(b)))}</b><button type="button" data-hb-remove="${BH.esc(b.id)}" aria-label="Remove ${BH.esc(b.name)} from your horde">✕</button></li>`).join('');
+    ul.hidden = !horde.length;
+  }
+
+  function renderTotals() {
+    renderChips();
+    const p = priceOf(horde);
+    $('hbCount').textContent = `${p.n} bot${p.n === 1 ? '' : 's'}`;
+    countUp($('hbPrice'), shownCents, p.total);
+    shownCents = p.total;
+    const tier = $('hbTier');
+    tier.textContent = p.pct ? `${p.pct}% off` : (p.n ? 'No discount yet' : 'Bigger horde, bigger discount');
+    tier.classList.toggle('on', p.pct > 0);
+    if (p.pct > shownTier && !reduce.matches) { tier.classList.remove('pop'); void tier.offsetWidth; tier.classList.add('pop'); }
+    shownTier = p.pct;
+    const was = $('hbWas'), save = $('hbSave');
+    was.hidden = !(p.save > 0); save.hidden = !(p.save > 0);
+    was.innerHTML = p.save > 0 ? `was <s>${BH.esc(money(p.was))}</s>` : '';
+    save.textContent = p.save > 0 ? `You save ${money(p.save)}` : '';
+    $('hbNext').textContent = nextTierText(p.n);
+    const buy = $('hbBuy');
+    buy.disabled = p.n < MIN_BUY;
+    buy.textContent = p.n >= MIN_BUY ? `Buy your horde ${money(p.total)}` : (p.n === 1 ? 'Add 1 more bot to buy' : 'Buy your horde');
+    $('hbClear').disabled = p.n === 0;
+    $('hbEmpty').hidden = p.n > 0;
+    root.classList.toggle('has-bots', p.n > 0);
+  }
+
+  /* ---------- add / remove ---------- */
+  function addBots(slugs, from) {
+    const added = [], skippedOwned = [], dup = [];
+    slugs.forEach(slug => {
+      const b = botOf(slug);
+      if (!b || b.soon || !SLUG.test(slug)) return;
+      if (horde.includes(slug)) { dup.push(b); return; }
+      if (owned.has(slug)) { skippedOwned.push(b); return; }
+      if (horde.length >= MAX_BOTS) return;
+      horde.push(slug);
+      const el = makeNode(b);
+      added.push({ b, el });
+    });
+    save(); layout();
+    added.forEach(({ el }, i) => setTimeout(() => flyIn(el, from), reduce.matches ? 0 : i * 90));
+    renderTotals(); syncButtons();
+    const msg = [];
+    if (skippedOwned.length) msg.push(`Already in your deck, not added: ${skippedOwned.map(b => b.name).join(', ')}.`);
+    if (!added.length && dup.length && !skippedOwned.length) msg.push(dup.length === 1 ? `${dup[0].name} is already in your horde.` : 'Those bots are already in your horde.');
+    say(msg.join(' '));
+    return added.length;
+  }
+
+  function removeBot(slug) {
+    const el = nodes.get(slug);
+    horde = horde.filter(s => s !== slug);
+    nodes.delete(slug);
+    save();
+    if (el) flyOut(el, () => layout());
+    layout(); renderTotals(); syncButtons();
+  }
+
+  function clearHorde() {
+    const els = [...nodes.values()];
+    horde = []; nodes.clear(); save();
+    els.forEach((el, i) => setTimeout(() => flyOut(el), reduce.matches ? 0 : i * 35));
+    setTimeout(() => layout(), reduce.matches ? 0 : els.length * 35 + 400);
+    renderTotals(); syncButtons(); say(els.length ? 'Horde cleared. Start again whenever you like.' : '');
+  }
+
+  function say(t) { $('hbMsg').textContent = t || ''; }
+
+  /* ---------- "Add to horde" buttons on wheels, pack cards and the bot card ---------- */
+  function addBtnHTML(attr, id, label, small) {
+    const inIt = attr === 'data-hb-add' && horde.includes(id);
+    return `<button class="btn ghost hb-add${small ? ' small' : ''}${inIt ? ' in' : ''}" type="button" ${attr}="${BH.esc(id)}">${inIt ? '✓ In your horde' : label}</button>`;
+  }
+
+  function decorateWheels() {
+    document.querySelectorAll('#wheels .wheel-row').forEach(row => {
+      const ctl = row.querySelector('.ring-ctl');
+      if (!ctl || row.classList.contains('soon') || ctl.querySelector('.hb-add')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn ghost hb-add hb-add-wheel';
+      btn.setAttribute('data-hb-add-front', row.id.replace(/^wheel-/, ''));
+      btn.textContent = '＋ Add to horde';
+      ctl.appendChild(btn);
+    });
+  }
+
+  function frontBotOf(row) {
+    // The front figure is the visible ring item nearest the middle of the stage.
+    const stageEl = row.querySelector('.stage'); if (!stageEl) return null;
+    const mid = stageEl.getBoundingClientRect().left + stageEl.clientWidth / 2;
+    let best = null, bd = Infinity;
+    row.querySelectorAll('.ring3d .item[data-bot-id]').forEach(it => {
+      const r = it.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - mid) + (1 - parseFloat(it.style.opacity || '1')) * 400;
+      if (d < bd) { bd = d; best = it; }
+    });
+    const b = best && botOf(best.dataset.botId);
+    return b ? { bot: b, el: best } : null;
+  }
+
+  function decoratePacks() {
+    document.querySelectorAll('#packs .pack-card').forEach(card => {
+      const actions = card.querySelector('.pack-actions');
+      if (!actions || actions.querySelector('.hb-add')) return;
+      const id = card.id.replace(/^pack-/, '');
+      const pack = (BH.PACKS || []).find(p => p.id === id); if (!pack) return;
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn ghost hb-add';
+      btn.setAttribute('data-hb-add-pack', id);
+      actions.appendChild(btn);
+    });
+    syncButtons();
+  }
+
+  function decorateModal() {
+    const foot = document.querySelector('#botcard .bc-foot');
+    if (!foot || foot.querySelector('.hb-add')) return;
+    const buy = foot.querySelector('[data-buy-slug]');
+    const slug = buy ? buy.getAttribute('data-buy-slug') : null;
+    if (!slug) return;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = addBtnHTML('data-hb-add', slug, '＋ Add to horde');
+    foot.appendChild(tmp.firstChild);
+  }
+
+  function syncButtons() {
+    document.querySelectorAll('[data-hb-add]').forEach(btn => {
+      const on = horde.includes(btn.getAttribute('data-hb-add'));
+      btn.classList.toggle('in', on);
+      const t1 = on ? '✓ In your horde' : '＋ Add to horde';
+      if (btn.textContent !== t1) btn.textContent = t1;
+    });
+    document.querySelectorAll('[data-hb-add-pack]').forEach(btn => {
+      const pack = (BH.PACKS || []).find(p => p.id === btn.getAttribute('data-hb-add-pack'));
+      const all = pack && (pack.members || []).filter(s => botOf(s)).every(s => horde.includes(s) || owned.has(s));
+      btn.classList.toggle('in', !!all);
+      const t2 = all ? '✓ Pack in your horde' : '＋ Add pack to horde';
+      if (btn.textContent !== t2) btn.textContent = t2;
+    });
+  }
+
+  /* ---------- checkout ---------- */
+  function sessionToken() {
+    try { const v = JSON.parse(localStorage.getItem('sb-zfejbroayaodtutktvvz-auth-token') || 'null'); return v && typeof v.access_token === 'string' ? v.access_token : ''; } catch (e) { return ''; }
+  }
+  const ERRORS = {
+    sign_in_required: 'Please sign in to buy your horde.',
+    confirm_your_email_first: 'Please confirm your email first. Check your inbox for the link we sent.',
+    checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
+    not_for_sale: 'One of the bots in your horde isn’t available to buy right now. Remove it and try again.',
+    horde_too_small: 'A horde needs at least 2 bots.',
+    horde_bots_unavailable: 'Some bots in your horde aren’t available to buy yet. Remove them and try again.',
+    checkout_unavailable: 'Checkout is unavailable right now. Please try again in a minute.'
+  };
+  async function buyHorde() {
+    const btn = $('hbBuy');
+    if (horde.length < MIN_BUY) return;
+    const token = sessionToken();
+    if (!token) { location.assign('login.html?msg=signin'); return; }
+    btn.disabled = true; say('Opening secure checkout…');
+    try {
+      const res = await fetch(BH.SB_URL + '/functions/v1/create-checkout', {
+        method: 'POST',
+        headers: { apikey: BH.SB_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ horde: horde.slice() }), credentials: 'omit', cache: 'no-store'
+      });
+      let body = null; try { body = await res.json(); } catch (e) {}
+      if (res.status === 401) { location.assign('login.html?msg=signin'); return; }
+      const url = body && typeof body.url === 'string' ? body.url : '';
+      if (!res.ok || !STRIPE_CHECKOUT.test(url)) {
+        const bad = body && Array.isArray(body.unavailable) ? body.unavailable.map(s => (botOf(s) || {}).name || s) : [];
+        say((ERRORS[body && body.error] || 'Could not start checkout. Please try again.') + (bad.length ? ' (' + bad.join(', ') + ')' : ''));
+        return;
+      }
+      location.assign(url);
+    } catch (e) { say('Couldn’t reach checkout. Check your connection and try again.'); }
+    finally { btn.disabled = horde.length < MIN_BUY; }
+  }
+
+  async function loadOwned() {
+    const token = sessionToken();
+    if (!token) return;
+    try {
+      const h = { apikey: BH.SB_KEY, Authorization: 'Bearer ' + token, Accept: 'application/json' };
+      const [o, b] = await Promise.all([
+        fetch(BH.SB_URL + '/rest/v1/owned_bots?select=bot_id', { headers: h, credentials: 'omit', cache: 'no-store' }).then(r => r.ok ? r.json() : []),
+        fetch(BH.SB_URL + '/rest/v1/bots?select=id,slug&status=eq.approved&limit=500', { headers: { apikey: BH.SB_KEY, Accept: 'application/json' }, credentials: 'omit', cache: 'no-store' }).then(r => r.ok ? r.json() : [])
+      ]);
+      const slugById = new Map((b || []).map(r => [r.id, r.slug]));
+      owned = new Set((o || []).map(r => slugById.get(r.bot_id)).filter(Boolean));
+      // Drop bots the buyer already owns from a saved horde.
+      const drop = horde.filter(s => owned.has(s));
+      if (drop.length) { drop.forEach(s => { const el = nodes.get(s); if (el) el.remove(); nodes.delete(s); }); horde = horde.filter(s => !owned.has(s)); save(); layout(); renderTotals(); }
+      syncButtons();
+    } catch (e) { /* leave as is */ }
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', ev => {
+    const t = ev.target;
+    const rm = t.closest && t.closest('[data-hb-remove]');
+    if (rm) { ev.preventDefault(); removeBot(rm.getAttribute('data-hb-remove')); return; }
+    const one = t.closest && t.closest('[data-hb-add]');
+    if (one) {
+      ev.preventDefault(); ev.stopPropagation();
+      const slug = one.getAttribute('data-hb-add');
+      if (horde.includes(slug)) { removeBot(slug); return; }
+      addBots([slug], one);
+      return;
+    }
+    const front = t.closest && t.closest('[data-hb-add-front]');
+    if (front) {
+      ev.preventDefault();
+      const row = front.closest('.wheel-row');
+      const f = row && frontBotOf(row);
+      if (!f) { say('Spin the row so a bot is in front, then add it.'); return; }
+      if (horde.includes(f.bot.id)) { say(`${f.bot.name} is already in your horde.`); return; }
+      addBots([f.bot.id], f.el);
+      return;
+    }
+    const pk = t.closest && t.closest('[data-hb-add-pack]');
+    if (pk) {
+      ev.preventDefault();
+      const pack = (BH.PACKS || []).find(p => p.id === pk.getAttribute('data-hb-add-pack'));
+      if (pack) addBots((pack.members || []).slice(), pk.closest('.pack-card'));
+      return;
+    }
+  }, true);
+  $('hbClear').addEventListener('click', clearHorde);
+  $('hbBuy').addEventListener('click', buyHorde);
+  addEventListener('resize', () => layout());
+
+  const mo = new MutationObserver(() => {
+    mo.disconnect();
+    try { decorateWheels(); decoratePacks(); decorateModal(); } finally { mo.observe(document.body, { childList: true, subtree: true }); }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('bh-catalog', () => {
+    // Drop saved slugs that no longer exist in the catalog.
+    const before = horde.length;
+    horde = horde.filter(s => botOf(s));
+    if (horde.length !== before) { save(); [...nodes.keys()].forEach(s => { if (!horde.includes(s)) { nodes.get(s).remove(); nodes.delete(s); } }); }
+    horde.forEach(s => { if (!nodes.has(s)) makeNode(botOf(s)); });
+    layout(); renderTotals(); decorateWheels(); decoratePacks(); syncButtons();
+  });
+
+  // initial paint (saved horde)
+  horde = horde.filter(s => botOf(s));
+  horde.forEach(s => makeNode(botOf(s)));
+  layout(); renderTotals(); decorateWheels(); decoratePacks(); syncButtons();
+  loadOwned();
+
+  BH.hordeBuilder = { add: addBots, remove: removeBot, clear: clearHorde, price: () => priceOf(horde), list: () => horde.slice() };
+})();

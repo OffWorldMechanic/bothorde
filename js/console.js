@@ -82,6 +82,18 @@
   }
   const lastDl = id => { try { return Number(localStorage.getItem('bh_dl_' + id)) || 0; } catch (e) { return 0; } };
   const setLastDl = (id, v) => { try { localStorage.setItem('bh_dl_' + id, String(v)); } catch (e) {} };
+  /* Display-only: show the release label (e.g. r1.0.6) instead of the database revision counter (e.g. r3).
+     The label comes from the revision's changelog ("Security review-7 cleared (r1.0.6, ...)"), else from the
+     static catalog entry for that bot (js/listings.js, Security-cleared hashes). Falls back to r<counter>. */
+  const relLabel = (rev, botId) => {
+    const m = rev && typeof rev.changelog === 'string' ? rev.changelog.match(/\(r(\d+\.\d+\.\d+)[,)]/) : null;
+    if (m) return 'r' + m[1];
+    const slug = ((state.botsById[botId] || {}).slug) || '';
+    const st = (BH.STATIC_BOTS || BH.BOTS || []).find(b => b.id === slug);
+    if (st && /^\d+\.\d+\.\d+$/.test(st.revision || '') && rev && (state.revs[botId] || [])[0] === rev) return 'r' + st.revision;
+    return rev ? 'r' + rev.version : '';
+  };
+  const relLabelForVersion = (botId, v) => relLabel((state.revs[botId] || []).find(r => r.version === v) || { version: v, changelog: null }, botId);
 
   /* ---------- data ---------- */
   async function q(promise) {
@@ -142,12 +154,12 @@
         <div class="deck-art">${BH.robot(art, 'deck' + row.slug)}</div>
         <div class="deck-body">
           <h3>${BH.esc(row.name)} ${newer ? `<span class="rev-badge" data-art="badgeRevision">New revision</span>` : ''}</h3>
-          <p class="rev-line">${latest ? `Latest is <strong>r${BH.esc(latest.version)}</strong>${had ? ` · you last downloaded r${BH.esc(had)}` : ''}` : 'No download available yet. We’ll email you when it’s ready.'}</p>
+          <p class="rev-line">${latest ? `Latest is <strong>${BH.esc(relLabel(latest, row.id))}</strong>${had ? ` · you last downloaded ${BH.esc(relLabelForVersion(row.id, had))}` : ''}` : 'No download available yet. We’ll email you when it’s ready.'}</p>
           <p class="fine dl-sha" data-sha-for="${BH.esc(row.id)}" hidden></p>
           <div class="deck-actions">
-            ${latest ? `<button type="button" class="btn small ${newer ? 'pink' : 'ghost'}" data-dl="${BH.esc(row.id)}">${newer ? 'Download r' + BH.esc(latest.version) : 'Download zip'}</button>` : ''}
+            ${latest ? `<button type="button" class="btn small ${newer ? 'pink' : 'ghost'}" data-dl="${BH.esc(row.id)}">${newer ? 'Download ' + BH.esc(relLabel(latest, row.id)) : 'Download zip'}</button>` : ''}
           </div>
-          ${revs.length ? `<details class="changelog"><summary>Changelog</summary><ul>${revs.map(r => `<li><strong>r${BH.esc(r.version)}</strong> — ${BH.esc(r.changelog || 'No notes.')} <span class="fine">${BH.esc(dateOf(r.created_at))}</span></li>`).join('')}</ul></details>` : ''}
+          ${revs.length ? `<details class="changelog"><summary>Changelog</summary><ul>${revs.map(r => `<li><strong>${BH.esc(relLabel(r, row.id))}</strong> — ${BH.esc(r.changelog || 'No notes.')} <span class="fine">${BH.esc(dateOf(r.created_at))}</span></li>`).join('')}</ul></details>` : ''}
         </div>
       </article>`;
     }).join('');
@@ -264,7 +276,7 @@
       if (url.indexOf(BH.SB_URL + '/storage/v1/object/sign/bot-zips/') !== 0) { showNote('deckNote', 'Download failed. Please try again.'); return; }
       if (Number.isInteger(data.version)) setLastDl(id, data.version);
       const shaEl = document.querySelector(`[data-sha-for="${id}"]`);
-      if (shaEl && /^[0-9a-f]{64}$/.test(data.sha256 || '')) { shaEl.hidden = false; shaEl.textContent = 'SHA-256 of r' + data.version + ': ' + data.sha256; }
+      if (shaEl && /^[0-9a-f]{64}$/.test(data.sha256 || '')) { shaEl.hidden = false; shaEl.textContent = 'SHA-256 of ' + relLabelForVersion(id, data.version) + ': ' + data.sha256; }
       showNote('deckNote', 'Your download is starting. The link works for 60 seconds; click Download again any time for a new one.');
       location.assign(url);
     } catch (e) {

@@ -53,6 +53,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     dirty = true; items = list.map(b => {
       const el = document.createElement('button');
       el.className = 'item' + (b.soon ? ' soon-item' : '');
+      if (!b.soon) el.dataset.botId = b.id;
       el.style.setProperty('--tc', BH.tc(b));
       const label = b.soon
         ? 'Coming soon'
