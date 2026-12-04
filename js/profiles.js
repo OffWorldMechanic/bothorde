@@ -271,39 +271,39 @@ BH.WHEELS = [
   }
 ];
 
-/* Group packs: the three Security-cleared packs (review-7, r1.0.1).
-   Ken: packs are 25% off the bots inside. Founders $8.25 (was $11), Garage $6.75 (was $9),
-   Home & Money $9.75 (was $13). The price charged is always the one in Supabase public.packs;
-   the values below are only what the card shows. A pack's Buy button turns on only when
-   public.packs.active is true for it (read live), so activating a pack needs no site change. */
+/* Group packs (Ken, Dec 4 2026): Small Business, Gamer and Vacation Planning replace Founders, Garage and Home & Money.
+   Each is 25% off the bots inside: $9.75 (was $13). Pending Security review, so public.packs.active is false and the
+   button reads "Buy opens shortly". The price charged is always the one in Supabase public.packs (members in public.pack_bots);
+   the values below are only what the card shows. A pack's Buy button turns on only when public.packs.active is true
+   for it (read live), so activating a pack needs no site change. */
 BH.PACKS = [
   {
-    id: 'founders',
-    price: 8.25,
-    was: 11,
-    name: 'Founders Pack',
-    revision: '1.0.1',
-    blurb: 'Guardian Hargrave with three historical portrayals of American founders.',
-    members: ['guardian-hargrave', 'george-washington-historical-portrayal', 'benjamin-franklin-historical-portrayal', 'samuel-adams-patriot-of-boston-historical-portrayal'],
-  },
-  {
-    id: 'garage',
-    price: 6.75,
-    was: 9,
-    name: 'Garage Pack',
-    revision: '1.0.1',
-    blurb: 'Guardian Alpha with two mechanics: Mechanic From Ohio for everyday car and home repair, and Master Mechanic From Los Angeles for exotic and high-performance cars.',
-    members: ['guardian-alpha', 'mechanic-from-ohio', 'master-mechanic-from-los-angeles'],
-  },
-  {
-    id: 'home-and-money',
+    id: 'small-business',
     price: 9.75,
     was: 13,
-    name: 'Home & Money Pack',
-    revision: '1.0.1',
-    blurb: 'Guardian Alpha with four everyday specialists for the home and the household budget.',
-    members: ['guardian-alpha', 'budget-coach-from-detroit', 'shopkeeper-from-memphis', 'cook-from-louisiana', 'mechanic-from-ohio'],
-  }
+    name: 'Small Business Pack',
+    revision: '1.0.0',
+    blurb: 'Guardian Hargrave with four specialists for running and growing a small business.',
+    members: ['guardian-hargrave', 'marcus-bell-small-business-owner-from-columbus-ohio', 'dana-whitfield-startup-founder-from-austin', 'luca-park-marketing-founder-from-denver', 'teddy-quinn-lawyer-from-boston'],
+  },
+  {
+    id: 'gamer',
+    price: 9.75,
+    was: 13,
+    name: 'Gamer Pack',
+    revision: '1.0.0',
+    blurb: 'Guardian Alpha with a teen gamer, a PC helper and the Devil and Angel for game-night banter.',
+    members: ['guardian-alpha', 'jimmy-from-las-vegas', 'tech-from-seattle', 'the-devil-on-your-shoulder', 'the-angel-on-your-shoulder'],
+  },
+  {
+    id: 'vacation',
+    price: 9.75,
+    was: 13,
+    name: 'Vacation Planning Pack',
+    revision: '1.0.0',
+    blurb: 'Guardian Alpha with four travel helpers for deals, itineraries, road trips and a trip journal.',
+    members: ['guardian-alpha', 'sunny-castillo-travel-deals-from-miami', 'captain-ray-holloway-trip-lead-from-san-diego', 'traveler-from-route-66', 'tess-mcallister-trip-journal-from-nashville'],
+  },
 ];
 
 /* Premium brand line and listing features (from the cleared package READMEs). */
