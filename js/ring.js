@@ -21,7 +21,6 @@ BH.soonPlaceholders = function (n, theme) {
   return out;
 };
 
-const RING_SLOTS = 12;
 BH.initRing = function (stage, initial, onOpen, opts) {
   opts = opts || {};
   const wrap = stage.closest('.stage-wrap') || stage.parentElement;
@@ -53,11 +52,8 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     bots = list; ring.innerHTML = ''; front = -1;
     /* Ken wants each category wheel to look like the original single wheel, which carried all 16 bots packed
        around the ring. A small category (2-5 bots) is repeated evenly around the ring so it is just as full. */
-    slots = [];
-    if (list.length) {
-      const copies = list.length >= RING_SLOTS ? 1 : Math.max(1, Math.round(RING_SLOTS / list.length));
-      for (let k = 0; k < copies; k++) list.forEach(b => slots.push(b));
-    }
+    /* Each bot appears once. Small rows keep the original tight arc (step uses max(n,6)), and are not padded with repeats. */
+    slots = list.slice();
     step = 360 / Math.max(slots.length, 6);
     dirty = true; items = slots.map(b => {
       // Pick-mode wheels: a plain div holding two sibling buttons (the figure = check into horde, the small i = open card).

@@ -118,34 +118,22 @@ BH.WHEELS = [
     ids: ['guardian-alpha', 'guardian-hargrave', 'guardian-onkel-adler', 'guardian-sloane']
   },
   {
-    id: 'law',
-    title: 'Law & Money',
+    id: 'legal-business',
+    title: 'Legal & Business',
     blurb: 'Everyday legal questions, household budgets, and getting customers in the door.',
     ids: ['lawyer-from-brooklyn', 'budget-coach-from-detroit', 'shopkeeper-from-memphis']
   },
   {
-    id: 'health',
-    title: 'Health & Fitness',
-    blurb: 'A country doctor\'s common sense and a coach who will meet you where you are.',
-    ids: ['doctor-from-appalachia', 'trainer-from-west-texas']
-  },
-  {
     id: 'trades',
-    title: 'Hands-on Trades',
+    title: 'Trades & Garage',
     blurb: 'The farm, the garage, and the kitchen — people who work with their hands.',
     ids: ['farmer-from-georgia', 'mechanic-from-ohio', 'master-mechanic-from-los-angeles', 'cook-from-louisiana']
   },
   {
-    id: 'tech',
-    title: 'Tech & Travel',
-    blurb: 'Calm help with computers and phones, an easygoing planner for the road, and a hyped teen gamer.',
-    ids: ['tech-from-seattle', 'traveler-from-route-66', 'jimmy-from-las-vegas']
-  },
-  {
-    id: 'shoulder',
-    title: 'On Your Shoulder',
-    blurb: 'A matched pair of decision helpers: the charming tempter on your left shoulder and the warm voice of conscience on your right. The final call is always yours.',
-    ids: ['the-devil-on-your-shoulder', 'the-angel-on-your-shoulder']
+    id: 'health-travel-life',
+    title: 'Health, Travel & Life',
+    blurb: 'A country doctor, a coach, calm help with computers, planners for the road, and a matched pair of decision helpers. The final call is always yours.',
+    ids: ['doctor-from-appalachia', 'trainer-from-west-texas', 'tech-from-seattle', 'traveler-from-route-66', 'jimmy-from-las-vegas', 'the-devil-on-your-shoulder', 'the-angel-on-your-shoulder']
   }
 ];
 
