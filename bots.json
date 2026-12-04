@@ -3,7 +3,7 @@
  "site": "https://bothorde.com/",
  "updated": "2026-12-03",
  "version": 1,
- "status": "The store is open. The bots listed are real BotHorde products that passed security review. Browse and buy by card through Stripe.",
+ "status": "The store is open. The bots listed are real BotHorde products that passed security review. Browse. Purchases through Stripe.",
  "about": "BotHorde sells ready-made AI bots for people who already have a Grok Bot account. A horde is a Guardian (goes on the main bot on your Grok Bot account) plus up to 5 Horde Members (regular specialist bots that the Guardian creates from its chat). Each bot is a zip holding a skill and a README in plain text. BotHorde is independent and not affiliated with or endorsed by Grok Bot.",
  "requires": "A Grok Bot account",
  "currency": "USD",

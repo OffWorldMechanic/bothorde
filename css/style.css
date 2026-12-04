@@ -829,7 +829,7 @@ html,body{overflow-x:hidden}
 .pack-card .btn[disabled]{cursor:not-allowed}
 @media (max-width:760px){
   /* Keep the 1.5× phone ring sizing from 8599df9. Clip inside the stage, never the page. */
-  .wheels,.wheel-row,.stage-wrap,.packs{overflow-x:hidden;max-width:100%}
+  .wheels,.wheel-row,.stage-wrap,.packs{overflow-x:clip;max-width:100%}
   .wheel-head{grid-template-columns:1fr;gap:8px}
   .pack-card{grid-template-columns:1fr}
   .pack-faces{justify-content:center}
@@ -856,3 +856,57 @@ footer.site .logo-img{height:76px}
 .pack-was{color:var(--muted);margin-left:6px}
 .pack-actions{margin:4px 0 8px}
 .pack-actions .btn{min-width:200px;justify-content:center}
+
+/* ===== Wheels restored to the original size, stacked closely; frameless 3D figure icons; tap to check (Ken t103u + t104u) ===== */
+.wheels{gap:10px;margin:4px 0 10px}
+.wheel-row{padding:0;margin:0}
+.wheels,.wheel-row,.wheels .stage-wrap{overflow:visible;overflow-x:clip;overflow-y:visible}
+.wheel-label{position:relative;z-index:6;margin:0;text-align:center;white-space:nowrap;pointer-events:none;
+  font-family:var(--tag);font-weight:400;font-size:clamp(18px,2.2vw,26px);line-height:1.2;color:var(--yellow);text-shadow:2px 2px 0 var(--ink),3px 3px 0 var(--pink);transform:rotate(-.6deg)}
+.wheels .stage-wrap{margin:0;padding:0}
+/* Desktop: back figures start ~81px down the 420 stage; labels end ~500. Crop both empty bands. */
+/* No clip / negative margins: labels and figures may run past the stage box, and clipping them cut labels off.
+   The empty bands are pulled in with negative margins on the row's neighbours instead (see .wheel-label / .wheels gap). */
+/* Margins pull in the empty band above the back figures and leave room below for the front labels / oval,
+   which run past the 420px stage box on desktop. */
+.wheels .stage{height:420px;overflow:visible;margin-top:-76px;margin-bottom:56px}
+.wheels-hint{text-align:center;color:var(--muted);font-size:14px;margin:14px 0 6px}
+.wheels-hint .i-key{font-style:italic;font-family:Georgia,serif;color:var(--cyan)}
+.wheels .pick-btn{display:block;width:100%;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;text-align:center}
+/* Frameless figures: no square card box, border or background. The cut-out art (120x140) fills the old square. */
+.wheels .tile{background:none;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible;aspect-ratio:auto}
+.wheels .stage.lite .item .tile{box-shadow:none}
+.wheels .tile::after{display:none}
+.wheels .tile svg{border-radius:0;display:block;width:100%;height:auto;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))}
+.wheels .tile .gem{display:none}
+.wheels .item:hover .tile,.wheels .item:focus-visible .tile,.wheels .pick-btn:hover .tile{transform:none}
+.wheels .pick-btn:hover .tile svg,.wheels .pick-btn:focus-visible .tile svg{filter:drop-shadow(0 0 10px rgba(255,212,0,.55)) drop-shadow(0 6px 5px rgba(0,0,0,.55))}
+.wheels .pick-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:10px}
+/* Labels sit on a small dark chip on the pedestal so they stay readable over the oval and neighbours. */
+.wheels .item .lbl{margin:calc(var(--isz,130px)*-.2) auto 0;white-space:normal;line-height:1.05;width:max-content;max-width:104%;
+  padding:1px 5px 2px;border-radius:7px;background:rgba(14,11,10,.72);position:relative;z-index:2;font-size:calc(var(--isz,130px)*.105)}
+.wheels .item .lbl-name{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.wheels .item .lbl-price{display:block;color:#b6ff00;font-weight:800}
+/* Check-mark badge on a selected figure */
+.pick-check{position:absolute;top:0;right:10%;width:32%;aspect-ratio:1;max-width:42px;border-radius:50%;display:none;place-items:center;
+  background:#b6ff00;color:#14110f;border:3px solid var(--ink);font-weight:900;font-size:calc(var(--isz,130px)*.2);line-height:1;box-shadow:2px 2px 0 var(--ink);z-index:3}
+.item.picked .pick-check{display:grid}
+.item.picked .tile svg{filter:drop-shadow(0 0 12px rgba(182,255,0,.8)) drop-shadow(0 6px 5px rgba(0,0,0,.55))}
+.item.picked .lbl{box-shadow:0 0 0 2px #b6ff00}
+/* Small "i": open the bot card (front-half figures only) */
+.wheels .info-btn{position:absolute;top:2%;left:12%;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;padding:0;
+  background:rgba(20,17,15,.8);color:#bfefff;border:1.5px solid var(--cyan);font:italic 700 13px Georgia,serif;line-height:1;cursor:pointer;z-index:4}
+.wheels .info-btn::after{content:"";position:absolute;inset:-7px}
+.wheels .info-btn:hover{background:var(--cyan);color:var(--ink)}
+.wheels .item.back .info-btn{display:none}
+@media (max-width:760px){
+  /* Phone: original pre-1.5× ring; content spans ~79..280 of the 320 stage. */
+  .wheels .stage{height:320px;overflow:visible;margin-top:-64px;margin-bottom:-30px}
+  .wheels{gap:8px}
+  .wheel-label{font-size:18px}
+  .wheels .info-btn{width:18px;height:18px;font-size:11px}
+  .wheels .item .lbl{padding:1px 5px 2px}
+}
+/* Side / back figures: hide their name chips so labels don't pile up; the front figures keep theirs. */
+.wheels .item.side .lbl{opacity:0}
+.wheels .item .lbl{transition:opacity .25s}

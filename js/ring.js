@@ -21,6 +21,7 @@ BH.soonPlaceholders = function (n, theme) {
   return out;
 };
 
+const RING_SLOTS = 12;
 BH.initRing = function (stage, initial, onOpen, opts) {
   opts = opts || {};
   const wrap = stage.closest('.stage-wrap') || stage.parentElement;
@@ -34,10 +35,11 @@ BH.initRing = function (stage, initial, onOpen, opts) {
   let visible = true, dirty = true;
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; dirty = true; }, { rootMargin: '120px' }).observe(stage);
   const thumb = b => (lite && b.img) ? Object.assign({}, b, { img: (b.img.indexOf('assets/real/') === 0 ? b.img.replace('-512.webp', '-256.webp') : b.img.replace('assets/bots/', 'assets/bots/t/')) }) : b;
-  let bots = [], items = [], step = 60;
+  let bots = [], items = [], step = 60, slots = [];
   let angle = opts.start || 0, vel = reduce ? 0 : -420, dragging = false, lastX = 0, lastT = 0, moved = 0, idleAt = 0, R = 300, front = -1;
   const auto = reduce ? 0 : 7; // deg / second
   const soonRow = !!opts.soon;
+  const pickMode = !!opts.pick;   // stacked category wheels: tap a figure to check it into the horde above
 
   function caption(b) {
     if (!b) return;
@@ -49,25 +51,47 @@ BH.initRing = function (stage, initial, onOpen, opts) {
 
   function build(list) {
     bots = list; ring.innerHTML = ''; front = -1;
-    step = 360 / Math.max(list.length, 1);
-    dirty = true; items = list.map(b => {
-      const el = document.createElement('button');
+    /* Ken wants each category wheel to look like the original single wheel, which carried all 16 bots packed
+       around the ring. A small category (2-5 bots) is repeated evenly around the ring so it is just as full. */
+    slots = [];
+    if (list.length) {
+      const copies = list.length >= RING_SLOTS ? 1 : Math.max(1, Math.round(RING_SLOTS / list.length));
+      for (let k = 0; k < copies; k++) list.forEach(b => slots.push(b));
+    }
+    step = 360 / Math.max(slots.length, 6);
+    dirty = true; items = slots.map(b => {
+      // Pick-mode wheels: a plain div holding two sibling buttons (the figure = check into horde, the small i = open card).
+      const el = document.createElement(pickMode ? 'div' : 'button');
       el.className = 'item' + (b.soon ? ' soon-item' : '');
       if (!b.soon) el.dataset.botId = b.id;
       el.style.setProperty('--tc', BH.tc(b));
+      const nm = BH.esc(b.name.replace(' (Preview)', ''));
+      // Wheel labels: drop the ": Historical Portrayal" suffix so small labels don't pile up (the row is titled Historical Figures; cards keep the label).
+      const shortNm = pickMode ? nm.replace(/:\s*Historical Portrayal$/i, '') : nm;
       const label = b.soon
         ? 'Coming soon'
-        : `${BH.esc(b.name)}${b.city ? ', from ' + BH.esc(b.city) : ''}, ${BH.money(b.price)} — open bot card`;
+        : (pickMode ? `${nm}, ${BH.money(b.price)} — tap to check it into your horde` : `${nm}${b.city ? ', from ' + BH.esc(b.city) : ''}, ${BH.money(b.price)} — open bot card`);
       el.setAttribute('aria-label', label);
       if (b.soon) el.setAttribute('aria-disabled', 'true');
-      const priceBit = b.soon ? '' : `<br><b>${BH.money(b.price)}</b>`;
+      const priceBit = b.soon ? '' : `<b class="lbl-price">${BH.money(b.price)}</b>`;
       const gem = b.soon ? '' : BH.gem(b);
-      el.innerHTML = `<span class="tile">${BH.robot(thumb(b), 'r' + b.id)}${gem}</span><span class="lbl">${BH.esc(b.name.replace(' (Preview)', ''))}${priceBit}</span>`;
-      el.addEventListener('click', () => {
-        if (moved > 6) return;
-        if (b.soon || soonRow) { if (BH.toast) BH.toast('This group is coming soon.'); return; }
-        onOpen(b.id);
-      });
+      const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span>` : '';
+      const tile = `<span class="tile">${BH.robot(thumb(b), 'r' + b.id + '-' + Math.random().toString(36).slice(2, 7))}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${priceBit}</span>`;
+      if (pickMode && !b.soon) {
+        el.innerHTML = `<button type="button" class="pick-btn" aria-pressed="false" aria-label="${nm}, ${BH.money(b.price)} — tap to check it into your horde">${tile}</button><button type="button" class="info-btn" data-info="${BH.esc(b.id)}" aria-label="Open ${nm} card" title="Open card">i</button>`;
+        el.querySelector('.pick-btn').addEventListener('click', () => {
+          if (moved > 6) return;
+          if (opts.onPick) opts.onPick(b.id, el);
+        });
+        el.querySelector('.info-btn').addEventListener('click', e => { e.stopPropagation(); if (moved > 6) return; onOpen(b.id); });
+      } else {
+        el.innerHTML = tile;
+        el.addEventListener('click', () => {
+          if (moved > 6) return;
+          if (b.soon || soonRow) { if (BH.toast) BH.toast('This group is coming soon.'); return; }
+          onOpen(b.id);
+        });
+      }
       ring.appendChild(el); return el;
     });
     if (!list.length && nowName) { nowName.textContent = 'No bots match your search'; if (nowCity) nowCity.textContent = ''; }
@@ -78,7 +102,8 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     const mobile = matchMedia('(max-width:760px)').matches;
     R = Math.max(150, Math.min(360, w * 0.33));
     let isz = Math.max(92, Math.min(150, R * 0.44));
-    if (mobile) { R *= 1.5; isz *= 1.5; }
+    /* Ken (t104u): the original wheel he wants is the one from before the 1.5× phone enlargement (8599df9). */
+    if (mobile && !pickMode) { R *= 1.5; isz *= 1.5; }
     stage.style.setProperty('--isz', isz + 'px');
     stage.style.setProperty('--floor', Math.round(R * 2.15) + 'px');
   }
@@ -95,9 +120,10 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       if (!lite) el.style.filter = c < 0 ? `brightness(${(0.55 + 0.45 * depth).toFixed(2)})` : 'none';
       el.style.pointerEvents = c < -0.25 ? 'none' : 'auto';
       el.tabIndex = c > 0.5 ? 0 : -1;
+      if (pickMode) { el.classList.toggle('back', c < 0.15); el.classList.toggle('side', c < 0.72); }
       if (c > best) { best = c; bi = i; }
     });
-    if (bi !== front && bi >= 0) { front = bi; caption(bots[bi]); }
+    if (bi !== front && bi >= 0) { front = bi; caption(slots[bi]); }
   }
   let last = performance.now();
   function tick(t) {
@@ -146,8 +172,12 @@ BH.initRing = function (stage, initial, onOpen, opts) {
   return { set(list) { vel = reduce ? 0 : -200; angle = 0; build(list); bump(); } , redraw() { build(bots); } };
 };
 
-BH.mountWheels = function (root, onOpen) {
+/* Stacked category wheels (Ken, t103u/t104u): each row is the original single wheel at its original
+   (pre-1.5× phone) size, frameless figure icons, a small category label, no per-row controls.
+   Tap a figure = check it into the horde above; the small "i" opens the bot card. */
+BH.mountWheels = function (root, onOpen, opts) {
   if (!root) return { redraw() {}, rings: [] };
+  opts = opts || {};
   root.innerHTML = '';
   const rings = [];
   (BH.WHEELS || []).forEach((w, idx) => {
@@ -159,32 +189,35 @@ BH.mountWheels = function (root, onOpen) {
     row.className = 'wheel-row' + (soon ? ' soon' : '');
     row.id = 'wheel-' + w.id;
     row.setAttribute('aria-labelledby', 'wh-' + w.id);
-    const openLbl = soon ? 'Coming soon' : 'View card';
-    row.innerHTML = `<header class="wheel-head">
-        <h3 id="wh-${BH.esc(w.id)}">${BH.esc(w.title)}</h3>
-        ${soon ? '<span class="soon-tag">Coming soon</span>' : ''}
-        <p class="wheel-blurb">${BH.esc(w.blurb || '')}</p>
-      </header>
+    row.innerHTML = `<h3 class="wheel-label" id="wh-${BH.esc(w.id)}">${BH.esc(w.title)}${soon ? ' <span class="soon-tag">Coming soon</span>' : ''}</h3>
       <div class="stage-wrap">
-        <div class="stage" tabindex="0" aria-label="${BH.esc(w.title)}: rotating ring of bots. Drag, swipe sideways or use arrow keys to rotate${soon ? '. This row is coming soon' : '; press a figure to open its card'}.">
+        <div class="stage" tabindex="0" aria-label="${BH.esc(w.title)}: rotating ring of bots. Drag or swipe sideways to spin${soon ? '. This row is coming soon' : '; tap a figure to check it into your horde; the small i opens its card'}.">
           <div class="floor"></div>
           <div class="ring3d"></div>
         </div>
-        <div class="ring-ctl">
-          <button class="btn round ring-prev" type="button" aria-label="Previous in ${BH.esc(w.title)}">◀</button>
-          <div class="now" aria-live="polite"><span class="now-name">&nbsp;</span><span class="now-city"></span></div>
-          <button class="btn round ring-next" type="button" aria-label="Next in ${BH.esc(w.title)}">▶</button>
-          <button class="btn pink small ring-open" type="button"${soon ? ' disabled' : ''}>${openLbl}</button>
-        </div>
-        <p class="hint">${soon ? 'A taste of the row to come · the figures are placeholders, not for sale' : 'Drag, swipe sideways or use the arrows to spin this row · tap a figure to open its card'}</p>
       </div>`;
     root.appendChild(row);
     const stage = row.querySelector('.stage');
     /* Stagger the idle spin so stacked rows don't turn in lockstep. */
-    const inst = BH.initRing(stage, bots, onOpen, { soon: soon, caption: w.title, start: idx * 22 });
+    const inst = BH.initRing(stage, bots, onOpen, { soon: soon, caption: w.title, start: idx * 22, pick: !soon, onPick: opts.onPick });
     rings.push({ wheel: w, inst: inst, row: row });
   });
-  return { redraw() { rings.forEach(r => r.inst.redraw()); }, rings: rings };
+  const api = {
+    rings: rings,
+    redraw() { rings.forEach(r => r.inst.redraw()); api.syncPicks(); },
+    /* Mirror the horde builder's selection as check marks on every copy of each figure. */
+    syncPicks() {
+      const inHorde = new Set(BH.hordeBuilder && BH.hordeBuilder.list ? BH.hordeBuilder.list() : []);
+      root.querySelectorAll('.ring3d .item[data-bot-id]').forEach(el => {
+        const on = inHorde.has(el.dataset.botId);
+        el.classList.toggle('picked', on);
+        const pb = el.querySelector('.pick-btn');
+        if (pb) pb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+  };
+  api.syncPicks();
+  return api;
 };
 
 BH.mountPacks = function (root) {

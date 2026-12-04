@@ -2,7 +2,7 @@
 Plain HTML/CSS/JS, no build step, no libraries. Local: `python3 -m http.server 8080`, open http://localhost:8080/
 Live: https://bothorde.com (GitHub Pages, `main` branch of OffWorldMechanic/bothorde).
 
-Status: **live.** Checkout is open. Buy by card through Stripe.
+Status: **live.** Checkout is open. Purchases through Stripe.
 Ratings, the dashboard preview and the sell form are stored in the visitor's browser (localStorage) only.
 
 ## TODO (needs Ken): connect the early access list

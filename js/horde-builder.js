@@ -26,7 +26,11 @@
       return Array.isArray(v) ? [...new Set(v.filter(s => typeof s === 'string' && SLUG.test(s)))] : [];
     } catch (e) { return []; }
   }
-  function save() { try { localStorage.setItem('bh_' + KEY, JSON.stringify(horde)); } catch (e) {} }
+  function save() {
+    try { localStorage.setItem('bh_' + KEY, JSON.stringify(horde)); } catch (e) {}
+    // Lets the wheels below mirror the selection as check marks.
+    document.dispatchEvent(new CustomEvent('bh-horde-change', { detail: { list: horde.slice() } }));
+  }
 
   const botOf = slug => BH.byId(slug);
   const isGuardian = b => !!b && b.cat === 'guardian';
@@ -72,7 +76,7 @@
     </div>
     <div class="hb-stage" id="hbStage">
       <div class="hb-crowd" id="hbCrowd"></div>
-      <p class="hb-empty" id="hbEmpty"><span>Your crowd gathers here.</span><span>Use “＋ Add to horde” on any bot in the rows below, or add a whole group pack.</span></p>
+      <p class="hb-empty" id="hbEmpty"><span>Your crowd gathers here.</span><span>Tap any bot on the wheels below to check it in, or add a whole group pack.</span></p>
     </div>
     <ul class="hb-chips" id="hbChips" aria-label="Bots in your horde"></ul>
     <div class="hb-foot">
@@ -214,8 +218,8 @@
     save.textContent = p.save > 0 ? `You save ${money(p.save)}` : '';
     $('hbNext').textContent = nextTierText(p.n);
     const buy = $('hbBuy');
-    buy.disabled = p.n < MIN_BUY;
-    buy.textContent = p.n >= MIN_BUY ? `Buy your horde ${money(p.total)}` : (p.n === 1 ? 'Add 1 more bot to buy' : 'Buy your horde');
+    buy.disabled = p.n < 1;
+    buy.textContent = p.n >= MIN_BUY ? `Buy your horde ${money(p.total)}` : (p.n === 1 ? `Buy this bot ${money(p.total)}` : 'Buy your horde');
     $('hbClear').disabled = p.n === 0;
     $('hbEmpty').hidden = p.n > 0;
     root.classList.toggle('has-bots', p.n > 0);
@@ -269,17 +273,7 @@
     return `<button class="btn ghost hb-add${small ? ' small' : ''}${inIt ? ' in' : ''}" type="button" ${attr}="${BH.esc(id)}">${inIt ? '✓ In your horde' : label}</button>`;
   }
 
-  function decorateWheels() {
-    document.querySelectorAll('#wheels .wheel-row').forEach(row => {
-      const ctl = row.querySelector('.ring-ctl');
-      if (!ctl || row.classList.contains('soon') || ctl.querySelector('.hb-add')) return;
-      const btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'btn ghost hb-add hb-add-wheel';
-      btn.setAttribute('data-hb-add-front', row.id.replace(/^wheel-/, ''));
-      btn.textContent = '＋ Add to horde';
-      ctl.appendChild(btn);
-    });
-  }
+  function decorateWheels() { /* Wheels use tap-to-check now (js/ring.js pick mode); no per-row Add button. */ }
 
   function frontBotOf(row) {
     // The front figure is the visible ring item nearest the middle of the stage.
@@ -349,8 +343,21 @@
     horde_bots_unavailable: 'Some bots in your horde aren’t available to buy yet. Remove them and try again.',
     checkout_unavailable: 'Checkout is unavailable right now. Please try again in a minute.'
   };
+  /* One bot checked: buy it through the normal single-bot Buy button (same flow as the bot cards,
+     including the Guardian free-bot picker). create-checkout's horde mode needs 2+ bots. */
+  function buySingle(btn) {
+    const b = botOf(horde[0]); if (!b) return;
+    const proxy = document.createElement('button');
+    proxy.type = 'button'; proxy.hidden = true;
+    proxy.setAttribute('data-buy-slug', b.id);
+    if (b.cat === 'guardian') proxy.setAttribute('data-buy-guardian', '1');
+    document.body.appendChild(proxy);
+    proxy.click();
+    setTimeout(() => proxy.remove(), 0);
+  }
   async function buyHorde() {
     const btn = $('hbBuy');
+    if (horde.length === 1) { buySingle(btn); return; }
     if (horde.length < MIN_BUY) return;
     const token = sessionToken();
     if (!token) { location.assign('login.html?msg=signin'); return; }
@@ -371,7 +378,7 @@
       }
       location.assign(url);
     } catch (e) { say('Couldn’t reach checkout. Check your connection and try again.'); }
-    finally { btn.disabled = horde.length < MIN_BUY; }
+    finally { btn.disabled = horde.length < 1; }
   }
 
   async function loadOwned() {

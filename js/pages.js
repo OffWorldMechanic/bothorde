@@ -25,7 +25,7 @@
         <div class="ln"><span>${BH.esc(g.name)}</span><span>${BH.money(G)}</span></div>
         ${picks.map(b => `<div class="ln"><span>${BH.esc(b.name)}</span><span>${BH.money(S)}</span></div>`).join('')}
         <div class="ln tot"><span>Total</span><span>${BH.money(total)}</span></div>
-        <p class="fine">Example only. You pick your own specialists. Prices are the standard BotHorde prices; a Designer can set a different price on their own bot. The store is open. Browse and buy by card through Stripe.</p>`;
+        <p class="fine">Example only. You pick your own specialists. Prices are the standard BotHorde prices; a Designer can set a different price on their own bot. The store is open. Browse. Purchases through Stripe.</p>`;
     }
     $('hzMinus').onclick = () => { n = clampInt(n - 1, 0, MAX); draw(); };
     $('hzPlus').onclick = () => { n = clampInt(n + 1, 0, MAX); draw(); };
