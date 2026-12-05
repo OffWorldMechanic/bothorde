@@ -54,7 +54,7 @@
   }
 
   /* ---------- markup ---------- */
-  const AV = String(BH.ASSET_V || '202612042005');
+  const AV = String(BH.ASSET_V || '202612042110');
   root.innerHTML = `
     <div class="hb-head"><h2 class="tag" id="hb-h">Your horde</h2></div>
     <div class="hb-receipt" id="hbReceipt" hidden>
@@ -90,38 +90,31 @@
 
   /* ---------- crowd layout: overlapping ranks, Guardians bigger, front and center ---------- */
   function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
+  function guardiansFirst(list) { return list.filter(isGuardian).concat(list.filter(b => !isGuardian(b))); }
+  function centerOut(list) {                                  // first items in the middle, then alternate outwards
+    const out = []; list.forEach((b, k) => (k % 2 ? out.push(b) : out.unshift(b)));
+    return out;
+  }
   function layout() {
     const W = stage.clientWidth || 600;
     const mobile = W < 560;
     const bots = horde.map(botOf).filter(Boolean);
     const n = bots.length;
-    const size = Math.max(112, Math.min(mobile ? 160 : 210, W / (mobile ? 2.4 : 4.2)));
-    const spacing = size * 0.46;
-    const perRow = Math.max(3, Math.floor((W - size * 0.4) / spacing));
-    const guardians = bots.filter(isGuardian), members = bots.filter(b => !isGuardian(b));
-
-    // Front rank: Guardians centered, members to both sides. Back ranks are staggered half a step and sit higher and smaller.
-    const half = Math.floor((perRow - 1) / 2);
-    const frontG = guardians.slice(0, 2 * half + 1);
-    const sides = [];
-    let mi = 0;
-    while (frontG.length + sides.length < Math.min(perRow, n) && mi < members.length) sides.push(members[mi++]);
-    const left = sides.filter((_, k) => k % 2 === 0), right = sides.filter((_, k) => k % 2 === 1);
-    const ranks = [left.reverse().concat(frontG, right)];
-    const rest = guardians.slice(frontG.length).concat(members.slice(mi));
-    const backCap = Math.max(2, perRow - 1);
-    for (let k = 0; k < rest.length; k += backCap) {
-      const chunk = rest.slice(k, k + backCap);
-      const gs = chunk.filter(isGuardian), ms = chunk.filter(b => !isGuardian(b));
-      const l = [], r = [];
-      ms.forEach((b, j) => (j % 2 === 0 ? r : l).push(b));
-      ranks.push(l.reverse().concat(gs, r));
-    }
-
-    const rowStep = size * 0.2;
-    const foot = size * 0.1;                                  // feet sit this far above the stage floor
+    /* Team-photo layout (Ken, Dec 4): clear rows across the full width, back rows higher and a little smaller,
+       each row offset half a slot so every face shows between the heads in front. Bodies may overlap, heads never. */
+    const R = n <= 5 ? 1 : n <= 12 ? 2 : n <= 20 ? 3 : 4;
+    const per = Math.ceil(n / Math.max(1, R));
+    const order = guardiansFirst(bots);
+    const ranks = [];
+    for (let r = 0; r < R; r++) ranks.push(centerOut(order.slice(r * per, (r + 1) * per)));
+    const slots = Math.max(per, 1) + (R > 1 ? 0.5 : 0);
+    const slot = (W - 16) / slots;
+    const size = Math.max(70, Math.min(mobile ? 170 : 220, slot / 0.46));
+    const topPad = 46;                                        // keeps the BotHorde logo (top-left) clear of heads
+    const rowStep = size * (R >= 3 ? 0.26 : 0.2);
+    const foot = size * 0.06;
     const lift = size * 0.184;                                // empty canvas under the feet (feet at y 418 of 512)
-    const H = n ? Math.round(foot + size * 0.92 + (ranks.length - 1) * rowStep + 12) : Math.round(mobile ? 150 : 190);
+    const H = n ? Math.round(topPad + foot + size * 0.78 + (R - 1) * rowStep) : Math.round(mobile ? 150 : 190);
     stage.style.setProperty('--hb-size', size + 'px');
     crowd.style.height = H + 'px';
     stage.style.minHeight = H + 'px';
@@ -130,19 +123,18 @@
 
     ranks.forEach((rank, r) => {
       const m = rank.length;
-      const scaleRow = r === 0 ? 1 : Math.max(0.7, 1 - r * 0.1);
+      const s = Math.max(0.78, 1 - r * 0.08);
+      const shift = R > 1 ? (r % 2 ? 0.25 : -0.25) * slot : 0;
       rank.forEach((b, j) => {
         const el = nodes.get(b.id); if (!el) return;
         const hh = hash(b.id);
-        const s = scaleRow * (isGuardian(b) ? 1.14 : 1);
-        const stagger = (r > 0 && m % 2 === ranks[0].length % 2) ? spacing * 0.5 * (r % 2 ? 1 : -1) : 0;   // back ranks sit half a step off the rank in front
-        const x = (j - (m - 1) / 2) * spacing + stagger + (hh - 0.5) * spacing * 0.22;
-        const bottom = foot - lift * s + r * rowStep + (hash(b.id + 'y') - 0.5) * size * 0.05;
+        const x = (j - (m - 1) / 2) * slot + shift;
+        const bottom = foot - lift * s + r * rowStep;
         el.style.setProperty('--x', x.toFixed(1) + 'px');
         el.style.setProperty('--b', bottom.toFixed(1) + 'px');
         el.style.setProperty('--s', s.toFixed(3));
         el.style.setProperty('--bob', (-hh * 3.2).toFixed(2) + 's');
-        el.style.zIndex = String(100 - r * 10 - Math.abs(j - (m - 1) / 2));
+        el.style.zIndex = String(100 - r * 10);
         if (typeof BH.animFront === 'function') BH.animFront(el, animN++ < animCap);
       });
     });
