@@ -96,6 +96,13 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     size();
     render();
     if (typeof BH.animWatch === 'function') BH.animWatch(ring);
+    /* Show the ring only once its stills are decoded, so no figure ever pops in as an empty/blank square mid-spin. */
+    const pend = [...ring.querySelectorAll('img.bh-fig-img,img.bh-ped')].filter(i => !(i.complete && i.naturalWidth));
+    if (pend.length && 'decode' in HTMLImageElement.prototype) {
+      ring.classList.add('pre');
+      const done = () => ring.classList.remove('pre');
+      Promise.race([Promise.all(pend.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]).then(done, done);
+    }
   }
   function size() {
     const w = stage.clientWidth;
@@ -136,6 +143,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     });
     if (bi !== front && bi >= 0) { front = bi; caption(slots[bi]); }
   }
+  let moving = false, settleT = 0;
   let last = performance.now();
   function tick(t) {
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
@@ -143,6 +151,12 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       angle += vel * dt; vel *= Math.pow(0.04, dt);
       if (Math.abs(vel) < 2) vel = 0;
       if (visible && t > idleAt && auto && !document.hidden && !document.querySelector('dialog[open]')) angle += auto * dt;
+    }
+    const mv = dragging || Math.abs(vel) >= 2;
+    if (mv !== moving) {
+      moving = mv; clearTimeout(settleT);
+      if (mv) { if (typeof BH.animHold === 'function') BH.animHold(ring, true); }
+      else settleT = setTimeout(() => { if (!moving && typeof BH.animHold === 'function') BH.animHold(ring, false); }, 450);
     }
     if (visible) render(); requestAnimationFrame(tick);
   }

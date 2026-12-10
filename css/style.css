@@ -952,3 +952,14 @@ header.site nav.main a,.nav-out{display:block;text-align:left;padding:10px 12px;
 .bh-zip{float:left;position:relative;width:46px;height:58px;margin:0 10px 6px 0;border-radius:4px 14px 4px 4px;background:linear-gradient(160deg,#3b2c24,#1b1411);border:2px solid #ffd400;overflow:hidden}
 .bh-zip img{position:absolute;left:2px;right:2px;bottom:2px;width:calc(100% - 4px);height:auto;aspect-ratio:1;object-fit:contain}
 .bh-zip-tab{position:absolute;top:2px;left:3px;font:800 9px/1 var(--body);color:#ffd400;letter-spacing:.06em}
+/* ---- Android white-square fix (Dec 10): no browser tap/selection/focus highlight box over bots, nothing light behind art ---- */
+html{-webkit-tap-highlight-color:transparent}
+.wheels *,.hb-crowd *,.hrow *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.wheels .pick-btn,.wheels .info-btn,.wheels .item,.hb-bot{-webkit-tap-highlight-color:transparent;outline:none;-webkit-user-select:none;user-select:none}
+.wheels .pick-btn:focus:not(:focus-visible),.wheels .item:focus:not(:focus-visible),.hb-bot:focus:not(:focus-visible){outline:none;background:none}
+.wheels .pick-btn:active,.wheels .item:active{background:none}
+.wheels img::selection,.wheels *::selection{background:transparent}
+.wheels video,.wheels .bh-vid,.bh-fw video,.bh-fw img{background:transparent!important;background-color:transparent!important}
+.wheels .item{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ring3d{transition:opacity .25s}
+.ring3d.pre{opacity:0}

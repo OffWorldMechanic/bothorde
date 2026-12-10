@@ -11,7 +11,7 @@
    Videos are created on demand, only while a figure is near the front of a wheel and on screen, with a global cap, then removed. */
 (function () {
   if (!window.BH) return;
-  BH.ASSET_V = BH.ASSET_V || '202612101713';
+  BH.ASSET_V = BH.ASSET_V || '202612101726';
   BH.FIG_IDS = ["abraham-lincoln-historical-portrayal", "alexander-hamilton-historical-portrayal", "amara-okafor-chef-from-houston", "angelica-schuyler-church-historical-portrayal", "augustus-caesar-historical-portrayal", "benjamin-franklin-historical-portrayal", "bernie-kowalski-chef-from-chicago", "budget-coach-from-detroit", "captain-ray-holloway-trip-lead-from-san-diego", "captain-red-mags-calloway-privateer-from-charleston", "cook-from-louisiana", "dana-whitfield-startup-founder-from-austin", "darnell-price-lawyer-from-atlanta", "doctor-from-appalachia", "dr-martin-luther-king-jr-historical-portrayal", "dr-naomi-fields-school-counselor-from-ann-arbor", "eliza-hamilton-historical-portrayal", "farmer-from-georgia", "george-washington-historical-portrayal", "gloria-ruiz-personal-assistant-from-phoenix", "grumbles-krampton-christmas-planner-from-grand-marais", "guardian-alpha", "guardian-hargrave", "guardian-onkel-adler", "guardian-sloane", "hank-doyle-errand-runner-from-kansas-city", "ingrid-halvorsen-lawyer-from-minneapolis", "jimmy-from-las-vegas", "june-albright-professional-organizer-from-portland-oregon", "kenji-morales-chef-from-honolulu", "kenneth-macalpin-king-of-scots-historical-portrayal", "lawyer-from-brooklyn", "leif-erikson-historical-portrayal", "luca-park-marketing-founder-from-denver", "marcus-bell-small-business-owner-from-columbus-ohio", "marisol-vega-lawyer-from-el-paso", "master-mechanic-from-los-angeles", "mechanic-from-ohio", "mr-luis-ortega-math-teacher-from-albuquerque", "mrs-evelyn-carter-reading-teacher-from-raleigh", "one-eye-barnaby-teach-storyteller-from-port-royal-jamaica", "priya-nair-nurse-from-charlotte", "rocco-the-thrift-raccoon-from-reno", "rosa-delgado-chef-from-san-antonio", "samuel-adams-patriot-of-boston-historical-portrayal", "shopkeeper-from-memphis", "sunny-castillo-travel-deals-from-miami", "tech-from-seattle", "teddy-quinn-lawyer-from-boston", "tess-mcallister-trip-journal-from-nashville", "the-angel-on-your-shoulder", "the-devil-on-your-shoulder", "trainer-from-west-texas", "traveler-from-route-66", "walt-brennan-handyman-from-pittsburgh"];
   const FIG = new Set(BH.FIG_IDS);
   const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -21,14 +21,17 @@
   let vp9 = false;
   try { const t = document.createElement('video'); vp9 = !!(t.canPlayType && t.canPlayType('video/webm; codecs="vp9"')); } catch (e) {}
   const saver = !!(navigator.connection && navigator.connection.saveData);
-  BH.ALPHA_WEBM = vp9 && !webkit;
+  /* Android / touch phones: no alpha WebM <video> (a hardware-composited video can show an opaque box while its layer is
+     being rotated, created or recycled). They use the animated WebP <img> instead, same as iOS. Desktop keeps WebM. */
+  const touchPhone = /Android|Mobile/i.test(ua) || matchMedia('(pointer:coarse)').matches;
+  BH.ALPHA_WEBM = vp9 && !webkit && !touchPhone;
   BH.ANIM_WEBP = !BH.ALPHA_WEBM && ('createImageBitmap' in window || webkit);   // Safari 14+/iOS 14+ play animated WebP with alpha
   let webpBroken = false, webpFails = 0;                                                        // an image failed to load: stop trying
   if (BH.ANIM_WEBP) document.documentElement.classList.add('bh-webp');
   const phone = () => matchMedia('(max-width:760px)').matches;
   const v = () => '?v=' + BH.ASSET_V;
   BH.hasFig = b => !!(b && FIG.has(b.id) && ID_RE.test(b.id));
-  const canAnim = () => (BH.ALPHA_WEBM || (BH.ANIM_WEBP && !webpBroken)) && !reduce.matches && !saver;
+  const canAnim = () => !document.hidden && (BH.ALPHA_WEBM || (BH.ANIM_WEBP && !webpBroken)) && !reduce.matches && !saver;
   BH.canAnim = canAnim;
 
   function starsClip(bot) {
@@ -58,8 +61,9 @@
     }
     const sizes = opts.sizes || '(max-width:760px) 225px, 150px';
     const big = !phone() && (window.devicePixelRatio || 1) >= 1.5;
-    const fw = `<span class="bh-fw" data-anim="${big ? a.anim1024 : a.anim}" data-animp="${a.animp}"><img class="bh-fig-img" src="${a.fig(512)}" srcset="${a.figSet}" sizes="${sizes}" width="512" height="512" alt="${alt}" decoding="async" draggable="false"></span>`;
-    return `<span class="bh-stack"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v()}" srcset="assets/layers/pedestal-512.webp${v()} 512w, assets/layers/pedestal-1024.webp${v()} 1024w" sizes="${sizes}" width="512" height="512" alt="" aria-hidden="true" decoding="async">${starsClip(bot)}${fw}</span>`;
+    const hd = !touchPhone && !phone();
+    const fw = `<span class="bh-fw" data-anim="${big ? a.anim1024 : a.anim}" data-animp="${a.animp}"><img class="bh-fig-img" src="${a.fig(512)}"${hd ? ` srcset="${a.figSet}" sizes="${sizes}"` : ''} width="512" height="512" alt="${alt}" decoding="async" draggable="false"></span>`;
+    return `<span class="bh-stack"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v()}"${hd ? ` srcset="assets/layers/pedestal-512.webp${v()} 512w, assets/layers/pedestal-1024.webp${v()} 1024w" sizes="${sizes}"` : ''} width="512" height="512" alt="" aria-hidden="true" decoding="async">${starsClip(bot)}${fw}</span>`;
   };
   BH.hasFig = b => !!(BH.art && BH.art(b));
 
@@ -105,7 +109,7 @@
     const p = vd.play(); if (p && p.catch) p.catch(() => stop(fw));
   }
   function sync(fw) {
-    const want = canAnim() && fw.isConnected && fw.dataset.near === '1' && fw.dataset.vis !== '0' && !document.hidden;
+    const want = canAnim() && fw.isConnected && fw.dataset.near === '1' && fw.dataset.vis !== '0' && fw.dataset.hold !== '1' && !document.hidden;
     if (want) start(fw); else if (playing.has(fw)) stop(fw);
   }
   /* Tab hidden or page leaving: drop every animation (iOS keeps decoded frames alive otherwise). */
@@ -119,6 +123,12 @@
       io = new IntersectionObserver(es => es.forEach(e => { e.target.dataset.vis = e.isIntersecting ? '1' : '0'; sync(e.target); }), { rootMargin: '60px' });
     }
     root.querySelectorAll('.bh-fw[data-anim]').forEach(fw => { if (!seen.has(fw)) { seen.add(fw); if (io) io.observe(fw); } });
+  };
+  /* hold = true: the wheel is being dragged or is still flinging. Show only stills (never create, swap or remove an animation
+     mid-rotation); animations come back once it settles and the first frame has been drawn. */
+  BH.animHold = function (el, on) {
+    if (!el) return;
+    el.querySelectorAll('.bh-fw[data-anim]').forEach(fw => { fw.dataset.hold = on ? '1' : '0'; sync(fw); });
   };
   /* near = true: this figure may animate (front of a wheel / front of the crowd). */
   BH.animFront = function (el, on) {
