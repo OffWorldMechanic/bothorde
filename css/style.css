@@ -917,3 +917,38 @@ footer.site .logo-img{height:76px}
 #explore .toolbar{margin:0 0 18px;display:block}
 #explore .toolbar input{width:100%;max-width:420px}
 #explore .hb{margin-top:10px}
+/* ---- Dec 10 2026: Guardian Library v1.0 art, clean header, swipe rows ---- */
+img.bh-statue,img.bh-card,.bh-fw img,.bh-fw video,.bh-stack img{background:transparent!important}
+img.bh-statue{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+img.bh-card{display:block;width:100%;height:auto;aspect-ratio:750/1106;object-fit:contain;border-radius:12px}
+.bh-fw .bh-vid{opacity:0}.bh-fw.vid-on .bh-vid{opacity:1}
+.bh-fw.bh-pose{aspect-ratio:1/2}
+/* header: logo, Log in, Menu dropdown */
+.hdr-actions{margin-left:auto;display:flex;align-items:center;gap:8px;position:relative}
+.btn-login{background:linear-gradient(90deg,var(--neon-m,#ff2d95),var(--neon-o,#ff7a00));color:#fff;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:999px;box-shadow:0 0 14px rgba(255,45,149,.35);white-space:nowrap}
+header.site .menu-btn{display:inline-flex;align-items:center;gap:6px;margin-left:0;cursor:pointer;font-weight:700;font-size:15px}
+header.site nav.main{display:none;position:absolute;right:0;left:auto;top:calc(100% + 8px);min-width:210px;background:#14110f;flex-direction:column;align-items:stretch;gap:2px;padding:8px;border:2px solid var(--line,#3a2d26);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:60;margin:0}
+header.site nav.main.open{display:flex}
+header.site nav.main a,.nav-out{display:block;text-align:left;padding:10px 12px;border-radius:8px;color:var(--paper);text-decoration:none;font:700 15px var(--body);background:none;border:0;cursor:pointer}
+.nav-out:hover{background:var(--brick2)}
+@media (max-width:760px){header.site .mb-t{display:none}.btn-login{padding:8px 12px;font-size:14px}}
+/* Guardians wheel: top, a little special */
+.wheel-row.gwheel .stage{border-radius:24px;box-shadow:0 0 0 1px rgba(255,212,0,.35),0 0 36px rgba(255,212,0,.16) inset}
+.wheel-row.gwheel .wheel-label{color:#ffd400;text-shadow:0 0 12px rgba(255,212,0,.45)}
+.gwheel-line{margin:-4px 0 6px;text-align:center;font-size:13px;opacity:.8}
+/* swipe rows */
+.hrow-box{position:relative}
+.hrow{display:flex!important;grid-template-columns:none!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:14px;padding:6px 4px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.hrow>*{flex:0 0 auto;scroll-snap-align:start}
+.hrow-btn{position:absolute;top:40%;z-index:5;width:40px;height:40px;border-radius:50%;border:2px solid var(--line,#3a2d26);background:rgba(20,17,15,.85);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:none}
+.hrow-btn.prev{left:-6px}.hrow-btn.next{right:-6px}.hrow-btn:disabled{opacity:.25;cursor:default}
+@media (hover:hover) and (pointer:fine){.hrow-btn{display:block}}
+.pack-grid.hrow>.pack-card{width:min(86vw,340px)}
+.stat-tile{width:min(58vw,240px);background:none;border:0;padding:0;color:inherit;cursor:pointer;text-align:center;font:inherit}
+.stat-tile .st-name{display:block;margin-top:6px;font-weight:700}.stat-tile .st-price{color:#b6ff00;font-weight:800}
+.row-h{margin:18px 0 4px}
+.bc-left{display:flex;flex-direction:column;gap:12px}.bc-stat{margin:0;max-width:300px}
+.file-info{position:relative}
+.bh-zip{float:left;position:relative;width:46px;height:58px;margin:0 10px 6px 0;border-radius:4px 14px 4px 4px;background:linear-gradient(160deg,#3b2c24,#1b1411);border:2px solid #ffd400;overflow:hidden}
+.bh-zip img{position:absolute;left:2px;right:2px;bottom:2px;width:calc(100% - 4px);height:auto;aspect-ratio:1;object-fit:contain}
+.bh-zip-tab{position:absolute;top:2px;left:3px;font:800 9px/1 var(--body);color:#ffd400;letter-spacing:.06em}

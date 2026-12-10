@@ -33,7 +33,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
   if (lite) stage.classList.add('lite');
   let visible = true, dirty = true;
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; dirty = true; }, { rootMargin: '120px' }).observe(stage);
-  const thumb = b => (lite && b.img) ? Object.assign({}, b, { img: (b.img.indexOf('assets/real/') === 0 ? b.img.replace('-512.webp', '-256.webp') : b.img.replace('assets/bots/', 'assets/bots/t/')) }) : b;
+  const thumb = b => b;   /* v1 art: srcset picks 512 or 1024 itself (no 256 downgrade, so phones stay crisp) */
   let bots = [], items = [], step = 60, slots = [];
   let angle = opts.start || 0, vel = reduce ? 0 : -420, dragging = false, lastX = 0, lastT = 0, moved = 0, idleAt = 0, R = 300, front = -1;
   const auto = reduce ? 0 : 7; // deg / second
@@ -73,7 +73,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       const gem = b.soon ? '' : BH.gem(b);
       const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span>` : '';
       const uid = 'r' + b.id + '-' + Math.random().toString(36).slice(2, 7);
-      const fig = (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid, mode: 'wheel', small: !!lite }) : BH.robot(thumb(b), uid);
+      const fig = (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid, mode: 'wheel' }) : BH.robot(thumb(b), uid);
       const tile = `<span class="tile">${fig}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${priceBit}</span>`;
       if (pickMode && !b.soon) {
         el.innerHTML = `<button type="button" class="pick-btn" aria-pressed="false" aria-label="${nm}, ${BH.money(b.price)} — tap to check it into your horde">${tile}</button><button type="button" class="info-btn" data-info="${BH.esc(b.id)}" aria-label="Open ${nm} card" title="Open card">i</button>`;
@@ -197,10 +197,10 @@ BH.mountWheels = function (root, onOpen, opts) {
       : w.ids.map(id => BH.byId(id)).filter(Boolean);
     const soon = !!(w.soon || !bots.length || bots.every(b => b.soon));
     const row = document.createElement('section');
-    row.className = 'wheel-row' + (soon ? ' soon' : '');
+    row.className = 'wheel-row' + (soon ? ' soon' : '') + (w.id === 'guardians' ? ' gwheel' : '');
     row.id = 'wheel-' + w.id;
     row.setAttribute('aria-labelledby', 'wh-' + w.id);
-    row.innerHTML = `<h3 class="wheel-label" id="wh-${BH.esc(w.id)}">${BH.esc(w.title)}${soon ? ' <span class="soon-tag">Coming soon</span>' : ''}</h3>
+    row.innerHTML = `<h3 class="wheel-label" id="wh-${BH.esc(w.id)}">${BH.esc(w.title)}${soon ? ' <span class="soon-tag">Coming soon</span>' : ''}</h3>${w.id === 'guardians' ? `<p class="gwheel-line">${BH.esc(w.blurb)}</p>` : ''}
       <div class="stage-wrap">
         <div class="stage" tabindex="0" aria-label="${BH.esc(w.title)}: rotating ring of bots. Drag or swipe sideways to spin${soon ? '. This row is coming soon' : '; tap a figure to check it into your horde; the small i opens its card'}.">
           <div class="floor"></div>
@@ -239,7 +239,7 @@ BH.mountPacks = function (root) {
       <h2 class="tag" id="ph-packs">Group packs</h2>
       <p class="sub">Group packs bundle a Guardian with the bots that team up with it. Every pack is 25% off the price of the bots inside.${anyOpen ? '' : ' Pack buying opens shortly.'}</p>
     </header>
-    <div class="pack-grid">${packs.map(p => {
+    <div class="pack-grid" id="packRow">${packs.map(p => {
       const known = (p.members || []).map(id => BH.byId(id)).filter(Boolean);
       const faces = known.map(b => `<span class="pack-face" title="${BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name))}">${(typeof BH.figureHTML === 'function') ? BH.figureHTML(b, { uid: 'pk' + b.id, mode: 'wheel', small: true }) : BH.robot(b, 'pk' + b.id)}</span>`).join('');
       const names = known.map(b => BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name)) + (b.cat === 'guardian' ? ' (Guardian)' : '')).join(' · ');
@@ -260,4 +260,5 @@ BH.mountPacks = function (root) {
         </div>
       </article>`;
     }).join('')}</div>`;
+  if (BH.hrow) BH.hrow(root.querySelector('#packRow'), 'packs');
 };

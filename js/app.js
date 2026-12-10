@@ -85,28 +85,53 @@
   BH.signedIn = function () {
     try { const v = JSON.parse(localStorage.getItem('sb-zfejbroayaodtutktvvz-auth-token') || 'null'); return !!(v && v.access_token); } catch (e) { return false; }
   };
+  /* Left-to-right swipe rows (Ken, t200u: prefers sideways scrolling over a long page). Scroll snap + arrow buttons;
+     on desktop a vertical mouse wheel / trackpad scroll moves the row sideways until it reaches an end. */
+  BH.hrow = function (track, label) {
+    if (!track || track.dataset.hrow) return; track.dataset.hrow = '1';
+    track.classList.add('hrow');
+    const box = document.createElement('div'); box.className = 'hrow-box';
+    track.parentNode.insertBefore(box, track); box.appendChild(track);
+    const mk = (d, t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hrow-btn ' + d; b.setAttribute('aria-label', t + (label ? ' ' + label : '')); b.innerHTML = d === 'prev' ? '‹' : '›'; box.appendChild(b); return b; };
+    const prev = mk('prev', 'Scroll left'), next = mk('next', 'Scroll right');
+    const stepBy = dir => track.scrollBy({ left: dir * Math.max(200, track.clientWidth * 0.8), behavior: 'smooth' });
+    prev.onclick = () => stepBy(-1); next.onclick = () => stepBy(1);
+    const upd = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
+    track.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); setTimeout(upd, 50);
+    track.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;                 // trackpad sideways swipe already works
+      const atEnd = (e.deltaY > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) || (e.deltaY < 0 && track.scrollLeft <= 0);
+      if (atEnd) return;                                                    // let the page scroll on
+      e.preventDefault(); track.scrollLeft += e.deltaY;
+    }, { passive: false });
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); stepBy(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stepBy(-1); } });
+    if (!track.hasAttribute('tabindex')) track.tabIndex = 0;
+    BH.hrowUpdate = upd;
+  };
+  /* Stat-card tile for swipe rows. */
+  BH.statTile = b => `<button type="button" class="stat-tile" data-open="${BH.esc(b.id)}" aria-label="Open ${BH.esc(b.name)}">${BH.art && BH.art(b) ? BH.statCardImg(b, '(max-width:760px) 58vw, 240px') : BH.robot(b, 'st' + b.id)}<span class="st-name">${BH.esc(String(b.name).replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, ''))}</span><span class="st-price">${BH.money(b.price)}</span></button>`;
   BH.layout = function (page) {
     const u = BH.user();
     const link = (href, label, key, cls) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}${cls ? ' class="' + cls + '"' : ''}>${label}</a>`;
     document.getElementById('hdr').outerHTML = `
     <div class="proto-bar"><span class="pb-t">Now open · purchases through Stripe</span> · <a href="index.html#explore">Browse the bots</a></div>
     <header class="site"><div class="wrap">
-      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612040827" srcset="images/C-wildstyle-256.png?v=202612040827 256w, images/C-wildstyle-512.png?v=202612040827 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
-      <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn">☰</button>
-      <nav class="main" id="mainNav">
-        ${link('index.html', 'Browse', 'home')}
-        ${link('index.html#explore', 'Bots', 'bots')}
-        <a href="index.html#explore" class="nav-search" id="navSearch" aria-label="Search bots">🔍 Search</a>
-        ${link('pricing.html', 'Pricing', 'pricing')}
-        ${link('safety.html', 'Safety', 'safety')}
-        ${link('faq.html', 'FAQ', 'faq')}
-        ${link('designers.html', 'Designers', 'designers')}
-        ${BH.signedIn() ? link('console.html', 'My console', 'console') : link('login.html', 'Sign in', 'login')}
-        <a href="index.html#explore" class="cta" id="navEarly">Browse the bots</a>
-      </nav></div></header>`;
+      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612101700" srcset="images/C-wildstyle-256.png?v=202612101700 256w, images/C-wildstyle-512.png?v=202612101700 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
+      <div class="hdr-actions">
+        ${BH.signedIn() ? `<a class="btn-login" href="console.html">My horde</a>` : `<a class="btn-login" href="login.html">Log in</a>`}
+        <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav" id="menuBtn"><span aria-hidden="true">☰</span> <span class="mb-t">Menu</span></button>
+        <nav class="main" id="mainNav" aria-label="Main menu">
+          ${BH.signedIn() ? link('console.html', 'My horde', 'console') : link('login.html', 'Log in', 'login')}
+          ${link('membership.html', 'Membership', 'membership')}
+          ${link('index.html#how', 'How it works', 'how')}
+          ${link('safety.html', 'Safety', 'safety')}
+          ${link('faq.html', 'FAQ', 'faq')}
+          ${BH.signedIn() ? '<button type="button" class="nav-out" id="navOut">Log out</button>' : ''}
+        </nav>
+      </div></div></header>`;
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
-      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612040827" srcset="images/C-wildstyle-256.png?v=202612040827 256w, images/C-wildstyle-512.png?v=202612040827 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
+      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612101700" srcset="images/C-wildstyle-256.png?v=202612101700 256w, images/C-wildstyle-512.png?v=202612101700 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
         <p>BotHorde is how you harness a horde of bots in Grok Bot. The store is open. Browse. Purchases through Stripe.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
@@ -125,8 +150,15 @@
       nav.classList.remove('open');
       mb.setAttribute('aria-expanded', 'false');
     }));
-    const ne = document.getElementById('navEarly');
-    if (ne) ne.onclick = e => { const t = document.getElementById('explore'); if (t) { e.preventDefault(); nav.classList.remove('open'); t.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#explore'); } };
+    const close = () => { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); };
+    document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('.hdr-actions')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    const out = document.getElementById('navOut');
+    if (out) out.onclick = async () => {
+      try { if (BH.sb && BH.sb.auth) await BH.sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+      try { localStorage.removeItem('sb-zfejbroayaodtutktvvz-auth-token'); } catch (e) {}
+      location.href = 'index.html';
+    };
     BH.mountGrokBadges();
   };
 
@@ -139,7 +171,7 @@
   BH.revLabel = b => b && /^\d+\.\d+\.\d+$/.test(b.revision || '') ? 'r' + b.revision : '';
   BH.shaOk = b => !!b && /^[0-9a-f]{64}$/.test(b.sha256 || '');
   BH.revTag = b => BH.revLabel(b) ? '<div class="rev-row"><span class="rev-tag">' + BH.esc(BH.revLabel(b)) + (b.review === 'cleared_security' ? ' · Security cleared' : '') + '</span></div>' : '';
-  BH.fileInfo = b => (BH.revLabel(b) || BH.shaOk(b)) ? `<div class="file-info">
+  BH.fileInfo = b => (BH.revLabel(b) || BH.shaOk(b)) ? `<div class="file-info">${BH.zipIcon ? BH.zipIcon(b) : ''}
             ${BH.revLabel(b) ? `<p><b>Revision:</b> ${BH.esc(BH.revLabel(b))}${b.review === 'cleared_security' ? ' <span class="ok-tag">Security cleared</span>' : ''}</p>` : ''}
             ${BH.shaOk(b) ? `<p><b>SHA-256 of the zip:</b></p><code class="sha">${BH.esc(b.sha256)}</code><p class="fine">After you download, compare this fingerprint with your file to confirm it is the reviewed version.</p>` : ''}
           </div>` : '';
@@ -409,7 +441,8 @@
     }
     d.innerHTML = `<button class="bc-x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button>
       <div class="bc-body">
-        ${BH.tcard(b, 'm', 'aria-label="' + BH.esc(b.name) + ' card"')}
+        <div class="bc-left">${BH.tcard(b, 'm', 'aria-label="' + BH.esc(b.name) + ' card"')}
+        ${BH.art && BH.art(b) ? `<figure class="bc-stat">${BH.statCardImg(b, '(max-width:760px) 80vw, 300px')}<figcaption class="fine">Stat card · Guardian Library v1.0</figcaption></figure>` : ''}</div>
         <div class="bc-side">
           <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>
           <h3>${BH.esc(b.name)}</h3>

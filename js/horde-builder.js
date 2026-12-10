@@ -114,12 +114,25 @@
     for (let r = 0; r < R; r++) ranks.push(centerOut(order.slice(r * per, (r + 1) * per)));
     const slots = Math.max(per, 1) + (R > 1 ? 0.5 : 0);
     const slot = (W - 16) / slots;
-    const size = Math.max(70, Math.min(mobile ? 170 : 220, slot / 0.46));
-    const topPad = 46;                                        // keeps the BotHorde logo (top-left) clear of heads
-    const rowStep = size * (R >= 3 ? 0.26 : 0.2);
-    const foot = size * 0.06;
-    const lift = size * 0.184;                                // empty canvas under the feet (feet at y 418 of 512)
-    const H = n ? Math.round(topPad + foot + size * 0.78 + (R - 1) * rowStep) : Math.round(mobile ? 150 : 190);
+    /* Guardian Library v1.0 group poses: 1:2 canvas (512x1024), anchor (256,992) on the row's ground line.
+       Per the stacking notes, each row in front is dropped so its tallest head stays below the lowest face
+       bottom of the row behind (+12 px canvas margin): no face is ever covered. */
+    const size = Math.max(64, Math.min(mobile ? 120 : 150, slot / 0.5));
+    const topPad = 40;                                        // keeps the BotHorde logo (top-left) clear of heads
+    const meta = id => (BH.ART_V1 && BH.ART_V1[id]) || { f: [0, 110, 0, 140], h: 40 };
+    const scaleOf = r => Math.max(0.8, 1 - r * 0.07);
+    const H2 = r => 2 * size * scaleOf(r);                    // on-screen height of a pose in row r
+    const ground = [0];
+    for (let r = 1; r < R; r++) {
+      const front = ranks[r - 1], back = ranks[r];
+      const headTop = Math.min.apply(null, front.map(b => meta(b.id).h));           // highest head in front
+      const faceBot = Math.max.apply(null, back.map(b => { const f = meta(b.id).f; return f[1] + f[3]; }));
+      const need = (992 - headTop) / 1024 * H2(r - 1) - (992 - faceBot - 12) / 1024 * H2(r);
+      ground.push(ground[r - 1] + Math.max(size * 0.12, need));
+    }
+    const lift = size * 2 * (32 / 1024);                      // empty canvas under the feet
+    const top = n ? Math.max.apply(null, ranks.map((rk, r) => ground[r] + (992 - Math.min.apply(null, rk.map(b => meta(b.id).h).concat([992]))) / 1024 * H2(r))) : 0;
+    const H = n ? Math.round(topPad + 8 + top) : Math.round(mobile ? 150 : 190);
     stage.style.setProperty('--hb-size', size + 'px');
     crowd.style.height = H + 'px';
     stage.style.minHeight = H + 'px';
@@ -128,13 +141,13 @@
 
     ranks.forEach((rank, r) => {
       const m = rank.length;
-      const s = Math.max(0.78, 1 - r * 0.08);
+      const s = scaleOf(r);
       const shift = R > 1 ? (r % 2 ? 0.25 : -0.25) * slot : 0;
       rank.forEach((b, j) => {
         const el = nodes.get(b.id); if (!el) return;
         const hh = hash(b.id);
         const x = (j - (m - 1) / 2) * slot + shift;
-        const bottom = foot - lift * s + r * rowStep;
+        const bottom = 8 - lift * s + ground[r];
         el.style.setProperty('--x', x.toFixed(1) + 'px');
         el.style.setProperty('--b', bottom.toFixed(1) + 'px');
         el.style.setProperty('--s', s.toFixed(3));
@@ -146,11 +159,9 @@
   }
 
   function figureHTML(b) {
-    const small = (stage.clientWidth || 600) < 560;
-    const src = (small && b.img) ? Object.assign({}, b, { img: String(b.img).replace('-512.webp', '-256.webp') }) : b;
     const fig = (typeof BH.figureHTML === 'function')
-      ? BH.figureHTML(src, { uid: 'hb' + b.id, mode: 'crowd', small })
-      : BH.robot(src, 'hb' + b.id);
+      ? BH.figureHTML(b, { uid: 'hb' + b.id, mode: 'crowd' })
+      : BH.robot(b, 'hb' + b.id);
     return `<span class="hb-fig">${fig}</span>`;
   }
 

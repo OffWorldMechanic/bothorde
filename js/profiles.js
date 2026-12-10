@@ -240,16 +240,16 @@ BH.PROFILES = {
 
 BH.WHEELS = [
   {
+    id: 'guardians',
+    title: 'Guardians',
+    blurb: 'Guardians are the managers: they build group chats from your horde. $5, plus one regular bot free.',
+    ids: ['guardian-alpha', 'guardian-hargrave', 'guardian-onkel-adler', 'guardian-sloane']
+  },
+  {
     id: 'historical',
     title: 'Historical Figures',
     blurb: 'Historical portrayals of people from history, with deep knowledge of their own time. Conversations are imagined, grounded in the historical record.',
     ids: ['george-washington-historical-portrayal', 'benjamin-franklin-historical-portrayal', 'samuel-adams-patriot-of-boston-historical-portrayal', 'leif-erikson-historical-portrayal', 'kenneth-macalpin-king-of-scots-historical-portrayal', 'abraham-lincoln-historical-portrayal', 'alexander-hamilton-historical-portrayal', 'angelica-schuyler-church-historical-portrayal', 'eliza-hamilton-historical-portrayal', 'dr-martin-luther-king-jr-historical-portrayal', 'augustus-caesar-historical-portrayal']
-  },
-  {
-    id: 'guardians',
-    title: 'Guardians',
-    blurb: 'The managers of your horde. $5 each, and you pick any regular bot free.',
-    ids: ['guardian-alpha', 'guardian-hargrave', 'guardian-onkel-adler', 'guardian-sloane']
   },
   {
     id: 'legal-business',
@@ -283,7 +283,7 @@ BH.PACKS = [
     was: 13,
     name: 'Small Business Pack',
     revision: '1.0.0',
-    blurb: 'Guardian Hargrave with four specialists for running and growing a small business.',
+    blurb: 'Ask one question and get a team meeting: pricing, marketing, a contract check and startup money, talked through together in one group chat.',
     members: ['guardian-hargrave', 'marcus-bell-small-business-owner-from-columbus-ohio', 'dana-whitfield-startup-founder-from-austin', 'luca-park-marketing-founder-from-denver', 'teddy-quinn-lawyer-from-boston'],
   },
   {
@@ -292,7 +292,7 @@ BH.PACKS = [
     was: 13,
     name: 'Gamer Pack',
     revision: '1.0.0',
-    blurb: 'Guardian Alpha with a teen gamer, a PC helper and the Devil and Angel for game-night banter.',
+    blurb: 'Game-night crew: build tips, PC fixes and friendly trash talk in one group chat, with the Devil and Angel arguing every choice.',
     members: ['guardian-alpha', 'jimmy-from-las-vegas', 'tech-from-seattle', 'the-devil-on-your-shoulder', 'the-angel-on-your-shoulder'],
   },
   {
@@ -301,7 +301,7 @@ BH.PACKS = [
     was: 13,
     name: 'Vacation Planning Pack',
     revision: '1.0.0',
-    blurb: 'Guardian Alpha with four travel helpers for deals, itineraries, road trips and a trip journal.',
+    blurb: 'Plan a trip as a group: deals, a day-by-day plan, road-trip stops and a trip journal, all hashed out in one chat.',
     members: ['guardian-alpha', 'sunny-castillo-travel-deals-from-miami', 'captain-ray-holloway-trip-lead-from-san-diego', 'traveler-from-route-66', 'tess-mcallister-trip-journal-from-nashville'],
   },
 ];

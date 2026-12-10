@@ -91,7 +91,46 @@
 <path d="M18 102v14c0 6 19 9 42 9s42-3 42-9v-14z" fill="url(#${G}p)" stroke="${O}" stroke-width="3"/><ellipse cx="60" cy="102" rx="42" ry="9" fill="#2d2420" stroke="${O}" stroke-width="3"/><ellipse cx="60" cy="102" rx="36" ry="6.2" fill="none" stroke="${tc}" stroke-width="2" opacity=".9"/>${starPolys(G, 112, 7.4, 15.5)}</svg>`;
   }
 
+
+  /* ONE helper for every bot picture on the site (Guardian Library v1.0 art, Dec 10 2026).
+     Any bot whose img is assets/real/<id>-512.webp gets the v1 set: statue (figure on the site pedestal) 256/512/1024,
+     figure-only stills, animations, the 1:2 group pose and the stat card. Pages must call these instead of building paths. */
+  BH.ASSET_V = BH.ASSET_V || '202612101700';
+  const ART_RE = /^assets\/real\/([a-z0-9]+(?:-[a-z0-9]+)*)-(?:256|512|1024)\.webp(?:\?v=\d+)?$/;
+  BH.artId = function (b) { if (!b) return ''; const m = ART_RE.exec(String(b.img || '')); return m ? m[1] : ''; };
+  const av = () => '?v=' + BH.ASSET_V;
+  BH.art = function (b) {
+    const id = BH.artId(b); if (!id) return null;
+    const p = (d, f) => 'assets/' + d + '/' + f + av();
+    return {
+      id,
+      statue: s => p('real', id + '-' + s + '.webp'),
+      statueSet: p('real', id + '-512.webp') + ' 512w, ' + p('real', id + '-1024.webp') + ' 1024w',
+      fig: s => p('fig', id + '-' + s + '.webp'),
+      figSet: p('fig', id + '-512.webp') + ' 512w, ' + p('fig', id + '-1024.webp') + ' 1024w',
+      anim: p('anim', id + '.webm'), anim1024: p('anim', id + '-1024.webm'), animp: p('animp', id + '.webp'),
+      group: p('group', id + '.webp'), groupWebm: p('group', id + '.webm'), groupPoster: p('group', id + '-poster.webp'),
+      card: p('card', id + '-750.webp'), cardSet: p('card', id + '-375.webp') + ' 375w, ' + p('card', id + '-750.webp') + ' 750w'
+    };
+  };
+  /* Static statue <img>: square, contain, transparent, crisp (512 on phones, 1024 on HD screens). */
+  BH.statueImg = function (b, sizes, cls) {
+    const a = BH.art(b); if (!a) return '';
+    return `<img class="bh-statue${cls ? ' ' + cls : ''}" src="${a.statue(512)}" srcset="${a.statueSet}" sizes="${sizes || '(max-width:760px) 160px, 240px'}" width="512" height="512" alt="${BH.esc((b.name || 'Bot').replace(' (Preview)', ''))}" loading="lazy" decoding="async" draggable="false">`;
+  };
+  /* Guardian Designer stat card (750x1106), lazy, 375w/750w. */
+  BH.statCardImg = function (b, sizes) {
+    const a = BH.art(b); if (!a) return '';
+    return `<img class="bh-card" src="${a.card}" srcset="${a.cardSet}" sizes="${sizes || '(max-width:760px) 62vw, 260px'}" width="750" height="1106" alt="${BH.esc(b.name || 'Bot')} stat card" loading="lazy" decoding="async">`;
+  };
+  /* Small zip-file icon with the bot's statue on it, for download rows. */
+  BH.zipIcon = function (b) {
+    const a = BH.art(b);
+    return `<span class="bh-zip" aria-hidden="true"><span class="bh-zip-tab">ZIP</span>${a ? `<img src="${a.statue(256)}" width="256" height="256" alt="" loading="lazy" decoding="async">` : ''}</span>`;
+  };
+
   BH.robot = function (bot, uid) {
+    if (BH.artId(bot)) return BH.statueImg(bot, bot.imgSizes);
     const a0 = bot.art || {}, a = { c1: okHex(a0.c1, '#ff7a00'), c2: okHex(a0.c2, '#1f8bff'), eye: okHex(a0.eye, '#19e3ff') };
     const kind = pieceKind(bot);
     const G = 'f' + String(uid || bot.id || 'x').replace(/\W/g, '');

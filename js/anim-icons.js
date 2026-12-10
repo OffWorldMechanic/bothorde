@@ -38,32 +38,40 @@
     return `<img class="bh-stars" src="assets/layers/stars-512.webp${v()}" alt="" aria-hidden="true" style="clip-path:inset(0 ${(100 - edge / 5.12).toFixed(2)}% 0 0)">`;
   }
 
-  /* mode 'wheel': pedestal + (stars if rated) + figure.  mode 'crowd': figure only, no pedestal, no stars. */
+  /* mode 'wheel': pedestal + (stars if rated) + figure (Guardian Library v1.0, feet on y=418/512).
+     mode 'crowd': the 1:2 group pose (512x1024) for the horde photo, no pedestal.
+     Stills use srcset 512w/1024w so desktop is crisp; animation: 1024 WebM on wide screens, 512 WebM on phones,
+     512 animated WebP (alpha) on Safari / iOS. No placeholder colors: the still is decoded before it is shown. */
   BH.figureHTML = function (bot, opts) {
     opts = opts || {};
-    if (!BH.hasFig(bot)) {
+    const a = BH.art ? BH.art(bot) : null;
+    if (!a) {
       if (opts.mode === 'crowd') {
         const still = BH.safeImg(bot.img) || BH.iconUrl(bot.icon_path) || '';
         if (still) return `<span class="bh-fw bh-old"><img class="bh-fig-img" src="${BH.esc(still)}" alt="${BH.esc((bot.name || 'Bot').replace(' (Preview)', ''))}" decoding="async" draggable="false"></span>`;
       }
       return BH.robot(bot, opts.uid);
     }
-    const size = opts.small ? 256 : 512;
     const alt = BH.esc((bot.name || 'Bot').replace(' (Preview)', ''));
-    const fw = `<span class="bh-fw" data-anim="assets/anim/${bot.id}.webm${v()}" data-animp="assets/animp/${bot.id}.webp${v()}"><img class="bh-fig-img" src="assets/fig/${bot.id}-${size}.webp${v()}" alt="${alt}" decoding="async" draggable="false"></span>`;
-    if (opts.mode === 'crowd') return fw;
-    return `<span class="bh-stack"><img class="bh-ped" src="assets/layers/pedestal-${size}.webp${v()}" alt="" aria-hidden="true" decoding="async">${starsClip(bot)}${fw}</span>`;
+    if (opts.mode === 'crowd') {
+      return `<span class="bh-fw bh-pose" data-anim="${a.groupWebm}" data-animp="${a.group}"><img class="bh-fig-img" src="${a.groupPoster}" width="512" height="1024" alt="${alt}" decoding="async" draggable="false"></span>`;
+    }
+    const sizes = opts.sizes || '(max-width:760px) 225px, 150px';
+    const big = !phone() && (window.devicePixelRatio || 1) >= 1.5;
+    const fw = `<span class="bh-fw" data-anim="${big ? a.anim1024 : a.anim}" data-animp="${a.animp}"><img class="bh-fig-img" src="${a.fig(512)}" srcset="${a.figSet}" sizes="${sizes}" width="512" height="512" alt="${alt}" decoding="async" draggable="false"></span>`;
+    return `<span class="bh-stack"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v()}" srcset="assets/layers/pedestal-512.webp${v()} 512w, assets/layers/pedestal-1024.webp${v()} 1024w" sizes="${sizes}" width="512" height="512" alt="" aria-hidden="true" decoding="async">${starsClip(bot)}${fw}</span>`;
   };
+  BH.hasFig = b => !!(BH.art && BH.art(b));
 
   /* ---- on-demand video, capped ---- */
   const playing = new Set();
   const cap = () => (BH.ANIM_WEBP ? (phone() ? 8 : 16) : (phone() ? 10 : 22));
   function stop(fw) {
+    fw.classList.remove('vid-on');   /* still back first, then drop the animation: never an empty frame */
     const vd = fw.querySelector('video');
     if (vd) { vd.pause(); vd.removeAttribute('src'); vd.load(); vd.remove(); }
     const im = fw.querySelector('img.bh-vid');
     if (im) { im.onload = im.onerror = null; im.removeAttribute('src'); im.remove(); }   // frees the decoded frames
-    fw.classList.remove('vid-on');
     playing.delete(fw);
   }
   function start(fw) {
@@ -76,7 +84,7 @@
       const im = document.createElement('img');
       im.className = 'bh-vid'; im.alt = ''; im.decoding = 'async'; im.draggable = false;
       im.setAttribute('aria-hidden', 'true');
-      im.onload = () => { if (im.naturalWidth > 0 && playing.has(fw)) fw.classList.add('vid-on'); else stop(fw); };
+      im.onload = () => { if (!(im.naturalWidth > 0 && playing.has(fw))) return stop(fw); const on = () => { if (playing.has(fw)) requestAnimationFrame(() => fw.classList.add('vid-on')); }; (im.decode ? im.decode().then(on, on) : on()); };
       im.onerror = () => { if (++webpFails >= 3) webpBroken = true; stop(fw); };
       playing.add(fw);
       fw.appendChild(im);
@@ -89,7 +97,7 @@
     vd.className = 'bh-vid'; vd.muted = true; vd.defaultMuted = true; vd.loop = true; vd.playsInline = true; vd.preload = 'auto';
     vd.setAttribute('muted', ''); vd.setAttribute('playsinline', ''); vd.setAttribute('aria-hidden', 'true'); vd.tabIndex = -1;
     vd.addEventListener('loadedmetadata', () => { try { vd.currentTime = Math.random() * (vd.duration || 2); } catch (e) {} }, { once: true });
-    vd.addEventListener('playing', () => fw.classList.add('vid-on'), { once: true });
+    vd.addEventListener('playing', () => { const on = () => { if (playing.has(fw)) fw.classList.add('vid-on'); }; if (vd.requestVideoFrameCallback) vd.requestVideoFrameCallback(on); else setTimeout(on, 80); }, { once: true });
     vd.addEventListener('error', () => stop(fw), { once: true });
     vd.src = src;
     fw.appendChild(vd);
