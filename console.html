@@ -15,16 +15,26 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="css/style.css?v=202612042110">
 <link rel="stylesheet" href="css/console.css?v=202612042110">
+<link rel="stylesheet" href="css/pages.css?v=202612042110">
+<link rel="stylesheet" href="css/horde.css?v=202612042110">
+<link rel="stylesheet" href="css/member.css?v=202612042110">
 </head>
 <body>
 <div id="hdr"></div>
 <main>
   <div class="wrap console">
     <p class="auth-note" id="consoleStatus" role="status">Loading your console…</p>
-    <header class="console-head">
-      <h1 class="auth-title">Member console</h1>
-      <p class="sub">Your deck, downloads, purchases and designer tools. Signed in as <strong id="whoami">…</strong></p>
+    <header class="console-head panel member-top">
+      <div class="mt-id"><span class="mt-av" aria-hidden="true">B</span>
+        <div><h1 class="auth-title" style="margin:0;font-size:1.3em">My BotHorde</h1>
+        <p class="sub" style="margin:0">Signed in as <strong id="whoami">…</strong></p></div></div>
+      <div class="mt-tags"><span class="mt-tag" data-mem-tag>Membership</span><span class="mt-tag" data-2fa-tag>2FA</span><a class="mt-tag" href="#account">Account</a></div>
     </header>
+    <section class="member-builder" aria-label="Your horde">
+      <section class="hb" id="hordeBuilder" aria-labelledby="hb-h"></section>
+      <div class="loyalty-row" id="loyaltyRow" aria-label="Loyalty discounts"></div>
+      <div class="wheels" id="wheels"></div>
+    </section>
     <nav class="console-jump" id="consoleNav" aria-label="Console sections" hidden>
       <a href="#deck">My Deck</a>
       <a href="#bundles">Bundles</a>
@@ -133,8 +143,8 @@
         <section class="panel c-sec" id="membership" aria-labelledby="mem-h">
           <h2 id="mem-h">Membership</h2>
           <p class="mem-price">$4/mo</p>
-          <p>Membership is coming soon. It will be needed to buy, sell and trade. You are not billed.</p>
-          <span class="state soon-tag">Coming soon</span>
+          <div id="memBody"></div>
+          <p class="auth-note" id="memNote" hidden role="status"></p>
         </section>
 
         <section class="panel c-sec" id="account" aria-labelledby="acct-h">
@@ -160,8 +170,7 @@
 
           <div class="twofa">
             <h3>Two-factor sign-in</h3>
-            <p class="fine">Authenticator-app sign-in is coming soon.</p>
-            <button type="button" class="btn ghost small" disabled>Set up two-factor · coming soon</button>
+            <div id="mfaPanel"><p class="fine">Loading…</p></div>
           </div>
 
           <p><button type="button" class="btn ghost small" id="signOut">Sign out</button></p>
@@ -184,6 +193,13 @@
 <script src="js/sb.js?v=202612042110"></script>
 <script src="js/vendor/fflate-0.8.2.min.js"></script>
 <script src="js/horde-zip.js?v=202612042110"></script>
+<script src="js/mfa.js?v=202612042110"></script>
 <script src="js/console.js?v=202612042110"></script>
+<script src="js/anim-icons.js?v=202612042110"></script>
+<script src="js/ring.js?v=202612042110"></script>
+<script src="js/catalog-live.js?v=202612042110"></script>
+<script src="js/horde-builder.js?v=202612042110"></script>
+<script src="js/member.js?v=202612042110"></script>
+<script src="js/member-console.js?v=202612042110"></script>
 </body>
 </html>

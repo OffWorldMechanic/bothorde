@@ -509,6 +509,8 @@
       }
       session = Object.assign({}, session, { user: u.user });
     } catch (e) { status('We couldn’t reach the server. Check your connection and refresh.'); return; }
+    /* Two-factor: once a user has turned it on, this session must be AAL2 before anything shows. */
+    if (BH.mfaGate) { try { await BH.mfaGate(sb); } catch (e) { status('We couldn’t check two-factor. Please refresh.'); return; } }
     state.user = session.user;
     const email = state.user.email || '';
     $('whoami').textContent = email; $('acctEmail').textContent = email;

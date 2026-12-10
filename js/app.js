@@ -115,7 +115,7 @@
       <nav class="f-links" aria-label="Footer"><b>Trust</b>
         <a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="seller-terms.html">Seller Terms</a><a href="safety.html">How we keep bots safe</a><a href="/.well-known/security.txt">Report a security issue</a></nav>
       <nav class="f-links" aria-label="Help"><b>Help</b>
-        <a href="install.html">Install guide</a><a href="faq.html">FAQ</a><a href="pricing.html">Pricing</a><a href="about.html">About BotHorde</a><a href="mailto:help@bothorde.com">help@bothorde.com</a></nav>
+        <a href="install.html">Install guide</a><a href="faq.html">FAQ</a><a href="pricing.html">Pricing</a><a href="membership.html">Membership</a><a href="about.html">About BotHorde</a><a href="mailto:help@bothorde.com">help@bothorde.com</a></nav>
       <nav class="f-links" aria-label="Explore"><b>Explore</b>
         <a href="index.html#explore">Browse bots</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="login.html#designer">Become a Designer</a><a href="login.html">Sign in</a><a href="index.html#early">Get updates</a></nav>
     </div></footer>`;

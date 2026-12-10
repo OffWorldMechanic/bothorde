@@ -17,6 +17,8 @@
   /* ---------- state ---------- */
   let horde = load();
   let owned = new Set();          // slugs the signed-in buyer already owns
+  let ownedShown = [];            // owned bots shown locked in the crowd (signed in)
+  let updates = new Set();        // owned slugs with a newer approved revision
   let shownCents = 0, shownTier = 0;
   const nodes = new Map();        // slug -> crowd element
 
@@ -42,11 +44,14 @@
     const list = slugs.map(botOf).filter(Boolean);
     const n = list.length;
     const was = list.reduce((s, b) => s + centsOf(b), 0);
-    const pct = tierPct(n);
+    const own = n ? owned.size : 0;                 // loyalty: owned bots count toward the tiers
+    const pct = tierPct(n + own);
+    const loyal = pct > tierPct(n);
     const total = Math.round(was * (100 - pct) / 100);
-    return { n, was, pct, total, save: was - total };
+    return { n, was, pct, total, save: was - total, own, loyal };
   }
   function nextTierText(n) {
+    n += owned.size;
     const next = TIERS.slice().reverse().find(t => t.n > n);
     if (!next) return 'Top tier: 30% off';
     const need = next.n - n;
@@ -98,7 +103,7 @@
   function layout() {
     const W = stage.clientWidth || 600;
     const mobile = W < 560;
-    const bots = horde.map(botOf).filter(Boolean);
+    const bots = ownedShown.filter(s => !horde.includes(s)).concat(horde).map(botOf).filter(Boolean);
     const n = bots.length;
     /* Team-photo layout (Ken, Dec 4): clear rows across the full width, back rows higher and a little smaller,
        each row offset half a slot so every face shows between the heads in front. Bodies may overlap, heads never. */
@@ -149,14 +154,20 @@
     return `<span class="hb-fig">${fig}</span>`;
   }
 
-  function makeNode(b) {
+  function makeNode(b, locked) {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = 'hb-bot' + (isGuardian(b) ? ' guardian' : '');
+    el.className = 'hb-bot' + (isGuardian(b) ? ' guardian' : '') + (locked ? ' owned' : '');
     el.dataset.slug = b.id;
-    el.setAttribute('data-hb-remove', b.id);
-    el.setAttribute('aria-label', 'Remove ' + b.name + ' from your horde');
-    el.innerHTML = figureHTML(b);
+    if (locked) {
+      el.setAttribute('data-hb-owned', b.id);
+      el.setAttribute('aria-label', b.name + ' (in your horde). Open to see updates');
+      el.innerHTML = figureHTML(b) + '<i class="hb-upd" aria-hidden="true" hidden>&#8593;</i><i class="hb-lock" aria-hidden="true"></i>';
+    } else {
+      el.setAttribute('data-hb-remove', b.id);
+      el.setAttribute('aria-label', 'Remove ' + b.name + ' from your horde');
+      el.innerHTML = figureHTML(b);
+    }
     crowd.appendChild(el);
     nodes.set(b.id, el);
     if (typeof BH.animWatch === 'function') BH.animWatch(el);
@@ -227,7 +238,7 @@
     sub.hidden = !(p.save > 0);
     if (p.save > 0) {
       disc.hidden = false;
-      tier.textContent = `${p.pct}% horde discount`;
+      tier.textContent = p.loyal ? `You own ${p.own} bot${p.own === 1 ? '' : 's'}, so you get ${p.pct}% off` : `${p.pct}% horde discount`;
       save.textContent = '−' + money(p.save);
     } else {
       disc.hidden = true;
@@ -245,8 +256,8 @@
     buy.textContent = blocked ? 'Opening soon' : (p.n >= MIN_BUY ? `Buy your horde ${money(p.total)}` : (p.n === 1 ? `Buy this bot ${money(p.total)}` : 'Buy your horde'));
     if (blocked) say('Some bots in your horde aren’t for sale yet. You can leave them in the horde, or remove them to check out the rest.');
     $('hbClear').disabled = p.n === 0;
-    $('hbEmpty').hidden = p.n > 0;
-    root.classList.toggle('has-bots', p.n > 0);
+    $('hbEmpty').hidden = p.n > 0 || ownedShown.length > 0;
+    root.classList.toggle('has-bots', p.n > 0 || ownedShown.length > 0);
   }
 
   /* ---------- add / remove ---------- */
@@ -273,6 +284,7 @@
   }
 
   function removeBot(slug) {
+    if (ownedShown.includes(slug)) return;          // owned bots stay locked in
     const el = nodes.get(slug);
     horde = horde.filter(s => s !== slug);
     nodes.delete(slug);
@@ -282,8 +294,9 @@
   }
 
   function clearHorde() {
-    const els = [...nodes.values()];
-    horde = []; nodes.clear(); save();
+    const els = horde.map(s => nodes.get(s)).filter(Boolean);   // only new picks; owned bots stay
+    horde.forEach(s => nodes.delete(s));
+    horde = []; save();
     els.forEach((el, i) => setTimeout(() => flyOut(el), reduce.matches ? 0 : i * 35));
     setTimeout(() => layout(), reduce.matches ? 0 : els.length * 35 + 400);
     renderTotals(); syncButtons(); say(els.length ? 'Horde cleared. Start again whenever you like.' : '');
@@ -363,7 +376,7 @@
     confirm_your_email_first: 'Please confirm your email first. Check your inbox for the link we sent.',
     checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
     not_for_sale: 'One of the bots in your horde isn’t available to buy right now. Remove it and try again.',
-    horde_too_small: 'A horde needs at least 2 bots.',
+    horde_too_small: 'A horde needs at least 2 new bots (or 1 when you already own 2 or more).',
     horde_bots_unavailable: 'Some bots in your horde aren’t available to buy yet. Remove them and try again.',
     checkout_unavailable: 'Checkout is unavailable right now. Please try again in a minute.'
   };
@@ -386,8 +399,9 @@
       say('Some bots in your horde aren’t for sale yet. Remove them to check out, or wait until they open.');
       return;
     }
-    if (horde.length === 1) { buySingle(btn); return; }
-    if (horde.length < MIN_BUY) return;
+    const loyalOne = horde.length === 1 && !isGuardian(botOf(horde[0])) && priceOf(horde).pct > 0;
+    if (horde.length === 1 && !loyalOne) { buySingle(btn); return; }
+    if (horde.length < MIN_BUY && !loyalOne) return;
     const token = sessionToken();
     if (!token) { location.assign('login.html?msg=signin'); return; }
     btn.disabled = true; say('Opening secure checkout…');
@@ -423,14 +437,30 @@
       owned = new Set((o || []).map(r => slugById.get(r.bot_id)).filter(Boolean));
       // Drop bots the buyer already owns from a saved horde.
       const drop = horde.filter(s => owned.has(s));
-      if (drop.length) { drop.forEach(s => { const el = nodes.get(s); if (el) el.remove(); nodes.delete(s); }); horde = horde.filter(s => !owned.has(s)); save(); layout(); renderTotals(); }
+      if (drop.length) { drop.forEach(s => { const el = nodes.get(s); if (el) el.remove(); nodes.delete(s); }); horde = horde.filter(s => !owned.has(s)); save(); }
+      showOwned();
       syncButtons();
+      document.dispatchEvent(new CustomEvent('bh-owned', { detail: { owned: [...owned] } }));
     } catch (e) { /* leave as is */ }
+  }
+
+  /* Owned bots stand in the crowd, locked in. Tap one to see its revision (js/member.js). */
+  function showOwned() {
+    ownedShown = [...owned].filter(s => botOf(s));
+    ownedShown.forEach(s => { if (!nodes.has(s)) makeNode(botOf(s), true); });
+    setUpdates(updates);
+    layout(); renderTotals();
+  }
+  function setUpdates(set) {
+    updates = new Set(set || []);
+    ownedShown.forEach(s => { const el = nodes.get(s); const i = el && el.querySelector('.hb-upd'); if (i) i.hidden = !updates.has(s); if (el) el.classList.toggle('has-upd', updates.has(s)); });
   }
 
   /* ---------- events ---------- */
   document.addEventListener('click', ev => {
     const t = ev.target;
+    const ow = t.closest && t.closest('[data-hb-owned]');
+    if (ow) { ev.preventDefault(); document.dispatchEvent(new CustomEvent('bh-owned-tap', { detail: { slug: ow.getAttribute('data-hb-owned') } })); return; }
     const rm = t.closest && t.closest('[data-hb-remove]');
     if (rm) { ev.preventDefault(); removeBot(rm.getAttribute('data-hb-remove')); return; }
     const one = t.closest && t.closest('[data-hb-add]');
@@ -474,6 +504,7 @@
     horde = horde.filter(s => botOf(s));
     if (horde.length !== before) { save(); [...nodes.keys()].forEach(s => { if (!horde.includes(s)) { nodes.get(s).remove(); nodes.delete(s); } }); }
     horde.forEach(s => { if (!nodes.has(s)) makeNode(botOf(s)); });
+    if (owned.size) showOwned();
     layout(); renderTotals(); decorateWheels(); decoratePacks(); syncButtons();
   });
 
@@ -483,5 +514,6 @@
   layout(); renderTotals(); decorateWheels(); decoratePacks(); syncButtons();
   loadOwned();
 
-  BH.hordeBuilder = { add: addBots, remove: removeBot, clear: clearHorde, price: () => priceOf(horde), list: () => horde.slice() };
+  BH.hordeBuilder = { add: addBots, remove: removeBot, clear: clearHorde, price: () => priceOf(horde), list: () => horde.slice(),
+    owned: () => [...owned], setUpdates, reloadOwned: loadOwned };
 })();
