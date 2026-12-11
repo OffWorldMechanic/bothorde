@@ -95,7 +95,7 @@
   /* ONE helper for every bot picture on the site (Guardian Library v1.0 art, Dec 10 2026).
      Any bot whose img is assets/real/<id>-512.webp gets the v1 set: statue (figure on the site pedestal) 256/512/1024,
      figure-only stills, animations, the 1:2 group pose and the stat card. Pages must call these instead of building paths. */
-  BH.ASSET_V = BH.ASSET_V || '202612110945';
+  BH.ASSET_V = BH.ASSET_V || '202612111000';
   const ART_RE = /^assets\/real\/([a-z0-9]+(?:-[a-z0-9]+)*)-(?:256|512|1024)\.webp(?:\?v=\d+)?$/;
   BH.artId = function (b) { if (!b) return ''; const m = ART_RE.exec(String(b.img || '')); return m ? m[1] : ''; };
   const av = () => '?v=' + BH.ASSET_V;
@@ -122,7 +122,7 @@
     const a = BH.art(b); if (!a) return '';
     /* Still figure on the site's new pedestal, with live gold rating stars (if the bot has ratings). One look on every page. */
     const v = '?v=' + (BH.ASSET_V || ''), alt = BH.esc((b.name || 'Bot').replace(' (Preview)', ''));
-    const sz = sizes || '(max-width:760px) 160px, 240px';
+    const sz = sizes || '(max-width:760px) 160px, 360px';
     return `<span class="bh-stack bh-still${cls ? ' ' + cls : ''}"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v}" srcset="assets/layers/pedestal-512.webp${v} 512w, assets/layers/pedestal-1024.webp${v} 1024w" sizes="${sz}" width="512" height="512" alt="" aria-hidden="true" loading="lazy" decoding="async">${BH.starsLayer ? BH.starsLayer(b) : ''}<span class="bh-fw${a.id === 'rocco-the-thrift-raccoon-from-reno' ? ' bh-half' : ''}"${BH.cxStyle(b)}><img class="bh-fig-img" src="${a.fig(512)}" srcset="${a.figSet}" sizes="${sz}" width="512" height="512" alt="${alt}" loading="lazy" decoding="async" draggable="false"></span></span>`;
   };
   /* Guardian Designer stat card (750x1106), lazy, 375w/750w. */

@@ -11,7 +11,7 @@
    Videos are created on demand, only while a figure is near the front of a wheel and on screen, with a global cap, then removed. */
 (function () {
   if (!window.BH) return;
-  BH.ASSET_V = BH.ASSET_V || '202612110945';
+  BH.ASSET_V = BH.ASSET_V || '202612111000';
   BH.FIG_IDS = ["abraham-lincoln-historical-portrayal", "alexander-hamilton-historical-portrayal", "amara-okafor-chef-from-houston", "angelica-schuyler-church-historical-portrayal", "augustus-caesar-historical-portrayal", "benjamin-franklin-historical-portrayal", "bernie-kowalski-chef-from-chicago", "budget-coach-from-detroit", "captain-ray-holloway-trip-lead-from-san-diego", "captain-red-mags-calloway-privateer-from-charleston", "cook-from-louisiana", "dana-whitfield-startup-founder-from-austin", "darnell-price-lawyer-from-atlanta", "doctor-from-appalachia", "dr-martin-luther-king-jr-historical-portrayal", "dr-naomi-fields-school-counselor-from-ann-arbor", "eliza-hamilton-historical-portrayal", "farmer-from-georgia", "george-washington-historical-portrayal", "gloria-ruiz-personal-assistant-from-phoenix", "grumbles-krampton-christmas-planner-from-grand-marais", "guardian-alpha", "guardian-hargrave", "guardian-onkel-adler", "guardian-sloane", "hank-doyle-errand-runner-from-kansas-city", "ingrid-halvorsen-lawyer-from-minneapolis", "jimmy-from-las-vegas", "june-albright-professional-organizer-from-portland-oregon", "kenji-morales-chef-from-honolulu", "kenneth-macalpin-king-of-scots-historical-portrayal", "lawyer-from-brooklyn", "leif-erikson-historical-portrayal", "luca-park-marketing-founder-from-denver", "marcus-bell-small-business-owner-from-columbus-ohio", "marisol-vega-lawyer-from-el-paso", "master-mechanic-from-los-angeles", "mechanic-from-ohio", "mr-luis-ortega-math-teacher-from-albuquerque", "mrs-evelyn-carter-reading-teacher-from-raleigh", "one-eye-barnaby-teach-storyteller-from-port-royal-jamaica", "priya-nair-nurse-from-charlotte", "rocco-the-thrift-raccoon-from-reno", "rosa-delgado-chef-from-san-antonio", "samuel-adams-patriot-of-boston-historical-portrayal", "shopkeeper-from-memphis", "sunny-castillo-travel-deals-from-miami", "tech-from-seattle", "teddy-quinn-lawyer-from-boston", "tess-mcallister-trip-journal-from-nashville", "the-angel-on-your-shoulder", "the-devil-on-your-shoulder", "trainer-from-west-texas", "traveler-from-route-66", "walt-brennan-handyman-from-pittsburgh"];
   const FIG = new Set(BH.FIG_IDS);
   const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -64,8 +64,8 @@
     if (opts.mode === 'crowd') {
       return `<span class="bh-fw bh-pose${half(bot)}" data-anim="${a.groupWebm}" data-animp="${a.group}"><img class="bh-fig-img" src="${a.groupPoster}" width="512" height="1024" alt="${alt}" decoding="async" draggable="false"></span>`;
     }
-    const sizes = opts.sizes || '(max-width:760px) 225px, 150px';
-    const big = !phone() && (window.devicePixelRatio || 1) >= 1.5;
+    const sizes = opts.sizes || '(max-width:760px) 225px, 340px';
+    const big = !phone() && (window.devicePixelRatio || 1) >= 1.25;
     const hd = !touchPhone && !phone();
     const fw = `<span class="bh-fw${half(bot)}"${BH.cxStyle ? BH.cxStyle(bot) : ''} data-anim="${big ? a.anim1024 : a.anim}" data-animp="${a.animp}"><img class="bh-fig-img" src="${a.fig(512)}"${hd ? ` srcset="${a.figSet}" sizes="${sizes}"` : ''} width="512" height="512" alt="${alt}" decoding="async" draggable="false"></span>`;
     return `<span class="bh-stack"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v()}"${hd ? ` srcset="assets/layers/pedestal-512.webp${v()} 512w, assets/layers/pedestal-1024.webp${v()} 1024w" sizes="${sizes}"` : ''} width="512" height="512" alt="" aria-hidden="true" decoding="async">${starsClip(bot)}${fw}</span>`;

@@ -30,7 +30,7 @@
     };
     b.memberFig = uid => {
       const still = has('icon.png') ? pub(sub, has('icon-512.png') ? 'icon-512.png' : 'icon.png') : b.cardUrl;
-      const set = (has('icon-512.png') && has('icon-1024.png') && !matchMedia('(max-width:760px)').matches) ? ` srcset="${esc(pub(sub, 'icon-512.png'))} 512w, ${esc(pub(sub, 'icon-1024.png'))} 1024w" sizes="150px"` : '';
+      const set = (has('icon-512.png') && has('icon-1024.png') && !matchMedia('(max-width:760px)').matches) ? ` srcset="${esc(pub(sub, 'icon-512.png'))} 512w, ${esc(pub(sub, 'icon-1024.png'))} 1024w" sizes="340px"` : '';
       const anim = has('icon-animated.webp') ? ` data-animp="${esc(pub(sub, 'icon-animated.webp'))}"` : '';
       const ped = `assets/layers/pedestal-512.webp?v=${BH.ASSET_V}`;
       return `<span class="bh-stack"><img class="bh-ped" src="${ped}" width="512" height="512" alt="" aria-hidden="true" decoding="async">${BH.starsLayer ? BH.starsLayer(b) : ''}` +
