@@ -1007,3 +1007,5 @@ html{-webkit-tap-highlight-color:transparent}
 @media (max-width:760px){
   .wheels .item .lbl{margin-top:calc(var(--isz,130px)*-.42)}
 }
+/* v1.1 rarity tier tag on profiles: subtle tint by tier */
+.cat-tag.rt-legendary{color:#ffd400}.cat-tag.rt-epic{color:#c79bff}.cat-tag.rt-rare{color:#19e3ff}.cat-tag.rt-common{color:#aab2c8}

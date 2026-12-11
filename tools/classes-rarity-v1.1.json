@@ -1,0 +1,222 @@
+{
+ "samuel-adams-patriot-of-boston-historical-portrayal": {
+  "class": "Advocate",
+  "rarity": "Epic"
+ },
+ "guardian-alpha": {
+  "class": "Guardian of the Horde",
+  "rarity": "Legendary"
+ },
+ "amara-okafor-chef-from-houston": {
+  "class": "Chef",
+  "rarity": "Rare"
+ },
+ "doctor-from-appalachia": {
+  "class": "Healer",
+  "rarity": "Epic"
+ },
+ "angelica-schuyler-church-historical-portrayal": {
+  "class": "Storyteller",
+  "rarity": "Rare"
+ },
+ "augustus-caesar-historical-portrayal": {
+  "class": "Historian",
+  "rarity": "Legendary"
+ },
+ "one-eye-barnaby-teach-storyteller-from-port-royal-jamaica": {
+  "class": "Storyteller",
+  "rarity": "Common"
+ },
+ "bernie-kowalski-chef-from-chicago": {
+  "class": "Chef",
+  "rarity": "Common"
+ },
+ "farmer-from-georgia": {
+  "class": "Crafter",
+  "rarity": "Epic"
+ },
+ "dana-whitfield-startup-founder-from-austin": {
+  "class": "Strategist",
+  "rarity": "Common"
+ },
+ "darnell-price-lawyer-from-atlanta": {
+  "class": "Advocate",
+  "rarity": "Epic"
+ },
+ "traveler-from-route-66": {
+  "class": "Explorer",
+  "rarity": "Common"
+ },
+ "eliza-hamilton-historical-portrayal": {
+  "class": "Advocate",
+  "rarity": "Epic"
+ },
+ "mrs-evelyn-carter-reading-teacher-from-raleigh": {
+  "class": "Mentor",
+  "rarity": "Rare"
+ },
+ "benjamin-franklin-historical-portrayal": {
+  "class": "Crafter",
+  "rarity": "Epic"
+ },
+ "gloria-ruiz-personal-assistant-from-phoenix": {
+  "class": "Planner",
+  "rarity": "Common"
+ },
+ "grumbles-krampton-christmas-planner-from-grand-marais": {
+  "class": "Planner",
+  "rarity": "Epic"
+ },
+ "the-angel-on-your-shoulder": {
+  "class": "Mentor",
+  "rarity": "Rare"
+ },
+ "alexander-hamilton-historical-portrayal": {
+  "class": "Historian",
+  "rarity": "Epic"
+ },
+ "hank-doyle-errand-runner-from-kansas-city": {
+  "class": "Planner",
+  "rarity": "Epic"
+ },
+ "guardian-hargrave": {
+  "class": "Strategist",
+  "rarity": "Rare"
+ },
+ "the-devil-on-your-shoulder": {
+  "class": "Playmaker",
+  "rarity": "Rare"
+ },
+ "ingrid-halvorsen-lawyer-from-minneapolis": {
+  "class": "Planner",
+  "rarity": "Rare"
+ },
+ "jimmy-from-las-vegas": {
+  "class": "Playmaker",
+  "rarity": "Rare"
+ },
+ "june-albright-professional-organizer-from-portland-oregon": {
+  "class": "Crafter",
+  "rarity": "Common"
+ },
+ "kenji-morales-chef-from-honolulu": {
+  "class": "Chef",
+  "rarity": "Rare"
+ },
+ "dr-martin-luther-king-jr-historical-portrayal": {
+  "class": "Historian",
+  "rarity": "Rare"
+ },
+ "leif-erikson-historical-portrayal": {
+  "class": "Explorer",
+  "rarity": "Rare"
+ },
+ "abraham-lincoln-historical-portrayal": {
+  "class": "Storyteller",
+  "rarity": "Rare"
+ },
+ "shopkeeper-from-memphis": {
+  "class": "Strategist",
+  "rarity": "Epic"
+ },
+ "budget-coach-from-detroit": {
+  "class": "Strategist",
+  "rarity": "Epic"
+ },
+ "luca-park-marketing-founder-from-denver": {
+  "class": "Strategist",
+  "rarity": "Common"
+ },
+ "mr-luis-ortega-math-teacher-from-albuquerque": {
+  "class": "Mentor",
+  "rarity": "Common"
+ },
+ "kenneth-macalpin-king-of-scots-historical-portrayal": {
+  "class": "Historian",
+  "rarity": "Epic"
+ },
+ "captain-red-mags-calloway-privateer-from-charleston": {
+  "class": "Explorer",
+  "rarity": "Rare"
+ },
+ "marcus-bell-small-business-owner-from-columbus-ohio": {
+  "class": "Strategist",
+  "rarity": "Common"
+ },
+ "marisol-vega-lawyer-from-el-paso": {
+  "class": "Advocate",
+  "rarity": "Epic"
+ },
+ "dr-naomi-fields-school-counselor-from-ann-arbor": {
+  "class": "Mentor",
+  "rarity": "Rare"
+ },
+ "lawyer-from-brooklyn": {
+  "class": "Advocate",
+  "rarity": "Epic"
+ },
+ "cook-from-louisiana": {
+  "class": "Chef",
+  "rarity": "Common"
+ },
+ "guardian-onkel-adler": {
+  "class": "Crafter",
+  "rarity": "Rare"
+ },
+ "tech-from-seattle": {
+  "class": "Builder",
+  "rarity": "Rare"
+ },
+ "priya-nair-nurse-from-charlotte": {
+  "class": "Healer",
+  "rarity": "Epic"
+ },
+ "master-mechanic-from-los-angeles": {
+  "class": "Builder",
+  "rarity": "Rare"
+ },
+ "captain-ray-holloway-trip-lead-from-san-diego": {
+  "class": "Explorer",
+  "rarity": "Rare"
+ },
+ "rocco-the-thrift-raccoon-from-reno": {
+  "class": "Strategist",
+  "rarity": "Legendary"
+ },
+ "rosa-delgado-chef-from-san-antonio": {
+  "class": "Chef",
+  "rarity": "Rare"
+ },
+ "trainer-from-west-texas": {
+  "class": "Healer",
+  "rarity": "Rare"
+ },
+ "guardian-sloane": {
+  "class": "Mentor",
+  "rarity": "Epic"
+ },
+ "sunny-castillo-travel-deals-from-miami": {
+  "class": "Explorer",
+  "rarity": "Epic"
+ },
+ "teddy-quinn-lawyer-from-boston": {
+  "class": "Advocate",
+  "rarity": "Rare"
+ },
+ "tess-mcallister-trip-journal-from-nashville": {
+  "class": "Storyteller",
+  "rarity": "Common"
+ },
+ "walt-brennan-handyman-from-pittsburgh": {
+  "class": "Builder",
+  "rarity": "Common"
+ },
+ "george-washington-historical-portrayal": {
+  "class": "Historian",
+  "rarity": "Legendary"
+ },
+ "mechanic-from-ohio": {
+  "class": "Builder",
+  "rarity": "Common"
+ }
+}
