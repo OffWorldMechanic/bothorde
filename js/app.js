@@ -162,7 +162,7 @@
     document.getElementById('hdr').outerHTML = `
     <div class="proto-bar"><span class="pb-t">Now open · purchases through Stripe</span> · <a href="index.html#explore">Browse the bots</a></div>
     <header class="site"><div class="wrap">
-      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110915" srcset="images/C-wildstyle-256.png?v=202612110915 256w, images/C-wildstyle-512.png?v=202612110915 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
+      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110945" srcset="images/C-wildstyle-256.png?v=202612110945 256w, images/C-wildstyle-512.png?v=202612110945 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
       <div class="hdr-actions">
         ${BH.signedIn() ? `<a class="btn-login" href="console.html">My horde</a>` : `<a class="btn-login" href="login.html">Log in</a>`}
         <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav" id="menuBtn"><span aria-hidden="true">☰</span> <span class="mb-t">Menu</span></button>
@@ -177,7 +177,7 @@
       </div></div></header>`;
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
-      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110915" srcset="images/C-wildstyle-256.png?v=202612110915 256w, images/C-wildstyle-512.png?v=202612110915 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
+      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110945" srcset="images/C-wildstyle-256.png?v=202612110945 256w, images/C-wildstyle-512.png?v=202612110945 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
         <p>BotHorde is how you harness a horde of bots in Grok Bot. The store is open. Browse. Purchases through Stripe.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
@@ -279,7 +279,7 @@
   BH.startCheckout = async function (btn, freeBotId, onError) {
     if (BH.CHECKOUT_OPEN !== true) return;
     const slug0 = btn.getAttribute('data-buy-slug') || '';
-    if (slug0 && BH.isOwned(slug0)) { BH.ownedNotice(BH.byId(slug0)); return; }   // never start a checkout for a bot already in the deck
+    if (slug0 && BH.isOwned(slug0) && !(BH.canBuyRev && BH.canBuyRev(slug0))) { BH.ownedNotice(BH.byId(slug0)); return; }   // a newer revision may be bought by a non-member   // never start a checkout for a bot already in the deck
     const token = sessionToken();
     if (!token) { location.assign('login.html?msg=signin'); return; }
     const say = typeof onError === 'function' ? onError : msg => BH.toast(msg);
@@ -464,7 +464,24 @@
     const foot = d.querySelector('.bc-foot'); if (!foot) return;
     const slug = d.dataset.slug || ''; if (!slug) return;
     const has = foot.querySelector('[data-owned-open]');
-    if (!BH.isOwned(slug)) { if (has) has.remove(); return; }
+    if (!BH.isOwned(slug)) { if (has) has.remove(); foot.querySelectorAll('[data-rev-note]').forEach(x => x.remove()); return; }
+    if (BH.canBuyRev && BH.canBuyRev(slug)) {
+      /* Owns an older revision and is not a member: they may buy the new revision (Ken, Dec 11). Keep Buy, add a Download link for the revision they own. */
+      if (has) has.remove();
+      const buy = foot.querySelector('[data-buy-slug]');
+      if (buy && !buy.dataset.busy && !/^Buy new revision/.test(buy.textContent)) buy.textContent = 'Buy new revision';
+      if (!foot.querySelector('[data-rev-note]')) {
+        const a2 = document.createElement('a'); a2.className = 'btn ghost rev-dl'; a2.href = 'console.html#deck'; a2.setAttribute('data-rev-note', '1');
+        a2.textContent = '↓ Download my revision';
+        a2.addEventListener('click', () => { d.close(); });
+        foot.appendChild(a2);
+        const n = document.createElement('p'); n.className = 'fine rev-note'; n.setAttribute('data-rev-note', '2');
+        n.textContent = 'You own an earlier revision of this bot. A newer revision is out; buy it to get it, or join Membership for updates.';
+        foot.after(n);
+      }
+      return;
+    }
+    foot.querySelectorAll('[data-rev-note]').forEach(x => x.remove());
     foot.querySelectorAll('[data-buy-slug],.hb-add').forEach(x => x.remove());
     if (!has) {
       const a = document.createElement('a'); a.className = 'btn owned-btn'; a.href = 'console.html#deck'; a.setAttribute('data-owned-open', '1');
@@ -474,6 +491,7 @@
     }
   };
   document.addEventListener('bh-owned', () => BH.paintCardOwned());
+  document.addEventListener('bh-revs', () => BH.paintCardOwned());
 
   BH.goEarly = function (extra) {
     if (extra) BH._hordePick = extra;

@@ -25,13 +25,13 @@ BH.soonPlaceholders = function (n, theme) {
 BH.markOwned = function (scope) {
   (scope || document).querySelectorAll('.ring3d .item[data-bot-id]').forEach(el => {
     const o = !!(BH.isOwned && BH.isOwned(el.dataset.botId));
-    if (el.classList.contains('owned') === o) return;
+    const nr = o && !!(BH.hasNewRev && BH.hasNewRev(el.dataset.botId));
     el.classList.toggle('owned', o);
-    const pb = el.querySelector('.pick-btn');
-    if (pb) { const base = pb.getAttribute('data-lbl') || pb.getAttribute('aria-label'); pb.setAttribute('data-lbl', base); pb.setAttribute('aria-label', o ? base.replace(/ — tap to check it into your horde$/, '') + ' — you already own this bot' : base); }
+    el.classList.toggle('newrev', nr);
   });
 };
 document.addEventListener('bh-owned', () => BH.markOwned());
+document.addEventListener('bh-revs', () => BH.markOwned());
 
 BH.initRing = function (stage, initial, onOpen, opts) {
   opts = opts || {};
@@ -87,7 +87,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       if (b.soon) el.setAttribute('aria-disabled', 'true');
       const priceBit = b.soon ? '' : `<b class="lbl-price">${BH.money(b.price)}</b>`;
       const gem = (b.soon || b.member) ? '' : BH.gem(b);
-      const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span><span class="own-pill" aria-hidden="true">OWNED</span>` : '';
+      const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span><span class="own-pill" aria-hidden="true"><span class="own-word">OWNED</span><span class="own-new">New rev</span></span>` : '';
       const uid = 'r' + b.id + '-' + Math.random().toString(36).slice(2, 7);
       const fig = b.memberFig ? b.memberFig(uid) : (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid, mode: 'wheel' }) : BH.robot(thumb(b), uid);
       const tile = `<span class="tile">${fig}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${b.trade && !b.soon ? `<span class="lbl-trade">${BH.esc(b.trade)}</span>` : ''}${priceBit}</span>`;
@@ -96,7 +96,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
         el.querySelector('.pick-btn').addEventListener('click', () => {
           if (moved > 6) return;
           /* Already in the buyer's deck: say so right here (toast), instead of silently doing nothing. */
-          if (BH.isOwned && BH.isOwned(b.id) && !b.member) { if (BH.ownedNotice) BH.ownedNotice(b); return; }
+          if (BH.isOwned && BH.isOwned(b.id) && !b.member && !(BH.canBuyRev && BH.canBuyRev(b.id))) { if (BH.ownedNotice) BH.ownedNotice(b); return; }
           if (opts.onPick) opts.onPick(b.id, el);
         });
         el.querySelector('.info-btn').addEventListener('click', e => { e.stopPropagation(); if (moved > 6) return; onOpen(b.id); });

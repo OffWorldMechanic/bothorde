@@ -46,8 +46,13 @@
   }
   M.reload = load;
 
+  /* Revision status for the wheels and cards (Ken, Dec 11): a newer revision is flagged passively ("New rev").
+     Non-members get a newer revision only by buying it; members can take it with their membership. Nothing updates by itself. */
+  BH.hasNewRev = slug => M.rows.some(r => r.slug === slug && r.latest_version > r.current_version);
+  BH.canBuyRev = slug => !!(BH.isOwned && BH.isOwned(slug)) && !M.isMember && BH.hasNewRev(slug);
   function paint() {
     const ups = pending();
+    document.dispatchEvent(new CustomEvent('bh-revs', { detail: { newer: ups.map(r => r.slug), member: M.isMember } }));
     if (BH.hordeBuilder && BH.hordeBuilder.setUpdates) BH.hordeBuilder.setUpdates(ups.map(r => r.slug));
     const wheels = document.getElementById('wheels');
     let bar = document.getElementById('updBar');

@@ -61,7 +61,7 @@
   }
 
   /* ---------- markup ---------- */
-  const AV = String(BH.ASSET_V || '202612110915');
+  const AV = String(BH.ASSET_V || '202612110945');
   root.innerHTML = `
     <div class="hb-head"><h2 class="tag" id="hb-h">Your horde</h2></div>
     <div class="hb-receipt" id="hbReceipt" hidden>
@@ -309,7 +309,7 @@
       const b = botOf(slug);
       if (!b || b.soon || !SLUG.test(slug)) return;
       if (horde.includes(slug)) { dup.push(b); return; }
-      if (owned.has(slug)) { skippedOwned.push(b); return; }
+      if (owned.has(slug) && !(BH.canBuyRev && BH.canBuyRev(slug))) { skippedOwned.push(b); return; }
       if (horde.length >= MAX_BOTS) return;
       horde.push(slug);
       const el = makeNode(b);
@@ -489,7 +489,7 @@
       const slugById = new Map((b || []).map(r => [r.id, r.slug]));
       owned = new Set((o || []).map(r => slugById.get(r.bot_id)).filter(Boolean));
       // Drop bots the buyer already owns from a saved horde.
-      const drop = horde.filter(s => owned.has(s));
+      const drop = horde.filter(s => owned.has(s) && !(BH.canBuyRev && BH.canBuyRev(s)));
       if (drop.length) { drop.forEach(s => { const el = nodes.get(s); if (el) el.remove(); nodes.delete(s); }); horde = horde.filter(s => !owned.has(s)); save(); }
       showOwned();
       syncButtons();

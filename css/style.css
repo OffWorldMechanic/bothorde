@@ -1026,12 +1026,22 @@ html.bh-modal-open .wheels,html.bh-modal-open .hb-stage{visibility:hidden}
 .toast a{display:inline-flex;align-items:center;min-height:36px;margin-left:10px;padding:2px 12px;border-radius:999px;background:#14110f;color:#b6ff00;text-decoration:none;font-weight:800;white-space:nowrap}
 .toast:not(.show){pointer-events:none}
 /* OWNED pill on wheel figures (regular wheels and the search-results wheel) */
-.own-pill{display:none;position:absolute;left:2%;top:-5%;z-index:3;padding:2px 7px 3px;border-radius:999px;background:#19e3ff;color:#0f0c0b;border:2px solid var(--ink,#000);
-  font:800 clamp(9px,calc(var(--isz,130px)*.085),12px)/1.1 var(--body,system-ui,sans-serif);letter-spacing:.06em;box-shadow:1px 2px 0 var(--ink,#000);pointer-events:none}
+.own-pill{display:none;position:absolute;left:0;right:0;top:99.6%;z-index:3;text-align:center;line-height:1;pointer-events:none;white-space:nowrap}
+.own-word{display:inline-block;font-family:'Rubik Spray Paint','Permanent Marker',cursive;font-weight:400;font-size:clamp(13px,calc(var(--isz,130px)*.125),22px);letter-spacing:.06em;
+  background:linear-gradient(180deg,#fff36b 0%,#ffb300 45%,#ff2d95 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1px rgba(20,10,30,.85);
+  filter:drop-shadow(0 0 1px #19e3ff) drop-shadow(1.5px 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 6px rgba(255,45,149,.55));transform:rotate(-4deg)}
+.own-new{display:none;margin-left:5px;padding:1px 5px 2px;border-radius:999px;vertical-align:middle;background:rgba(12,9,16,.72);border:1px solid rgba(255,212,0,.55);color:#ffe9a8;
+  font:700 clamp(8px,calc(var(--isz,130px)*.062),10px)/1.1 var(--body,system-ui,sans-serif);letter-spacing:.03em}
+.item.newrev .own-new{display:inline-block}
+/* Desktop: the name/price label sits under the pedestal, so OWNED goes under that label. */
+@media (min-width:761px){.own-pill{top:calc(100% + 8px + var(--isz,130px)*.315)}
+  /* Room under the name/price label for the graffiti OWNED tag, so the next wheel title never covers it. */
+  .wheels .stage{margin-bottom:92px!important}}
 .item.owned .own-pill{display:inline-block}
 .item.owned .tile svg,.item.owned .tile img.bh-fig-img{filter:drop-shadow(0 0 10px rgba(25,227,255,.55)) drop-shadow(0 6px 5px rgba(0,0,0,.55))}
 .item.owned .pick-check{display:none!important}
-.item.owned .lbl{box-shadow:0 0 0 2px #19e3ff}
+
 /* Card: owned state */
 .owned-btn{background:#19e3ff!important;color:#0f0c0b!important;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .bc-foot .own-struck{opacity:.55;text-decoration:line-through}
@@ -1055,3 +1065,6 @@ html.bh-modal-open .wheels,html.bh-modal-open .hb-stage{visibility:hidden}
   .console-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
 }
 .toast a{min-height:44px;min-width:44px;justify-content:center}
+
+.rev-dl{min-height:44px;display:inline-flex;align-items:center}
+.rev-note{flex-basis:100%;margin:6px 0 0}
