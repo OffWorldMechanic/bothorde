@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="css/space.css?v=202612111030"><script defer src="js/space.js?v=202612111030"></script>
+<link rel="stylesheet" href="css/space.css?v=202612111035"><script defer src="js/space.js?v=202612111035"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zfejbroayaodtutktvvz.supabase.co; font-src 'self'; media-src 'self'; connect-src 'self' https://zfejbroayaodtutktvvz.supabase.co; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="noindex">
 <title>Member console — BotHorde</title>
 <meta name="description" content="Your BotHorde member console: your deck, downloads, purchases and designer tools.">
-<link rel="icon" href="favicon.ico?v=202612111030" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=202612111030">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=202612111030">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612111030">
+<link rel="icon" href="favicon.ico?v=202612111035" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=202612111035">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=202612111035">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612111035">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="css/style.css?v=202612111030">
-<link rel="stylesheet" href="css/console.css?v=202612111030">
-<link rel="stylesheet" href="css/pages.css?v=202612111030">
-<link rel="stylesheet" href="css/horde.css?v=202612111030">
-<link rel="stylesheet" href="css/member.css?v=202612111030"><link rel="stylesheet" href="css/marketplace.css?v=202612111030"><link rel="stylesheet" href="css/seller-listings.css?v=202612111030">
+<link rel="stylesheet" href="css/style.css?v=202612111035">
+<link rel="stylesheet" href="css/console.css?v=202612111035">
+<link rel="stylesheet" href="css/pages.css?v=202612111035">
+<link rel="stylesheet" href="css/horde.css?v=202612111035">
+<link rel="stylesheet" href="css/member.css?v=202612111035"><link rel="stylesheet" href="css/marketplace.css?v=202612111035"><link rel="stylesheet" href="css/seller-listings.css?v=202612111035">
 </head>
 <body>
 <div id="hdr"></div>
@@ -38,8 +38,7 @@
     </section>
     <nav class="console-jump" id="consoleNav" aria-label="Console sections" hidden>
       <a href="#deck">My Deck</a>
-      <a href="#bundles">Bundles</a>
-      <a href="#buy">Buy</a>
+      <a href="index.html#explore">Browse the store</a>
       <a href="#purchases">Purchases</a>
       <a href="#designer">Designer</a>
       <a href="#sell" id="sellerDashJump" hidden>Seller Dashboard</a>
@@ -58,22 +57,6 @@
           </div>
           <div class="deck-list" id="deckGrid"></div>
           <p class="auth-note" id="deckNote" hidden role="status"></p>
-        </section>
-
-        <section class="panel c-sec" id="bundles" aria-labelledby="bundles-h">
-          <h2 id="bundles-h">Group packs</h2>
-          <p class="fine">Three packs you can buy as a group: Founders, Garage, and Home &amp; Money. Each is 25% off buying the bots separately.</p>
-          <div class="pack-grid" id="packGrid"></div>
-          <p class="auth-note" id="packNote" hidden role="status"></p>
-        </section>
-
-        <section class="panel c-sec" id="buy" aria-labelledby="buy-h">
-          <h2 id="buy-h">Bots in the store</h2>
-          <p class="checkout-label">Secure checkout by Stripe</p>
-          <p class="fine">A purchase only shows in My Deck after our server confirms payment with Stripe, not when your browser says it paid.</p>
-          <div class="buy-grid" id="buyGrid"></div>
-          <p class="fine sale-final">All sales are final. Bots are instant digital downloads. Problem with a purchase? Contact BotHorde within 5 days.</p>
-          <p class="auth-note" id="buyNote" hidden role="status"></p>
         </section>
 
         <section class="panel c-sec" id="purchases" aria-labelledby="purchases-h">
@@ -188,20 +171,20 @@
   </div>
 </main>
 <div id="ftr"></div>
-<script src="js/data.js?v=202612111030"></script><script src="js/listings.js?v=202612111030"></script>
-<script src="js/profiles.js?v=202612111030"></script>
-<script src="js/robot.js?v=202612111030"></script>
-<script src="js/app.js?v=202612111030"></script>
+<script src="js/data.js?v=202612111035"></script><script src="js/listings.js?v=202612111035"></script>
+<script src="js/profiles.js?v=202612111035"></script>
+<script src="js/robot.js?v=202612111035"></script>
+<script src="js/app.js?v=202612111035"></script>
 <script src="js/vendor/supabase-js-2.119.2.min.js"></script>
-<script src="js/sb.js?v=202612111030"></script>
-<script src="js/mfa.js?v=202612111030"></script>
-<script src="js/console.js?v=202612111030"></script>
-<script src="js/anim-icons.js?v=202612111030"></script>
-<script src="js/ring.js?v=202612111030"></script><script src="js/bot-search.js?v=202612111030"></script>
-<script src="js/catalog-live.js?v=202612111030"></script>
-<script src="js/art-v1.js?v=202612111030"></script><script src="js/horde-builder.js?v=202612111030"></script>
-<script src="js/member.js?v=202612111030"></script>
-<script src="js/member-console.js?v=202612111030"></script>
-<script src="js/ratings.js?v=202612111030"></script><script src="js/marketplace.js?v=202612111030"></script><script src="js/seller-listings.js?v=202612111030"></script>
+<script src="js/sb.js?v=202612111035"></script>
+<script src="js/mfa.js?v=202612111035"></script>
+<script src="js/console.js?v=202612111035"></script>
+<script src="js/anim-icons.js?v=202612111035"></script>
+<script src="js/ring.js?v=202612111035"></script><script src="js/bot-search.js?v=202612111035"></script>
+<script src="js/catalog-live.js?v=202612111035"></script>
+<script src="js/art-v1.js?v=202612111035"></script><script src="js/horde-builder.js?v=202612111035"></script>
+<script src="js/member.js?v=202612111035"></script>
+<script src="js/member-console.js?v=202612111035"></script>
+<script src="js/ratings.js?v=202612111035"></script><script src="js/marketplace.js?v=202612111035"></script><script src="js/seller-listings.js?v=202612111035"></script>
 </body>
 </html>
