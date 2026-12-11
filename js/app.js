@@ -162,7 +162,7 @@
     document.getElementById('hdr').outerHTML = `
     <div class="proto-bar"><span class="pb-t">Now open · purchases through Stripe</span> · <a href="index.html#explore">Browse the bots</a></div>
     <header class="site"><div class="wrap">
-      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110845" srcset="images/C-wildstyle-256.png?v=202612110845 256w, images/C-wildstyle-512.png?v=202612110845 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
+      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110915" srcset="images/C-wildstyle-256.png?v=202612110915 256w, images/C-wildstyle-512.png?v=202612110915 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
       <div class="hdr-actions">
         ${BH.signedIn() ? `<a class="btn-login" href="console.html">My horde</a>` : `<a class="btn-login" href="login.html">Log in</a>`}
         <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav" id="menuBtn"><span aria-hidden="true">☰</span> <span class="mb-t">Menu</span></button>
@@ -177,7 +177,7 @@
       </div></div></header>`;
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
-      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110845" srcset="images/C-wildstyle-256.png?v=202612110845 256w, images/C-wildstyle-512.png?v=202612110845 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
+      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110915" srcset="images/C-wildstyle-256.png?v=202612110915 256w, images/C-wildstyle-512.png?v=202612110915 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
         <p>BotHorde is how you harness a horde of bots in Grok Bot. The store is open. Browse. Purchases through Stripe.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
@@ -250,7 +250,7 @@
     already_owned: 'You already own this bot. It’s in your console deck.',
     free_bot_already_owned: 'You already own that free bot. Pick a different one.',
     free_bot_not_eligible: 'That free bot isn’t available right now. Pick a different one.',
-    free_bot_requires_guardian: 'The free bot deal is only for Guardians.',
+    free_bot_requires_guardian: 'That deal is no longer available.',
     bad_free_bot_id: 'That free bot isn’t available right now. Pick a different one.',
     checkout_unavailable: 'Checkout is unavailable right now. Please try again in a minute.'
   };
@@ -420,7 +420,7 @@
     d.innerHTML = `<button class="bc-x" type="button" aria-label="Close" data-bc-close>✕</button>
       <div class="bc-body">
         <div class="bc-left">${BH.tcard(b, 'm', 'aria-label="' + BH.esc(b.name) + ' card"')}
-        ${BH.art && BH.art(b) ? `<figure class="bc-stat">${BH.statCardImg(b, '(max-width:760px) 80vw, 300px')}<figcaption class="fine">Stat card · Guardian Library v1.1</figcaption>${BH.isKen(b) ? '<p class="design-credit">Design by Ken Fox</p>' : ''}</figure>` : ''}</div>
+        ${BH.art && BH.art(b) ? `<figure class="bc-stat">${BH.statCardImg(b, '(max-width:760px) 80vw, 300px')}<figcaption class="fine">Stat card · BotHorde</figcaption>${BH.isKen(b) ? '<p class="design-credit">Design by Ken Fox</p>' : ''}</figure>` : ''}</div>
         <div class="bc-side">
           <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>${b.membersOnly ? ' <span class="cat-tag mo-tag">Members only</span>' : ''}${b.trade ? ` <span class="cat-tag trade-tag">${BH.esc(b.trade)}</span>` : ''}${b.class ? ` <span class="cat-tag trade-tag">${BH.esc(b.class)}</span>` : ''}${b.rarityTier ? ` <span class="cat-tag trade-tag rt-${BH.esc(String(b.rarityTier).toLowerCase())}">${BH.esc(b.rarityTier)}</span>` : ''}
           <h3>${BH.esc(b.name)}</h3>
@@ -439,7 +439,7 @@
           ${ratingBox(b)}
           ${BH.fileInfo(b)}
           ${typeof BH.featuresHTML === 'function' ? BH.featuresHTML() : ''}
-          <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li>${b.cat === 'guardian' ? '<li>A Guardian goes on the main bot on your Grok Bot account</li>' : '<li>A Horde Member is dropped into your Guardian\'s chat, and your Guardian creates it as a regular bot</li>'}<li>Its own memory and skills; shares your one computer</li></ul>
+          <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li><li>Install it in your Grok Bot; the guardian program is built into every bot</li><li>Its own memory and skills; shares your one computer</li></ul>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
             ${BH.checkoutBtn(b)}
             <button class="btn ghost" type="button" data-share="${BH.esc(b.id)}">↗ Share</button></div>
@@ -505,7 +505,7 @@
         <header class="hcard-top">
           <div class="hcard-g">${BH.robot(g, 'hg' + h.id)}</div>
           <div><p class="eyebrow">Sample horde</p><h3>${BH.esc(h.name)}</h3><p>${BH.esc(h.blurb)}</p>
-            <p class="fine">Guardian included: ${BH.esc(g.name)} (${BH.money(g.price)}). Tick specialists to include, up to ${BH.MAX_SPECIALISTS}. All bots share your one computer; idle bots stay dormant until the Guardian calls them.</p>
+            <p class="fine">Tick the bots to include, up to ${BH.MAX_SPECIALISTS + 1}. All bots share your one computer; idle bots stay dormant until called into a group chat.</p>
           </div>
         </header>
         <fieldset class="hpicks"><legend class="sr">Specialists in ${BH.esc(h.name)}</legend>${picks}</fieldset>
@@ -529,7 +529,7 @@
       const inp = e.target.closest('input[type=checkbox][data-h]'); if (!inp) return;
       const id = inp.dataset.h, bid = inp.dataset.id;
       if (inp.checked) {
-        if (state[id].length >= BH.MAX_SPECIALISTS) { inp.checked = false; BH.toast('A group chat holds 6 members: the Guardian plus up to 5 specialists'); return; }
+        if (state[id].length >= BH.MAX_SPECIALISTS) { inp.checked = false; BH.toast('A group chat holds up to 6 bots'); return; }
         if (!state[id].includes(bid)) state[id].push(bid);
       } else state[id] = state[id].filter(x => x !== bid);
       sync(inp.closest('.hcard'));

@@ -78,7 +78,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       const nm = BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name));
       // Wheel labels: drop the historical-portrayal suffix (cards keep it). If a name has a comma, use the short form before it so titles like "Kenneth MacAlpin, King of Scots" fit without an ellipsis.
       // Phone/desktop wheel labels use the short form, and drop the "Guardian " prefix (the wheel title already says Guardians).
-      const shortNm = nm.replace(/^Guardian\s+(?=\S)/i, '');
+      const shortNm = nm;
       const label = b.soon
         ? 'Coming soon'
         : b.member ? `${nm}, ${BH.money(b.price)}${b.author ? ', by ' + BH.esc(b.author) : ''} — open listing`
@@ -329,12 +329,12 @@ BH.mountPacks = function (root) {
   const anyOpen = packs.some(p => BH.packActive && BH.packActive[p.id] === true);
   root.innerHTML = `<header class="packs-head">
       <h2 class="tag" id="ph-packs">Group packs</h2>
-      <p class="sub">Group packs bundle a Guardian with the bots that team up with it. Every pack is 25% off the price of the bots inside.${anyOpen ? '' : ' Pack buying opens shortly.'}</p>
+      <p class="sub">Group packs bundle bots that team up together. Every pack is 25% off the price of the bots inside.${anyOpen ? '' : ' Pack buying opens shortly.'}</p>
     </header>
     <div class="pack-grid" id="packRow">${packs.map(p => {
       const known = (p.members || []).map(id => BH.byId(id)).filter(Boolean);
       const faces = known.map(b => `<span class="pack-face" title="${BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name))}">${(typeof BH.figureHTML === 'function') ? BH.figureHTML(b, { uid: 'pk' + b.id, mode: 'wheel', small: true }) : BH.robot(b, 'pk' + b.id)}</span>`).join('');
-      const names = known.map(b => BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name)) + (b.cat === 'guardian' ? ' (Guardian)' : '')).join(' · ');
+      const names = known.map(b => BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name))).join(' · ');
       const open = !!(BH.packActive && BH.packActive[p.id] === true);
       const price = `<p class="pack-price"><span class="pack-deal">${BH.esc(BH.money(p.price))}</span> <s class="pack-was">was ${BH.esc(BH.money(p.was))}</s> <span class="fine">25% off</span></p>`;
       const buy = open

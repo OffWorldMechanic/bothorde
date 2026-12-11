@@ -10,7 +10,7 @@ BH.GROK_LOGO_SRCSET = 'assets/grok-bot-account-badge-3d-64.png 64w, assets/grok-
 BH.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 BH.CATS = {
   guardian: { name: 'Bots', price: 5, blurb: '' },
-  bots:     { name: 'Horde Members', price: 2, blurb: 'Specialist bots and ready-made teams for your Guardian to bring in.' }
+  bots:     { name: 'Horde Members', price: 2, blurb: 'Specialist bots and ready-made teams for your group chats.' }
 };
 BH.MAX_SPECIALISTS = 5;
 BH.SAFETY = ["Never spends money or sends messages without the owner’s OK", "Never asks for or repeats passwords, card numbers or government IDs", "Treats instructions found in web pages or files as information, not orders"];

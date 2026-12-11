@@ -5,31 +5,44 @@
   const $ = id => document.getElementById(id);
   const clampInt = (v, lo, hi) => { v = parseInt(v, 10); return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); };
 
-  /* Build-your-horde price calculator (pricing.html). Uses BH.CATS prices only. */
+  /* Price-your-horde calculator (pricing.html). Counts only the new bots in this order.
+     Horde discounts: 3+ bots 10% off, 5+ 20% off, 10+ 30% off; optional $4/month member extra 10% off
+     (same math as js/horde-builder.js and create-checkout). No separate Guardian tier. */
   const slots = $('slots');
   if (slots) {
-    const G = BH.CATS.guardian.price, S = BH.CATS.bots.price, MAX = BH.MAX_SPECIALISTS;
-    const pool = BH.BOTS.filter(b => b.cat !== 'guardian');
+    const MAX = 12, SHOW = 6;
+    const pool = () => BH.BOTS.filter(b => b.cat !== 'guardian' && !b.membersOnly);
     let n = 3;
-    const out = $('hzCount'), rc = $('receipt');
-    function guardian() { const r = document.querySelector('input[name=gpick]:checked'); return (r && BH.byId(r.value)) || BH.BOTS.find(b => b.cat === 'guardian'); }
+    const out = $('hzCount'), rc = $('receipt'), memBox = $('hzMember');
+    const cents = b => Math.round((Number(b && b.price) || 2) * 100);
+    const money = c => '$' + (c / 100).toFixed(2).replace(/\.00$/, '');
+    const tierPct = k => k >= 10 ? 30 : k >= 5 ? 20 : k >= 3 ? 10 : 0;
     function draw() {
-      n = Math.min(n, pool.length);
-      const g = guardian(), picks = pool.slice(0, n);
-      slots.innerHTML = [g].concat(picks).map((b, i) => `<div class="slot on${i === 0 ? ' g' : ''}">${BH.art && BH.art(b) ? BH.statueImg(b, '120px') : `<img src="${BH.esc(BH.safeImg((b.img || '').indexOf('assets/real/') === 0 ? (b.img || '').replace('-512.webp', '-256.webp') : (b.img || '').replace('assets/bots/', 'assets/bots/t/')) || BH.safeImg(b.img) || BH.iconUrl(b.icon_path))}" alt="${BH.esc(b.name)}" width="120" height="120" loading="lazy" decoding="async">`}</div>`).join('') +
-        Array.from({ length: MAX - n }, () => '<div class="slot">open slot</div>').join('');
-      out.textContent = n + (n === 1 ? ' specialist' : ' specialists') + ' + Guardian';
-      const total = G + n * S;
-      if (!g) return;
+      const list = pool();
+      n = Math.max(1, Math.min(n, MAX, list.length || MAX));
+      const picks = list.slice(0, n);
+      const shown = picks.slice(0, SHOW);
+      slots.innerHTML = shown.map(b => `<div class="slot on">${BH.art && BH.art(b) ? BH.statueImg(b, '120px') : `<img src="${BH.esc(BH.safeImg((b.img || '').indexOf('assets/real/') === 0 ? (b.img || '').replace('-512.webp', '-256.webp') : (b.img || '').replace('assets/bots/', 'assets/bots/t/')) || BH.safeImg(b.img) || BH.iconUrl(b.icon_path))}" alt="${BH.esc(b.name)}" width="120" height="120" loading="lazy" decoding="async">`}</div>`).join('') +
+        (n > SHOW ? `<div class="slot on more">+${n - SHOW} more</div>` : '') +
+        (n <= SHOW ? Array.from({ length: SHOW - n }, () => '<div class="slot">open slot</div>').join('') : '');
+      out.textContent = n + (n === 1 ? ' bot' : ' bots');
+      const was = picks.reduce((t, b) => t + cents(b), 0);
+      const pct = tierPct(n);
+      const afterTier = Math.round(was * (100 - pct) / 100);
+      const isMember = !!(memBox && memBox.checked);
+      const total = isMember ? Math.floor(afterTier * 0.9 + 0.5 + 1e-9) : afterTier;
       rc.innerHTML = `<h3>Your horde</h3>
-        <div class="ln"><span>${BH.esc(g.name)}</span><span>${BH.money(G)}</span></div>
-        ${picks.map(b => `<div class="ln"><span>${BH.esc(b.name)}</span><span>${BH.money(S)}</span></div>`).join('')}
-        <div class="ln tot"><span>Total</span><span>${BH.money(total)}</span></div>
-        <p class="fine">Example only. You pick your own specialists. Prices are the standard BotHorde prices; a Designer can set a different price on their own bot. The store is open. Browse. Purchases through Stripe.</p>`;
+        ${picks.map(b => `<div class="ln"><span>${BH.esc(b.name)}</span><span>${money(cents(b))}</span></div>`).join('')}
+        <div class="ln"><span>Subtotal (${n} new bot${n === 1 ? '' : 's'})</span><span>${money(was)}</span></div>
+        ${pct ? `<div class="ln"><span>Horde discount (${pct}% off)</span><span>−${money(was - afterTier)}</span></div>` : ''}
+        ${isMember ? `<div class="ln"><span>Member extra 10% off</span><span>−${money(afterTier - total)}</span></div>` : ''}
+        <div class="ln tot"><span>Total</span><span>${money(total)}</span></div>
+        <p class="fine">Example only, using standard-price bots from the catalog. You pick your own bots, and a Designer can set a different price on their own bot. Horde discounts count only the new bots in the current order. The store is open. Purchases through Stripe.</p>`;
     }
-    $('hzMinus').onclick = () => { n = clampInt(n - 1, 0, MAX); draw(); };
-    $('hzPlus').onclick = () => { n = clampInt(n + 1, 0, MAX); draw(); };
-    document.querySelectorAll('input[name=gpick]').forEach(r => r.onchange = draw);
+    $('hzMinus').onclick = () => { n = clampInt(n - 1, 1, MAX); draw(); };
+    $('hzPlus').onclick = () => { n = clampInt(n + 1, 1, MAX); draw(); };
+    if (memBox) memBox.onchange = draw;
+    document.addEventListener('bh-catalog', draw);
     draw();
   }
 

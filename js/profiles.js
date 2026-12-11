@@ -311,7 +311,7 @@ BH.PREMIUM_LINE = 'BotHorde is a premium crew of characters: funny, they team up
 BH.FEATURES = [
   ['Trains with you', 'tell it to train for X minutes in a group chat and it studies its theme and saves new facts, fun facts and stories, so its theme knowledge grows the longer you have it.'],
   ['Group chat crew', 'each bot has its own humor and voice, and they riff, compare notes and team up on your goals.'],
-  ['Quiet outside groups', 'banter is off outside group chats, to save usage. The Guardian proposes group chats and creates them only after you say yes.']
+  ['Quiet outside groups', 'banter is off outside group chats, to save usage. Your bots propose group chats and create them only after you say yes.']
 ];
 BH.featuresHTML = function () {
   return '<div class="spec features"><h4>BotHorde features</h4><p class="premium-line">' + BH.esc(BH.PREMIUM_LINE) + '</p><ul>' +
