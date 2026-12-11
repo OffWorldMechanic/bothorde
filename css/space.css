@@ -137,3 +137,6 @@ canvas.bh-space{display:none!important}
 /* carved stars: lit = carved marble with gold inlay, unlit = same stone dimmed */
 .bh-stack .bh-stars{filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 .bh-stack .bh-stars.bh-stars-off{opacity:.55;filter:grayscale(1) brightness(.4) contrast(1.1)}
+
+/* ===== Carved marble 3-tier bleacher under the horde photo (Dec 11) ===== */
+.hb-bleach{position:absolute;left:50%;height:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}

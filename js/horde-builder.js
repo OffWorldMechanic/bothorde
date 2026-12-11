@@ -116,65 +116,71 @@
     const n = bots.length;
     /* Team-photo layout (Ken, Dec 4): clear rows across the full width, back rows higher and a little smaller,
        each row offset half a slot so every face shows between the heads in front. Bodies may overlap, heads never. */
-    const R = Math.max(n <= 5 ? 1 : n <= 12 ? 2 : n <= 20 ? 3 : 4, mobile ? Math.ceil(n / 8) : 1);
-    const per = Math.ceil(n / Math.max(1, R));
-    const order = guardiansFirst(bots);
-    const ranks = [];
-    for (let r = 0; r < R; r++) ranks.push(centerOut(order.slice(r * per, (r + 1) * per)));
-    const slots = Math.max(per, 1) + (R > 1 ? 0.5 : 0);
-    const slot = (W - 16) / slots;
-    /* Guardian Library v1.0 group poses: 1:2 canvas (512x1024), anchor (256,992) on the row's ground line.
-       Per the stacking notes, each row in front is dropped so its tallest head stays below the lowest face
-       bottom of the row behind (+12 px canvas margin): no face is ever covered. */
-    const size = 0.6 * Math.max(64, Math.min(mobile ? 120 : 150, slot / 0.5));   /* Ken: horde photo bots 40% smaller */
+    /* Marble bleacher (Ken, Dec 11): one wide carved 3-tier marble platform; every bot stands at a random (but stable) spot on a random tier, feet on that tier's top face. */
+    const TIERS = [   // bottom (front) tier first; y = feet band as a fraction of the picture height from its top, x = usable span
+      { y0: 0.52, y1: 0.70, x0: 0.07, x1: 0.93 },
+      { y0: 0.26, y1: 0.36, x0: 0.14, x1: 0.86 },
+      { y0: 0.03, y1: 0.095, x0: 0.21, x1: 0.79 }
+    ];
+    const ASPECT = 2.463;
+    const baseSize = 0.6 * (mobile ? 120 : 150);                      /* Ken: horde photo bots 40% smaller */
+    const Wb = Math.max(240, Math.min(W - 8, Math.max(mobile ? 300 : 520, n * baseSize * 0.75)));
+    const Hb = Wb / ASPECT;
+    const uw = TIERS.map(t => (t.x1 - t.x0) * Wb);
+    const totalW = uw[0] + uw[1] + uw[2];
+    /* how many bots per tier: share by width (largest remainder), then deal the bots out in a stable random order */
+    const share = uw.map(w => n * w / totalW), cnt = share.map(Math.floor);
+    let left = n - cnt.reduce((a, b) => a + b, 0);
+    share.map((s, i) => [s - Math.floor(s), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { cnt[i]++; left--; } });
+    const shuffled = bots.slice().sort((a, b) => hash('z' + a.id) - hash('z' + b.id));
+    const tierOf = new Map(), perTier = [[], [], []], cap = cnt.slice();
+    shuffled.forEach(b => {
+      const open = [0, 1, 2].filter(t => cap[t] > 0);
+      const t = open[Math.floor(hash('t' + b.id) * open.length) % open.length];
+      cap[t]--; perTier[t].push(b);
+    });
+    const minSlot = Math.min.apply(null, perTier.map((arr, t) => arr.length ? uw[t] / arr.length : 1e9));
+    const size = 0.6 * Math.max(64, Math.min(mobile ? 120 : 150, minSlot / 0.5));
     const topPad = 40;                                        // keeps the BotHorde logo (top-left) clear of heads
     const meta = id => (BH.ART_V1 && BH.ART_V1[id]) || { f: [0, 110, 0, 140], h: 40 };
-    const scaleOf = r => Math.max(0.8, 1 - r * 0.07);
-    const H2 = r => 2 * size * scaleOf(r);                    // on-screen height of a pose in row r
-    const ground = [0];
-    for (let r = 1; r < R; r++) {
-      const front = ranks[r - 1], back = ranks[r];
-      const headTop = Math.min.apply(null, front.map(b => meta(b.id).h));           // highest head in front
-      const faceBot = Math.max.apply(null, back.map(b => { const f = meta(b.id).f; return f[1] + f[3]; }));
-      const need = (992 - headTop) / 1024 * H2(r - 1) - (992 - faceBot - 12) / 1024 * H2(r);
-      ground.push(ground[r - 1] + Math.max(size * 0.12, need));
-    }
+    const scaleOf = t => 1 - t * 0.07;                        // higher tiers are further back, a little smaller
     const lift = size * 2 * (32 / 1024);                      // empty canvas under the feet
-    const top = n ? Math.max.apply(null, ranks.map((rk, r) => ground[r] + (992 - Math.min.apply(null, rk.map(b => meta(b.id).h).concat([992]))) / 1024 * H2(r))) : 0;
-    const H = n ? Math.round(topPad + 8 + top) : Math.round(mobile ? 150 : 190);
+    const placed = [];
+    perTier.forEach((arr, t) => {
+      const T = TIERS[t], m = arr.length, s = scaleOf(t), slot = uw[t] / Math.max(1, m);
+      arr.sort((a, b) => hash('x' + a.id) - hash('x' + b.id)).forEach((b, j) => {
+        const jit = (hash('j' + b.id) - 0.5) * slot * 0.45;
+        const x = (T.x0 * Wb - Wb / 2) + (j + 0.5) * slot + jit;
+        const yf = T.y0 + (T.y1 - T.y0) * (0.2 + 0.8 * hash('y' + b.id));
+        const feet = 4 + (1 - yf) * Hb;                       // px above the bottom of the crowd box
+        placed.push({ b, t, s, x, feet });
+      });
+    });
+    const topEdge = n ? Math.max.apply(null, placed.map(p => p.feet + (992 - meta(p.b.id).h) / 1024 * 2 * size * p.s)) : 0;
+    const H = n ? Math.round(topPad + 8 + Math.max(topEdge, Hb + 8)) : Math.round(mobile ? 150 : 190);
     stage.style.setProperty('--hb-size', size + 'px');
     crowd.style.height = H + 'px';
     stage.style.minHeight = H + 'px';
     const animCap = mobile ? 6 : 12;
     let animN = 0;
 
-    /* Bleachers: one brushed-metal tier under each row, back rows higher and a little narrower, drawn behind that row's bots. */
-    crowd.querySelectorAll('.hb-tier').forEach(t => t.remove());
-    if (n) ranks.forEach((rank, r) => {
-      const t = document.createElement('i'); t.className = 'hb-tier'; t.setAttribute('aria-hidden', 'true');
-      const sc = scaleOf(r), m = rank.length, span = Math.min(W - 6, (m - 1) * slot + size * sc * 0.9 + 28);
-      const shift = R > 1 ? (r % 2 ? 0.25 : -0.25) * slot : 0;
-      const top = 8 + ground[r] - 3;                               // feet stand just inside the tier's top face
-      const below = r === 0 ? 0 : Math.max(10, ground[r] - ground[r - 1]);
-      t.style.cssText = `width:${span.toFixed(0)}px;margin-left:${(-span / 2 + shift).toFixed(1)}px;bottom:${(top - below - 2).toFixed(1)}px;height:${(below + 14).toFixed(0)}px;z-index:${95 - r * 10}`;
-      crowd.appendChild(t);
-    });
-    ranks.forEach((rank, r) => {
-      const m = rank.length;
-      const s = scaleOf(r);
-      const shift = R > 1 ? (r % 2 ? 0.25 : -0.25) * slot : 0;
-      rank.forEach((b, j) => {
-        const el = nodes.get(b.id); if (!el) return;
-        const hh = hash(b.id);
-        const x = (j - (m - 1) / 2) * slot + shift;
-        const bottom = 8 - lift * s + ground[r];
-        el.style.setProperty('--x', x.toFixed(1) + 'px');
-        el.style.setProperty('--b', bottom.toFixed(1) + 'px');
-        el.style.setProperty('--s', s.toFixed(3));
-        el.style.setProperty('--bob', (-hh * 3.2).toFixed(2) + 's');
-        el.style.zIndex = String(100 - r * 10);
-        if (typeof BH.animFront === 'function') BH.animFront(el, animN++ < animCap);
-      });
+    crowd.querySelectorAll('.hb-tier,.hb-bleach').forEach(t => t.remove());
+    if (n) {
+      const img = document.createElement('img'); img.className = 'hb-bleach'; img.setAttribute('aria-hidden', 'true'); img.alt = '';
+      img.src = 'assets/layers/marble-bleacher-1280.webp?v=' + (BH.ASSET_V || '');
+      img.srcset = 'assets/layers/marble-bleacher-720.webp?v=' + (BH.ASSET_V || '') + ' 720w, assets/layers/marble-bleacher-1280.webp?v=' + (BH.ASSET_V || '') + ' 1280w';
+      img.sizes = Wb + 'px'; img.decoding = 'async';
+      img.style.cssText = `width:${Wb.toFixed(0)}px;margin-left:${(-Wb / 2).toFixed(1)}px;bottom:4px;z-index:1`;
+      crowd.appendChild(img);
+    }
+    placed.forEach(p => {
+      const el = nodes.get(p.b.id); if (!el) return;
+      el.style.setProperty('--x', p.x.toFixed(1) + 'px');
+      el.style.setProperty('--b', (p.feet - lift * p.s).toFixed(1) + 'px');
+      el.style.setProperty('--s', p.s.toFixed(3));
+      el.style.setProperty('--bob', (-hash(p.b.id) * 3.2).toFixed(2) + 's');
+      el.style.zIndex = String(300 - Math.round(p.feet));   // lower on the steps = nearer = in front
+      if (typeof BH.animFront === 'function') BH.animFront(el, animN++ < animCap);
     });
   }
 
