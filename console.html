@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/console.css?v=202612101927">
 <link rel="stylesheet" href="css/pages.css?v=202612101927">
 <link rel="stylesheet" href="css/horde.css?v=202612101927">
-<link rel="stylesheet" href="css/member.css?v=202612101927">
+<link rel="stylesheet" href="css/member.css?v=202612101927"><link rel="stylesheet" href="css/marketplace.css?v=202612101927">
 </head>
 <body>
 <div id="hdr"></div>
@@ -84,6 +84,12 @@
           <p class="fine">Receipts come from Stripe by email. Support: <a href="mailto:help@bothorde.com">help@bothorde.com</a>.</p>
           <p class="fine" id="purchaseEmpty" hidden>No purchases yet.</p>
           <ul class="purchase-list" id="purchaseList"></ul>
+        </section>
+
+        <section class="panel c-sec" id="sell" aria-labelledby="sell-h">
+          <h2 id="sell-h">Sell your bot <span class="fine">(members)</span></h2>
+          <p class="fine">Upload a bot you made. We scan it, BotHorde reviews it, and approved bots list on <a href="member-bots.html">Member bots</a>. You get 75% of every sale.</p>
+          <div id="sellBody"><p class="fine">Loading…</p></div>
         </section>
 
         <section class="panel c-sec" id="designer" aria-labelledby="designer-h">
@@ -201,5 +207,6 @@
 <script src="js/art-v1.js?v=202612101927"></script><script src="js/horde-builder.js?v=202612101927"></script>
 <script src="js/member.js?v=202612101927"></script>
 <script src="js/member-console.js?v=202612101927"></script>
+<script src="js/marketplace.js?v=202612101927"></script>
 </body>
 </html>

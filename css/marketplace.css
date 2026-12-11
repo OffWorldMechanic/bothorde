@@ -1,0 +1,26 @@
+/* Member bot marketplace */
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:16px 0}
+.mk-item h3{margin:8px 0 2px}
+.mk-card{display:block;width:100%;max-width:320px;height:auto;border-radius:10px;border:2px solid var(--line,#333)}
+.mk-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mk-sub{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:start}
+.mk-sub .mk-card{width:72px}
+.mk-sub>div:only-child{grid-column:1/-1}
+.mk-st{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#2a2320;margin-top:4px}
+.mk-pass,.mk-listed,.mk-approved{background:#1f3a12;color:#c6ff7a}
+.mk-blocked,.mk-rejected{background:#40140f;color:#ffb3a6}
+.mk-needs_review{background:#3d3210;color:#ffe08a}
+.mk-terms{margin:10px 0;padding-left:18px}
+.mk-terms li{margin:3px 0}
+.mk-agree{display:flex;gap:8px;align-items:center;margin:8px 0}
+.mk-agree input{width:auto}
+.mk-tw{overflow-x:auto;max-width:100%}
+#sell{min-width:0}
+.mk-tbl{border-collapse:collapse;font-size:13px;margin:8px 0}
+.mk-tbl th,.mk-tbl td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line,#333)}
+.mk-queue{display:grid;gap:16px;margin:16px 0}
+.mk-q{display:grid;grid-template-columns:minmax(120px,260px) 1fr;gap:16px}
+.mk-q>div:only-child{grid-column:1/-1}
+.mk-pre{max-height:320px;overflow:auto;font-size:11px;white-space:pre-wrap;background:#0c0a09;padding:8px;border-radius:8px}
+.mk-q .mk-notes{display:block;width:100%;margin:4px 0 8px}
+@media (max-width:640px){.mk-q{grid-template-columns:1fr}.mk-tbl{font-size:12px}}

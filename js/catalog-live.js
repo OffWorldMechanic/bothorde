@@ -67,7 +67,7 @@
     const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : 0;
     try {
-      const url = BH.SB_URL + '/rest/v1/bots?select=' + COLS + '&status=eq.approved&order=tier.asc,name.asc&limit=500';
+      const url = BH.SB_URL + '/rest/v1/bots?select=' + COLS + '&status=eq.approved&category=neq.marketplace&order=tier.asc,name.asc&limit=500';
       const res = await fetch(url, {
         headers: { apikey: BH.SB_KEY, Accept: 'application/json' },
         signal: ctrl ? ctrl.signal : undefined, credentials: 'omit', cache: 'no-store'
