@@ -93,7 +93,7 @@
       d.addEventListener('click', e => { if (e.target === d) d.close(); });
       document.body.appendChild(d);
     }
-    d.innerHTML = `<button class="bc-x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button>
+    d.innerHTML = `<button class="bc-x" aria-label="Close" data-bc-close>✕</button>
       <div class="bc-body">
         <div class="bc-left">${b.cardUrl ? `<figure class="bc-stat mk-cardfig"><img class="bh-card" src="${esc(b.cardUrl)}" width="750" height="1106" alt="${esc(b.name)} stat card" decoding="async">${BH.logoHTML(b, 'on-card')}</figure>` : ''}</div>
         <div class="bc-side">

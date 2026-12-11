@@ -13,7 +13,7 @@
 
   const sec = document.createElement('section');
   sec.className = 'bsr'; sec.id = 'botSearch'; sec.setAttribute('role', 'search'); sec.setAttribute('aria-label', 'Search bots');
-  sec.innerHTML = `<form class="bsr-form" onsubmit="return false" autocomplete="off">
+  sec.innerHTML = `<form class="bsr-form" data-noop-form autocomplete="off">
       <svg class="bsr-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
       <label class="sr" for="bsrQ">Search bots</label>
       <input id="bsrQ" class="bsr-q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search bots..." maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false">

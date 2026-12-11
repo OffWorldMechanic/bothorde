@@ -35,6 +35,7 @@
   }
 
   const botOf = slug => BH.byId(slug);
+  BH.isOwned = slug => owned.has(slug);     // used by the wheels, bot cards and checkout buttons
   const isGuardian = b => !!b && b.cat === 'guardian';
   const centsOf = b => Math.round((Number(b && b.price) || (isGuardian(b) ? 5 : 2)) * 100);
   const money = c => BH.money(c / 100);
@@ -318,7 +319,11 @@
     added.forEach(({ el }, i) => setTimeout(() => flyIn(el, from), reduce.matches ? 0 : i * 90));
     renderTotals(); syncButtons();
     const msg = [];
-    if (skippedOwned.length) msg.push(`Already in your deck, not added: ${skippedOwned.map(b => b.name).join(', ')}.`);
+    if (skippedOwned.length) {
+      // Visible right where the customer tapped (toast), not only a line near the top of the page.
+      if (skippedOwned.length === 1) BH.ownedNotice(skippedOwned[0]);
+      else BH.toast(skippedOwned.length + ' of these bots are already in your deck, so they were skipped.', { href: 'console.html#deck', label: 'My Deck' });
+    }
     if (!added.length && dup.length && !skippedOwned.length) msg.push(dup.length === 1 ? `${dup[0].name} is already in your horde.` : 'Those bots are already in your horde.');
     say(msg.join(' '));
     return added.length;
@@ -343,7 +348,11 @@
     renderTotals(); syncButtons(); say(els.length ? 'Horde cleared. Start again whenever you like.' : '');
   }
 
-  function say(t) { $('hbMsg').textContent = t || ''; }
+  function say(t) {
+    const m = $('hbMsg'); m.textContent = t || '';
+    // The message line sits in the horde card at the top of the page; on a phone the buyer is usually scrolled down at the wheels.
+    if (t && !/^Opening secure checkout/.test(t)) { const r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) BH.toast(t); }
+  }
 
   /* ---------- "Add to horde" buttons on wheels, pack cards and the bot card ---------- */
   function addBtnHTML(attr, id, label, small) {
@@ -431,9 +440,10 @@
     proxy.type = 'button'; proxy.hidden = true;
     proxy.setAttribute('data-buy-slug', b.id);
     if (b.cat === 'guardian') proxy.setAttribute('data-buy-guardian', '1');
-    document.body.appendChild(proxy);
-    proxy.click();
-    setTimeout(() => proxy.remove(), 0);
+    if (b.dbId) proxy.setAttribute('data-buy-bot', b.dbId);
+    const done = BH.busy(btn, 'Opening secure checkout…'); if (!done) return;
+    // startCheckout keeps its own busy flag on the proxy; the real Buy button stays locked until Stripe opens or an error comes back.
+    BH.startCheckout(proxy, undefined, msg => { done(); say(msg); }).then(() => { if (!proxy.dataset.busy) done(); });
   }
   async function buyHorde() {
     const btn = $('hbBuy');
@@ -445,7 +455,9 @@
     if (horde.length < MIN_BUY) return;
     const token = sessionToken();
     if (!token) { location.assign('login.html?msg=signin'); return; }
-    btn.disabled = true; say('Opening secure checkout…');
+    const done = BH.busy(btn, 'Opening secure checkout…'); if (!done) return;
+    say('Opening secure checkout…');
+    let opening = false;
     try {
       const res = await fetch(BH.SB_URL + '/functions/v1/create-checkout', {
         method: 'POST',
@@ -460,9 +472,9 @@
         say((ERRORS[body && body.error] || 'Could not start checkout. Please try again.') + (bad.length ? ' (' + bad.join(', ') + ')' : ''));
         return;
       }
-      location.assign(url);
+      opening = true; location.assign(url);
     } catch (e) { say('Couldn’t reach checkout. Check your connection and try again.'); }
-    finally { btn.disabled = horde.length < 1; }
+    finally { if (!opening) { done(); renderTotals(); } }
   }
 
   async function loadOwned() {

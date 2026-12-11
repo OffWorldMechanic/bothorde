@@ -74,12 +74,56 @@
     catch (e) { window.prompt('Copy this link:', text + ' ' + url); }
   };
 
-  BH.toast = function (msg) {
+  /* Toast: lives in the browser top layer (popover) so it shows ABOVE an open bot card, not hidden behind it.
+     opts.href/label adds a tap-able action (e.g. "My Deck"). Always inside the viewport, never off-screen. */
+  BH.toast = function (msg, opts) {
+    opts = opts || {};
     let t = document.querySelector('.toast');
-    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.textContent = msg; t.classList.add('show');
-    clearTimeout(BH._tt); BH._tt = setTimeout(() => t.classList.remove('show'), 2600);
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); try { t.setAttribute('popover', 'manual'); } catch (e) {} document.body.appendChild(t); }
+    t.textContent = String(msg || '');
+    t.classList.toggle('has-act', !!opts.href);
+    if (opts.href && /^[a-z0-9._#\/-]+$/i.test(opts.href)) {
+      const a = document.createElement('a'); a.href = opts.href; a.textContent = opts.label || 'Open';
+      a.addEventListener('click', () => { const d = document.querySelector('dialog[open]'); if (d) d.close(); t.classList.remove('show'); });
+      t.appendChild(a);
+    }
+    try { if (t.showPopover && !t.matches(':popover-open')) t.showPopover(); } catch (e) {}
+    void t.offsetWidth; t.classList.add('show');
+    clearTimeout(BH._tt); clearTimeout(BH._tt2);
+    BH._tt = setTimeout(() => { t.classList.remove('show'); BH._tt2 = setTimeout(() => { try { if (t.hidePopover && t.matches(':popover-open')) t.hidePopover(); } catch (e) {} }, 320); }, opts.href ? 5200 : 3200);
   };
+  /* Ownership: horde-builder.js (signed-in pages) replaces this. Default: nothing is owned. */
+  BH.isOwned = BH.isOwned || (() => false);
+  BH.ownedNotice = function (b) {
+    const nm = String((b && b.name) || 'this bot').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim();
+    BH.toast('You already own ' + nm + '. Open My Deck to download.', { href: 'console.html#deck', label: 'My Deck' });
+  };
+  /* Busy buttons: show a loading label, ignore repeat taps, and stay locked once Stripe checkout is opening
+     (restored on pageshow, so the browser Back button never leaves a dead Buy button). */
+  BH.busy = function (btn, label) {
+    if (!btn) return () => {};
+    if (btn.dataset.busy) return null;
+    btn.dataset.busy = '1'; btn._bhLabel = btn.textContent; btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    if (label) btn.textContent = label;
+    return () => { delete btn.dataset.busy; btn.removeAttribute('aria-busy'); btn.disabled = false; if (btn._bhLabel != null) btn.textContent = btn._bhLabel; };
+  };
+  addEventListener('pageshow', e => { if (e.persisted) document.querySelectorAll('[data-busy]').forEach(b => { delete b.dataset.busy; b.removeAttribute('aria-busy'); b.disabled = false; if (b._bhLabel != null) b.textContent = b._bhLabel; }); });
+  /* Close buttons / backdrop: delegated, no inline handlers (the CSP on console.html blocks onclick attributes). */
+  document.addEventListener('click', e => {
+    const x = e.target.closest && e.target.closest('[data-bc-close]');
+    if (x) { e.preventDefault(); const d = x.closest('dialog'); if (d) d.close(); }
+  });
+  /* Search / filter forms never submit (a submit would reload the page and lose the horde selection). */
+  document.addEventListener('submit', e => { if (e.target.matches && e.target.matches('#tb,.bsr-form,[data-noop-form]')) e.preventDefault(); }, true);
+  /* Modal state: while any dialog is open the page behind it is frozen (animations paused, no scroll chaining),
+     so the card's close button answers instantly on phones. */
+  (function () {
+    const root = document.documentElement;
+    const sync = () => root.classList.toggle('bh-modal-open', !!document.querySelector('dialog[open]'));
+    try { new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['open'], subtree: true }); } catch (e) {}
+    document.addEventListener('close', sync, true); document.addEventListener('cancel', () => setTimeout(sync, 0), true);
+    BH.syncModal = sync;
+  })();
 
   /* Header hint only (no network): is there a stored Supabase session in this browser? */
   BH.signedIn = function () {
@@ -234,10 +278,13 @@
      Guardian deal: freeBotId (optional) is the regular bot the buyer picked; the server validates it. */
   BH.startCheckout = async function (btn, freeBotId, onError) {
     if (BH.CHECKOUT_OPEN !== true) return;
+    const slug0 = btn.getAttribute('data-buy-slug') || '';
+    if (slug0 && BH.isOwned(slug0)) { BH.ownedNotice(BH.byId(slug0)); return; }   // never start a checkout for a bot already in the deck
     const token = sessionToken();
     if (!token) { location.assign('login.html?msg=signin'); return; }
     const say = typeof onError === 'function' ? onError : msg => BH.toast(msg);
-    btn.disabled = true;
+    const done = BH.busy(btn, 'Opening checkout…'); if (!done) return;   // already opening: ignore the second tap
+    let opening = false;
     try {
       const botId = await resolveBotId(btn);
       if (!botId) { say(BUY_ERRORS.not_for_sale); return; }
@@ -251,10 +298,13 @@
       let body = null; try { body = await res.json(); } catch (e) {}
       if (res.status === 401) { location.assign('login.html?msg=signin'); return; }
       const url = body && typeof body.url === 'string' ? body.url : '';
-      if (!res.ok || !STRIPE_CHECKOUT.test(url)) { say(BUY_ERRORS[body && body.error] || 'Could not start checkout. Please try again.'); return; }
-      location.assign(url);
+      if (!res.ok || !STRIPE_CHECKOUT.test(url)) {
+        if (body && body.error === 'already_owned' && slug0) { BH.ownedNotice(BH.byId(slug0)); return; }
+        say(BUY_ERRORS[body && body.error] || 'Could not start checkout. Please try again.'); return;
+      }
+      opening = true; location.assign(url);
     } catch (e) { say('Couldn’t reach checkout. Check your connection and try again.'); }
-    finally { btn.disabled = false; }
+    finally { if (!opening) done(); }
   };
 
   /* PACKS: a pack Buy button posts { pack_slug }. The server takes the price from public.packs and refuses
@@ -269,7 +319,8 @@
     if (!token) { location.assign('login.html?msg=signin'); return; }
     const slug = btn.getAttribute('data-buy-pack') || '';
     if (!SLUG_RE.test(slug)) return;
-    btn.disabled = true;
+    const done = BH.busy(btn, 'Opening checkout…'); if (!done) return;
+    let opening = false;
     try {
       const res = await fetch(BH.SB_URL + '/functions/v1/create-checkout', {
         method: 'POST',
@@ -280,9 +331,9 @@
       if (res.status === 401) { location.assign('login.html?msg=signin'); return; }
       const url = body && typeof body.url === 'string' ? body.url : '';
       if (!res.ok || !STRIPE_CHECKOUT.test(url)) { BH.toast(PACK_ERRORS[body && body.error] || 'Could not start checkout. Please try again.'); return; }
-      location.assign(url);
+      opening = true; location.assign(url);
     } catch (e) { BH.toast('Couldn’t reach checkout. Check your connection and try again.'); }
-    finally { btn.disabled = false; }
+    finally { if (!opening) done(); }
   };
   document.addEventListener('click', ev => {
     const pb = ev.target.closest && ev.target.closest('[data-buy-pack]');
@@ -365,7 +416,8 @@
       d.addEventListener('click', e => { if (e.target === d) d.close(); });
       document.body.appendChild(d); BH.tiltInit(d);
     }
-    d.innerHTML = `<button class="bc-x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button>
+    d.dataset.slug = b.id;
+    d.innerHTML = `<button class="bc-x" type="button" aria-label="Close" data-bc-close>✕</button>
       <div class="bc-body">
         <div class="bc-left">${BH.tcard(b, 'm', 'aria-label="' + BH.esc(b.name) + ' card"')}
         ${BH.art && BH.art(b) ? `<figure class="bc-stat">${BH.statCardImg(b, '(max-width:760px) 80vw, 300px')}<figcaption class="fine">Stat card · Guardian Library v1.1</figcaption>${BH.isKen(b) ? '<p class="design-credit">Design by Ken Fox</p>' : ''}</figure>` : ''}</div>
@@ -396,12 +448,32 @@
         </div>
       </div>`;
     if (!d.open) d.showModal();
+    if (BH.syncModal) BH.syncModal();
+    d.scrollTop = 0;
+    BH.paintCardOwned();
     try { const u = new URL(location.href); if (u.searchParams.get('bot') !== b.id) { u.searchParams.set('bot', b.id); history.replaceState(null, '', u); } } catch (e) {}
     d.onclose = () => { try { const u = new URL(location.href); if (u.searchParams.has('bot')) { u.searchParams.delete('bot'); history.replaceState(null, '', u); } } catch (e) {} };
     d.querySelector('[data-share]').onclick = () => BH.share(b.id);
 
     requestAnimationFrame(() => d.querySelector('.tcard').classList.add('in'));
   };
+
+  /* Owned bots: the card never offers Buy / Add to horde for a bot already in the signed-in buyer's deck. */
+  BH.paintCardOwned = function () {
+    const d = document.getElementById('botcard'); if (!d || !d.open) return;
+    const foot = d.querySelector('.bc-foot'); if (!foot) return;
+    const slug = d.dataset.slug || ''; if (!slug) return;
+    const has = foot.querySelector('[data-owned-open]');
+    if (!BH.isOwned(slug)) { if (has) has.remove(); return; }
+    foot.querySelectorAll('[data-buy-slug],.hb-add').forEach(x => x.remove());
+    if (!has) {
+      const a = document.createElement('a'); a.className = 'btn owned-btn'; a.href = 'console.html#deck'; a.setAttribute('data-owned-open', '1');
+      a.textContent = '✓ In your deck · Download';
+      a.addEventListener('click', () => { d.close(); });
+      const price = foot.querySelector('.price'); if (price) { price.classList.add('own-struck'); price.after(a); } else foot.prepend(a);
+    }
+  };
+  document.addEventListener('bh-owned', () => BH.paintCardOwned());
 
   BH.goEarly = function (extra) {
     if (extra) BH._hordePick = extra;

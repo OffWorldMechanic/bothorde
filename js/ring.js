@@ -21,6 +21,18 @@ BH.soonPlaceholders = function (n, theme) {
   return out;
 };
 
+/* Mark every wheel figure the signed-in buyer already owns (an OWNED pill, no check-mark, tap shows a notice). */
+BH.markOwned = function (scope) {
+  (scope || document).querySelectorAll('.ring3d .item[data-bot-id]').forEach(el => {
+    const o = !!(BH.isOwned && BH.isOwned(el.dataset.botId));
+    if (el.classList.contains('owned') === o) return;
+    el.classList.toggle('owned', o);
+    const pb = el.querySelector('.pick-btn');
+    if (pb) { const base = pb.getAttribute('data-lbl') || pb.getAttribute('aria-label'); pb.setAttribute('data-lbl', base); pb.setAttribute('aria-label', o ? base.replace(/ — tap to check it into your horde$/, '') + ' — you already own this bot' : base); }
+  });
+};
+document.addEventListener('bh-owned', () => BH.markOwned());
+
 BH.initRing = function (stage, initial, onOpen, opts) {
   opts = opts || {};
   const wrap = stage.closest('.stage-wrap') || stage.parentElement;
@@ -75,7 +87,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       if (b.soon) el.setAttribute('aria-disabled', 'true');
       const priceBit = b.soon ? '' : `<b class="lbl-price">${BH.money(b.price)}</b>`;
       const gem = (b.soon || b.member) ? '' : BH.gem(b);
-      const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span>` : '';
+      const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span><span class="own-pill" aria-hidden="true">OWNED</span>` : '';
       const uid = 'r' + b.id + '-' + Math.random().toString(36).slice(2, 7);
       const fig = b.memberFig ? b.memberFig(uid) : (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid, mode: 'wheel' }) : BH.robot(thumb(b), uid);
       const tile = `<span class="tile">${fig}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${b.trade && !b.soon ? `<span class="lbl-trade">${BH.esc(b.trade)}</span>` : ''}${priceBit}</span>`;
@@ -83,6 +95,8 @@ BH.initRing = function (stage, initial, onOpen, opts) {
         el.innerHTML = `<button type="button" class="pick-btn" aria-pressed="false" aria-label="${nm}, ${BH.money(b.price)} — tap to check it into your horde">${tile}</button><button type="button" class="info-btn" data-info="${BH.esc(b.id)}" aria-label="Open ${nm} card" title="Open card">i</button>`;
         el.querySelector('.pick-btn').addEventListener('click', () => {
           if (moved > 6) return;
+          /* Already in the buyer's deck: say so right here (toast), instead of silently doing nothing. */
+          if (BH.isOwned && BH.isOwned(b.id) && !b.member) { if (BH.ownedNotice) BH.ownedNotice(b); return; }
           if (opts.onPick) opts.onPick(b.id, el);
         });
         el.querySelector('.info-btn').addEventListener('click', e => { e.stopPropagation(); if (moved > 6) return; onOpen(b.id); });
@@ -114,6 +128,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     }
     if (!list.length && nowName) { nowName.textContent = 'No bots match your search'; if (nowCity) nowCity.textContent = ''; }
     size();
+    if (BH.markOwned) BH.markOwned(ring);
     render();
     if (typeof BH.animWatch === 'function') BH.animWatch(ring);
     /* Show the ring only once its stills are decoded, so no figure ever pops in as an empty/blank square mid-spin. */
@@ -204,18 +219,26 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       if (mv) { if (typeof BH.animHold === 'function') BH.animHold(ring, true); }
       else settleT = setTimeout(() => { if (!moving && typeof BH.animHold === 'function') BH.animHold(ring, false); }, 450);
     }
-    if (visible) render(); requestAnimationFrame(tick);
+    if (visible && !document.documentElement.classList.contains('bh-modal-open')) render(); requestAnimationFrame(tick);
   }
   const bump = () => { idleAt = performance.now() + 3500; };
 
-  stage.addEventListener('pointerdown', e => { dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0; stage.classList.add('drag'); bump(); });
+  /* A finger tap on a phone jitters 5-12px, so a drag only starts after a real slop distance (touch 14px, mouse 5px).
+     Below that the wheel does not turn and the tap counts as a tap (checks the bot / opens the card). */
+  let startX = 0, slop = 5, panning = false, down = false;
+  stage.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    dragging = true; down = true; panning = false; moved = 0; slop = e.pointerType === 'mouse' ? 5 : 14;
+    startX = lastX = e.clientX; lastT = performance.now(); vel = 0; bump();
+  });
   addEventListener('pointermove', e => {
-    if (!dragging) return;
+    if (!dragging || !down) return;
+    if (!panning) { if (Math.abs(e.clientX - startX) < slop) return; panning = true; moved = 99; lastX = e.clientX; lastT = performance.now(); stage.classList.add('drag'); return; }
     const dx = e.clientX - lastX, n_ = performance.now(), dt = Math.max(1, n_ - lastT) / 1000;
-    moved += Math.abs(dx); lastX = e.clientX; lastT = n_;
+    lastX = e.clientX; lastT = n_;
     const dA = dx * 0.35; angle += dA; vel = dA / dt * 0.8; bump();
   });
-  const end = () => { if (!dragging) return; dragging = false; stage.classList.remove('drag'); bump(); setTimeout(() => { moved = 0; }, 0); };
+  const end = () => { if (!down) return; down = false; dragging = false; stage.classList.remove('drag'); bump(); const was = panning; panning = false; setTimeout(() => { moved = 0; }, was ? 80 : 0); };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
   stage.addEventListener('wheel', e => {
     const horiz = Math.abs(e.deltaX) > Math.abs(e.deltaY);
