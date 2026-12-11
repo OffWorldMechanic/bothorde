@@ -92,6 +92,18 @@ Rules for every art file:
 [ ] icon.png is exactly 256x256, PNG, transparent corners, under 200 KB; optional art matches section 5.
 [ ] Art is original or licensed, with no logos or real likenesses.
 
+7. HOW YOUR BOT SHOWS ON BOTHORDE (added Dec 10, 2026)
+- Your icon.png is the picture on the "Member bots" wheels on the home page, standing on a BotHorde base. If you
+  include icon-512.png, icon-1024.png or icon-animated.webp, those are used for sharper and animated display. Your
+  figure should sit in the middle with a little empty space below it, because the base and its star rating are
+  drawn under the figure. No icon.png means your bot's stat card is shown instead.
+- Pick a category (what your bot does) on the upload form. Bots will later be grouped on wheels by category.
+- Wheels are ordered by star rating, then newest. Only buyers who own a bot can rate it (1 to 5 stars, one rating each,
+  changeable). Never ask for, buy, trade or fake ratings; bots and accounts that do are removed.
+- Seller logo (optional): upload it on your member page. It is resized to 256x256, reviewed by BotHorde before it shows,
+  and must be yours to use. Until it is approved a placeholder shows. BotHorde may reject any logo or bot.
+- You must be 13 or older. All sales are final. You keep 75% of each sale after payment fees and taxes.
+
 EXAMPLE FILES (a valid minimal bot; copy the structure, write your own content)
 === EXAMPLE README.md ===
 # Trail Buddy

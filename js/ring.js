@@ -67,14 +67,15 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       const shortNm = nm.replace(/^Guardian\s+(?=\S)/i, '');
       const label = b.soon
         ? 'Coming soon'
+        : b.member ? `${nm}, ${BH.money(b.price)}${b.author ? ', by ' + BH.esc(b.author) : ''} — open listing`
         : (pickMode ? `${nm}, ${BH.money(b.price)} — tap to check it into your horde` : `${nm}${b.city ? ', from ' + BH.esc(b.city) : ''}, ${BH.money(b.price)} — open bot card`);
       el.setAttribute('aria-label', label);
       if (b.soon) el.setAttribute('aria-disabled', 'true');
       const priceBit = b.soon ? '' : `<b class="lbl-price">${BH.money(b.price)}</b>`;
-      const gem = b.soon ? '' : BH.gem(b);
+      const gem = (b.soon || b.member) ? '' : BH.gem(b);
       const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span>` : '';
       const uid = 'r' + b.id + '-' + Math.random().toString(36).slice(2, 7);
-      const fig = (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid, mode: 'wheel' }) : BH.robot(thumb(b), uid);
+      const fig = b.memberFig ? b.memberFig(uid) : (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid, mode: 'wheel' }) : BH.robot(thumb(b), uid);
       const tile = `<span class="tile">${fig}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${b.trade && !b.soon ? `<span class="lbl-trade">${BH.esc(b.trade)}</span>` : ''}${priceBit}</span>`;
       if (pickMode && !b.soon) {
         el.innerHTML = `<button type="button" class="pick-btn" aria-pressed="false" aria-label="${nm}, ${BH.money(b.price)} — tap to check it into your horde">${tile}</button><button type="button" class="info-btn" data-info="${BH.esc(b.id)}" aria-label="Open ${nm} card" title="Open card">i</button>`;

@@ -426,10 +426,7 @@
   };
 
   function ratingBox(b) {
-    const r = BH.ratingOf(b);
-    const row = r.mine ? `<div class="stars-row done" aria-label="Your rating">${[1,2,3,4,5].map(i => `<span class="${i <= r.mine ? 'on' : ''}">★</span>`).join('')}</div><span class="fine">You rated ${r.mine}★. Ratings can't be changed once given.</span>`
-      : `<div class="stars-row pick" role="group" aria-label="Rate this file">${[5,4,3,2,1].map(i => `<button type="button" data-star="${i}" aria-label="Rate ${i} star${i > 1 ? 's' : ''}">★</button>`).join('')}</div><span class="fine">Tap a star to rate. Stars only, no text. Ratings from real buyers will appear here.</span>`;
-    return `<div class="rate"><div><b class="avg">New, not yet rated</b></div>${row}</div>`;
+    return typeof BH.ratingBoxHTML === 'function' ? BH.ratingBoxHTML(b) : '<div class="rate"><div><b class="avg">New, not yet rated</b></div></div>';
   }
 
   /* bot card modal */
@@ -478,12 +475,6 @@
     d.querySelector('[data-share]').onclick = () => BH.share(b.id);
 
     requestAnimationFrame(() => d.querySelector('.tcard').classList.add('in'));
-    d.querySelectorAll('[data-star]').forEach(btn => btn.onclick = () => {
-      const r = BH.rate(b.id, +btn.dataset.star);
-      if (r === 'signin') { BH.toast('Sign in to rate (one rating per account)'); return; }
-      if (r === 'already') { BH.toast('You already rated this file'); return; }
-      BH.toast('Thanks! You rated ' + btn.dataset.star + '★'); BH.openCard(b.id); document.dispatchEvent(new Event('bh-rated'));
-    });
   };
 
   BH.goEarly = function (extra) {

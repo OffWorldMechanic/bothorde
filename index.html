@@ -11,7 +11,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bothorde.com/#org","name":"BotHorde","url":"https://bothorde.com/","logo":"https://bothorde.com/images/C-wildstyle-mark-512.png","description":"BotHorde is how you harness a horde of bots in Grok Bot. For people who already have a Grok Bot account."},{"@type":"WebSite","@id":"https://bothorde.com/#website","url":"https://bothorde.com/","name":"BotHorde","publisher":{"@id":"https://bothorde.com/#org"},"potentialAction":{"@type":"SearchAction","target":"https://bothorde.com/?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 
 <meta name="description" content="BotHorde is how you harness a horde of bots in Grok Bot. For people who already have a Grok Bot account: pick a preconfigured horde, customize its specialists, and only wake who you need. #BotHorde">
-<link rel="icon" href="favicon.ico?v=202612101944" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=202612101944"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=202612101944"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612101944"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css?v=202612101944"><link rel="stylesheet" href="css/pages.css?v=202612101944"><link rel="stylesheet" href="css/horde.css?v=202612101944"><link rel="stylesheet" href="css/member.css?v=202612101944"><link rel="alternate" type="application/json" href="bots.json" title="BotHorde catalog (JSON)">
+<link rel="icon" href="favicon.ico?v=202612101944" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=202612101944"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=202612101944"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612101944"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="css/style.css?v=202612101944"><link rel="stylesheet" href="css/pages.css?v=202612101944"><link rel="stylesheet" href="css/horde.css?v=202612101944"><link rel="stylesheet" href="css/member.css?v=202612101944"><link rel="stylesheet" href="css/marketplace.css?v=202612101944"><link rel="alternate" type="application/json" href="bots.json" title="BotHorde catalog (JSON)">
 </head><body>
 <div id="hdr"></div>
 <main>
@@ -36,7 +36,11 @@
     <!-- Build your horde: buyer-built group with bigger-group discounts (js/horde-builder.js) -->
     <section class="hb" id="hordeBuilder" aria-labelledby="hb-h"></section>
 
+    <h2 class="wheels-head" id="kenHead">Designs by Ken Fox</h2>
     <div class="wheels" id="wheels"></div>
+    <section class="member-section" id="memberSection" hidden aria-label="Member bots">
+      <div class="wheels member-wheels" id="memberWheels"></div>
+    </section>
 
     <!-- Below the wheels: intro copy, Works-with strip, steps, search and filters (Ken, t205u/t206u) -->
     <div class="below-wheels">
@@ -116,7 +120,7 @@
 </div>
 </main>
 <div id="ftr"></div>
-<script src="js/data.js?v=202612101944"></script><script src="js/listings.js?v=202612101944"></script><script src="js/profiles.js?v=202612101944"></script><script src="js/robot.js?v=202612101944"></script><script src="js/anim-icons.js?v=202612101944"></script><script src="js/app.js?v=202612101944"></script><script src="js/ring.js?v=202612101944"></script><script src="js/sb.js?v=202612101944"></script><script src="js/catalog-live.js?v=202612101944"></script><script src="js/art-v1.js?v=202612101944"></script><script src="js/horde-builder.js?v=202612101944"></script><script src="js/member.js?v=202612101944"></script>
+<script src="js/data.js?v=202612101944"></script><script src="js/listings.js?v=202612101944"></script><script src="js/profiles.js?v=202612101944"></script><script src="js/robot.js?v=202612101944"></script><script src="js/anim-icons.js?v=202612101944"></script><script src="js/app.js?v=202612101944"></script><script src="js/ring.js?v=202612101944"></script><script src="js/sb.js?v=202612101944"></script><script src="js/catalog-live.js?v=202612101944"></script><script src="js/art-v1.js?v=202612101944"></script><script src="js/horde-builder.js?v=202612101944"></script><script src="js/member.js?v=202612101944"></script><script src="js/ratings.js?v=202612101944"></script><script src="js/member-wheels.js?v=202612101944"></script>
 <script>
   BH.layout('home');
   const sellArt = document.getElementById('sellArt'); if (sellArt && BH.byId('farmer-from-georgia')) { sellArt.innerHTML = BH.robot(BH.byId('farmer-from-georgia'), 'sellart'); sellArt.style.cssText = 'width:84px;height:90px;flex:none'; }

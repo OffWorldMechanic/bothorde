@@ -21,6 +21,7 @@
     return j;
   }
   const card = p => p && BH.iconUrl(p) ? `<img class="mk-card" src="${esc(BH.iconUrl(p))}" alt="Stat card" loading="lazy">` : '';
+  const TRADES = ['Chef', 'Baker', 'Lawyer', 'Mechanic', 'Home Repair', 'Doctor', 'Nurse', 'Fitness', 'Counselor', 'Math', 'Science', 'Reading', 'Storyteller', 'Money', 'Budgeting', 'Small Business', 'Sales', 'Marketing', 'Travel', 'Organizing', 'Schedules', 'Tech Help', 'Gaming', 'Fun', 'Holidays', 'Other'];
   const TERMS = `<ul class="mk-terms fine">
       <li><b>75/25 split.</b> You get 75% of each sale after Stripe fees and taxes. BotHorde keeps 25%.</li>
       <li><b>Payouts.</b> Your share is recorded as <i>pending payout</i> on every sale and sent to your Stripe payout account once it is set up.</li>
@@ -28,6 +29,8 @@
       <li><b>No fake ratings or reviews.</b> No paying for, trading or writing your own ratings.</li>
       <li><b>All sales are final.</b> Buyers get an instant digital download.</li>
       <li><b>BotHorde may reject or remove</b> any bot, for any reason, before or after it lists.</li>
+      <li><b>Seller logo.</b> Any logo you upload is reviewed by BotHorde first and must be yours to use. Until it is approved a placeholder shows.</li>
+      <li><b>Ratings are real.</b> Only buyers who own a bot can rate it, once each. Never ask for, buy or fake ratings; we remove bots and accounts that do.</li>
       <li>Every upload is scanned for safety and art, then reviewed by BotHorde before it can sell. Price $0.50 to $200.</li></ul>`;
 
   /* ---------- member console ---------- */
@@ -37,10 +40,11 @@
     const sb = BH.sb && BH.sb(); if (!sb) return;
     const M = BH.member || {};
     const { data: u } = await sb.auth.getUser(); const user = u && u.user; if (!user) return;
-    const [subs, earns, acct] = await Promise.all([
+    const [subs, earns, acct, logo] = await Promise.all([
       sb.from('member_submissions').select('id,bot_name,price_cents,status,member_summary,art_verdict,card_path,notes,created_at').order('created_at', { ascending: false }).limit(50),
       sb.from('seller_earnings').select('id,gross_cents,fee_cents,tax_cents,net_cents,seller_cents,status,created_at').order('created_at', { ascending: false }).limit(100),
-      sb.from('seller_accounts').select('details_submitted,payouts_enabled,transfers_active').maybeSingle()]);
+      sb.from('seller_accounts').select('details_submitted,payouts_enabled,transfers_active').maybeSingle(),
+      sb.from('seller_logos').select('status,approved_path,notes').maybeSingle()]);
     const list = (subs.data || []).map(s => `<li class="mk-sub">${card(s.card_path)}<div><b>${esc(s.bot_name)}</b> · ${cents(s.price_cents)}
         <br><span class="mk-st mk-${esc(s.status)}">${esc(STATUS[s.status] || s.status)}</span>
         ${s.member_summary ? `<p class="fine">${esc(s.member_summary)}</p>` : ''}${s.notes ? `<p class="fine"><b>BotHorde:</b> ${esc(s.notes)}</p>` : ''}</div></li>`).join('');
@@ -51,6 +55,12 @@
     const payout = !A ? `<p class="fine">Set up a Stripe payout account so your 75% is sent to your bank automatically.</p><button type="button" class="btn small" data-mk-payouts>Set up payouts</button>`
       : A.transfers_active ? `<p class="fine"><b>Payouts are on.</b> Sales are sent to your Stripe account automatically.</p><button type="button" class="btn ghost small" data-mk-dash>Open payout dashboard</button>`
       : `<p class="fine">Your payout account isn’t finished yet. Sales stay pending until it is.</p><button type="button" class="btn small" data-mk-payouts>Finish payout setup</button> <button type="button" class="btn ghost small" data-mk-refresh>Check again</button>`;
+    const L = logo.data || {}, me = { author: 'You', logoPath: L.approved_path || '' };
+    const logoBlock = `<article class="des-block"><h3>Your seller logo</h3>
+          <div class="mk-logo-row">${BH.logoHTML ? BH.logoHTML(me) : ''}<div class="fine">${L.status === 'pending' ? 'New logo waiting for BotHorde review.' : L.status === 'rejected' ? 'Your last logo wasn’t accepted' + (L.notes ? ': ' + esc(L.notes) : '') + '.' : L.approved_path ? 'Showing on your listings and stat cards.' : 'A placeholder shows until your logo is approved.'}</div></div>
+          ${M.isMember ? `<form id="mkLogoForm" novalidate><label for="mk-logo">Logo (PNG, JPG or WebP, square works best; we resize it to 256×256)</label><input id="mk-logo" type="file" accept="image/png,image/jpeg,image/webp">
+          <p class="fine">Your logo is shown with your bots. It must be yours to use: no fake ratings or badges, no copied brands, nothing for under-13s to be unsafe. BotHorde reviews every logo and may reject it.</p>
+          <p class="auth-note" id="mkLogoNote" hidden role="status"></p><button class="btn small" type="submit">Send logo for review</button></form>` : '<p class="fine">Members can add a logo.</p>'}</article>`;
     sell.innerHTML = `
       <div class="designer-menus">
         <article class="des-block">
@@ -58,6 +68,7 @@
           ${M.isMember ? `<form id="mkForm" novalidate>
             <label for="mk-name">Bot name</label><input id="mk-name" maxlength="80" required autocomplete="off">
             <label for="mk-desc">Description</label><textarea id="mk-desc" rows="3" maxlength="2000"></textarea>
+            <label for="mk-trade">Category (what the bot does)</label><select id="mk-trade">${TRADES.map(t => `<option${t === 'Other' ? ' selected' : ''}>${t}</option>`).join('')}</select>
             <label for="mk-price">Asking price (USD)</label><input id="mk-price" type="number" min="0.50" max="200" step="0.01" placeholder="4.99" required>
             <label for="mk-zip">Bot zip (up to 10 MB)</label><input id="mk-zip" type="file" accept=".zip,application/zip" required>
             <p class="fine"><a href="BOTHORDE-MEMBER-BOT-REQUIREMENTS.txt" download>Download the bot requirements</a> before you zip.</p>
@@ -68,6 +79,7 @@
           : `<p>Selling bots is a member perk. Members can upload their own bots, and BotHorde scans and reviews them before they sell.</p>
              <button type="button" class="btn small pink" data-upd-join>Join for $4/month</button> <a class="fine" href="BOTHORDE-MEMBER-BOT-REQUIREMENTS.txt" download>Bot requirements</a>${TERMS}`}
         </article>
+        ${logoBlock}
         <article class="des-block"><h3>My submissions</h3>${list ? `<ul class="mk-list">${list}</ul>` : '<p class="fine">No submissions yet.</p>'}</article>
         <article class="des-block" id="payouts"><h3>Sales and payouts</h3>
           <p><span class="fine">Pending payout</span><br><span class="mem-price">${cents(pend)}</span></p>
@@ -76,8 +88,29 @@
           ${payout}<p class="auth-note" id="mkPayNote" hidden role="status"></p></article>
       </div>`;
     const f = $('mkForm'); if (f) f.addEventListener('submit', ev => { ev.preventDefault(); submit(sb, user); });
+    const lf = $('mkLogoForm'); if (lf) lf.addEventListener('submit', ev => { ev.preventDefault(); sendLogo(sb, user); });
   }
   function note(id, msg, bad) { const n = $(id); if (!n) return; n.hidden = !msg; n.textContent = msg || ''; n.classList.toggle('bad', !!bad); }
+  /* Resize any picture to a 256x256 square (centre crop) in the browser, keep it small, upload to the private pending bucket, then ask for review. */
+  async function sendLogo(sb, user) {
+    const file = $('mk-logo').files[0], say = (t, bad) => note('mkLogoNote', t, bad);
+    if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) return say('Choose a PNG, JPG or WebP picture.', 1);
+    if (file.size > 5 * 1024 * 1024) return say('That picture is over 5 MB. Choose a smaller one.', 1);
+    const btn = $('mkLogoForm').querySelector('button'); btn.disabled = true; say('Resizing…');
+    try {
+      const bmp = await createImageBitmap(file), s = Math.min(bmp.width, bmp.height), c = document.createElement('canvas'); c.width = c.height = 256;
+      c.getContext('2d').drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 2, s, s, 0, 0, 256, 256);
+      let blob = await new Promise(r => c.toBlob(r, 'image/png')), ext = 'png';
+      if (blob && blob.size > 250000) { blob = await new Promise(r => c.toBlob(r, 'image/webp', 0.85)); ext = 'webp'; }
+      if (!blob || blob.size > 290000) throw new Error('big');
+      const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8).padEnd(6, '0')}.${ext}`, path = `${user.id}/${name}`;
+      const up = await sb.storage.from('seller-logos-pending').upload(path, blob, { contentType: blob.type, upsert: false });
+      if (up.error) throw new Error('up');
+      await fn({ action: 'logo_submit', path });
+      say('Sent. BotHorde will review your logo.'); setTimeout(paintSell, 800);
+    } catch (e) { say('Couldn’t send your logo. Only active members can add one.', 1); }
+    btn.disabled = false;
+  }
   async function submit(sb, user) {
     const name = $('mk-name').value.trim(), desc = $('mk-desc').value.trim(), price = Math.round(parseFloat($('mk-price').value) * 100), file = $('mk-zip').files[0];
     if (!name) return note('mkNote', 'Give your bot a name.', 1);
@@ -91,7 +124,7 @@
     const path = `${user.id}/${id}/${fname}`;
     const up = await sb.storage.from('member-submissions').upload(path, file, { contentType: 'application/zip', upsert: false });
     if (up.error) { btn.disabled = false; return note('mkNote', 'Upload failed. Only active members can upload (zip up to 10 MB).', 1); }
-    const ins = await sb.from('member_submissions').insert({ id, user_id: user.id, bot_name: name, description: desc || null, price_cents: price,
+    const ins = await sb.from('member_submissions').insert({ id, user_id: user.id, bot_name: name, description: desc || null, price_cents: price, trade: ($('mk-trade').value || 'Other').slice(0, 40),
       file_path: path, file_name: fname, file_bytes: file.size, terms_accepted_at: new Date().toISOString() });
     btn.disabled = false;
     if (ins.error) return note('mkNote', 'We couldn’t save your submission (limit 10 a day). Try again later.', 1);
@@ -116,6 +149,22 @@
 
   /* ---------- Ken's approval queue ---------- */
   const q = $('adminQueue');
+  async function paintLogos() {
+    const el = $('adminLogos'); if (!el) return;
+    let r; try { r = await fn({ action: 'admin_logo_queue' }); } catch (e) { return; }
+    el.innerHTML = (r.items || []).length ? '<h2>Seller logos waiting</h2>' + r.items.map(i => `<article class="des-block mk-logoq" data-uid="${esc(i.user_id)}">
+      ${i.url ? `<img src="${esc(i.url)}" alt="Logo from ${esc(i.seller_name)}">` : ''}<div><b>${esc(i.seller_name)}</b><span class="fine"> ${i.has_current ? '(replaces their current logo)' : '(first logo)'}</span><br>
+      <input class="mk-lnote" maxlength="500" placeholder="Note to member (optional)"><br>
+      <button type="button" class="btn small pink" data-mk-logo="approve">Approve</button> <button type="button" class="btn ghost small" data-mk-logo="reject">Reject</button> <span class="fine mk-lres"></span></div></article>`).join('') : '';
+  }
+  if ($('adminLogos')) {
+    paintLogos();
+    $('adminLogos').addEventListener('click', async ev => {
+      const b = ev.target.closest('[data-mk-logo]'); if (!b) return; const art = b.closest('.mk-logoq'); b.disabled = true;
+      try { await fn({ action: 'admin_logo_decide', user_id: art.dataset.uid, decision: b.dataset.mkLogo, notes: art.querySelector('.mk-lnote').value.trim() || null }); art.querySelector('.mk-lres').textContent = b.dataset.mkLogo === 'approve' ? 'Approved.' : 'Rejected.'; setTimeout(paintLogos, 900); }
+      catch (e) { art.querySelector('.mk-lres').textContent = 'Couldn’t do that.'; b.disabled = false; }
+    });
+  }
   async function paintQueue(which) {
     if (!token()) { q.innerHTML = '<p>Please <a href="login.html">sign in</a>.</p>'; return; }
     let r; try { r = await fn({ action: 'admin_queue', which }); } catch (e) { q.innerHTML = '<p>This page is for BotHorde admins only.</p>'; return; }
@@ -151,17 +200,18 @@
     });
   }
 
-  /* ---------- public member-bot listings ---------- */
+  /* ---------- public member-bot listings (also on the home wheels) ---------- */
   const g = $('mktGrid');
   if (g) (async () => {
-    const r = await fetch(BH.SB_URL + '/rest/v1/bots?select=id,slug,name,description,price_cents,designer_name,icon_path&status=eq.approved&category=eq.marketplace&order=created_at.desc&limit=200',
-      { headers: { apikey: BH.SB_KEY, Accept: 'application/json' }, credentials: 'omit' });
+    const r = await fetch(BH.SB_URL + '/rest/v1/member_listings?select=*&order=listed_at.desc&limit=200', { headers: { apikey: BH.SB_KEY, Accept: 'application/json' }, credentials: 'omit', cache: 'no-store' });
     const rows = r.ok ? await r.json() : [];
-    g.innerHTML = rows.length ? rows.map(b => `<article class="des-block mk-item">${card(b.icon_path)}
-      <h3>${esc(b.name)}</h3><p class="fine">by ${esc(b.designer_name || 'a BotHorde member')}</p>
+    if (BH.ratingsReady) await BH.ratingsReady;
+    g.innerHTML = rows.length ? rows.map(b => { const o = { id: b.slug, dbId: b.bot_id, author: b.seller_name, logoPath: b.logo_path };
+      return `<article class="des-block mk-item">${b.card_path ? card(b.card_path) : ''}
+      <h3>${esc(b.name)}</h3><p class="mk-seller">${BH.logoHTML ? BH.logoHTML(o, 'small') : ''}<span class="fine">by ${esc(b.seller_name || 'a BotHorde member')}${b.trade ? ' · ' + esc(b.trade) : ''}</span></p>
+      <p>${BH.starsLine ? BH.starsLine(o) : ''}</p>
       ${b.description ? `<p class="fine">${esc(b.description)}</p>` : ''}
-      <p><span class="price big">${cents(b.price_cents)}</span> <button class="btn small pink" type="button" data-mk-buy data-buy-bot="${esc(b.id)}" data-buy-slug="${esc(b.slug)}">Buy</button></p></article>`).join('')
+      <p><span class="price big">${cents(b.price_cents)}</span> <button class="btn small pink" type="button" data-buy-bot="${esc(b.bot_id)}" data-buy-slug="${esc(b.slug)}">Buy</button></p></article>`; }).join('')
       : '<p class="fine">No member bots for sale yet. Members can submit theirs from the <a href="console.html#sell">member page</a>.</p>';
-    g.addEventListener('click', ev => { const b = ev.target.closest('[data-mk-buy]'); if (b && BH.startCheckout) BH.startCheckout(b); });
   })();
 })();

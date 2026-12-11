@@ -24,3 +24,26 @@
 .mk-pre{max-height:320px;overflow:auto;font-size:11px;white-space:pre-wrap;background:#0c0a09;padding:8px;border-radius:8px}
 .mk-q .mk-notes{display:block;width:100%;margin:4px 0 8px}
 @media (max-width:640px){.mk-q{grid-template-columns:1fr}.mk-tbl{font-size:12px}}
+
+/* ---- member wheels, stars, seller logos ---- */
+.wheels-head{margin:18px 0 0;text-align:center;font-family:var(--tag);font-size:clamp(20px,2.6vw,30px);color:var(--paper,#fff6e8);text-shadow:2px 2px 0 var(--ink,#000);letter-spacing:.02em}
+.wheels-head small{display:block;font-family:inherit;font-size:13px;color:#cdbfae;text-shadow:none;letter-spacing:0;margin-top:2px}
+.member-section[hidden]{display:none!important}
+.bh-stack>.bh-mfw{inset:auto;left:13%;top:11%;width:74%;height:74%;aspect-ratio:1}
+.bh-stack>.bh-mfw .bh-fig-img{object-fit:contain}
+.bh-stack>.bh-mfw.bh-mcard .bh-fig-img{object-fit:cover;object-position:top;border-radius:10px}
+.bh-stars-off{opacity:.22;filter:grayscale(1) brightness(.8)}
+.rt-stars{display:inline-block;font-size:18px;letter-spacing:1px;line-height:1;background:linear-gradient(90deg,#ffd24a 0,#e8a317 var(--p,0%),#4a3d33 var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.5px rgba(0,0,0,.45)}
+.rt-line{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stars-row button.mine{color:#ffd400}
+.sl-logo{display:inline-block;width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--ink,#000);background:#2a2320;flex:none}
+.sl-logo.small{width:32px;height:32px}
+.sl-logo.ph{display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#cdbfae;background:#2a2320}
+.mk-seller{display:flex;align-items:center;gap:8px;margin:4px 0}
+.mk-cardfig{position:relative;margin:0}
+.mk-cardfig .bh-card{display:block;width:100%;height:auto}
+.mk-cardfig .sl-logo.on-card{position:absolute;right:5%;bottom:3.2%;width:15%;height:auto;aspect-ratio:1;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.mk-logo-row{display:flex;gap:12px;align-items:center;margin:8px 0}
+.mk-logo-row .sl-logo{width:64px;height:64px}
+.mk-logoq{display:flex;gap:12px;align-items:center}
+.mk-logoq img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:2px solid var(--line,#333)}

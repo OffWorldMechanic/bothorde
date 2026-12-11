@@ -38,8 +38,10 @@
     const r = BH.ratingOf ? BH.ratingOf(bot) : null;
     if (!r || r.unrated || !(r.n > 0) || !(r.avg > 0)) return '';     // no real rating, no stars
     const x0 = 150, x1 = 366, edge = x0 + (Math.min(5, r.avg) / 5) * (x1 - x0);
-    return `<img class="bh-stars" src="assets/layers/stars-512.webp${v()}" alt="" aria-hidden="true" style="clip-path:inset(0 ${(100 - edge / 5.12).toFixed(2)}% 0 0)">`;
+    /* a dim copy of all five stars sits under the lit ones, so a 4.3 reads as four and a bit of five; no ratings = no stars */
+    return `<img class="bh-stars bh-stars-off" src="assets/layers/stars-512.webp${v()}" alt="" aria-hidden="true"><img class="bh-stars" src="assets/layers/stars-512.webp${v()}" alt="" aria-hidden="true" style="clip-path:inset(0 ${(100 - edge / 5.12).toFixed(2)}% 0 0)">`;
   }
+  BH.starsLayer = starsClip;
 
   /* mode 'wheel': pedestal + (stars if rated) + figure (Guardian Library v1.0, feet on y=418/512).
      mode 'crowd': the 1:2 group pose (512x1024) for the horde photo, no pedestal.
@@ -65,7 +67,7 @@
     const fw = `<span class="bh-fw" data-anim="${big ? a.anim1024 : a.anim}" data-animp="${a.animp}"><img class="bh-fig-img" src="${a.fig(512)}"${hd ? ` srcset="${a.figSet}" sizes="${sizes}"` : ''} width="512" height="512" alt="${alt}" decoding="async" draggable="false"></span>`;
     return `<span class="bh-stack"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v()}"${hd ? ` srcset="assets/layers/pedestal-512.webp${v()} 512w, assets/layers/pedestal-1024.webp${v()} 1024w" sizes="${sizes}"` : ''} width="512" height="512" alt="" aria-hidden="true" decoding="async">${starsClip(bot)}${fw}</span>`;
   };
-  BH.hasFig = b => !!(BH.art && BH.art(b));
+  BH.hasFig = b => !!((BH.art && BH.art(b)) || (b && b.member));
 
   /* ---- on-demand video, capped ---- */
   const playing = new Set();
@@ -82,7 +84,7 @@
     if (playing.has(fw)) return;
     [...playing].forEach(f => { if (!f.isConnected) playing.delete(f); });
     if (playing.size >= cap()) return;
-    if (!BH.ALPHA_WEBM) {                       // iOS / Safari: animated WebP in an <img>
+    if (!BH.ALPHA_WEBM || !fw.getAttribute('data-anim')) {   // iOS / Safari, and member art (animated WebP only): animated WebP in an <img>
       const ps = fw.getAttribute('data-animp');
       if (!ps || webpBroken) return;
       const im = document.createElement('img');
@@ -109,7 +111,8 @@
     const p = vd.play(); if (p && p.catch) p.catch(() => stop(fw));
   }
   function sync(fw) {
-    const want = canAnim() && fw.isConnected && fw.dataset.near === '1' && fw.dataset.vis !== '0' && fw.dataset.hold !== '1' && !document.hidden;
+    const webpOnly = !fw.getAttribute('data-anim') && !!fw.getAttribute('data-animp') && !document.hidden && !reduce.matches && !saver && !webpBroken;
+    const want = (canAnim() || webpOnly) && fw.isConnected && fw.dataset.near === '1' && fw.dataset.vis !== '0' && fw.dataset.hold !== '1' && !document.hidden;
     if (want) start(fw); else if (playing.has(fw)) stop(fw);
   }
   /* Tab hidden or page leaving: drop every animation (iOS keeps decoded frames alive otherwise). */
@@ -118,7 +121,7 @@
   addEventListener('pagehide', stopAll);
   let io; const seen = new WeakSet();
   BH.animWatch = function (root) {
-    if (!canAnim() || !root) return;
+    if (!root) return;
     if (!io && 'IntersectionObserver' in window) {
       io = new IntersectionObserver(es => es.forEach(e => { e.target.dataset.vis = e.isIntersecting ? '1' : '0'; sync(e.target); }), { rootMargin: '60px' });
     }
