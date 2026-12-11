@@ -44,17 +44,15 @@
     const list = slugs.map(botOf).filter(Boolean);
     const n = list.length;
     const was = list.reduce((s, b) => s + centsOf(b), 0);
-    const own = n ? owned.size : 0;                 // loyalty: owned bots count toward the tiers
-    const pct = tierPct(n + own);
-    const loyal = pct > tierPct(n);
+    // Ken, Dec 11: horde discounts count ONLY the new bots bought in this order, never bots the buyer already owns.
+    const pct = tierPct(n);
     const afterTier = Math.round(was * (100 - pct) / 100);
     // Member 10% (Ken, Dec 10): extra 10% after the tier, round half-up to the cent (same math as create-checkout).
     const isMember = !!(BH.member && BH.member.ready && BH.member.isMember);
     const total = isMember ? Math.floor(afterTier * 0.9 + 0.5 + 1e-9) : afterTier;
-    return { n, was, pct, total, save: was - afterTier, afterTier, isMember, memSave: afterTier - total, own, loyal };
+    return { n, was, pct, total, save: was - afterTier, afterTier, isMember, memSave: afterTier - total };
   }
   function nextTierText(n) {
-    n += owned.size;
     const next = TIERS.slice().reverse().find(t => t.n > n);
     if (!next) return 'Top tier: 30% off';
     const need = next.n - n;
@@ -62,7 +60,7 @@
   }
 
   /* ---------- markup ---------- */
-  const AV = String(BH.ASSET_V || '202612110739');
+  const AV = String(BH.ASSET_V || '202612110740');
   root.innerHTML = `
     <div class="hb-head"><h2 class="tag" id="hb-h">Your horde</h2></div>
     <div class="hb-receipt" id="hbReceipt" hidden>
@@ -277,7 +275,7 @@
     sub.hidden = !(p.save > 0);
     if (p.save > 0) {
       disc.hidden = false;
-      tier.textContent = p.loyal ? `You own ${p.own} bot${p.own === 1 ? '' : 's'}, so you get ${p.pct}% off` : `${p.pct}% horde discount`;
+      tier.textContent = `${p.pct}% horde discount`;
       save.textContent = '−' + money(p.save);
     } else {
       disc.hidden = true;
@@ -442,9 +440,8 @@
       say('Some bots in your horde aren’t for sale yet. Remove them to check out, or wait until they open.');
       return;
     }
-    const loyalOne = horde.length === 1 && !isGuardian(botOf(horde[0])) && priceOf(horde).pct > 0;
-    if (horde.length === 1 && !loyalOne) { buySingle(btn); return; }
-    if (horde.length < MIN_BUY && !loyalOne) return;
+    if (horde.length === 1) { buySingle(btn); return; }   // one new bot never gets a horde discount (owned bots don't count)
+    if (horde.length < MIN_BUY) return;
     const token = sessionToken();
     if (!token) { location.assign('login.html?msg=signin'); return; }
     btn.disabled = true; say('Opening secure checkout…');

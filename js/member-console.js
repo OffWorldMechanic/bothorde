@@ -12,9 +12,10 @@
   document.addEventListener('bh-owned', loyalty);
   function loyalty() {
     const row = $('loyaltyRow'); if (!row || !BH.hordeBuilder) return;
-    const own = BH.hordeBuilder.owned().length, n = BH.hordeBuilder.list().length, t = own + Math.max(n, 1);
-    const pct = t >= 10 ? 30 : t >= 5 ? 20 : t >= 3 ? 10 : 0;
-    row.innerHTML = `<span>You own <b>${own}</b> bot${own === 1 ? '' : 's'}</span>` +
+    // Ken, Dec 11: tiers count only the new bots picked for this order, never bots already owned.
+    const own = BH.hordeBuilder.owned().length, n = BH.hordeBuilder.list().length;
+    const pct = n >= 10 ? 30 : n >= 5 ? 20 : n >= 3 ? 10 : 0;
+    row.innerHTML = `<span>You own <b>${own}</b> bot${own === 1 ? '' : 's'}</span><span>${n} new in this order</span>` +
       [[3, 10], [5, 20], [10, 30]].map(([k, p]) => `<span class="${pct === p ? 'on' : ''}">${k}+ bots · ${p}% off</span>`).join('');
   }
   function memCard() {

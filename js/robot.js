@@ -95,7 +95,7 @@
   /* ONE helper for every bot picture on the site (Guardian Library v1.0 art, Dec 10 2026).
      Any bot whose img is assets/real/<id>-512.webp gets the v1 set: statue (figure on the site pedestal) 256/512/1024,
      figure-only stills, animations, the 1:2 group pose and the stat card. Pages must call these instead of building paths. */
-  BH.ASSET_V = BH.ASSET_V || '202612110739';
+  BH.ASSET_V = BH.ASSET_V || '202612110740';
   const ART_RE = /^assets\/real\/([a-z0-9]+(?:-[a-z0-9]+)*)-(?:256|512|1024)\.webp(?:\?v=\d+)?$/;
   BH.artId = function (b) { if (!b) return ''; const m = ART_RE.exec(String(b.img || '')); return m ? m[1] : ''; };
   const av = () => '?v=' + BH.ASSET_V;
