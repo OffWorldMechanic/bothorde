@@ -36,7 +36,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
   const thumb = b => b;   /* v1 art: srcset picks 512 or 1024 itself (no 256 downgrade, so phones stay crisp) */
   let bots = [], items = [], step = 60, slots = [];
   let angle = opts.start || 0, vel = reduce ? 0 : -420, dragging = false, lastX = 0, lastT = 0, moved = 0, idleAt = 0, R = 300, front = -1;
-  const auto = reduce ? 0 : 7; // deg / second
+  let auto = reduce ? 0 : 7; // deg / second
   const soonRow = !!opts.soon;
   const pickMode = !!opts.pick;   // stacked category wheels: tap a figure to check it into the horde above
 
@@ -55,6 +55,8 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     /* Each bot appears once. Small rows keep the original tight arc (step uses max(n,6)), and are not padded with repeats. */
     slots = list.slice();
     step = 360 / Math.max(slots.length, 6);
+    /* Search results (opts.fit): a short row sits centred in front and stays put instead of drifting round the back. */
+    if (opts.fit) { const few = slots.length <= 5; auto = (reduce || few) ? 0 : 7; if (few) angle = -((slots.length - 1) / 2) * step; }
     dirty = true; items = slots.map(b => {
       // Pick-mode wheels: a plain div holding two sibling buttons (the figure = check into horde, the small i = open card).
       const el = document.createElement(pickMode ? 'div' : 'button');

@@ -122,3 +122,25 @@ html.bh-webp .hb-bot.guardian .hb-fig::after{background:radial-gradient(closest-
 .hb-world{background:#120c08 url(../assets/steam-desktop.webp) center 40%/cover no-repeat!important}
 @media (max-width:760px){.hb-world{background-image:url(../assets/steam-phone.webp)!important}}
 .hb-world::after{background:linear-gradient(180deg,rgba(18,12,8,.35) 0%,rgba(18,12,8,0) 40%,rgba(10,6,4,.55) 100%),radial-gradient(ellipse at 50% 100%,rgba(255,184,100,.14),transparent 55%)!important}
+
+/* ---- Bot search bar under the horde pedestal (Ken, t290u): live results on a single wheel row ---- */
+.bsr{position:relative;z-index:5;margin:-8px 0 36px;text-align:center}
+.bsr-form{position:relative;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:0;height:46px;border:3px solid var(--ink,#000);border-radius:999px;background:linear-gradient(180deg,#241b2e,#150f1c);box-shadow:3px 3px 0 var(--ink,#000),3px 3px 0 2px #ff2d95;transition:box-shadow .15s,border-color .15s}
+.bsr-form:focus-within{border-color:#19e3ff;box-shadow:3px 3px 0 var(--ink,#000),3px 3px 0 2px #ffd400,0 0 0 3px rgba(25,227,255,.35)}
+.bsr-ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#ffd400;pointer-events:none;filter:drop-shadow(0 1px 0 #000)}
+.bsr .bsr-q{flex:1;min-width:0;width:100%;height:100%;box-sizing:border-box;padding:0 46px 0 44px!important;margin:0!important;border:0!important;border-radius:999px;background:transparent!important;box-shadow:none!important;color:#fff6e8;font:600 16px/1 var(--body,inherit);outline:0;-webkit-appearance:none;appearance:none}
+.bsr-q::placeholder{color:#d8c9b8;opacity:.85}
+.bsr-x{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border:2px solid var(--ink,#000);border-radius:50%;background:#ff2d95;color:#fff;font:700 20px/1 sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:1px 1px 0 var(--ink,#000)}
+.bsr-x[hidden]{display:none}
+.bsr-x:hover{background:#ffd400;color:#000}.bsr-x:focus-visible{outline:3px solid #19e3ff;outline-offset:2px}
+.bsr-status{margin:12px auto 0;display:inline-block;max-width:100%;padding:5px 14px;border-radius:999px;background:rgba(10,7,16,.78);border:1px solid rgba(255,212,0,.5);color:#ffe9a8;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.bsr-status[hidden]{display:none}
+.bsr-status.none{color:#fff6e8;border-color:rgba(255,45,149,.65)}
+.bsr-link{background:none;border:0;padding:0;color:#19e3ff;font:inherit;text-decoration:underline;cursor:pointer}
+.bsr-hide,.bsr-hide[hidden]{display:none!important}
+.search-wheels{display:block;margin:0}
+.search-wheels[hidden]{display:none}
+.search-wheels .wheel-label{margin-top:6px}
+@media (min-width:761px){.wheels.search-wheels .stage{margin-top:-30px!important;margin-bottom:96px!important;height:420px!important}}
+@media (max-width:760px){.wheels.search-wheels .stage{margin-top:-10px!important;margin-bottom:36px!important}}
+@media (max-width:760px){.bsr{margin-top:-4px;margin-bottom:26px}.bsr-form{height:44px}}
