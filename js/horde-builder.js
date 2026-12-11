@@ -47,8 +47,11 @@
     const own = n ? owned.size : 0;                 // loyalty: owned bots count toward the tiers
     const pct = tierPct(n + own);
     const loyal = pct > tierPct(n);
-    const total = Math.round(was * (100 - pct) / 100);
-    return { n, was, pct, total, save: was - total, own, loyal };
+    const afterTier = Math.round(was * (100 - pct) / 100);
+    // Member 10% (Ken, Dec 10): extra 10% after the tier, round half-up to the cent (same math as create-checkout).
+    const isMember = !!(BH.member && BH.member.ready && BH.member.isMember);
+    const total = isMember ? Math.floor(afterTier * 0.9 + 0.5 + 1e-9) : afterTier;
+    return { n, was, pct, total, save: was - afterTier, afterTier, isMember, memSave: afterTier - total, own, loyal };
   }
   function nextTierText(n) {
     n += owned.size;
@@ -67,6 +70,8 @@
       <div class="hb-sum">
         <div class="hb-row" id="hbSubRow"><span>Subtotal</span><b id="hbWas">$0</b></div>
         <div class="hb-row hb-disc" id="hbDisc" hidden><span id="hbTier"></span><b id="hbSave"></b></div>
+        <div class="hb-row hb-disc hb-mem" id="hbMem" hidden><span>Member 10% off</span><b id="hbMemSave"></b></div>
+        <p class="hb-mem-hint fine" id="hbMemHint" hidden>Members save an extra 10% · <a href="membership.html">$4/month</a></p>
         <div class="hb-row hb-total-row"><span>Total · <span id="hbCount">0 bots</span></span><b class="hb-price" id="hbPrice">$0</b></div>
         <p class="hb-note" id="hbNote" hidden>A Guardian includes one free regular bot — you’ll pick it at checkout.</p>
         <p class="hb-next" id="hbNext">3+ bots 10% off · 5+ bots 20% off · 10+ bots 30% off</p>
@@ -257,6 +262,10 @@
       save.textContent = '';
     }
     shownTier = p.pct;
+    const mem = $('hbMem');
+    if (mem) { mem.hidden = !(p.isMember && p.memSave > 0); $('hbMemSave').textContent = p.memSave > 0 ? '−' + money(p.memSave) : ''; }
+    const hint = $('hbMemHint');
+    if (hint) hint.hidden = !(p.n > 0 && !p.isMember);
     $('hbNext').textContent = p.n ? nextTierText(p.n) : '3+ bots 10% off · 5+ bots 20% off · 10+ bots 30% off';
     const note = $('hbNote');
     const only = p.n === 1 && isGuardian(botOf(horde[0]));
@@ -523,6 +532,8 @@
   horde = horde.filter(s => botOf(s));
   horde.forEach(s => makeNode(botOf(s)));
   layout(); renderTotals(); decorateWheels(); decoratePacks(); syncButtons();
+  document.addEventListener('bh-member', () => renderTotals());   // member 10% line
+
   loadOwned();
 
   BH.hordeBuilder = { add: addBots, remove: removeBot, clear: clearHorde, price: () => priceOf(horde), list: () => horde.slice(),
