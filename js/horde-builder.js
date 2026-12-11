@@ -253,7 +253,7 @@
     $('hbReceipt').hidden = p.n === 0;
     $('hbCount').textContent = `${p.n} bot${p.n === 1 ? '' : 's'}`;
     const brief = $('hbBrief');
-    if (brief) brief.textContent = `${p.n} bot${p.n === 1 ? '' : 's'} · ${money(p.total)}${p.pct > 0 ? ` (${p.pct}% off)` : ''}`;
+    if (brief) brief.textContent = `${p.n} bot${p.n === 1 ? '' : 's'} · ${money(p.total)}${(p.pct > 0 || p.isMember) ? ` (${[p.pct > 0 ? p.pct + '% off' : '', p.isMember ? 'member 10% off' : ''].filter(Boolean).join(' + ')})` : ''}`;
     countUp($('hbPrice'), shownCents, p.total);
     shownCents = p.total;
     const disc = $('hbDisc'), tier = $('hbTier'), save = $('hbSave'), was = $('hbWas'), sub = $('hbSubRow');
