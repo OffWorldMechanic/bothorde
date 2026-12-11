@@ -281,7 +281,7 @@ BH.mountPacks = function (root) {
           <p class="pack-members"><b>In this pack (${known.length} bots):</b> ${names}</p>
           ${price}
           <div class="pack-actions">${buy}</div>
-          <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
+          <p class="fine sale-final">All sales are final. Bots are instant digital downloads. Problem with a purchase? Contact BotHorde within 5 days.</p>
         </div>
       </article>`;
     }).join('')}</div>`;

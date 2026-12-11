@@ -86,7 +86,7 @@
         <button class="btn hb-clear" type="button" id="hbClear" disabled>Clear horde</button>
       </div>
       <p class="hb-msg fine" id="hbMsg" role="status" aria-live="polite"></p>
-      <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
+      <p class="fine sale-final">All sales are final. Bots are instant digital downloads. Problem with a purchase? Contact BotHorde within 5 days.</p>
     </div>
     <div class="hb-stage" id="hbStage">
       <div class="hb-world" aria-hidden="true">

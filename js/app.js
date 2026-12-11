@@ -287,7 +287,7 @@
           <button class="btn" type="button" data-deal-go disabled>Continue to checkout</button>
           <button class="btn ghost" type="button" data-deal-cancel>Cancel</button>
         </div>
-        <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
+        <p class="fine sale-final">All sales are final. Bots are instant digital downloads. Problem with a purchase? Contact BotHorde within 5 days.</p>
       </div>`;
     d.setAttribute('aria-labelledby', 'deal-h');
     // The dialog's buttons carry the Guardian's slug/id so startCheckout buys the Guardian (and disables these buttons).
@@ -465,7 +465,7 @@
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>
             ${BH.checkoutBtn(b)}
             <button class="btn ghost" type="button" data-share="${BH.esc(b.id)}">↗ Share</button></div>
-          <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
+          <p class="fine sale-final">All sales are final. Bots are instant digital downloads. Problem with a purchase? Contact BotHorde within 5 days.</p>
           <p class="fine">Secure card checkout by Stripe. You'll need a Grok Bot account to use your bots.</p>
         </div>
       </div>`;

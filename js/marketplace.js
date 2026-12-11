@@ -23,11 +23,12 @@
   const card = p => p && BH.iconUrl(p) ? `<img class="mk-card" src="${esc(BH.iconUrl(p))}" alt="Stat card" loading="lazy">` : '';
   const TRADES = ['Chef', 'Baker', 'Lawyer', 'Mechanic', 'Home Repair', 'Doctor', 'Nurse', 'Fitness', 'Counselor', 'Math', 'Science', 'Reading', 'Storyteller', 'Money', 'Budgeting', 'Small Business', 'Sales', 'Marketing', 'Travel', 'Organizing', 'Schedules', 'Tech Help', 'Gaming', 'Fun', 'Holidays', 'Other'];
   const TERMS = `<ul class="mk-terms fine">
+      <li><b>Seller membership.</b> Selling needs an active Seller membership ($12/month, includes the $4 Membership). If it lapses, your listings are hidden and new uploads stop until you rejoin. Earnings you already made are still paid out.</li>
       <li><b>75/25 split.</b> You get 75% of each sale after Stripe fees and taxes. BotHorde keeps 25%.</li>
-      <li><b>Payouts.</b> Your share is recorded as <i>pending payout</i> on every sale and sent to your Stripe payout account once it is set up.</li>
+      <li><b>Payouts.</b> Seller earnings are paid out 7 days after each sale, to your Stripe payout account once it is set up. Earnings from a sale that is disputed or charged back are reversed.</li>
       <li><b>13+ only.</b> You must be 13 or older to sell (under 18 needs a parent or guardian to set up payouts).</li>
       <li><b>No fake ratings or reviews.</b> No paying for, trading or writing your own ratings.</li>
-      <li><b>All sales are final.</b> Buyers get an instant digital download.</li>
+      <li><b>All sales are final.</b> Buyers get an instant digital download. If something is wrong with a purchase, buyers contact BotHorde within 5 days of purchase so we can make it right.</li>
       <li><b>BotHorde may reject or remove</b> any bot, for any reason, before or after it lists.</li>
       <li><b>Seller logo.</b> Any logo you upload is reviewed by BotHorde first and must be yours to use. Until it is approved a placeholder shows.</li>
       <li><b>Ratings are real.</b> Only buyers who own a bot can rate it, once each. Never ask for, buy or fake ratings; we remove bots and accounts that do.</li>
@@ -49,23 +50,24 @@
         <br><span class="mk-st mk-${esc(s.status)}">${esc(STATUS[s.status] || s.status)}</span>
         ${s.member_summary ? `<p class="fine">${esc(s.member_summary)}</p>` : ''}${s.notes ? `<p class="fine"><b>BotHorde:</b> ${esc(s.notes)}</p>` : ''}</div></li>`).join('');
     const E = earns.data || [];
+    const lapsed = !M.isSeller && ((subs.data || []).some(s => s.status === 'listed') || E.length > 0);
     const pend = E.filter(e => ['pending_payout', 'transferring', 'failed'].includes(e.status)).reduce((a, e) => a + e.seller_cents, 0);
     const paid = E.filter(e => e.status === 'transferred').reduce((a, e) => a + e.seller_cents, 0);
     const A = acct.data;
-    const payout = !A ? `<p class="fine">Set up a Stripe payout account so your 75% is sent to your bank automatically.</p><button type="button" class="btn small" data-mk-payouts>Set up payouts</button>`
+    const payout = !A && !M.isSeller ? `<p class="fine">Payout setup opens once you have a Seller membership ($12/month).</p>` : !A ? `<p class="fine">Set up a Stripe payout account so your 75% is sent to your bank automatically.</p><button type="button" class="btn small" data-mk-payouts>Set up payouts</button>`
       : A.transfers_active ? `<p class="fine"><b>Payouts are on.</b> Sales are sent to your Stripe account automatically.</p><button type="button" class="btn ghost small" data-mk-dash>Open payout dashboard</button>`
       : `<p class="fine">Your payout account isn’t finished yet. Sales stay pending until it is.</p><button type="button" class="btn small" data-mk-payouts>Finish payout setup</button> <button type="button" class="btn ghost small" data-mk-refresh>Check again</button>`;
     const L = logo.data || {}, me = { author: 'You', logoPath: L.approved_path || '' };
     const logoBlock = `<article class="des-block"><h3>Your seller logo</h3>
           <div class="mk-logo-row">${BH.logoHTML ? BH.logoHTML(me) : ''}<div class="fine">${L.status === 'pending' ? 'New logo waiting for BotHorde review.' : L.status === 'rejected' ? 'Your last logo wasn’t accepted' + (L.notes ? ': ' + esc(L.notes) : '') + '.' : L.approved_path ? 'Showing on your listings and stat cards.' : 'A placeholder shows until your logo is approved.'}</div></div>
-          ${M.isMember ? `<form id="mkLogoForm" novalidate><label for="mk-logo">Logo (PNG, JPG or WebP, square works best; we resize it to 256×256)</label><input id="mk-logo" type="file" accept="image/png,image/jpeg,image/webp">
+          ${M.isSeller ? `<form id="mkLogoForm" novalidate><label for="mk-logo">Logo (PNG, JPG or WebP, square works best; we resize it to 256×256)</label><input id="mk-logo" type="file" accept="image/png,image/jpeg,image/webp">
           <p class="fine">Your logo is shown with your bots. It must be yours to use: no fake ratings or badges, no copied brands, nothing for under-13s to be unsafe. BotHorde reviews every logo and may reject it.</p>
-          <p class="auth-note" id="mkLogoNote" hidden role="status"></p><button class="btn small" type="submit">Send logo for review</button></form>` : '<p class="fine">Members can add a logo.</p>'}</article>`;
+          <p class="auth-note" id="mkLogoNote" hidden role="status"></p><button class="btn small" type="submit">Send logo for review</button></form>` : '<p class="fine">Seller members can add a logo.</p>'}</article>`;
     sell.innerHTML = `
       <div class="designer-menus">
         <article class="des-block">
           <h3>Drop box</h3>
-          ${M.isMember ? `<form id="mkForm" novalidate>
+          ${M.isSeller ? `<form id="mkForm" novalidate>
             <label for="mk-name">Bot name</label><input id="mk-name" maxlength="80" required autocomplete="off">
             <label for="mk-desc">Description</label><textarea id="mk-desc" rows="3" maxlength="2000"></textarea>
             <label for="mk-trade">Category (what the bot does)</label><select id="mk-trade">${TRADES.map(t => `<option${t === 'Other' ? ' selected' : ''}>${t}</option>`).join('')}</select>
@@ -76,8 +78,9 @@
             <label class="mk-agree"><input type="checkbox" id="mk-agree"> I’m 13 or older and I agree to these terms.</label>
             <p class="auth-note" id="mkNote" hidden role="status"></p>
             <button class="btn small pink" type="submit">Submit for scan</button></form>`
-          : `<p>Selling bots is a member perk. Members can upload their own bots, and BotHorde scans and reviews them before they sell.</p>
-             <button type="button" class="btn small pink" data-upd-join>Join for $4/month</button> <a class="fine" href="BOTHORDE-MEMBER-BOT-REQUIREMENTS.txt" download>Bot requirements</a>${TERMS}`}
+          : `<p>Selling bots needs a <b>Seller membership ($12/month)</b>. It includes everything in the $4 Membership (free updates on bots you own, extra 10% off) plus uploading and selling your own bots. BotHorde scans and reviews every bot before it sells.</p>
+             ${M.isMember ? '<button type="button" class="btn small pink" data-upd-upgrade>Upgrade to Seller · $12/month</button>' : '<button type="button" class="btn small pink" data-upd-join data-plan="seller">Become a Seller · $12/month</button>'}
+             ${lapsed ? '<p class="fine"><b>Your listings are hidden while you are not a Seller member.</b> They go live again as soon as you rejoin. Earnings you already made are still paid out.</p>' : ''} <a class="fine" href="BOTHORDE-MEMBER-BOT-REQUIREMENTS.txt" download>Bot requirements</a>${TERMS}`}
         </article>
         ${logoBlock}
         <article class="des-block"><h3>My submissions</h3>${list ? `<ul class="mk-list">${list}</ul>` : '<p class="fine">No submissions yet.</p>'}</article>

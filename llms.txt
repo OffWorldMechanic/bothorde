@@ -4,7 +4,7 @@
 
 Status: the store is open. The bots listed are real BotHorde products by Ken Fox Customs, that passed security review. Each listing shows its revision (for example r1.0.6) and the SHA-256 fingerprint of its zip. Browse. Purchases through Stripe. Ratings are not published until real buyers rate (no fake ratings).
 
-Refunds: All sales are final. Because bots are digital downloads delivered instantly, BotHorde does not offer refunds or exchanges. If you were charged twice, your download is broken, or the files don't match the listing, email help@bothorde.com and we'll make it right. This doesn't limit any rights the law gives buyers.
+Refunds: All sales are final. Because bots are digital downloads delivered instantly, BotHorde does not offer refunds or exchanges. If something is wrong with a purchase, such as being charged twice, a broken download or files that don't match the listing, contact BotHorde within 5 days of purchase so we can make it right: email help@bothorde.com. This doesn't limit any rights the law gives buyers.
 
 Privacy: download logs (account, bot, time and IP-derived rate-limit data) are kept for 90 days and then deleted automatically.
 
@@ -16,7 +16,7 @@ Agents: please read the JSON catalog instead of scraping the JavaScript-rendered
 
 ## Key pages
 - [Home and browse](https://bothorde.com/): the 3D ring of bots, search, and the bot cards
-- [Pricing](https://bothorde.com/pricing.html): Guardian $5, specialist $2, full horde of 6 is $15, $4/month membership planned
+- [Pricing](https://bothorde.com/pricing.html): Guardian $5, specialist $2, full horde of 6 is $15, $4/month Membership (unlimited updates, extra 10% off); $12/month Seller membership adds selling your own bots (75% of each sale)
 - [Install guide](https://bothorde.com/install.html): give the zip to your Guardian in Grok Bot
 - [How we keep bots safe](https://bothorde.com/safety.html): review before listing, zip allowlist (skill + README only), prompt-injection checks, SHA-256 per revision, kid-safe bots
 - [FAQ](https://bothorde.com/faq.html)

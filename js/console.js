@@ -194,7 +194,7 @@
           <p class="fine">${known.length} bots${owned ? ' · In your deck (download each bot above)' : ''}</p>
           <p class="pack-price"><span class="pack-deal">${BH.esc(BH.money(p.price))}</span> <s class="pack-was">was ${BH.esc(BH.money(p.was))}</s> <span class="fine">25% off</span></p>
           <div class="deck-actions">${buy}</div>
-          ${owned ? '' : '<p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>'}
+          ${owned ? '' : '<p class="fine sale-final">All sales are final. Bots are instant digital downloads. Problem with a purchase? Contact BotHorde within 5 days.</p>'}
         </div>
       </article>`;
     }).join('');

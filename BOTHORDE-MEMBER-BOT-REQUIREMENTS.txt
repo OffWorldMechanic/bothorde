@@ -102,7 +102,12 @@ Rules for every art file:
   changeable). Never ask for, buy, trade or fake ratings; bots and accounts that do are removed.
 - Seller logo (optional): upload it on your member page. It is resized to 256x256, reviewed by BotHorde before it shows,
   and must be yours to use. Until it is approved a placeholder shows. BotHorde may reject any logo or bot.
-- You must be 13 or older. All sales are final. You keep 75% of each sale after payment fees and taxes.
+- You must be 13 or older. All sales are final. If something is wrong with a purchase, buyers contact BotHorde within
+  5 days of purchase so we can make it right.
+- You keep 75% of each sale after payment fees and taxes. Seller earnings are paid out 7 days after each sale.
+  Earnings from a sale that is disputed or charged back are reversed.
+- Selling needs an active Seller membership ($12/month, includes the $4 Membership). If it lapses, your listings are
+  hidden and new uploads stop until you rejoin; earnings you already made are still paid out.
 
 EXAMPLE FILES (a valid minimal bot; copy the structure, write your own content)
 === EXAMPLE README.md ===

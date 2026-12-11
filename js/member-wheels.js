@@ -105,7 +105,7 @@
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>${BH.checkoutBtn ? BH.checkoutBtn(Object.assign({}, b, { buyable: true, cat: 'bots' })) : ''}</div>
           <p class="fine">Members save an extra 10%.</p>
           ${BH.ratingBoxHTML ? BH.ratingBoxHTML(b) : ''}
-          <p class="fine sale-final">All sales are final. Bots are instant digital downloads. Scanned and reviewed by BotHorde before listing; a scan is not a guarantee of safety.</p>
+          <p class="fine sale-final">All sales are final. Bots are instant digital downloads. Problem with a purchase? Contact BotHorde within 5 days. Scanned and reviewed by BotHorde before listing; a scan is not a guarantee of safety.</p>
         </div></div>`;
     if (!d.open) d.showModal();
     try { const u = new URL(location.href); u.searchParams.set('bot', b.id); history.replaceState(null, '', u); } catch (e) {}

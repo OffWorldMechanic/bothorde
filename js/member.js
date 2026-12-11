@@ -9,7 +9,8 @@
   if (!window.BH) return;
   const PRICE = '$4/month';
   const STRIPE = /^https:\/\/(checkout|billing)\.stripe\.com\//;
-  const M = BH.member = { rows: [], isMember: false, ready: false };
+  const M = BH.member = { rows: [], isMember: false, isSeller: false, ready: false };
+  const SELLER = '$12/month';
 
   function token() {
     try { const v = JSON.parse(localStorage.getItem('sb-zfejbroayaodtutktvvz-auth-token') || 'null'); return v && typeof v.access_token === 'string' && (!v.expires_at || v.expires_at * 1000 > Date.now() + 5000) ? v.access_token : ''; } catch (e) { return ''; }
@@ -22,7 +23,7 @@
     if (!r.ok) { const m = String((body && (body.message || body.error)) || r.status); throw Object.assign(new Error(m), { code: /membership_required/.test(m) ? 'membership_required' : m }); }
     return body;
   }
-  M.call = (action) => rest('/functions/v1/membership', { method: 'POST', body: JSON.stringify({ action }) });
+  M.call = (action, plan) => rest('/functions/v1/membership', { method: 'POST', body: JSON.stringify(plan ? { action, plan } : { action }) });
 
   const label = (v, changelog) => { const m = typeof changelog === 'string' ? changelog.match(/\(r(\d+\.\d+\.\d+)[,)]/) : null; return m ? 'r' + m[1] : 'Revision ' + v; };
   const notes = r => r.latest_notes || (r.latest_changelog && !/^security review/i.test(r.latest_changelog) ? r.latest_changelog
@@ -33,13 +34,14 @@
   async function load() {
     if (!token() || !BH.SB_URL) return;
     try {
-      const [rows, mem] = await Promise.all([
+      const [rows, mem, sel] = await Promise.all([
         rest('/rest/v1/my_bot_revisions?select=bot_id,slug,current_version,latest_version,latest_notes,latest_changelog,current_changelog'),
-        rest('/rest/v1/rpc/my_membership_active', { method: 'POST', body: '{}' })
+        rest('/rest/v1/rpc/my_membership_active', { method: 'POST', body: '{}' }),
+        rest('/rest/v1/rpc/my_seller_active', { method: 'POST', body: '{}' }).catch(() => false)
       ]);
-      M.rows = Array.isArray(rows) ? rows : []; M.isMember = mem === true; M.ready = true;
+      M.rows = Array.isArray(rows) ? rows : []; M.isMember = mem === true; M.isSeller = M.isMember && sel === true; M.ready = true;
       paint();
-      document.dispatchEvent(new CustomEvent('bh-member', { detail: { member: M.isMember } }));
+      document.dispatchEvent(new CustomEvent('bh-member', { detail: { member: M.isMember, seller: M.isSeller } }));
     } catch (e) { /* signed out or offline: show nothing */ }
   }
   M.reload = load;
@@ -102,19 +104,33 @@
     }
   }
 
-  M.join = async function (btn) {
+  M.join = async function (btn, plan) {
     if (!token()) { location.assign('login.html?msg=signin'); return; }
     if (btn) btn.disabled = true;
     say('Opening secure checkout…');
     try {
-      const d = await M.call('checkout');
+      const d = await M.call('checkout', plan === 'seller' ? 'seller' : null);
       if (d && STRIPE.test(d.url || '')) { location.assign(d.url); return; }
       say('Checkout is unavailable right now. Please try again in a minute.');
     } catch (e) {
       const c = String(e.code || e.message);
-      const t = c === 'already_member' ? 'You’re already a member.' : c === 'confirm_your_email_first' ? 'Please confirm your email first.' : c === 'sign_in_required' || c === '401' ? 'Please sign in first.' : 'Checkout is unavailable right now. Please try again in a minute.';
+      const t = c === 'already_member_use_upgrade' ? 'You’re already a member. Use “Upgrade to Seller”.' : c === 'already_member' ? 'You’re already a member.' : c === 'confirm_your_email_first' ? 'Please confirm your email first.' : c === 'sign_in_required' || c === '401' ? 'Please sign in first.' : 'Checkout is unavailable right now. Please try again in a minute.';
       say(t); const n = document.getElementById('memNote'); if (n) { n.hidden = false; n.textContent = t; }
     } finally { if (btn) btn.disabled = false; }
+  };
+  M.upgrade = async function (btn) {      // $4 member -> Seller: same subscription, price swapped, prorated charge
+    if (btn) btn.disabled = true;
+    const n = document.getElementById('memNote'), say2 = t => { say(t); if (n) { n.hidden = false; n.textContent = t; } };
+    say2('Upgrading…');
+    try {
+      await M.call('upgrade');
+      say2('You’re now a Seller. Stripe charges only the prorated difference for this month. Refreshing…');
+      setTimeout(async () => { await load(); location.reload(); }, 3500);
+    } catch (e) {
+      const c = String(e.code || e.message);
+      say2(c === 'already_seller' ? 'You’re already a Seller.' : c === 'no_active_membership' ? 'You need an active membership first.' : 'Couldn’t upgrade right now. Please try again, or email help@bothorde.com.');
+      if (btn) btn.disabled = false;
+    }
   };
   M.portal = async function (btn) {
     if (btn) btn.disabled = true;
@@ -127,7 +143,8 @@
     const t = e.target;
     if (t.closest('#updAll')) { e.preventDefault(); update(null); return; }
     const one = t.closest('[data-upd-one]'); if (one) { e.preventDefault(); update([one.getAttribute('data-upd-one')]); return; }
-    const j = t.closest('[data-upd-join]'); if (j) { e.preventDefault(); M.join(j); return; }
+    const j = t.closest('[data-upd-join]'); if (j) { e.preventDefault(); M.join(j, j.getAttribute('data-plan')); return; }
+    const up = t.closest('[data-upd-upgrade]'); if (up) { e.preventDefault(); M.upgrade(up); return; }
     const p = t.closest('[data-member-portal]'); if (p) { e.preventDefault(); M.portal(p); }
   });
   document.addEventListener('bh-owned-tap', e => openBot(e.detail && e.detail.slug));
