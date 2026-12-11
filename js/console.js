@@ -385,6 +385,15 @@
     $('whoami').textContent = email; $('acctEmail').textContent = email;
     sb.auth.onAuthStateChange((event, s) => { if (event === 'SIGNED_OUT' || !s) location.replace('login.html?msg=signin'); });
     $('consoleGrid').hidden = false; $('consoleNav').hidden = false;
+    /* Admin queue link: shown only if the server confirms this user is in public.admins (admins isn't readable from the browser). */
+    (async () => {
+      try {
+        const tok = ((await sb.auth.getSession()).data.session || {}).access_token; if (!tok) return;
+        const r = await fetch(BH.SB_URL + '/functions/v1/marketplace', { method: 'POST', headers: { apikey: BH.SB_KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'admin_logo_queue' }) });
+        if (r.status !== 200) return;
+        ['adminQueueTop', 'adminQueueJump'].forEach(id => { const el = $(id); if (el) el.hidden = false; });
+      } catch (e) {}
+    })();
     try {
       await loadAll();
       status('');
