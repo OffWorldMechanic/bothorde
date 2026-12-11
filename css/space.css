@@ -1,0 +1,31 @@
+/* BotHorde space + cryptex layer (Art, Dec 10 2026). Loaded after the other sheets; visual only. */
+html.bh-space-on body{background:#06040d!important;background-image:none!important}
+.bh-space{position:fixed;left:0;top:0;z-index:-1;pointer-events:none;display:block;contain:strict}
+/* glassy panels: the galaxy shows through, text stays on a dark enough tint to read */
+html.bh-space-on header.site{background:rgba(8,6,16,.78)}
+html.bh-space-on footer.site{background:rgba(6,4,12,.82)}
+html.bh-space-on .hero2{background:transparent}
+html.bh-space-on .hero2-meta{background:linear-gradient(180deg,rgba(8,6,16,.55),rgba(8,6,16,.35))}
+html.bh-space-on .hero2-shade{background:linear-gradient(0deg,rgba(8,6,16,.75) 0,rgba(8,6,16,0) 16%)}
+html.bh-space-on .hb,html.bh-space-on .panel,html.bh-space-on .step,html.bh-space-on .early-in,html.bh-space-on .pack-card,
+html.bh-space-on .shield-band,html.bh-space-on .lg,html.bh-space-on .sg,html.bh-space-on .li,html.bh-space-on .card,html.bh-space-on .tcard{
+  background:linear-gradient(180deg,rgba(28,20,40,.70),rgba(14,10,22,.74))!important;border-color:rgba(200,170,255,.16)!important}
+html.bh-space-on .hb-stage{background:rgba(8,5,18,.55)}
+@media (min-width:761px) and (pointer:fine){
+  html.bh-space-on header.site{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  html.bh-space-on .hb,html.bh-space-on .panel,html.bh-space-on .early-in,html.bh-space-on .pack-card{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+}
+html.bh-space-on .wheel-row.gwheel .stage{box-shadow:0 0 0 1px rgba(255,212,0,.25),0 0 40px rgba(255,190,90,.10) inset}
+/* cryptex drum replaces the flat neon floor (the .floor element stays, invisible, as the size reference) */
+html.bh-cx .stage .floor{opacity:0!important;box-shadow:none!important}
+.bh-drum{position:absolute;pointer-events:none;z-index:0}
+.stage.lite .bh-drum{filter:none}
+.wheel-row.soon .bh-drum{opacity:.6;filter:grayscale(.3)}
+.stage .ring3d{z-index:1}
+/* gold stars on the brass pedestals: the empty ones read as dark recessed sockets */
+.bh-stack .bh-stars{filter:drop-shadow(0 0 2px rgba(255,200,80,.45))}
+.bh-stack .bh-stars.bh-stars-off{opacity:.5;filter:grayscale(1) brightness(.35) contrast(1.2)}
+html{-webkit-tap-highlight-color:transparent}
+/* the edge-fade mask would clip the drum's rim below the stage box */
+html.bh-cx .stage{-webkit-mask-image:none!important;mask-image:none!important}
+html.bh-cx .wheel-label,html.bh-cx .gwheel-line{position:relative;z-index:3}
