@@ -1027,10 +1027,9 @@ html.bh-modal-open .wheels,html.bh-modal-open .hb-stage{visibility:hidden}
 .toast:not(.show){pointer-events:none}
 /* OWNED pill on wheel figures (regular wheels and the search-results wheel) */
 .own-pill{display:none;position:absolute;left:0;right:0;top:99.6%;z-index:3;text-align:center;line-height:1;pointer-events:none;white-space:nowrap}
-.own-word{display:inline-block;font-family:'Rubik Spray Paint','Permanent Marker',cursive;font-weight:400;font-size:clamp(13px,calc(var(--isz,130px)*.125),22px);letter-spacing:.06em;
-  background:linear-gradient(180deg,#fff36b 0%,#ffb300 45%,#ff2d95 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  -webkit-text-stroke:1px rgba(20,10,30,.85);
-  filter:drop-shadow(0 0 1px #19e3ff) drop-shadow(1.5px 2px 0 rgba(0,0,0,.85)) drop-shadow(0 0 6px rgba(255,45,149,.55));transform:rotate(-4deg)}
+/* HD 3D graffiti OWNED badge image (Dec 11): replaces the small spray-paint text, which looked pixelated at 13-22px. */
+.wheels .tile img.own-word,img.own-word{display:inline-block;width:clamp(50px,calc(var(--isz,130px)*.36),72px);height:auto;vertical-align:middle;transform:rotate(-3deg);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.75));-webkit-user-drag:none}
 .own-new{display:none;margin-left:5px;padding:1px 5px 2px;border-radius:999px;vertical-align:middle;background:rgba(12,9,16,.72);border:1px solid rgba(255,212,0,.55);color:#ffe9a8;
   font:700 clamp(8px,calc(var(--isz,130px)*.062),10px)/1.1 var(--body,system-ui,sans-serif);letter-spacing:.03em}
 .item.newrev .own-new{display:inline-block}

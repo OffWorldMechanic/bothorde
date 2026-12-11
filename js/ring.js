@@ -87,7 +87,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       if (b.soon) el.setAttribute('aria-disabled', 'true');
       const priceBit = b.soon ? '' : `<b class="lbl-price">${BH.money(b.price)}</b>`;
       const gem = (b.soon || b.member) ? '' : BH.gem(b);
-      const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span><span class="own-pill" aria-hidden="true"><span class="own-word">OWNED</span><span class="own-new">New rev</span></span>` : '';
+      const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span><span class="own-pill" aria-hidden="true"><img class="own-word" src="assets/layers/owned-badge-512.webp?v=${BH.ASSET_V || ''}" srcset="assets/layers/owned-badge-512.webp?v=${BH.ASSET_V || ''} 512w, assets/layers/owned-badge-1024.webp?v=${BH.ASSET_V || ''} 1024w" sizes="(max-width:760px) 180px, 260px" width="512" height="233" alt="" decoding="async" draggable="false"><span class="own-new">New rev</span></span>` : '';
       const uid = 'r' + b.id + '-' + Math.random().toString(36).slice(2, 7);
       const fig = b.memberFig ? b.memberFig(uid) : (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid, mode: 'wheel' }) : BH.robot(thumb(b), uid);
       const tile = `<span class="tile">${fig}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${b.trade && !b.soon ? `<span class="lbl-trade">${BH.esc(b.trade)}</span>` : ''}${priceBit}</span>`;
