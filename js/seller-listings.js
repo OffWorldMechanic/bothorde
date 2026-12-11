@@ -24,7 +24,7 @@
   }
   function card(l, canEdit) {
     const live = l.status === 'approved', dis = !canEdit || !live ? ' disabled' : '';
-    const kind = l.tier === 'guardian' ? 'Guardian' : l.category === 'marketplace' ? 'Marketplace bot' : 'Bot';
+    const kind = l.category === 'marketplace' ? 'Marketplace bot' : 'Bot';
     const changed = l.price_cents !== l.default_price_cents;
     return `<li class="sl-card" data-bot="${esc(l.bot_id)}" data-name="${esc((l.name || '').toLowerCase())}">
       ${thumb(l)}

@@ -207,7 +207,7 @@
   /* ---------- public member-bot listings (also on the home wheels) ---------- */
   const g = $('mktGrid');
   if (g) (async () => {
-    const r = await fetch(BH.SB_URL + '/rest/v1/member_listings?select=*&order=listed_at.desc&limit=200', { headers: { apikey: BH.SB_KEY, Accept: 'application/json' }, credentials: 'omit', cache: 'no-store' });
+    const r = await fetch(BH.SB_URL + '/rest/v1/member_listings?select=*&order=listed_at.desc&limit=200', { headers: Object.assign({ apikey: BH.SB_KEY, Accept: 'application/json' }, token() ? { Authorization: 'Bearer ' + token() } : {}), credentials: 'omit', cache: 'no-store' });
     const rows = r.ok ? await r.json() : [];
     if (BH.ratingsReady) await BH.ratingsReady;
     g.innerHTML = rows.length ? rows.map(b => { const o = { id: b.slug, dbId: b.bot_id, author: b.seller_name, logoPath: b.logo_path };

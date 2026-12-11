@@ -4,7 +4,7 @@
    traffic does not hammer the free-tier API. Fires 'bh-catalog' when live data replaces the list. */
 (function () {
   if (!window.BH || !BH.SB_URL || !BH.SB_KEY || !Array.isArray(BH.BOTS)) return;
-  const COLS = 'id,slug,name,description,category,tier,price_cents,designer_name,icon_path,members_only';
+  const COLS = 'id,slug,name,description,category,tier,price_cents,designer_name,icon_path';   /* anon may not read members_only (and never sees such rows); signed-in sessions add it */
   /* Signed-in visitors send their session token so the database can show members-only bots to members (RLS decides, never the browser). */
   const TOKEN = (function () { try { const v = JSON.parse(localStorage.getItem('sb-zfejbroayaodtutktvvz-auth-token') || 'null'); return v && typeof v.access_token === 'string' ? v.access_token : ''; } catch (e) { return ''; } })();
   BH.authToken = () => TOKEN;
@@ -71,8 +71,8 @@
     const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : 0;
     try {
-      const url = BH.SB_URL + '/rest/v1/bots?select=' + COLS + '&status=eq.approved&category=neq.marketplace&order=tier.asc,name.asc&limit=500';
-      const go = tok => fetch(url, {
+      const urlFor = tok => BH.SB_URL + '/rest/v1/bots?select=' + COLS + (tok ? ',members_only' : '') + '&status=eq.approved&category=neq.marketplace&order=tier.asc,name.asc&limit=500';
+      const go = tok => fetch(urlFor(tok), {
         headers: tok ? { apikey: BH.SB_KEY, Authorization: 'Bearer ' + tok, Accept: 'application/json' } : { apikey: BH.SB_KEY, Accept: 'application/json' },
         signal: ctrl ? ctrl.signal : undefined, credentials: 'omit', cache: 'no-store'
       });
