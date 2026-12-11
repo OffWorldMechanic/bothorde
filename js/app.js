@@ -1,4 +1,13 @@
 /* BotHorde prototype — shared UI. Everything here is MOCKED with localStorage; no real auth or payments. */
+/* Clickjacking guard (GitHub Pages cannot send frame-ancestors / X-Frame-Options headers).
+   If this page is loaded inside someone else's frame, hide it and try to break out to the top window. */
+(function () {
+  if (window.top === window.self) return;
+  var hide = function () { try { document.documentElement.style.setProperty('display', 'none', 'important'); } catch (e) {} };
+  hide();
+  document.addEventListener('DOMContentLoaded', hide);
+  try { window.top.location.replace(window.self.location.href); } catch (e) { /* cross-origin parent: stays hidden */ }
+})();
 (function () {
   const LS = {
     get: (k, d) => { try { const v = localStorage.getItem('bh_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },

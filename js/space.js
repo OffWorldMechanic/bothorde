@@ -1,3 +1,11 @@
+/* Clickjacking guard for the two redirect stubs (dashboard.html, signin.html), which do not load js/app.js. Same check as js/app.js. */
+(function () {
+  if (window.top === window.self) return;
+  var hide = function () { try { document.documentElement.style.setProperty('display', 'none', 'important'); } catch (e) {} };
+  hide();
+  document.addEventListener('DOMContentLoaded', hide);
+  try { window.top.location.replace(window.self.location.href); } catch (e) { /* cross-origin parent: stays hidden */ }
+})();
 /* BotHorde steampunk background (Art, Dec 10 2026). Replaces the galaxy background.
    One fixed layer behind every page: a portrait crop on phones, a wide crop on desktop (background-size: cover, never stretched).
    A second, very slow drifting haze layer adds depth. No canvas, no per-frame JS: CSS transforms only.
