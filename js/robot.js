@@ -99,6 +99,10 @@
   const ART_RE = /^assets\/real\/([a-z0-9]+(?:-[a-z0-9]+)*)-(?:256|512|1024)\.webp(?:\?v=\d+)?$/;
   BH.artId = function (b) { if (!b) return ''; const m = ART_RE.exec(String(b.img || '')); return m ? m[1] : ''; };
   const av = () => '?v=' + BH.ASSET_V;
+  /* Dec 11 (Ken: bots not centered on the pedestal): measured stance centre of every figure (feet + legs + body mass, thin props ignored) vs the pedestal's centre.
+     Value = horizontal shift as a fraction of the figure width (+ = right). Applied as --cx on the figure layer. Rocco's is already halved for his 0.5x scale. */
+  BH.CX = {"abraham-lincoln-historical-portrayal": 0.024, "alexander-hamilton-historical-portrayal": 0.019, "angelica-schuyler-church-historical-portrayal": 0.008, "cook-from-louisiana": 0.023, "darnell-price-lawyer-from-atlanta": 0.014, "eliza-hamilton-historical-portrayal": 0.008, "farmer-from-georgia": 0.014, "gloria-ruiz-personal-assistant-from-phoenix": 0.005, "grumbles-krampton-christmas-planner-from-grand-marais": -0.008, "guardian-hargrave": -0.02, "guardian-sloane": 0.019, "hank-doyle-errand-runner-from-kansas-city": -0.025, "june-albright-professional-organizer-from-portland-oregon": -0.011, "kenji-morales-chef-from-honolulu": -0.026, "leif-erikson-historical-portrayal": -0.05, "luca-park-marketing-founder-from-denver": 0.02, "marcus-bell-small-business-owner-from-columbus-ohio": 0.006, "marisol-vega-lawyer-from-el-paso": -0.019, "master-mechanic-from-los-angeles": -0.012, "mechanic-from-ohio": -0.006, "rocco-the-thrift-raccoon-from-reno": -0.016, "sunny-castillo-travel-deals-from-miami": 0.032, "traveler-from-route-66": 0.017};
+  BH.cxStyle = b => { const id = BH.artId ? BH.artId(b) : (b && b.id); const c = id && BH.CX[id]; return c ? ` style="--cx:${(c * 100).toFixed(1)}%"` : ''; };
   BH.art = function (b) {
     const id = BH.artId(b); if (!id) return null;
     const p = (d, f) => 'assets/' + d + '/' + f + av();
@@ -119,7 +123,7 @@
     /* Still figure on the site's new pedestal, with live gold rating stars (if the bot has ratings). One look on every page. */
     const v = '?v=' + (BH.ASSET_V || ''), alt = BH.esc((b.name || 'Bot').replace(' (Preview)', ''));
     const sz = sizes || '(max-width:760px) 160px, 240px';
-    return `<span class="bh-stack bh-still${cls ? ' ' + cls : ''}"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v}" srcset="assets/layers/pedestal-512.webp${v} 512w, assets/layers/pedestal-1024.webp${v} 1024w" sizes="${sz}" width="512" height="512" alt="" aria-hidden="true" loading="lazy" decoding="async">${BH.starsLayer ? BH.starsLayer(b) : ''}<span class="bh-fw"><img class="bh-fig-img" src="${a.fig(512)}" srcset="${a.figSet}" sizes="${sz}" width="512" height="512" alt="${alt}" loading="lazy" decoding="async" draggable="false"></span></span>`;
+    return `<span class="bh-stack bh-still${cls ? ' ' + cls : ''}"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v}" srcset="assets/layers/pedestal-512.webp${v} 512w, assets/layers/pedestal-1024.webp${v} 1024w" sizes="${sz}" width="512" height="512" alt="" aria-hidden="true" loading="lazy" decoding="async">${BH.starsLayer ? BH.starsLayer(b) : ''}<span class="bh-fw${a.id === 'rocco-the-thrift-raccoon-from-reno' ? ' bh-half' : ''}"${BH.cxStyle(b)}><img class="bh-fig-img" src="${a.fig(512)}" srcset="${a.figSet}" sizes="${sz}" width="512" height="512" alt="${alt}" loading="lazy" decoding="async" draggable="false"></span></span>`;
   };
   /* Guardian Designer stat card (750x1106), lazy, 375w/750w. */
   BH.statCardImg = function (b, sizes) {

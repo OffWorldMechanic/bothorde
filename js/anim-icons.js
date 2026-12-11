@@ -67,7 +67,7 @@
     const sizes = opts.sizes || '(max-width:760px) 225px, 150px';
     const big = !phone() && (window.devicePixelRatio || 1) >= 1.5;
     const hd = !touchPhone && !phone();
-    const fw = `<span class="bh-fw${half(bot)}" data-anim="${big ? a.anim1024 : a.anim}" data-animp="${a.animp}"><img class="bh-fig-img" src="${a.fig(512)}"${hd ? ` srcset="${a.figSet}" sizes="${sizes}"` : ''} width="512" height="512" alt="${alt}" decoding="async" draggable="false"></span>`;
+    const fw = `<span class="bh-fw${half(bot)}"${BH.cxStyle ? BH.cxStyle(bot) : ''} data-anim="${big ? a.anim1024 : a.anim}" data-animp="${a.animp}"><img class="bh-fig-img" src="${a.fig(512)}"${hd ? ` srcset="${a.figSet}" sizes="${sizes}"` : ''} width="512" height="512" alt="${alt}" decoding="async" draggable="false"></span>`;
     return `<span class="bh-stack"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v()}"${hd ? ` srcset="assets/layers/pedestal-512.webp${v()} 512w, assets/layers/pedestal-1024.webp${v()} 1024w" sizes="${sizes}"` : ''} width="512" height="512" alt="" aria-hidden="true" decoding="async">${starsClip(bot)}${fw}</span>`;
   };
   BH.hasFig = b => !!((BH.art && BH.art(b)) || (b && b.member));

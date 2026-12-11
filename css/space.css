@@ -132,8 +132,8 @@ canvas.bh-space{display:none!important}
 .bh-fw.bh-half{transform:scale(.5);transform-origin:50% 82%}
 .bh-fw.bh-pose.bh-half{transform:scale(.5);transform-origin:50% 97%}
 /* carved marble pedestal: top face sits higher in the canvas, so the figure stands on it */
-.bh-stack>.bh-fw{transform:translateY(-8%)}
-.bh-stack>.bh-fw.bh-half{transform:translateY(-8%) scale(.5)}
+.bh-stack>.bh-fw{transform:translate(var(--cx,0%),-8%)}   /* --cx = per-bot centring shift (BH.CX in robot.js) */
+.bh-stack>.bh-fw.bh-half{transform:translate(var(--cx,0%),-8%) scale(.5)}
 /* carved stars: lit = carved marble with gold inlay, unlit = same stone dimmed */
 .bh-stack .bh-stars{filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 .bh-stack .bh-stars.bh-stars-off{opacity:.55;filter:grayscale(1) brightness(.4) contrast(1.1)}
