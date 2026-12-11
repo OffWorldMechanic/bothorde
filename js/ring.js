@@ -95,6 +95,21 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       el.style.setProperty('--st', String(Math.min(items.length, 8)));
       ring.appendChild(el); return el;
     });
+    /* Polish: name labels live in a flat layer over the stage, not inside the 3D ring, so they stay upright and unclipped. */
+    if (stage.closest('.wheels')) {
+      let lay = stage.querySelector('.lbl-layer');
+      if (!lay) { lay = document.createElement('div'); lay.className = 'lbl-layer'; lay.setAttribute('aria-hidden', 'true'); stage.appendChild(lay); }
+      lay.innerHTML = '';
+      items.forEach(el => {
+        const l = el.querySelector('.lbl'); if (!l) return;
+        const ph = document.createElement('span'); ph.className = 'lbl lbl-ph'; ph.setAttribute('aria-hidden', 'true');
+        ph.innerHTML = l.innerHTML; ph.style.visibility = 'hidden';
+        l.parentNode.insertBefore(ph, l); l.parentNode.removeChild(l);
+        lay.appendChild(l); el._lbl = l; el._ph = ph;
+        l.style.setProperty('--isz', getComputedStyle(el).getPropertyValue('--isz') || '130px');
+        if (el.classList.contains('stacked')) l.classList.add('lbl-stacked');
+      });
+    }
     if (!list.length && nowName) { nowName.textContent = 'No bots match your search'; if (nowCity) nowCity.textContent = ''; }
     size();
     render();
@@ -135,6 +150,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       const th = angle + i * step, r = th * Math.PI / 180, c = Math.cos(r), depth = (c + 1) / 2;
       el.style.transform = `translate3d(${(Math.sin(r) * R * (mobile390 ? 1.0 : 1.25)).toFixed(1)}px,0,${(c * R).toFixed(1)}px) rotateY(${(-Math.sin(r) * 26).toFixed(1)}deg) scale(${(0.8 + 0.28 * depth).toFixed(3)})`;
       if (pickMode && mobile390) { if (c > best) { best = c; bi = i; } }
+      el.style.setProperty('--ry', (Math.sin(r) * 26).toFixed(1) + 'deg');   /* counter-rotate the name label so it stays upright */
       el.style.opacity = (0.12 + 0.88 * Math.pow(depth, 1.35)).toFixed(2);   /* clean depth falloff toward the sides */
       if (!lite) el.style.filter = c < 0 ? `brightness(${(0.55 + 0.45 * depth).toFixed(2)})` : 'none';
       el.style.pointerEvents = c < -0.25 ? 'none' : 'auto';
@@ -148,12 +164,26 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       }
       if (c > best) { best = c; bi = i; }
     });
+    if (stage.closest('.wheels')) placeLabels();
     if (bi !== front && bi >= 0) { front = bi; caption(slots[bi]); }
     // Phones: only the front bot shows its name/trade/price label, so two-line labels can never overlap (Ken, t204u).
     if (pickMode && mobile390 && bi >= 0 && (bi !== lbFront || items.some(el => !el.dataset.lb))) {
       lbFront = bi;
       items.forEach((el, i) => { el.classList.toggle('lb-hide', i !== bi); el.dataset.lb = i === bi ? 'c' : 's'; });
     }
+  }
+  function placeLabels() {
+    const sr = stage.getBoundingClientRect();
+    items.forEach(el => {
+      const l = el._lbl, ph = el._ph; if (!l || !ph) return;
+      const r = ph.getBoundingClientRect();
+      const x = r.left + r.width / 2 - sr.left, y = r.top + r.height / 2 - sr.top;
+      l.style.left = x.toFixed(1) + 'px'; l.style.top = y.toFixed(1) + 'px';
+      l.style.opacity = el.style.opacity || '1';
+      l.classList.toggle('lb-off', el.classList.contains('side') || el.classList.contains('lb-hide'));
+      l.classList.toggle('lb-picked', el.classList.contains('picked'));
+      const z = Math.round(parseFloat(el.style.zIndex) || 0); if (l._z !== z) { l.style.zIndex = String(z); l._z = z; }
+    });
   }
   let lbFront = -1;
   let moving = false, settleT = 0;

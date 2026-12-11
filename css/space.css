@@ -115,3 +115,66 @@ canvas.bh-space{display:none!important}
 .wheels .item .pick-check{right:auto!important;left:6%!important}
 /* info button: sit on the bot's top-right, a little inside so it never reaches the neighbour */
 .wheels .info-btn{right:4%!important;top:1%!important}
+
+/* ===== Polish pass (Dec 10 late) ===== */
+/* stage edge mask clipped name labels that hang below the stage box: turn it off on the wheels */
+.wheels .stage,.wheels .stage.lite{-webkit-mask-image:none!important;mask-image:none!important}
+/* labels: upright, fully visible, centered under the pedestal */
+.wheels .item .lbl{transform:none!important;transform-origin:50% 0;overflow:visible!important;height:auto!important;max-height:none!important}
+.wheels .item .lbl-name,.wheels .item .lbl-trade,.wheels .item .lbl-price{overflow:visible!important;text-overflow:clip!important;white-space:normal!important;position:static!important}
+.wheels .item .lbl-trade{color:#d9c39a!important}
+.wheels .item{transform-style:preserve-3d!important;-webkit-backface-visibility:visible!important;backface-visibility:visible!important}
+.wheels .item .lbl{transition:opacity .25s!important}
+/* Polish: labels moved to a flat layer above the stage (js/ring.js), so no 3D tilt and no clipping */
+.wheels .stage>.lbl-layer{position:absolute;inset:0;pointer-events:none;z-index:6;transform:none!important}
+.wheels .lbl-layer>.lbl{position:absolute!important;margin:0!important;transform:translate(-50%,-50%)!important;transform-origin:50% 50%;transition:opacity .25s!important;text-align:center;pointer-events:none}
+.wheels .lbl-layer>.lbl.lb-off{opacity:0!important}
+.wheels .lbl-layer>.lbl.lb-picked{box-shadow:0 0 0 2px #c9a05a!important}
+.wheels .item .lbl.lbl-ph{pointer-events:none}
+/* detached labels: same chip look as the in-item labels */
+.wheels .lbl-layer>.lbl{display:block;white-space:normal;line-height:1.1;width:max-content;max-width:none;padding:1px 6px 2px;border-radius:7px;font-family:var(--body);font-weight:700;letter-spacing:.01em;color:var(--paper);text-shadow:0 1px 2px #000;font-size:calc(var(--isz,130px)*.1);background:rgba(18,12,8,.78)!important;border:1px solid rgba(201,160,90,.35);overflow:visible!important;height:auto!important}
+.wheels .lbl-layer .lbl-name{display:block;overflow:visible!important;white-space:normal!important;overflow-wrap:break-word;text-wrap:balance}
+.wheels .lbl-layer .lbl-trade{display:block;font-size:.82em;font-weight:600;color:#d9c39a!important;opacity:.9;letter-spacing:.02em;white-space:normal!important;overflow:visible!important}
+.wheels .lbl-layer .lbl-price{display:block;color:#e2bd78!important;font-weight:800}
+/* Polish: drop the faint dashed gear arc; tighten the desktop gap between wheel rows */
+.stage .wheel-track{display:none!important}
+@media (min-width:761px){.wheels .stage{margin-bottom:58px!important}}
+
+/* ===== Polish: premium brass palette instead of neon yellow / pink / cyan (logo image untouched) ===== */
+.btn,.btn.pink,button.btn,a.btn{background:linear-gradient(180deg,#f1d49a 0%,#d4a85c 45%,#b98a45 100%)!important;color:#1c140d!important;border:1px solid #6e4c20!important;border-radius:10px!important;box-shadow:0 1px 0 rgba(255,236,190,.55) inset,0 3px 10px rgba(0,0,0,.45)!important;text-shadow:none!important}
+.btn:hover,.btn.pink:hover{filter:brightness(1.06)}
+.btn.ghost,a.btn.ghost{background:rgba(20,14,9,.35)!important;color:#e8d3a8!important;border:1px solid rgba(201,160,90,.6)!important;box-shadow:none!important}
+.hb-buy{background:linear-gradient(180deg,#f1d49a 0%,#d4a85c 45%,#b98a45 100%)!important;color:#1c140d!important;border:1px solid #6e4c20!important;box-shadow:0 1px 0 rgba(255,236,190,.55) inset,0 3px 10px rgba(0,0,0,.45)!important}
+.hb-clear,button.hb-clear{background:transparent!important;color:#e8d3a8!important;border:1px solid rgba(201,160,90,.6)!important;box-shadow:none!important}
+.hb-buy:disabled,.hb-clear:disabled{opacity:.55!important}
+.hb-toggle .hb-chev{color:#e2bd78!important}
+.hb-price,.hb-line-price{color:#e2bd78!important;text-shadow:none!important}
+.hb-note,.hb-next{color:#d9c39a!important}
+.btn-login,nav.main .cta{background:linear-gradient(180deg,#f1d49a,#c9974f)!important;color:#1c140d!important;box-shadow:0 1px 0 rgba(255,236,190,.5) inset,0 2px 8px rgba(0,0,0,.45)!important;border:1px solid #6e4c20!important}
+header.site{box-shadow:0 1px 0 rgba(201,160,90,.45)!important}
+.banner{background:linear-gradient(135deg,#2a1d11,#1a120b 60%,#241809)!important;color:#f0e2c8!important;border:1px solid rgba(201,160,90,.55)!important;box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
+.banner h2{color:#e2bd78!important}
+.banner .btn{background:linear-gradient(180deg,#f1d49a,#c9974f)!important;color:#1c140d!important;box-shadow:none!important}
+h2.tag::before,h1.tag::before{background:linear-gradient(90deg,#f1d49a,#b98a45)!important}
+.phero h1,.auth-title{font-family:Georgia,'Times New Roman',serif!important;font-weight:700!important;color:#f0e2c8!important;text-shadow:0 1px 0 #6b4a1c,0 2px 4px rgba(0,0,0,.75)!important;transform:none!important;letter-spacing:.01em}
+.phero h1 em{color:#e2bd78!important}
+input:focus,textarea:focus,select:focus,.ea-row input:focus{border-color:#c9a05a!important;box-shadow:0 0 0 3px rgba(201,160,90,.28)!important;outline:none!important}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #e2bd78!important;outline-offset:2px}
+:focus-visible{outline-color:#e2bd78!important}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#f1d49a,#c9974f)!important;color:#1c140d!important;box-shadow:0 0 0 1px #6e4c20!important}
+.price-card.hot{border-color:#c9a05a!important;box-shadow:0 0 0 3px rgba(201,160,90,.18),0 20px 50px rgba(0,0,0,.45)!important}
+.price-card .flag,.mo-tag,.cat-tag,.sample{background:linear-gradient(180deg,#f1d49a,#c9974f)!important;color:#1c140d!important}
+.slot.g{border-color:#c9a05a!important;box-shadow:0 0 0 3px rgba(201,160,90,.18)!important}
+.gpick input{accent-color:#c9a05a!important}
+.notice{border-color:rgba(201,160,90,.6)!important;background:rgba(201,160,90,.07)!important}
+.price,.amt{color:#e2bd78!important;text-shadow:none!important}
+a:not(.logo):not(.btn):not(.btn-login):not(.btn-ghost){color:#e2bd78!important}
+footer.site a,.f-links a,nav.main a,header.site a:not(.btn-login){color:var(--paper)!important}
+.auth-switch a,.auth-card a{color:#e2bd78!important}
+.logo,.logo span,.logo-img{color:inherit}
+.text-btn{color:#e2bd78!important}
+.pack-body h3,.pack-card h3{color:#e2bd78!important;text-shadow:none!important}
+.checks li{border-color:rgba(201,160,90,.22)!important}
+.checks li::before{background-color:#c9a05a!important}
+.launch-line{color:#e2bd78!important}
+.hero-note .gb-badge,.gb-badge{color:#e2bd78!important}
