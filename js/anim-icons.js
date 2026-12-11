@@ -47,24 +47,27 @@
      mode 'crowd': the 1:2 group pose (512x1024) for the horde photo, no pedestal.
      Stills use srcset 512w/1024w so desktop is crisp; animation: 1024 WebM on wide screens, 512 WebM on phones,
      512 animated WebP (alpha) on Safari / iOS. No placeholder colors: the still is decoded before it is shown. */
+  /* Ken (Dec 11): Rocco the raccoon renders at half size everywhere (CSS .bh-half, scaled around his feet) */
+  const HALF = { 'rocco-the-thrift-raccoon-from-reno': 1 };
+  const half = b => (b && HALF[b.id]) ? ' bh-half' : '';
   BH.figureHTML = function (bot, opts) {
     opts = opts || {};
     const a = BH.art ? BH.art(bot) : null;
     if (!a) {
       if (opts.mode === 'crowd') {
         const still = BH.safeImg(bot.img) || BH.iconUrl(bot.icon_path) || '';
-        if (still) return `<span class="bh-fw bh-old"><img class="bh-fig-img" src="${BH.esc(still)}" alt="${BH.esc((bot.name || 'Bot').replace(' (Preview)', ''))}" decoding="async" draggable="false"></span>`;
+        if (still) return `<span class="bh-fw bh-old${half(bot)}"><img class="bh-fig-img" src="${BH.esc(still)}" alt="${BH.esc((bot.name || 'Bot').replace(' (Preview)', ''))}" decoding="async" draggable="false"></span>`;
       }
       return BH.robot(bot, opts.uid);
     }
     const alt = BH.esc((bot.name || 'Bot').replace(' (Preview)', ''));
     if (opts.mode === 'crowd') {
-      return `<span class="bh-fw bh-pose" data-anim="${a.groupWebm}" data-animp="${a.group}"><img class="bh-fig-img" src="${a.groupPoster}" width="512" height="1024" alt="${alt}" decoding="async" draggable="false"></span>`;
+      return `<span class="bh-fw bh-pose${half(bot)}" data-anim="${a.groupWebm}" data-animp="${a.group}"><img class="bh-fig-img" src="${a.groupPoster}" width="512" height="1024" alt="${alt}" decoding="async" draggable="false"></span>`;
     }
     const sizes = opts.sizes || '(max-width:760px) 225px, 150px';
     const big = !phone() && (window.devicePixelRatio || 1) >= 1.5;
     const hd = !touchPhone && !phone();
-    const fw = `<span class="bh-fw" data-anim="${big ? a.anim1024 : a.anim}" data-animp="${a.animp}"><img class="bh-fig-img" src="${a.fig(512)}"${hd ? ` srcset="${a.figSet}" sizes="${sizes}"` : ''} width="512" height="512" alt="${alt}" decoding="async" draggable="false"></span>`;
+    const fw = `<span class="bh-fw${half(bot)}" data-anim="${big ? a.anim1024 : a.anim}" data-animp="${a.animp}"><img class="bh-fig-img" src="${a.fig(512)}"${hd ? ` srcset="${a.figSet}" sizes="${sizes}"` : ''} width="512" height="512" alt="${alt}" decoding="async" draggable="false"></span>`;
     return `<span class="bh-stack"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v()}"${hd ? ` srcset="assets/layers/pedestal-512.webp${v()} 512w, assets/layers/pedestal-1024.webp${v()} 1024w" sizes="${sizes}"` : ''} width="512" height="512" alt="" aria-hidden="true" decoding="async">${starsClip(bot)}${fw}</span>`;
   };
   BH.hasFig = b => !!((BH.art && BH.art(b)) || (b && b.member));

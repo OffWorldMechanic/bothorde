@@ -75,20 +75,11 @@ html.bh-space-on body{background:#0d0907!important}
 @media (prefers-reduced-motion:reduce){.bh-haze{animation:none}}
 canvas.bh-space{display:none!important}
 
-/* ===== Modern steampunk wheels (Dec 10 2026) ===== */
-/* category headings: brass, crisp, subtle depth */
-.wheel-label,.wheel-head h3,.wheels .wheel-label{font-family:Georgia,'Times New Roman',serif!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;transform:none!important;
-  color:#e2bd78!important;text-shadow:0 1px 0 #6b4a1c,0 2px 3px rgba(0,0,0,.75)!important;font-size:clamp(15px,1.8vw,22px)!important}
-.wheel-label::before,.wheel-label::after{content:"";display:inline-block;width:clamp(18px,4vw,48px);height:1px;vertical-align:middle;margin:0 12px;background:linear-gradient(90deg,transparent,rgba(226,189,120,.8))}
-.wheel-label::after{background:linear-gradient(90deg,rgba(226,189,120,.8),transparent)}
 /* tighter rows */
 .wheels{gap:4px!important}
 @media (min-width:761px){.wheels .stage{margin-top:-60px;margin-bottom:124px!important;height:470px!important;margin-top:-60px!important}}
 @media (max-width:760px){.wheels .stage{margin-top:-52px;margin-bottom:4px!important;height:350px!important}}
 /* side falloff is done per bot with opacity in ring.js (a mask on the stage would clip the name labels below it) */
-/* info button pinned to its own bot's top-right corner, brass */
-.wheels .info-btn{left:auto!important;right:-4%!important;top:-2%!important;background:linear-gradient(180deg,#3a2c1c,#1c140d)!important;color:#f0d39a!important;border:1.5px solid #c9a05a!important;box-shadow:0 1px 3px rgba(0,0,0,.7),0 0 6px rgba(255,180,80,.25)}
-.wheels .info-btn:hover{background:#c9a05a!important;color:#1c140d!important}
 /* slim gear-tooth track under each wheel, turns with the wheel */
 .stage .wheel-track{position:absolute;left:50%;bottom:3%;width:min(92%,calc(var(--floor,640px)*.92));aspect-ratio:6/1;transform:translateX(-50%);pointer-events:none;z-index:0;border-radius:50%;
   background:
@@ -104,15 +95,12 @@ canvas.bh-space{display:none!important}
 @keyframes bh-puff{0%{opacity:0;transform:translateY(10%) scale(.5)}35%{opacity:.8}100%{opacity:0;transform:translateY(-60%) scale(1.6)}}
 @media (prefers-reduced-motion:reduce){.stage.bh-rise .item .tile,.stage.bh-rise .item .tile::before{animation:none}.stage.bh-pre .item .tile{opacity:1}}
 .wheels .tile{position:relative}
-/* premium palette refinements: brass instead of neon lime checks, warm label chips */
-.pick-check{background:linear-gradient(180deg,#e9c98a,#b98a45)!important;color:#1c140d!important;border-color:#3a2a14!important;box-shadow:0 2px 4px rgba(0,0,0,.6)!important;max-width:34px!important}
-.item.picked .lbl{box-shadow:0 0 0 2px #c9a05a!important}
-.wheels .item .lbl{background:rgba(18,12,8,.78)!important;border:1px solid rgba(201,160,90,.35)}
-.wheels .item .lbl-price{color:#e2bd78!important}
 /* track: keep only the front arc so it reads as a slim rail under the front pedestals, not a ring through the heading */
 .stage .wheel-track{-webkit-mask-image:linear-gradient(180deg,transparent 46%,#000 60%),radial-gradient(ellipse at 50% 50%,transparent 58%,#000 62%,#000 82%,transparent 86%)!important;mask-image:linear-gradient(180deg,transparent 46%,#000 60%),radial-gradient(ellipse at 50% 50%,transparent 58%,#000 62%,#000 82%,transparent 86%)!important;-webkit-mask-composite:source-in;mask-composite:intersect}
 .wheels .item.ib-off .info-btn{display:none!important}
 .wheels .item .pick-check{right:auto!important;left:6%!important}
+/* info button position */
+.wheels .info-btn{left:auto!important}
 /* info button: sit on the bot's top-right, a little inside so it never reaches the neighbour */
 .wheels .info-btn{right:4%!important;top:1%!important}
 
@@ -122,59 +110,24 @@ canvas.bh-space{display:none!important}
 /* labels: upright, fully visible, centered under the pedestal */
 .wheels .item .lbl{transform:none!important;transform-origin:50% 0;overflow:visible!important;height:auto!important;max-height:none!important}
 .wheels .item .lbl-name,.wheels .item .lbl-trade,.wheels .item .lbl-price{overflow:visible!important;text-overflow:clip!important;white-space:normal!important;position:static!important}
-.wheels .item .lbl-trade{color:#d9c39a!important}
 .wheels .item{transform-style:preserve-3d!important;-webkit-backface-visibility:visible!important;backface-visibility:visible!important}
 .wheels .item .lbl{transition:opacity .25s!important}
 /* Polish: labels moved to a flat layer above the stage (js/ring.js), so no 3D tilt and no clipping */
 .wheels .stage>.lbl-layer{position:absolute;inset:0;pointer-events:none;z-index:6;transform:none!important}
 .wheels .lbl-layer>.lbl{position:absolute!important;margin:0!important;transform:translate(-50%,-50%)!important;transform-origin:50% 50%;transition:opacity .25s!important;text-align:center;pointer-events:none}
 .wheels .lbl-layer>.lbl.lb-off{opacity:0!important}
-.wheels .lbl-layer>.lbl.lb-picked{box-shadow:0 0 0 2px #c9a05a!important}
+.wheels .lbl-layer>.lbl.lb-picked{box-shadow:0 0 0 2px #b6ff00!important}
 .wheels .item .lbl.lbl-ph{pointer-events:none}
 /* detached labels: same chip look as the in-item labels */
-.wheels .lbl-layer>.lbl{display:block;white-space:normal;line-height:1.1;width:max-content;max-width:none;padding:1px 6px 2px;border-radius:7px;font-family:var(--body);font-weight:700;letter-spacing:.01em;color:var(--paper);text-shadow:0 1px 2px #000;font-size:calc(var(--isz,130px)*.1);background:rgba(18,12,8,.78)!important;border:1px solid rgba(201,160,90,.35);overflow:visible!important;height:auto!important}
+.wheels .lbl-layer>.lbl{display:block;white-space:normal;line-height:1.1;width:max-content;max-width:none;padding:1px 6px 2px;border-radius:7px;font-family:var(--body);font-weight:700;letter-spacing:.01em;color:var(--paper);text-shadow:0 1px 2px #000;font-size:calc(var(--isz,130px)*.1);background:rgba(14,11,10,.78)!important;overflow:visible!important;height:auto!important}
 .wheels .lbl-layer .lbl-name{display:block;overflow:visible!important;white-space:normal!important;overflow-wrap:break-word;text-wrap:balance}
-.wheels .lbl-layer .lbl-trade{display:block;font-size:.82em;font-weight:600;color:#d9c39a!important;opacity:.9;letter-spacing:.02em;white-space:normal!important;overflow:visible!important}
-.wheels .lbl-layer .lbl-price{display:block;color:#e2bd78!important;font-weight:800}
+.wheels .lbl-layer .lbl-trade{display:block;font-size:.82em;font-weight:600;color:#cfd6e4!important;opacity:.85;letter-spacing:.02em;white-space:normal!important;overflow:visible!important}
+.wheels .lbl-layer .lbl-price{display:block;color:#b6ff00!important;font-weight:800}
 /* Polish: drop the faint dashed gear arc; tighten the desktop gap between wheel rows */
 .stage .wheel-track{display:none!important}
 @media (min-width:761px){.wheels .stage{margin-bottom:58px!important}}
 
-/* ===== Polish: premium brass palette instead of neon yellow / pink / cyan (logo image untouched) ===== */
-.btn,.btn.pink,button.btn,a.btn{background:linear-gradient(180deg,#f1d49a 0%,#d4a85c 45%,#b98a45 100%)!important;color:#1c140d!important;border:1px solid #6e4c20!important;border-radius:10px!important;box-shadow:0 1px 0 rgba(255,236,190,.55) inset,0 3px 10px rgba(0,0,0,.45)!important;text-shadow:none!important}
-.btn:hover,.btn.pink:hover{filter:brightness(1.06)}
-.btn.ghost,a.btn.ghost{background:rgba(20,14,9,.35)!important;color:#e8d3a8!important;border:1px solid rgba(201,160,90,.6)!important;box-shadow:none!important}
-.hb-buy{background:linear-gradient(180deg,#f1d49a 0%,#d4a85c 45%,#b98a45 100%)!important;color:#1c140d!important;border:1px solid #6e4c20!important;box-shadow:0 1px 0 rgba(255,236,190,.55) inset,0 3px 10px rgba(0,0,0,.45)!important}
-.hb-clear,button.hb-clear{background:transparent!important;color:#e8d3a8!important;border:1px solid rgba(201,160,90,.6)!important;box-shadow:none!important}
-.hb-buy:disabled,.hb-clear:disabled{opacity:.55!important}
-.hb-toggle .hb-chev{color:#e2bd78!important}
-.hb-price,.hb-line-price{color:#e2bd78!important;text-shadow:none!important}
-.hb-note,.hb-next{color:#d9c39a!important}
-.btn-login,nav.main .cta{background:linear-gradient(180deg,#f1d49a,#c9974f)!important;color:#1c140d!important;box-shadow:0 1px 0 rgba(255,236,190,.5) inset,0 2px 8px rgba(0,0,0,.45)!important;border:1px solid #6e4c20!important}
-header.site{box-shadow:0 1px 0 rgba(201,160,90,.45)!important}
-.banner{background:linear-gradient(135deg,#2a1d11,#1a120b 60%,#241809)!important;color:#f0e2c8!important;border:1px solid rgba(201,160,90,.55)!important;box-shadow:0 10px 30px rgba(0,0,0,.5)!important}
-.banner h2{color:#e2bd78!important}
-.banner .btn{background:linear-gradient(180deg,#f1d49a,#c9974f)!important;color:#1c140d!important;box-shadow:none!important}
-h2.tag::before,h1.tag::before{background:linear-gradient(90deg,#f1d49a,#b98a45)!important}
-.phero h1,.auth-title{font-family:Georgia,'Times New Roman',serif!important;font-weight:700!important;color:#f0e2c8!important;text-shadow:0 1px 0 #6b4a1c,0 2px 4px rgba(0,0,0,.75)!important;transform:none!important;letter-spacing:.01em}
-.phero h1 em{color:#e2bd78!important}
-input:focus,textarea:focus,select:focus,.ea-row input:focus{border-color:#c9a05a!important;box-shadow:0 0 0 3px rgba(201,160,90,.28)!important;outline:none!important}
-input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #e2bd78!important;outline-offset:2px}
-:focus-visible{outline-color:#e2bd78!important}
-.chip[aria-pressed=true]{background:linear-gradient(180deg,#f1d49a,#c9974f)!important;color:#1c140d!important;box-shadow:0 0 0 1px #6e4c20!important}
-.price-card.hot{border-color:#c9a05a!important;box-shadow:0 0 0 3px rgba(201,160,90,.18),0 20px 50px rgba(0,0,0,.45)!important}
-.price-card .flag,.mo-tag,.cat-tag,.sample{background:linear-gradient(180deg,#f1d49a,#c9974f)!important;color:#1c140d!important}
-.slot.g{border-color:#c9a05a!important;box-shadow:0 0 0 3px rgba(201,160,90,.18)!important}
-.gpick input{accent-color:#c9a05a!important}
-.notice{border-color:rgba(201,160,90,.6)!important;background:rgba(201,160,90,.07)!important}
-.price,.amt{color:#e2bd78!important;text-shadow:none!important}
-a:not(.logo):not(.btn):not(.btn-login):not(.btn-ghost){color:#e2bd78!important}
-footer.site a,.f-links a,nav.main a,header.site a:not(.btn-login){color:var(--paper)!important}
-.auth-switch a,.auth-card a{color:#e2bd78!important}
-.logo,.logo span,.logo-img{color:inherit}
-.text-btn{color:#e2bd78!important}
-.pack-body h3,.pack-card h3{color:#e2bd78!important;text-shadow:none!important}
-.checks li{border-color:rgba(201,160,90,.22)!important}
-.checks li::before{background-color:#c9a05a!important}
-.launch-line{color:#e2bd78!important}
-.hero-note .gb-badge,.gb-badge{color:#e2bd78!important}
+
+/* ===== Dec 11: Rocco the raccoon at half size (scaled around his feet), marble pedestals ===== */
+.bh-fw.bh-half{transform:scale(.5);transform-origin:50% 82%}
+.bh-fw.bh-pose.bh-half{transform-origin:50% 97%}
