@@ -48,10 +48,16 @@
     box.innerHTML = `<h3>My listings</h3>
       <p class="fine sl-sum">${L.length} bot${L.length === 1 ? '' : 's'} · ${total} sold to date${data.owner ? ' · Owner account: never billed, never lapses; your sales settle to BotHorde directly.' : ''}</p>
       ${canEdit ? '<p class="fine">Prices are $0.50 to $200. Horde discounts (3+ bots 10% off, 5+ 20%, 10+ 30%) and the member 10% are taken off your price at checkout. Counts only include real paid sales.</p>' : '<p class="fine"><b>Your listings are hidden while you are not a Seller member.</b> Rejoin to edit prices.</p>'}
-      <div class="sl-tools"><input type="search" id="slFind" placeholder="Find a bot" aria-label="Find a bot"></div>
-      <ul class="sl-grid" id="slGrid">${L.map(l => card(l, canEdit)).join('')}</ul>`;
+      <div class="sl-tools"><input type="search" id="slFind" placeholder="Find a bot" aria-label="Find a bot">
+        <span class="sl-nav" id="slNav"><button type="button" class="btn ghost small" data-sl-scroll="-1" aria-label="Scroll listings left" aria-controls="slGrid">◀</button><button type="button" class="btn ghost small" data-sl-scroll="1" aria-label="Scroll listings right" aria-controls="slGrid">▶</button></span></div>
+      <p class="sl-hint">Swipe or use ◀ ▶ to scroll through your bots left to right.</p>
+      <ul class="sl-grid" id="slGrid" tabindex="0" aria-label="My listings, scroll left to right">${L.map(l => card(l, canEdit)).join('')}</ul>`;
     const f = $('slFind');
-    f.addEventListener('input', () => { const q = f.value.trim().toLowerCase(); box.querySelectorAll('.sl-card').forEach(c => { c.hidden = !!q && c.getAttribute('data-name').indexOf(q) < 0; }); });
+    const g = $('slGrid'), nav = $('slNav');
+    const syncNav = () => { if (!g || !nav) return; const over = g.scrollWidth > g.clientWidth + 2; nav.hidden = !over;
+      const [pl, pr] = nav.querySelectorAll('button'); pl.disabled = g.scrollLeft <= 2; pr.disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 2; };
+    f.addEventListener('input', () => { const q = f.value.trim().toLowerCase(); box.querySelectorAll('.sl-card').forEach(c => { c.hidden = !!q && c.getAttribute('data-name').indexOf(q) < 0; }); if (g) g.scrollLeft = 0; syncNav(); });
+    if (g) { g.addEventListener('scroll', syncNav, { passive: true }); window.addEventListener('resize', syncNav); requestAnimationFrame(syncNav); }
     // owner accounts have no payouts to set up
     if (data.owner) {
       const p = $('payouts');
@@ -69,6 +75,10 @@
     } catch (e) { /* dashboard still works without the list */ } finally { busy = false; }
   }
   sell.addEventListener('click', e => {
+    const sc = e.target.closest('[data-sl-scroll]');
+    if (sc) { const g = $('slGrid'); if (!g) return; const c = g.querySelector('.sl-card:not([hidden])'); const step = c ? c.getBoundingClientRect().width + 14 : 300;
+      const n = Math.max(1, Math.floor(g.clientWidth / step)); const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      g.scrollBy({ left: (+sc.getAttribute('data-sl-scroll')) * step * n, behavior: reduce ? 'auto' : 'smooth' }); return; }
     const r = e.target.closest('[data-sl-reset]'); if (!r) return;
     const f = r.closest('form'); f.elements.price.value = r.getAttribute('data-sl-reset');
     f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable: true }));
