@@ -1,0 +1,27 @@
+/* Seller dashboard: My listings (price, members-only, sold to date) */
+.mo-tag{background:#ffd400;color:#14110f}
+.sl-wrap{min-width:0;margin:0 0 18px}
+.sl-wrap h3{margin:0 0 4px}
+.sl-sum{margin:0 0 10px}
+.sl-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.sl-tools input[type=search]{flex:1 1 200px;min-width:0;max-width:340px}
+.sl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.sl-card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border:2px solid var(--line,#4a3128);border-radius:12px;background:rgba(20,15,13,.72);min-width:0}
+.sl-card img{width:64px;height:64px;object-fit:contain;border-radius:8px;background:#0f0b0a}
+.sl-card>div{min-width:0}
+.sl-name{display:block;font-weight:800;overflow-wrap:anywhere;line-height:1.2}
+.sl-meta{display:block;font-size:12px;color:var(--muted,#b9a99a);overflow-wrap:anywhere}
+.sl-form{grid-column:1/-1;display:grid;gap:6px;margin:0}
+.sl-form label{display:block;font-size:13px}
+.sl-price{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sl-price input[type=number]{width:96px;min-width:0}
+.sl-mo{display:flex;gap:8px;align-items:center;font-size:13px}
+.sl-mo input{width:auto;margin:0}
+.sl-btns{display:flex;flex-wrap:wrap;gap:6px}
+.sl-sold{grid-column:1/-1;margin:0;font-size:13px;overflow-wrap:anywhere}
+.sl-sold b{font-size:15px}
+.sl-vers{display:block;font-size:12px;color:var(--muted,#b9a99a)}
+.sl-msg{font-size:12px;min-height:1em;margin:0}
+.sl-msg.bad{color:#ffb3a6}
+.sl-msg.ok{color:#c6ff7a}
+@media (max-width:420px){.sl-grid{grid-template-columns:1fr}}

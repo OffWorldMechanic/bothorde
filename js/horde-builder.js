@@ -468,7 +468,7 @@
       const h = { apikey: BH.SB_KEY, Authorization: 'Bearer ' + token, Accept: 'application/json' };
       const [o, b] = await Promise.all([
         fetch(BH.SB_URL + '/rest/v1/owned_bots?select=bot_id', { headers: h, credentials: 'omit', cache: 'no-store' }).then(r => r.ok ? r.json() : []),
-        fetch(BH.SB_URL + '/rest/v1/bots?select=id,slug&status=eq.approved&limit=500', { headers: { apikey: BH.SB_KEY, Accept: 'application/json' }, credentials: 'omit', cache: 'no-store' }).then(r => r.ok ? r.json() : [])
+        fetch(BH.SB_URL + '/rest/v1/bots?select=id,slug&status=eq.approved&limit=500', { headers: h, credentials: 'omit', cache: 'no-store' }).then(r => r.ok ? r.json() : [])
       ]);
       const slugById = new Map((b || []).map(r => [r.id, r.slug]));
       owned = new Set((o || []).map(r => slugById.get(r.bot_id)).filter(Boolean));

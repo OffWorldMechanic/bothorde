@@ -205,7 +205,7 @@
     if (!buyGrid) return;
     buyGrid.innerHTML = BH.BOTS.map(b => `<article class="buy-card">
       <div class="deck-art">${BH.robot(b, 'buy' + b.id)}</div>
-      <h3>${BH.esc(BH.shortName ? BH.shortName(b.name) : b.name)}</h3>
+      <h3>${BH.esc(BH.shortName ? BH.shortName(b.name) : b.name)}${b.membersOnly ? ' <span class="cat-tag mo-tag">Members only</span>' : ''}</h3>
       ${b.trade ? `<p class="fine st-trade">${BH.esc(b.trade)}</p>` : ''}
       <p class="fine">${BH.money(b.price)}</p>
       ${BH.checkoutBtn(b, true)}

@@ -200,6 +200,8 @@
     confirm_your_email_first: 'Please confirm your email first. Check your inbox for the link we sent.',
     checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
     not_for_sale: 'This bot isn’t available to buy right now.',
+    members_only: 'This bot is for members only. Join for $4/month to unlock it.',
+    free_bot_deal_ended: 'The free-bot deal has ended. Please refresh the page.',
     already_owned: 'You already own this bot. It’s in your console deck.',
     free_bot_already_owned: 'You already own that free bot. Pick a different one.',
     free_bot_not_eligible: 'That free bot isn’t available right now. Pick a different one.',
@@ -217,7 +219,7 @@
     const slug = btn.getAttribute('data-buy-slug') || '';
     if (!SLUG_RE.test(slug)) return '';
     const res = await fetch(BH.SB_URL + '/rest/v1/bots?select=id&slug=eq.' + encodeURIComponent(slug) + '&status=eq.approved&limit=1', {
-      headers: { apikey: BH.SB_KEY, Accept: 'application/json' }, credentials: 'omit', cache: 'no-store'
+      headers: Object.assign({ apikey: BH.SB_KEY, Accept: 'application/json' }, sessionToken() ? { Authorization: 'Bearer ' + sessionToken() } : {}), credentials: 'omit', cache: 'no-store'
     });
     if (!res.ok) return '';
     const rows = await res.json();
@@ -442,7 +444,7 @@
         <div class="bc-left">${BH.tcard(b, 'm', 'aria-label="' + BH.esc(b.name) + ' card"')}
         ${BH.art && BH.art(b) ? `<figure class="bc-stat">${BH.statCardImg(b, '(max-width:760px) 80vw, 300px')}<figcaption class="fine">Stat card · Guardian Library v1.1</figcaption>${BH.isKen(b) ? '<p class="design-credit">Design by Ken Fox</p>' : ''}</figure>` : ''}</div>
         <div class="bc-side">
-          <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>${b.trade ? ` <span class="cat-tag trade-tag">${BH.esc(b.trade)}</span>` : ''}${b.class ? ` <span class="cat-tag trade-tag">${BH.esc(b.class)}</span>` : ''}${b.rarityTier ? ` <span class="cat-tag trade-tag rt-${BH.esc(String(b.rarityTier).toLowerCase())}">${BH.esc(b.rarityTier)}</span>` : ''}
+          <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>${b.membersOnly ? ' <span class="cat-tag mo-tag">Members only</span>' : ''}${b.trade ? ` <span class="cat-tag trade-tag">${BH.esc(b.trade)}</span>` : ''}${b.class ? ` <span class="cat-tag trade-tag">${BH.esc(b.class)}</span>` : ''}${b.rarityTier ? ` <span class="cat-tag trade-tag rt-${BH.esc(String(b.rarityTier).toLowerCase())}">${BH.esc(b.rarityTier)}</span>` : ''}
           <h3>${BH.esc(b.name)}</h3>
           ${b.city ? `<p class="bc-home">Home: ${BH.esc(b.city)}</p>` : ''}
           <div class="by">${BH.isKen(b) ? BH.badge(false, true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>

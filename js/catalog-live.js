@@ -4,9 +4,14 @@
    traffic does not hammer the free-tier API. Fires 'bh-catalog' when live data replaces the list. */
 (function () {
   if (!window.BH || !BH.SB_URL || !BH.SB_KEY || !Array.isArray(BH.BOTS)) return;
-  const COLS = 'id,slug,name,description,category,tier,price_cents,designer_name,icon_path';
-  const CACHE_KEY = 'bh_catalog_v3', TTL = 5 * 60 * 1000;
-  BH.STATIC_BOTS = BH.BOTS.slice();
+  const COLS = 'id,slug,name,description,category,tier,price_cents,designer_name,icon_path,members_only';
+  /* Signed-in visitors send their session token so the database can show members-only bots to members (RLS decides, never the browser). */
+  const TOKEN = (function () { try { const v = JSON.parse(localStorage.getItem('sb-zfejbroayaodtutktvvz-auth-token') || 'null'); return v && typeof v.access_token === 'string' ? v.access_token : ''; } catch (e) { return ''; } })();
+  BH.authToken = () => TOKEN;
+  const CACHE_KEY = 'bh_catalog_v4' + (TOKEN ? 'm' : 'a'), TTL = 5 * 60 * 1000;
+  /* Bots flagged members-only in the database. The static fallback list never shows them (we can't know if the visitor is a member);
+     the live list, filtered by the database, adds them back for active members. */
+  BH.STATIC_BOTS = (BH.ALL_STATIC_BOTS || BH.BOTS).slice();   // full static data (art, text) for known bots; BH.BOTS itself already excludes members-only ones
   BH.catalogSource = 'static';
 
   const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -30,7 +35,7 @@
       id: row.slug, dbId: row.id, name: str(row.name, 80),
       desc: str(row.description, 2000) || (known ? known.desc : ''),
       cat: guardian ? 'guardian' : 'bots', topic: topic || base.topic,
-      price, author, sample: false,
+      price, author, sample: false, membersOnly: row.members_only === true,
       icon_path: BH.iconUrl(row.icon_path) ? row.icon_path : null,
       img: known ? known.img : null,
       /* Keep buyable:false from the static listing until it is flipped after zip upload + SQL. */
@@ -44,10 +49,9 @@
   function apply(rows) {
     const bots = (Array.isArray(rows) ? rows : []).map(toBot).filter(Boolean);
     if (!bots.length) return false;
-    /* Live (approved) bots first; real static launch listings fill in any slug the database
-       does not have yet. The static list holds only real products, never samples. */
-    const seen = new Set(bots.map(b => b.id));
-    BH.BOTS = bots.concat(BH.STATIC_BOTS.filter(b => !seen.has(b.id)));
+    /* The database is the source of truth once it answers: no static fill-ins, so a members-only bot the
+       visitor may not see can never come back from the static list. */
+    BH.BOTS = bots;
     BH.catalogSource = 'live';
     document.dispatchEvent(new Event('bh-catalog'));
     return true;
@@ -68,10 +72,12 @@
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 6000) : 0;
     try {
       const url = BH.SB_URL + '/rest/v1/bots?select=' + COLS + '&status=eq.approved&category=neq.marketplace&order=tier.asc,name.asc&limit=500';
-      const res = await fetch(url, {
-        headers: { apikey: BH.SB_KEY, Accept: 'application/json' },
+      const go = tok => fetch(url, {
+        headers: tok ? { apikey: BH.SB_KEY, Authorization: 'Bearer ' + tok, Accept: 'application/json' } : { apikey: BH.SB_KEY, Accept: 'application/json' },
         signal: ctrl ? ctrl.signal : undefined, credentials: 'omit', cache: 'no-store'
       });
+      let res = await go(TOKEN);
+      if (!res.ok && TOKEN) res = await go('');            // expired session: fall back to the public catalog
       if (!res.ok) return BH.catalogSource;
       const rows = await res.json();
       try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), rows: Array.isArray(rows) ? rows : [] })); } catch (e) {}

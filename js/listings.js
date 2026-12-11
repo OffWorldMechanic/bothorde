@@ -1573,3 +1573,7 @@ BH.BOTS = [
     "buyable": true
   }
 ].map(b => Object.assign({ sample: false, price: BH.CATS[b.cat].price }, b));
+/* Members-only bots (flagged in the database) are never in the public static list. Active members get them from the live catalog (js/catalog-live.js). */
+BH.MEMBERS_ONLY_STATIC = ['guardian-alpha'];
+BH.ALL_STATIC_BOTS = BH.BOTS.slice();
+BH.BOTS = BH.BOTS.filter(b => BH.MEMBERS_ONLY_STATIC.indexOf(b.id) < 0);

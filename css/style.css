@@ -1009,3 +1009,4 @@ html{-webkit-tap-highlight-color:transparent}
 }
 /* v1.1 rarity tier tag on profiles: subtle tint by tier */
 .cat-tag.rt-legendary{color:#ffd400}.cat-tag.rt-epic{color:#c79bff}.cat-tag.rt-rare{color:#19e3ff}.cat-tag.rt-common{color:#aab2c8}
+.mo-tag{background:#ffd400;color:#14110f}

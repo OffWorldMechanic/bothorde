@@ -29,7 +29,7 @@
       ? `<p><b>You’re a member.</b> Every bot you own can take each new revision for free, plus 10% off every purchase.</p>
          <p>Want to sell your own bots? <b>Seller membership is $12/month</b> and includes everything above. Upgrading changes your current plan in place; Stripe charges only the prorated difference for this month.</p>
          <button type="button" class="btn small pink" data-upd-upgrade>Upgrade to Seller · $12/month</button> <button type="button" class="btn ghost small" data-member-portal>Manage or cancel</button>`
-      : `<p>Unlimited updates on every bot you own. As BotHorde improves each bot’s skills, rules and docs, your bots get smarter.</p>
+      : `<p>Unlimited updates on every bot you own. As BotHorde improves each bot’s skills, rules and docs, your bots get smarter. Members also get access to exclusive members-only bots.</p>
          <button type="button" class="btn small pink" data-upd-join>Join for $4/month</button> <button type="button" class="btn small" data-upd-join data-plan="seller">Become a Seller · $12/month</button> <a class="fine" href="membership.html">How it works</a>`;
   }
   document.addEventListener('bh-member', memCard);

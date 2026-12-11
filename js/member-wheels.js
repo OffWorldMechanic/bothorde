@@ -70,7 +70,7 @@
   }
   async function load() {
     try {
-      const r = await fetch(BH.SB_URL + '/rest/v1/member_listings?select=*&limit=500', { headers: { apikey: BH.SB_KEY, Accept: 'application/json' }, credentials: 'omit', cache: 'no-store' });
+      const r = await fetch(BH.SB_URL + '/rest/v1/member_listings?select=*&limit=500', { headers: Object.assign({ apikey: BH.SB_KEY, Accept: 'application/json' }, BH.authToken && BH.authToken() ? { Authorization: 'Bearer ' + BH.authToken() } : {}), credentials: 'omit', cache: 'no-store' });
       const rows = r.ok ? await r.json() : [];
       list = (Array.isArray(rows) ? rows : []).map(toBot).filter(Boolean);
       BH.MEMBER_BOTS = new Map(list.map(b => [b.id, b]));

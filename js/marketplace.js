@@ -92,6 +92,7 @@
       </div>`;
     const f = $('mkForm'); if (f) f.addEventListener('submit', ev => { ev.preventDefault(); submit(sb, user); });
     const lf = $('mkLogoForm'); if (lf) lf.addEventListener('submit', ev => { ev.preventDefault(); sendLogo(sb, user); });
+    document.dispatchEvent(new Event('bh-sell-painted'));
   }
   function note(id, msg, bad) { const n = $(id); if (!n) return; n.hidden = !msg; n.textContent = msg || ''; n.classList.toggle('bad', !!bad); }
   /* Resize any picture to a 256x256 square (centre crop) in the browser, keep it small, upload to the private pending bucket, then ask for review. */

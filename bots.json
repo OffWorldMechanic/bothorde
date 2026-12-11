@@ -36,31 +36,6 @@
   "hordes": [],
   "bots": [
     {
-      "id": "guardian-alpha",
-      "name": "Guardian Alpha",
-      "type": "guardian",
-      "category": "Guardian Bots",
-      "price_usd": 5,
-      "tagline": "A South Texas wizard from the future who manages your horde.",
-      "description": "When life starts piling up, you want a manager who stays calm and can see around the corner. Guardian Alpha is a warm South Texas wizard from the future, with deep knowledge of how to run your Grok Bot horde: he picks the right specialist, gives a clear order, and sends idle bots back to standby. Drop him on your main bot, partner, and let him stand watch.",
-      "revision": "2.1.0",
-      "sha256": "e2cf6103699d3139edbd01b6541b4f47af0849569e6289911a995008c81593a3",
-      "security_review": "cleared_security",
-      "availability": "for_sale",
-      "purchasable": false,
-      "author": "Ken Fox Customs",
-      "rating": null,
-      "rating_note": "New, not yet rated",
-      "image": "https://bothorde.com/assets/real/guardian-alpha-512.webp?v=202612102358",
-      "url": "https://bothorde.com/index.html?bot=guardian-alpha",
-      "install": "Goes on the main bot on your Grok Bot account.",
-      "city": "South Texas",
-      "backstory": "A warm South Texas wizard from the future, with deep knowledge of how to run a Grok Bot horde: he picks the right specialist, gives a clear order, and sends idle bots back to standby.",
-      "trade": "Magician",
-      "class": "Guardian of the Horde",
-      "rarityTier": "Legendary"
-    },
-    {
       "id": "guardian-hargrave",
       "name": "Guardian Hargrave",
       "type": "guardian",
@@ -1538,7 +1513,6 @@
       "revision": "1.0.1",
       "description": "Guardian Alpha with two mechanics: Mechanic From Ohio for everyday car and home repair, and Master Mechanic From Los Angeles for exotic and high-performance cars.",
       "member_slugs": [
-        "guardian-alpha",
         "mechanic-from-ohio",
         "master-mechanic-from-los-angeles"
       ],
@@ -1559,7 +1533,6 @@
       "revision": "1.0.1",
       "description": "Guardian Alpha with four everyday specialists for the home and the household budget.",
       "member_slugs": [
-        "guardian-alpha",
         "budget-coach-from-detroit",
         "shopkeeper-from-memphis",
         "cook-from-louisiana",
@@ -1595,7 +1568,6 @@
       "id": "guardians",
       "title": "Guardians",
       "bot_slugs": [
-        "guardian-alpha",
         "guardian-hargrave",
         "guardian-onkel-adler",
         "guardian-sloane"
