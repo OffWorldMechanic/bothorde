@@ -116,7 +116,10 @@
   /* Static statue <img>: square, contain, transparent, crisp (512 on phones, 1024 on HD screens). */
   BH.statueImg = function (b, sizes, cls) {
     const a = BH.art(b); if (!a) return '';
-    return `<img class="bh-statue${cls ? ' ' + cls : ''}" src="${a.statue(512)}" srcset="${a.statueSet}" sizes="${sizes || '(max-width:760px) 160px, 240px'}" width="512" height="512" alt="${BH.esc((b.name || 'Bot').replace(' (Preview)', ''))}" loading="lazy" decoding="async" draggable="false">`;
+    /* Still figure on the site's new pedestal, with live gold rating stars (if the bot has ratings). One look on every page. */
+    const v = '?v=' + (BH.ASSET_V || ''), alt = BH.esc((b.name || 'Bot').replace(' (Preview)', ''));
+    const sz = sizes || '(max-width:760px) 160px, 240px';
+    return `<span class="bh-stack bh-still${cls ? ' ' + cls : ''}"><img class="bh-ped" src="assets/layers/pedestal-512.webp${v}" srcset="assets/layers/pedestal-512.webp${v} 512w, assets/layers/pedestal-1024.webp${v} 1024w" sizes="${sz}" width="512" height="512" alt="" aria-hidden="true" loading="lazy" decoding="async">${BH.starsLayer ? BH.starsLayer(b) : ''}<span class="bh-fw"><img class="bh-fig-img" src="${a.fig(512)}" srcset="${a.figSet}" sizes="${sz}" width="512" height="512" alt="${alt}" loading="lazy" decoding="async" draggable="false"></span></span>`;
   };
   /* Guardian Designer stat card (750x1106), lazy, 375w/750w. */
   BH.statCardImg = function (b, sizes) {
@@ -126,7 +129,7 @@
   /* Small zip-file icon with the bot's statue on it, for download rows. */
   BH.zipIcon = function (b) {
     const a = BH.art(b);
-    return `<span class="bh-zip" aria-hidden="true"><span class="bh-zip-tab">ZIP</span>${a ? `<img src="${a.statue(256)}" width="256" height="256" alt="" loading="lazy" decoding="async">` : ''}</span>`;
+    return `<span class="bh-zip" aria-hidden="true"><span class="bh-zip-tab">ZIP</span>${a ? `<img src="${a.fig(256)}" width="256" height="256" alt="" loading="lazy" decoding="async">` : ''}</span>`;
   };
 
   BH.robot = function (bot, uid) {

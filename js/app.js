@@ -441,7 +441,7 @@
     d.innerHTML = `<button class="bc-x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button>
       <div class="bc-body">
         <div class="bc-left">${BH.tcard(b, 'm', 'aria-label="' + BH.esc(b.name) + ' card"')}
-        ${BH.art && BH.art(b) ? `<figure class="bc-stat">${BH.statCardImg(b, '(max-width:760px) 80vw, 300px')}<figcaption class="fine">Stat card · Guardian Library v1.1</figcaption></figure>` : ''}</div>
+        ${BH.art && BH.art(b) ? `<figure class="bc-stat">${BH.statCardImg(b, '(max-width:760px) 80vw, 300px')}<figcaption class="fine">Stat card · Guardian Library v1.1</figcaption>${BH.isKen(b) ? '<p class="design-credit">Design by Ken Fox</p>' : ''}</figure>` : ''}</div>
         <div class="bc-side">
           <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>${b.trade ? ` <span class="cat-tag trade-tag">${BH.esc(b.trade)}</span>` : ''}${b.class ? ` <span class="cat-tag trade-tag">${BH.esc(b.class)}</span>` : ''}${b.rarityTier ? ` <span class="cat-tag trade-tag rt-${BH.esc(String(b.rarityTier).toLowerCase())}">${BH.esc(b.rarityTier)}</span>` : ''}
           <h3>${BH.esc(b.name)}</h3>

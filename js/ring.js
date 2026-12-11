@@ -127,7 +127,6 @@ BH.initRing = function (stage, initial, onOpen, opts) {
   let lastA = NaN;
   function render() {
     if (angle === lastA && !dirty) return; lastA = angle; dirty = false;
-    if (BH.drum) BH.drum(stage, angle);   /* cryptex drum layer (js/cryptex.js) */
     let best = -2, bi = -1;
     items.forEach((el, i) => {
       const th = angle + i * step, r = th * Math.PI / 180, c = Math.cos(r), depth = (c + 1) / 2;

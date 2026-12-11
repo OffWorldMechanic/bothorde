@@ -16,7 +16,7 @@
     function draw() {
       n = Math.min(n, pool.length);
       const g = guardian(), picks = pool.slice(0, n);
-      slots.innerHTML = [g].concat(picks).map((b, i) => `<div class="slot on${i === 0 ? ' g' : ''}"><img src="${BH.esc(BH.safeImg((b.img || '').indexOf('assets/real/') === 0 ? (b.img || '').replace('-512.webp', '-256.webp') : (b.img || '').replace('assets/bots/', 'assets/bots/t/')) || BH.safeImg(b.img) || BH.iconUrl(b.icon_path))}" alt="${BH.esc(b.name)}" width="120" height="120" loading="lazy" decoding="async"></div>`).join('') +
+      slots.innerHTML = [g].concat(picks).map((b, i) => `<div class="slot on${i === 0 ? ' g' : ''}">${BH.art && BH.art(b) ? BH.statueImg(b, '120px') : `<img src="${BH.esc(BH.safeImg((b.img || '').indexOf('assets/real/') === 0 ? (b.img || '').replace('-512.webp', '-256.webp') : (b.img || '').replace('assets/bots/', 'assets/bots/t/')) || BH.safeImg(b.img) || BH.iconUrl(b.icon_path))}" alt="${BH.esc(b.name)}" width="120" height="120" loading="lazy" decoding="async">`}</div>`).join('') +
         Array.from({ length: MAX - n }, () => '<div class="slot">open slot</div>').join('');
       out.textContent = n + (n === 1 ? ' specialist' : ' specialists') + ' + Guardian';
       const total = G + n * S;

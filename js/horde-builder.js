@@ -117,7 +117,7 @@
     const n = bots.length;
     /* Team-photo layout (Ken, Dec 4): clear rows across the full width, back rows higher and a little smaller,
        each row offset half a slot so every face shows between the heads in front. Bodies may overlap, heads never. */
-    const R = n <= 5 ? 1 : n <= 12 ? 2 : n <= 20 ? 3 : 4;
+    const R = Math.max(n <= 5 ? 1 : n <= 12 ? 2 : n <= 20 ? 3 : 4, mobile ? Math.ceil(n / 8) : 1);
     const per = Math.ceil(n / Math.max(1, R));
     const order = guardiansFirst(bots);
     const ranks = [];
@@ -149,6 +149,17 @@
     const animCap = mobile ? 6 : 12;
     let animN = 0;
 
+    /* Bleachers: one brushed-metal tier under each row, back rows higher and a little narrower, drawn behind that row's bots. */
+    crowd.querySelectorAll('.hb-tier').forEach(t => t.remove());
+    if (n) ranks.forEach((rank, r) => {
+      const t = document.createElement('i'); t.className = 'hb-tier'; t.setAttribute('aria-hidden', 'true');
+      const sc = scaleOf(r), m = rank.length, span = Math.min(W - 6, (m - 1) * slot + size * sc * 0.9 + 28);
+      const shift = R > 1 ? (r % 2 ? 0.25 : -0.25) * slot : 0;
+      const top = 8 + ground[r] - 3;                               // feet stand just inside the tier's top face
+      const below = r === 0 ? 0 : Math.max(10, ground[r] - ground[r - 1]);
+      t.style.cssText = `width:${span.toFixed(0)}px;margin-left:${(-span / 2 + shift).toFixed(1)}px;bottom:${(top - below - 2).toFixed(1)}px;height:${(below + 14).toFixed(0)}px;z-index:${95 - r * 10}`;
+      crowd.appendChild(t);
+    });
     ranks.forEach((rank, r) => {
       const m = rank.length;
       const s = scaleOf(r);
@@ -242,7 +253,7 @@
       const raw = BH.safeImg(b.img) || '';
       const thumb = raw.replace('-512.webp', '-256.webp');
       const nm = (n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name);
-      const img = thumb ? `<img src="${BH.esc(thumb)}" alt="" width="40" height="40" decoding="async">` : `<span></span>`;
+      const img = (BH.art && BH.art(b)) ? `<span class="hb-chip">${BH.statueImg(b, '40px')}</span>` : (thumb ? `<img src="${BH.esc(thumb)}" alt="" width="40" height="40" decoding="async">` : `<span></span>`);
       return `<li class="hb-line${isGuardian(b) ? ' guardian' : ''}">${img}<span class="hb-line-name">${BH.esc(nm)}</span><b class="hb-line-price">${BH.esc(money(centsOf(b)))}</b><button type="button" data-hb-remove="${BH.esc(b.id)}" aria-label="Remove ${BH.esc(nm)} from your horde">✕</button></li>`;
     }).join('');
   }
