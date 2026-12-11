@@ -37,7 +37,7 @@
   function starsClip(bot) {
     const r = BH.ratingOf ? BH.ratingOf(bot) : null;
     if (!r || r.unrated || !(r.n > 0) || !(r.avg > 0)) return '';     // no real rating, no stars
-    const x0 = 150, x1 = 366, edge = x0 + (Math.min(5, r.avg) / 5) * (x1 - x0);
+    const x0 = 171, x1 = 341, edge = x0 + (Math.min(5, r.avg) / 5) * (x1 - x0);
     /* a dim copy of all five stars sits under the lit ones, so a 4.3 reads as four and a bit of five; no ratings = no stars */
     return `<img class="bh-stars bh-stars-off" src="assets/layers/stars-512.webp${v()}" alt="" aria-hidden="true"><img class="bh-stars" src="assets/layers/stars-512.webp${v()}" alt="" aria-hidden="true" style="clip-path:inset(0 ${(100 - edge / 5.12).toFixed(2)}% 0 0)">`;
   }
