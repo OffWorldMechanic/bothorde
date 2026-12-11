@@ -178,7 +178,7 @@
       el.style.setProperty('--b', (p.feet - lift * p.s).toFixed(1) + 'px');
       el.style.setProperty('--s', p.s.toFixed(3));
       el.style.setProperty('--bob', (-hash(p.b.id) * 3.2).toFixed(2) + 's');
-      el.style.zIndex = String(Math.min(299, 10 + Math.round(p.feet)));   // always above the bleacher (z 1), below the fog (z 300); lower on the steps = nearer = in front   // lower on the steps = nearer = in front
+      el.style.zIndex = String(Math.max(10, Math.min(299, 10 + Math.round((1 - p.feet / Math.max(1, Hb)) * 280))));   // lower on the steps (smaller feet) = nearer = higher z (10..299, always above bleacher z 1)
       if (typeof BH.animFront === 'function') BH.animFront(el, animN++ < animCap);
     });
   }
