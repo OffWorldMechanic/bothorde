@@ -62,7 +62,7 @@
   }
 
   /* ---------- markup ---------- */
-  const AV = String(BH.ASSET_V || '202612102345');
+  const AV = String(BH.ASSET_V || '202612102358');
   root.innerHTML = `
     <div class="hb-head"><h2 class="tag" id="hb-h">Your horde</h2></div>
     <div class="hb-receipt" id="hbReceipt" hidden>
