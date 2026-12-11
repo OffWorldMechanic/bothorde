@@ -238,6 +238,7 @@
       return;
     }
     $('designerNameLine').textContent = p.designer_name ? 'Listed as ' + p.designer_name : '';
+    state.sellerKnown = true; markSellerDash(true);
     const statusLabel = { draft: 'Draft', in_review: 'In review', approved: 'Live', rejected: 'Needs changes' };
     $('listingEmpty').hidden = state.myBots.length > 0;
     $('listingList').innerHTML = state.myBots.map(b => {
@@ -248,6 +249,15 @@
     const sel = $('up-bot');
     sel.innerHTML = '<option value="new">A new bot</option>' + state.myBots.map(b => `<option value="${BH.esc(b.id)}">New revision of ${BH.esc(b.name)}</option>`).join('');
   }
+
+  /* Signed-in designers / active Sellers (incl. comp owner accounts) get "Seller Dashboard" links straight to #sell. */
+  function markSellerDash(on) {
+    ['sellerDashTop', 'sellerDashJump'].forEach(id => { const el = $(id); if (el) el.hidden = !on; });
+    try { if (on) localStorage.setItem('bh_seller_dash', '1'); else if (state.sellerKnown) localStorage.removeItem('bh_seller_dash'); } catch (e) {}
+    if (on) document.querySelectorAll('a[href="login.html#designer"]').forEach(a => { a.href = 'console.html#sell'; a.textContent = 'Seller Dashboard'; });
+  }
+  document.addEventListener('bh-member', e => { if (e.detail && e.detail.seller) { state.sellerKnown = true; markSellerDash(true); } });
+  document.addEventListener('bh-sell-painted', () => {});
 
   function renderAll() {
     renderDeck(); renderPacks(); renderBuy(); renderPurchases(); renderDesigner(); tryArt();
@@ -320,6 +330,7 @@
   });
 
   $('signOut').addEventListener('click', async () => {
+    try { localStorage.removeItem('bh_seller_dash'); } catch (e) {}
     try { await sb.auth.signOut(); } catch (e) {}
     location.replace('login.html?msg=signedout');
   });

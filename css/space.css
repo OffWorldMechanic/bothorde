@@ -140,3 +140,10 @@ canvas.bh-space{display:none!important}
 
 /* ===== Carved marble 3-tier bleacher under the horde photo (Dec 11) ===== */
 .hb-bleach{position:absolute;left:50%;height:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}
+
+/* Phone/desktop: 3D wheel items (preserve-3d) could still catch taps far below the wheels, over the lower console
+   sections (password fields, Show / Update password, 2FA, Sign out) and footer links. Clip hit-testing at the wheels'
+   bottom edge; tops and sides stay open so raised figures and labels are not cropped. */
+.wheels{clip-path:inset(-400px -400px 0 -400px)}
+.seller-dash-btn[hidden],#sellerDashJump[hidden]{display:none!important}
+.seller-dash-btn{white-space:nowrap}

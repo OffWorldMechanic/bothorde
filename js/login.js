@@ -20,6 +20,15 @@
   };
   let recovery = false;
 
+  /* Where to go after sign-in: ?next=sell.html (or console.html) returns there; #designer opens the Designer studio. */
+  const NEXT_OK = { 'sell.html': 'sell.html', 'console.html': 'console.html', 'designers.html': 'designers.html' };
+  function dest() {
+    const n = new URLSearchParams(location.search).get('next') || '';
+    const base = NEXT_OK[n.split('#')[0]] ? n.split('#')[0] : 'console.html';
+    if (base !== 'console.html') return base;
+    return (location.hash || '') === '#designer' ? 'console.html#designer' : 'console.html';
+  }
+
   function show(name) {
     const known = views[name] ? name : 'signin';
     const panel = views[known].panel;
@@ -78,7 +87,7 @@
   /* Already signed in (and not resetting)? Go straight to the console. */
   sb.auth.getSession().then(({ data }) => {
     if (data && data.session && !recovery) {
-      setTimeout(() => { if (!recovery) location.replace('console.html'); }, 150);
+      setTimeout(() => { if (!recovery) location.replace(dest()); }, 150);
     }
   }).catch(() => {});
 
@@ -100,7 +109,7 @@
       const { error } = await withCaptcha(o => sb.auth.signInWithPassword({ email, password: pass.value, options: o }));
       pass.value = '';
       if (error) { setMsg('si-error', BH.authMessage(error)); return; }
-      location.replace('console.html');
+      location.replace(dest());
     } catch (e) { setMsg('si-error', BH.authMessage(e)); }
     finally { pass.value = ''; busy(form, false); }
   });
@@ -124,7 +133,7 @@
       }));
       p1.value = ''; p2.value = '';
       if (error) { setMsg('su-error', BH.authMessage(error)); return; }
-      if (data && data.session) { location.replace('console.html'); return; }
+      if (data && data.session) { location.replace(dest()); return; }
       form.reset();
       show('signin');
       status('Almost done! We sent a confirmation link to ' + email + '. Open it to finish creating your account (check spam too). The link opens your console.');
@@ -157,7 +166,7 @@
       const { error } = await sb.auth.updateUser({ password: p1.value });
       if (error) { setMsg('rp-error', BH.authMessage(error)); return; }
       recovery = false;
-      location.replace('console.html');
+      location.replace(dest());
     } catch (e) { setMsg('rp-error', BH.authMessage(e)); }
     finally { p1.value = ''; p2.value = ''; busy(form, false); }
   });
