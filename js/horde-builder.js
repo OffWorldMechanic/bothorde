@@ -117,9 +117,9 @@
        each row offset half a slot so every face shows between the heads in front. Bodies may overlap, heads never. */
     /* Marble bleacher (Ken, Dec 11): one wide carved 3-tier marble platform; every bot stands at a random (but stable) spot on a random tier, feet on that tier's top face. */
     const TIERS = [   // bottom (front) tier first; y = feet band as a fraction of the picture height from its top, x = usable span
-      { y0: 0.52, y1: 0.70, x0: 0.07, x1: 0.93 },
-      { y0: 0.26, y1: 0.36, x0: 0.14, x1: 0.86 },
-      { y0: 0.03, y1: 0.095, x0: 0.21, x1: 0.79 }
+      { y0: 0.62, y1: 0.72, x0: 0.07, x1: 0.93 },   // front lips measured at ~0.108 / ~0.398 / ~0.738 of the picture height
+      { y0: 0.32, y1: 0.385, x0: 0.14, x1: 0.86 },
+      { y0: 0.06, y1: 0.10, x0: 0.21, x1: 0.79 }
     ];
     const ASPECT = 2.463;
     const baseSize = 0.6 * (mobile ? 120 : 150);                      /* Ken: horde photo bots 40% smaller */
@@ -178,7 +178,7 @@
       el.style.setProperty('--b', (p.feet - lift * p.s).toFixed(1) + 'px');
       el.style.setProperty('--s', p.s.toFixed(3));
       el.style.setProperty('--bob', (-hash(p.b.id) * 3.2).toFixed(2) + 's');
-      el.style.zIndex = String(300 - Math.round(p.feet));   // lower on the steps = nearer = in front
+      el.style.zIndex = String(Math.min(299, 10 + Math.round(p.feet)));   // always above the bleacher (z 1), below the fog (z 300); lower on the steps = nearer = in front   // lower on the steps = nearer = in front
       if (typeof BH.animFront === 'function') BH.animFront(el, animN++ < animCap);
     });
   }
