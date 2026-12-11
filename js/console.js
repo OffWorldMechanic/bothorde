@@ -207,8 +207,7 @@
       <div class="deck-art">${BH.robot(b, 'buy' + b.id)}</div>
       <h3>${BH.esc(BH.shortName ? BH.shortName(b.name) : b.name)}</h3>
       ${b.trade ? `<p class="fine st-trade">${BH.esc(b.trade)}</p>` : ''}
-      <p class="fine">${b.cat === 'guardian' ? 'Guardian' : 'Horde Member'} · ${BH.money(b.price)}</p>
-      ${b.cat === 'guardian' ? '<p class="fine deal-note"><b>Deal:</b> get any regular bot free with your Guardian</p>' : ''}
+      <p class="fine">${BH.money(b.price)}</p>
       ${BH.checkoutBtn(b, true)}
     </article>`).join('');
     if (BH.hrow) BH.hrow(buyGrid, 'bots');
@@ -222,7 +221,7 @@
       const name = p.bot_id ? ((state.botsById[p.bot_id] || {}).name || 'Bot') : p.pack_id ? (((state.packs || {})[p.pack_id] || {}).name || 'Group pack') : ((state.hordes[p.horde_id] || {}).name || 'Horde pack');
       const free = !!p.free_with_purchase_id;
       const incl = !!p.included_with_purchase_id;
-      return `<li><span>${BH.esc(name)}${free ? ' <span class="fine">(free with your Guardian)</span>' : ''}${incl ? ' <span class="fine">(included in your pack)</span>' : ''}</span><span class="fine">${BH.esc(dateOf(p.created_at))} · ${BH.esc(label[p.status] || '')}</span><span>${free ? 'Free' : incl ? 'Included' : cents(p.amount_cents)}</span></li>`;
+      return `<li><span>${BH.esc(name)}${incl ? ' <span class="fine">(included in your pack)</span>' : ''}</span><span class="fine">${BH.esc(dateOf(p.created_at))} · ${BH.esc(label[p.status] || '')}</span><span>${free ? 'Free' : incl ? 'Included' : cents(p.amount_cents)}</span></li>`;
     }).join('');
   }
 

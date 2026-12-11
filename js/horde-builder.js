@@ -77,7 +77,6 @@
         <div class="hb-row hb-disc hb-mem" id="hbMem" hidden><span>Member 10% off</span><b id="hbMemSave"></b></div>
         <p class="hb-mem-hint fine" id="hbMemHint" hidden>Members save an extra 10% · <a href="membership.html">$4/month</a></p>
         <div class="hb-row hb-total-row"><span>Total · <span id="hbCount">0 bots</span></span><b class="hb-price" id="hbPrice">$0</b></div>
-        <p class="hb-note" id="hbNote" hidden>A Guardian includes one free regular bot — you’ll pick it at checkout.</p>
         <p class="hb-next" id="hbNext">3+ bots 10% off · 5+ bots 20% off · 10+ bots 30% off</p>
       </div>
       </div>

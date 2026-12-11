@@ -255,7 +255,7 @@
   };
 
   /* Guardian deal picker: choose one free regular bot, then continue to Stripe. Dark theme, native <dialog>. */
-  const DEAL_TEXT = 'Deal: get any regular bot free with your Guardian';
+  const DEAL_TEXT = '';
   BH.DEAL_TEXT = DEAL_TEXT;
   async function sbGet(path, token) {
     const h = { apikey: BH.SB_KEY, Accept: 'application/json' };
@@ -389,8 +389,7 @@
     const btn = ev.target.closest && ev.target.closest('[data-buy-slug]');
     if (!btn || btn.closest('#dealpick')) return;   // the deal picker's own buttons handle their clicks
     ev.preventDefault();
-    if (BH.CHECKOUT_OPEN === true && btn.hasAttribute('data-buy-guardian')) openDealPicker(btn);
-    else BH.startCheckout(btn);
+    BH.startCheckout(btn);   /* the Guardian + free bot deal is canceled: every bot goes straight to checkout */
   });
   BH.tcard = (b, uid, attrs) => `<div class="tcard r-${BH.esc(b.rarity)}" style="--tc:${BH.esc(BH.tc(b))}" ${attrs || ''}>
     <div class="tc-in">
@@ -459,7 +458,6 @@
           </details>
           ${ratingBox(b)}
           ${BH.fileInfo(b)}
-          ${b.cat === 'guardian' ? `<p class="deal-note"><b>Deal:</b> get any regular bot free with your Guardian</p>` : ''}
           ${typeof BH.featuresHTML === 'function' ? BH.featuresHTML() : ''}
           <ul class="incl"><li>Goes into your deck: download the zip right away or any time later</li>${b.cat === 'guardian' ? '<li>A Guardian goes on the main bot on your Grok Bot account</li>' : '<li>A Horde Member is dropped into your Guardian\'s chat, and your Guardian creates it as a regular bot</li>'}<li>Its own memory and skills; shares your one computer</li></ul>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>

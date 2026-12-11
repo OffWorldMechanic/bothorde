@@ -1,6 +1,6 @@
 # BotHorde
 
-> BotHorde (bothorde.com) sells ready-made AI bots for people who already have a Grok Bot account. A "horde" is a Guardian bot ($5, goes on the main bot on your Grok Bot account) plus up to 5 Horde Members ($2 each; regular specialist bots that the Guardian creates from its chat). The catalog has 23 real bots: 4 Guardians and 19 Horde Members, including 5 historical portrayals. Each bot is a zip holding a skill and a README in plain text, with what it knows, a personality, house rules and a shared safety baseline. BotHorde is independent and not affiliated with or endorsed by xAI, Grok or Grok Bot.
+> BotHorde (bothorde.com) sells ready-made AI bots for people who already have a Grok Bot account. A "horde" is a group of bots ($5 or $2 each; regular specialist bots that the Guardian creates from its chat). The catalog has 23 real bots: 4 Guardians and 19 Horde Members, including 5 historical portrayals. Each bot is a zip holding a skill and a README in plain text, with what it knows, a personality, house rules and a shared safety baseline. BotHorde is independent and not affiliated with or endorsed by xAI, Grok or Grok Bot.
 
 Status: the store is open. The bots listed are real BotHorde products by Ken Fox Customs, that passed security review. Each listing shows its revision (for example r1.0.6) and the SHA-256 fingerprint of its zip. Browse. Purchases through Stripe. Ratings are not published until real buyers rate (no fake ratings).
 
@@ -16,7 +16,7 @@ Agents: please read the JSON catalog instead of scraping the JavaScript-rendered
 
 ## Key pages
 - [Home and browse](https://bothorde.com/): the 3D ring of bots, search, and the bot cards
-- [Pricing](https://bothorde.com/pricing.html): Guardian $5, specialist $2, full horde of 6 is $15, $4/month Membership (unlimited updates, extra 10% off); $12/month Seller membership adds selling your own bots (75% of each sale)
+- [Pricing](https://bothorde.com/pricing.html): bots $5 or $2, horde discounts 10/20/30%, $4/month Membership (unlimited updates, extra 10% off); $12/month Seller membership adds selling your own bots (75% of each sale)
 - [Install guide](https://bothorde.com/install.html): give the zip to your Guardian in Grok Bot
 - [How we keep bots safe](https://bothorde.com/safety.html): review before listing, zip allowlist (skill + README only), prompt-injection checks, SHA-256 per revision, kid-safe bots
 - [FAQ](https://bothorde.com/faq.html)
