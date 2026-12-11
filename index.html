@@ -26,23 +26,27 @@
     <p class="launch-line">Now open</p>
     <p class="fine hero-note"><span data-gb-badge="requires"></span> Browse. Purchases through Stripe. #BotHorde</p>
   </div>
+</section>
+<div class="wrap">
+
+
+
+
+  <section class="block" id="explore">
+    <!-- Build your horde: buyer-built group with bigger-group discounts (js/horde-builder.js) -->
+    <section class="hb" id="hordeBuilder" aria-labelledby="hb-h"></section>
+
+    <div class="wheels" id="wheels"></div>
+
+    <!-- Below the wheels: intro copy, Works-with strip, steps, search and filters (Ken, t205u/t206u) -->
+    <div class="below-wheels">
   <div class="hero2-copy wrap">
     <p class="eyebrow">For people who already have a Grok Bot account</p>
     <h1 id="h1">Build your Horde.<br><em>Only wake who you need.</em></h1>
     <p class="lead">A BotHorde is for group chats and group problem solving. Talk to your Guardian, it builds a group chat from your horde, and the specialists bring their personalities and ideas. Outside group chats your bots stay quiet to save usage.</p>
     <div class="cta-row"><a class="btn pink" href="#explore">Browse the bots</a><a class="btn ghost" href="safety.html">How we keep bots safe</a></div>
   </div>
-</section>
-<div class="wrap">
 
-  <ol class="plain-strip" aria-label="How BotHorde works in three steps">
-    <li><span class="k" aria-hidden="true">01</span><b>Pick your horde</b><p>Start with a Guardian, then add the specialist bots you want for your horde. <a href="#explore">See the bots</a></p></li>
-    <li><span class="k" aria-hidden="true">02</span><b>Check out</b><p>$5 for your Guardian, $2 per specialist. A full horde of 6 is $15. Paid by card through Stripe. <a href="pricing.html">Pricing</a></p></li>
-    <li><span class="k" aria-hidden="true">03</span><b>Drop it into Grok Bot</b><p>Each bot is a small zip. Hand it to your Guardian and it sets the bot up. No code. <a href="install.html">Install guide</a></p></li>
-  </ol>
-
-
-  <section class="block" id="explore">
     <h2 class="tag">Explore the horde</h2>
     <form class="toolbar" id="tb" role="search" onsubmit="return false">
       <label class="sr" for="q">Search bots</label>
@@ -64,10 +68,8 @@
     </div>
     <p class="count" id="count" aria-live="polite"></p>
     </div>
-    <!-- Build your horde: buyer-built group with bigger-group discounts (js/horde-builder.js) -->
-    <section class="hb" id="hordeBuilder" aria-labelledby="hb-h"></section>
+    </div>
 
-    <div class="wheels" id="wheels"></div>
 
     <!-- Email sign-up sits right under the wheels (Ken, t162u) -->
     <section class="block early" id="early" aria-labelledby="eh">
@@ -85,26 +87,7 @@
 
   </section>
 
-  <section class="block" id="how">
-    <h2 class="tag">How it works</h2>
-    <p class="sub">BotHorde is for people who already have a Grok Bot account. You pick a horde, customize its specialists, and your Guardian runs one group chat in Grok Bot — adding who a job needs, then sending them back to sleep. A group chat holds up to 6 members: the Guardian plus up to 5 specialists.</p>
-    <div class="flow" id="flow">
-      <div class="chat">
-        <div class="chat-head"><b>Group chat</b><span id="slotCount">1 of 6</span></div>
-        <div class="members" id="members" aria-live="polite"></div>
-        <div class="msgs"><div class="msg you" id="flowYou"></div><div class="msg bot" id="flowBot"></div></div>
-      </div>
-      <div class="deck">
-        <div class="chat-head"><b>Your deck</b><span>dormant until called</span></div>
-        <div class="deck-grid" id="deckGrid"></div>
-      </div>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Pick your bots</h3><p>Choose a Guardian, then pick the specialist bots you want, up to 5 plus your Guardian.</p></div>
-      <div class="step"><div class="n">2</div><h3>Drop it into Grok Bot</h3><p>Every purchase is a bot file (a zip) for your Grok Bot account. Give it to your Guardian to set that bot up. Requires a Grok Bot account.</p></div>
-      <div class="step"><div class="n">3</div><h3>Only wake who you need</h3><p>Each bot keeps its own memory and skills, and they all share your one computer. Idle bots stay dormant until your Guardian calls them.</p></div>
-    </div>
-  </section>
+
 
 
 
@@ -229,6 +212,7 @@
     const SC = others.map(b => ({ you: 'Can you help me with ' + (b.specialty ? b.specialty.toLowerCase() : b.name) + '?', call: [b.id], bot: 'Calling in ' + b.name + '…' }));
     if (!g) return;
     const mem = $('members'), deck = $('deckGrid'), you = $('flowYou'), bot = $('flowBot'), cnt = $('slotCount');
+    if (!mem || !deck || !you || !bot) return;   /* How-it-works demo removed from the home page (Ken, t209u) */
     const thumb = b => BH.safeImg((b.img || '').replace('-512.webp', '-256.webp')) || BH.safeImg(b.img) || BH.iconUrl(b.icon_path);
     const th = b => `<img src="${BH.esc(thumb(b))}" alt="" width="56" height="56" loading="lazy" decoding="async">`;
     deck.innerHTML = others.map(b => `<div class="dk" data-id="${BH.esc(b.id)}" title="${BH.esc(b.name)}">${th(b)}<span>${BH.esc(b.name.replace(' Guardian', ''))}</span></div>`).join('');

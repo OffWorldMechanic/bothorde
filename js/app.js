@@ -109,7 +109,9 @@
     BH.hrowUpdate = upd;
   };
   /* Stat-card tile for swipe rows. */
-  BH.statTile = b => `<button type="button" class="stat-tile" data-open="${BH.esc(b.id)}" aria-label="Open ${BH.esc(b.name)}">${BH.art && BH.art(b) ? BH.statCardImg(b, '(max-width:760px) 58vw, 240px') : BH.robot(b, 'st' + b.id)}<span class="st-name">${BH.esc(String(b.name).replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, ''))}</span><span class="st-price">${BH.money(b.price)}</span></button>`;
+  BH.statTile = b => `<button type="button" class="stat-tile" data-open="${BH.esc(b.id)}" aria-label="Open ${BH.esc(b.name)}">${BH.art && BH.art(b) ? BH.statCardImg(b, '(max-width:760px) 58vw, 240px') : BH.robot(b, 'st' + b.id)}<span class="st-name">${BH.esc(String(b.name).replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, ''))}</span>${b.trade ? `<span class="st-trade">${BH.esc(b.trade)}</span>` : ''}<span class="st-price">${BH.money(b.price)}</span></button>`;
+  /* Short display name: drops "(Preview)", the ": Historical Portrayal" suffix and anything after a comma. */
+  BH.shortName = n => String(n || 'Bot').replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim();
   BH.layout = function (page) {
     const u = BH.user();
     const link = (href, label, key, cls) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}${cls ? ' class="' + cls + '"' : ''}>${label}</a>`;
@@ -123,7 +125,7 @@
         <nav class="main" id="mainNav" aria-label="Main menu">
           ${BH.signedIn() ? link('console.html', 'My horde', 'console') : link('login.html', 'Log in', 'login')}
           ${link('membership.html', 'Membership', 'membership')}
-          ${link('index.html#how', 'How it works', 'how')}
+          ${link('install.html', 'How it works', 'how')}
           ${link('safety.html', 'Safety', 'safety')}
           ${link('faq.html', 'FAQ', 'faq')}
           ${BH.signedIn() ? '<button type="button" class="nav-out" id="navOut">Log out</button>' : ''}
@@ -142,7 +144,7 @@
       <nav class="f-links" aria-label="Help"><b>Help</b>
         <a href="install.html">Install guide</a><a href="faq.html">FAQ</a><a href="pricing.html">Pricing</a><a href="membership.html">Membership</a><a href="about.html">About BotHorde</a><a href="mailto:help@bothorde.com">help@bothorde.com</a></nav>
       <nav class="f-links" aria-label="Explore"><b>Explore</b>
-        <a href="index.html#explore">Browse bots</a><a href="index.html#how">How it works</a><a href="sell.html">Sell a bot</a><a href="login.html#designer">Become a Designer</a><a href="login.html">Sign in</a><a href="index.html#early">Get updates</a></nav>
+        <a href="index.html#explore">Browse bots</a><a href="install.html">How it works</a><a href="sell.html">Sell a bot</a><a href="login.html#designer">Become a Designer</a><a href="login.html">Sign in</a><a href="index.html#early">Get updates</a></nav>
     </div></footer>`;
     const mb = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
     mb.onclick = () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); };
@@ -444,7 +446,7 @@
         <div class="bc-left">${BH.tcard(b, 'm', 'aria-label="' + BH.esc(b.name) + ' card"')}
         ${BH.art && BH.art(b) ? `<figure class="bc-stat">${BH.statCardImg(b, '(max-width:760px) 80vw, 300px')}<figcaption class="fine">Stat card · Guardian Library v1.0</figcaption></figure>` : ''}</div>
         <div class="bc-side">
-          <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>
+          <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>${b.trade ? ` <span class="cat-tag trade-tag">${BH.esc(b.trade)}</span>` : ''}
           <h3>${BH.esc(b.name)}</h3>
           ${b.city ? `<p class="bc-home">Home: ${BH.esc(b.city)}</p>` : ''}
           <div class="by">${BH.isKen(b) ? BH.badge(false, true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>

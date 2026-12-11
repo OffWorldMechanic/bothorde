@@ -150,10 +150,12 @@
       const had = lastDl(row.id);
       const newer = latest && had && latest.version > had;
       const art = artBot(row);
+      const tr = art && art.trade ? art.trade : '';
       return `<article class="deck-item${newer ? ' has-update' : ''}">
         <div class="deck-art">${BH.robot(art, 'deck' + row.slug)}</div>
         <div class="deck-body">
-          <h3>${BH.esc(row.name)} ${newer ? `<span class="rev-badge" data-art="badgeRevision">New revision</span>` : ''}</h3>
+          <h3>${BH.esc(BH.shortName ? BH.shortName(row.name) : row.name)} ${newer ? `<span class="rev-badge" data-art="badgeRevision">New revision</span>` : ''}</h3>
+          ${tr ? `<p class="fine st-trade">${BH.esc(tr)}</p>` : ''}
           <p class="rev-line">${latest ? `Latest is <strong>${BH.esc(relLabel(latest, row.id))}</strong>${had ? ` · you last downloaded ${BH.esc(relLabelForVersion(row.id, had))}` : ''}` : 'No download available yet. We’ll email you when it’s ready.'}</p>
           <p class="fine dl-sha" data-sha-for="${BH.esc(row.id)}" hidden></p>
           <div class="deck-actions">
@@ -165,6 +167,7 @@
     }).join('');
     const bar = $('deckHordeBar');
     if (bar) bar.hidden = !state.owned.some(row => (state.revs[row.id] || [])[0]);
+    if (BH.hrow && grid.children.length) BH.hrow(grid, 'your deck');
   }
 
   function renderPacks() {
@@ -179,6 +182,7 @@
       .map(p => state.packs[p.pack_id].slug));
     packGrid.innerHTML = packs.map(p => {
       const known = (p.members || []).map(id => BH.byId(id)).filter(Boolean);
+    if (BH.hrow) BH.hrow(packGrid, 'packs');
       const faces = known.map(b => `<span class="pack-face" title="${BH.esc(b.name)}">${BH.robot(b, 'pkc' + b.id)}</span>`).join('');
       const owned = ownedSlugs.has(p.id);
       const buy = owned ? '' : `<button class="btn small" type="button" data-buy-pack="${BH.esc(p.id)}">Buy ${BH.esc(BH.money(p.price))}</button>`;
@@ -201,11 +205,13 @@
     if (!buyGrid) return;
     buyGrid.innerHTML = BH.BOTS.map(b => `<article class="buy-card">
       <div class="deck-art">${BH.robot(b, 'buy' + b.id)}</div>
-      <h3>${BH.esc(b.name)}</h3>
+      <h3>${BH.esc(BH.shortName ? BH.shortName(b.name) : b.name)}</h3>
+      ${b.trade ? `<p class="fine st-trade">${BH.esc(b.trade)}</p>` : ''}
       <p class="fine">${b.cat === 'guardian' ? 'Guardian' : 'Horde Member'} · ${BH.money(b.price)}</p>
       ${b.cat === 'guardian' ? '<p class="fine deal-note"><b>Deal:</b> get any regular bot free with your Guardian</p>' : ''}
       ${BH.checkoutBtn(b, true)}
     </article>`).join('');
+    if (BH.hrow) BH.hrow(buyGrid, 'bots');
   }
 
   function renderPurchases() {

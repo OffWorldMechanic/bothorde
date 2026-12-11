@@ -97,3 +97,14 @@ html.bh-webp .hb-bot .hb-fig,html.bh-webp .hb-bot.guardian .hb-fig{filter:none;p
 html.bh-webp .hb-bot .hb-fig::after{content:"";position:absolute;left:30%;width:40%;bottom:14%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);z-index:-1;pointer-events:none}
 html.bh-webp .hb-bot.guardian .hb-fig::after{background:radial-gradient(closest-side,rgba(255,212,0,.35),rgba(0,0,0,.35) 55%,transparent)}
 .bh-fw img.bh-vid{will-change:auto}
+/* Collapsed receipt: one summary line with a chevron; tap to expand (Ken, t210u). Checkout stays visible. */
+.hb-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:rgba(0,0,0,.35);border:2px solid var(--line,#3a2d26);border-radius:12px;color:var(--paper,#f3e9dc);font:700 17px var(--body);padding:10px 14px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.hb-toggle .hb-chev{font-size:18px;line-height:1;transition:transform .2s;color:#ffd400}
+.hb-toggle[aria-expanded="true"] .hb-chev{transform:rotate(180deg)}
+.hb-details{margin-top:8px}
+.hb-details[hidden]{display:none}
+.hb-actions-out{margin-top:10px}
+/* Phone wheels: pull the three-line label (name / trade / price) up onto the pedestal so the price is never clipped (Ken, t204u). */
+@media (max-width:760px){
+  .wheels .item.stacked .lbl,.wheels .item .lbl{margin-top:calc(var(--isz,130px)*-.5)}
+}

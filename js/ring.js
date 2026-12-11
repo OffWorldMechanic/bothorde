@@ -63,7 +63,8 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       el.style.setProperty('--tc', BH.tc(b));
       const nm = BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name));
       // Wheel labels: drop the historical-portrayal suffix (cards keep it). If a name has a comma, use the short form before it so titles like "Kenneth MacAlpin, King of Scots" fit without an ellipsis.
-      const shortNm = pickMode ? nm.replace(/:\s*Historical Portrayal$/i, '').replace(/,.*$/, '').trim() : nm;
+      // Phone/desktop wheel labels use the short form, and drop the "Guardian " prefix (the wheel title already says Guardians).
+      const shortNm = nm.replace(/^Guardian\s+(?=\S)/i, '');
       const label = b.soon
         ? 'Coming soon'
         : (pickMode ? `${nm}, ${BH.money(b.price)} — tap to check it into your horde` : `${nm}${b.city ? ', from ' + BH.esc(b.city) : ''}, ${BH.money(b.price)} — open bot card`);
@@ -74,7 +75,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       const extras = (pickMode && !b.soon) ? `<span class="pick-check" aria-hidden="true">✓</span>` : '';
       const uid = 'r' + b.id + '-' + Math.random().toString(36).slice(2, 7);
       const fig = (typeof BH.figureHTML === 'function') ? BH.figureHTML(thumb(b), { uid, mode: 'wheel' }) : BH.robot(thumb(b), uid);
-      const tile = `<span class="tile">${fig}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${priceBit}</span>`;
+      const tile = `<span class="tile">${fig}${pickMode ? '' : gem}${extras}</span><span class="lbl"><span class="lbl-name">${shortNm}</span>${b.trade && !b.soon ? `<span class="lbl-trade">${BH.esc(b.trade)}</span>` : ''}${priceBit}</span>`;
       if (pickMode && !b.soon) {
         el.innerHTML = `<button type="button" class="pick-btn" aria-pressed="false" aria-label="${nm}, ${BH.money(b.price)} — tap to check it into your horde">${tile}</button><button type="button" class="info-btn" data-info="${BH.esc(b.id)}" aria-label="Open ${nm} card" title="Open card">i</button>`;
         el.querySelector('.pick-btn').addEventListener('click', () => {
@@ -129,6 +130,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     items.forEach((el, i) => {
       const th = angle + i * step, r = th * Math.PI / 180, c = Math.cos(r), depth = (c + 1) / 2;
       el.style.transform = `translate3d(${(Math.sin(r) * R * 1.25).toFixed(1)}px,0,${(c * R).toFixed(1)}px) rotateY(${(-Math.sin(r) * 26).toFixed(1)}deg) scale(${(0.8 + 0.28 * depth).toFixed(3)})`;
+      if (pickMode && mobile390) { if (c > best) { best = c; bi = i; } }
       el.style.opacity = (0.28 + 0.72 * depth).toFixed(2);
       if (!lite) el.style.filter = c < 0 ? `brightness(${(0.55 + 0.45 * depth).toFixed(2)})` : 'none';
       el.style.pointerEvents = c < -0.25 ? 'none' : 'auto';
@@ -142,8 +144,15 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       if (c > best) { best = c; bi = i; }
     });
     if (bi !== front && bi >= 0) { front = bi; caption(slots[bi]); }
+    // Phones: only the front bot shows its name/trade/price label, so two-line labels can never overlap (Ken, t204u).
+    if (pickMode && mobile390 && bi >= 0 && (bi !== lbFront || items.some(el => !el.dataset.lb))) {
+      lbFront = bi;
+      items.forEach((el, i) => { el.classList.toggle('lb-hide', i !== bi); el.dataset.lb = i === bi ? 'c' : 's'; });
+    }
   }
+  let lbFront = -1;
   let moving = false, settleT = 0;
+  const mobile390 = matchMedia('(max-width:760px)').matches;
   let last = performance.now();
   function tick(t) {
     const dt = Math.min(0.05, (t - last) / 1000); last = t;

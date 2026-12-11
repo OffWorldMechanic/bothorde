@@ -963,3 +963,47 @@ html{-webkit-tap-highlight-color:transparent}
 .wheels .item{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .ring3d{transition:opacity .25s}
 .ring3d.pre{opacity:0}
+/* Trade under the name on wheel labels (Ken, t204u) */
+.wheels .item .lbl-trade{display:block;font-size:.82em;font-weight:600;color:#cfd6e4;opacity:.85;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-tile .st-trade{display:block;font-size:13px;color:#cfd6e4;opacity:.85;margin-top:2px}
+.cat-tag.trade-tag{background:rgba(255,255,255,.08);color:#cfd6e4}
+/* Phone: keep each wheel label inside its slot so labels never overlap or run off the screen (Ken, t204u trade line). */
+@media (max-width:760px){
+  .wheels .item .lbl{max-width:min(120%,calc(var(--isz,130px)*0.8));width:max-content}
+  .wheels .item .lbl-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .wheels .item.lb-hide .lbl{opacity:0}
+}
+/* hero: no headline band above the art any more (the copy moved below the wheels) */
+.hero2{padding-top:0}
+/* Home order (Ken, t205u/t206u): Guardian hero image on top, then the horde card and wheels; intro copy, Works-with strip,
+   steps, search and filters sit below the wheels. */
+.hero2{display:block}
+.hero2-copy{position:static;padding:26px 16px 10px;background:none;text-align:center}
+.below-wheels{margin-top:28px}
+.below-wheels .plain-strip{margin-top:18px}
+.below-wheels .toolbar{margin-top:18px}
+@media (max-width:760px){
+  .hero2{display:block}
+  .hero2-copy{order:0;padding:22px 16px 6px}
+  .hero2-img{height:auto;aspect-ratio:16/9}
+  #explore{padding-top:0;margin-top:0}
+  #explore .hb{margin-top:0}
+}
+
+/* Console: long grids become left-to-right swipe rows (Ken, t208u) */
+.deck-list.hrow>.deck-item{width:min(84vw,300px);grid-template-columns:96px 1fr}
+.buy-grid.hrow>*{width:min(44vw,180px)}
+.pack-grid.hrow>.pack-card{width:min(86vw,340px)}
+.deck-list.hrow>.deck-item h3,.buy-grid.hrow h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-trade{color:#cfd6e4;opacity:.85;font-size:.82rem;margin:0}
+/* Hero shade: the dark top fade existed for the old headline over the art; with the art alone on top it hid the picture on phones. */
+.hero2-shade{background:linear-gradient(0deg,rgba(14,10,9,.85) 0,rgba(14,10,9,0) 16%)}
+/* Phone wheel labels: up to two short lines instead of an ellipsis (Ken, t208u). */
+@media (max-width:760px){
+  .wheels .item .lbl{max-width:min(150%,calc(var(--isz,130px)*1.05))}
+  .wheels .item .lbl-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;text-wrap:balance}
+}
+/* Phone wheels: lift the three-line label (name, trade, price) so the price never clips at the bottom of the wheel (Ken, t204u). */
+@media (max-width:760px){
+  .wheels .item .lbl{margin-top:calc(var(--isz,130px)*-.42)}
+}

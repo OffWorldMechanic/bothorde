@@ -6,6 +6,7 @@ window.BH = window.BH || {};
 BH.BOTS = [
   {
     "id": "guardian-alpha",
+    "trade": "Magician",
     "name": "Guardian Alpha",
     "cat": "guardian",
     "kind": "Guardian",
@@ -30,6 +31,7 @@ BH.BOTS = [
   },
   {
     "id": "guardian-hargrave",
+    "trade": "Sales",
     "name": "Guardian Hargrave",
     "cat": "guardian",
     "kind": "Guardian",
@@ -54,6 +56,7 @@ BH.BOTS = [
   },
   {
     "id": "guardian-onkel-adler",
+    "trade": "Science",
     "name": "Guardian Onkel Adler",
     "cat": "guardian",
     "kind": "Guardian",
@@ -78,6 +81,7 @@ BH.BOTS = [
   },
   {
     "id": "guardian-sloane",
+    "trade": "Money",
     "name": "Guardian Sloane",
     "cat": "guardian",
     "kind": "Guardian",
@@ -102,6 +106,7 @@ BH.BOTS = [
   },
   {
     "id": "farmer-from-georgia",
+    "trade": "Farmer",
     "name": "Farmer From Georgia",
     "cat": "bots",
     "kind": "Horde Member",
@@ -127,6 +132,7 @@ BH.BOTS = [
   },
   {
     "id": "lawyer-from-brooklyn",
+    "trade": "Lawyer",
     "name": "Lawyer From Brooklyn",
     "cat": "bots",
     "kind": "Horde Member",
@@ -152,6 +158,7 @@ BH.BOTS = [
   },
   {
     "id": "doctor-from-appalachia",
+    "trade": "Doctor",
     "name": "Doctor From Appalachia",
     "cat": "bots",
     "kind": "Horde Member",
@@ -177,6 +184,7 @@ BH.BOTS = [
   },
   {
     "id": "budget-coach-from-detroit",
+    "trade": "Budgeting",
     "name": "Budget Coach From Detroit",
     "cat": "bots",
     "kind": "Horde Member",
@@ -202,6 +210,7 @@ BH.BOTS = [
   },
   {
     "id": "shopkeeper-from-memphis",
+    "trade": "Retail",
     "name": "Shopkeeper From Memphis",
     "cat": "bots",
     "kind": "Horde Member",
@@ -227,6 +236,7 @@ BH.BOTS = [
   },
   {
     "id": "trainer-from-west-texas",
+    "trade": "Fitness",
     "name": "Trainer From West Texas",
     "cat": "bots",
     "kind": "Horde Member",
@@ -252,6 +262,7 @@ BH.BOTS = [
   },
   {
     "id": "cook-from-louisiana",
+    "trade": "Chef",
     "name": "Cook From Louisiana",
     "cat": "bots",
     "kind": "Horde Member",
@@ -277,6 +288,7 @@ BH.BOTS = [
   },
   {
     "id": "mechanic-from-ohio",
+    "trade": "Mechanic",
     "name": "Mechanic From Ohio",
     "cat": "bots",
     "kind": "Horde Member",
@@ -302,6 +314,7 @@ BH.BOTS = [
   },
   {
     "id": "tech-from-seattle",
+    "trade": "Tech Help",
     "name": "Tech From Seattle",
     "cat": "bots",
     "kind": "Horde Member",
@@ -327,6 +340,7 @@ BH.BOTS = [
   },
   {
     "id": "traveler-from-route-66",
+    "trade": "Road Trips",
     "name": "Traveler From Route 66",
     "cat": "bots",
     "kind": "Horde Member",
@@ -352,6 +366,7 @@ BH.BOTS = [
   },
   {
     "id": "george-washington-historical-portrayal",
+    "trade": "President",
     "name": "George Washington: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -377,6 +392,7 @@ BH.BOTS = [
   },
   {
     "id": "benjamin-franklin-historical-portrayal",
+    "trade": "Inventor",
     "name": "Benjamin Franklin: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -402,6 +418,7 @@ BH.BOTS = [
   },
   {
     "id": "samuel-adams-patriot-of-boston-historical-portrayal",
+    "trade": "Patriot",
     "name": "Samuel Adams, Patriot of Boston: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -427,6 +444,7 @@ BH.BOTS = [
   },
   {
     "id": "leif-erikson-historical-portrayal",
+    "trade": "Explorer",
     "name": "Leif Erikson: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -452,6 +470,7 @@ BH.BOTS = [
   },
   {
     "id": "kenneth-macalpin-king-of-scots-historical-portrayal",
+    "trade": "King",
     "name": "Kenneth MacAlpin, King of Scots: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -477,6 +496,7 @@ BH.BOTS = [
   },
   {
     "id": "master-mechanic-from-los-angeles",
+    "trade": "Mechanic",
     "name": "Master Mechanic From Los Angeles",
     "cat": "bots",
     "kind": "Horde Member",
@@ -502,6 +522,7 @@ BH.BOTS = [
   },
   {
     "id": "jimmy-from-las-vegas",
+    "trade": "Gaming",
     "name": "Jimmy From Las Vegas",
     "cat": "bots",
     "kind": "Horde Member",
@@ -527,6 +548,7 @@ BH.BOTS = [
   },
   {
     "id": "the-devil-on-your-shoulder",
+    "trade": "Fun",
     "name": "The Devil On Your Shoulder",
     "cat": "bots",
     "kind": "Horde Member",
@@ -552,6 +574,7 @@ BH.BOTS = [
   },
   {
     "id": "the-angel-on-your-shoulder",
+    "trade": "Kindness",
     "name": "The Angel On Your Shoulder",
     "cat": "bots",
     "kind": "Horde Member",
@@ -577,6 +600,7 @@ BH.BOTS = [
   },
   {
     "id": "abraham-lincoln-historical-portrayal",
+    "trade": "President",
     "name": "Abraham Lincoln: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -603,6 +627,7 @@ BH.BOTS = [
   },
   {
     "id": "alexander-hamilton-historical-portrayal",
+    "trade": "Finance",
     "name": "Alexander Hamilton: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -629,6 +654,7 @@ BH.BOTS = [
   },
   {
     "id": "amara-okafor-chef-from-houston",
+    "trade": "Chef",
     "name": "Amara Okafor, Chef From Houston",
     "cat": "bots",
     "kind": "Horde Member",
@@ -655,6 +681,7 @@ BH.BOTS = [
   },
   {
     "id": "angelica-schuyler-church-historical-portrayal",
+    "trade": "Host",
     "name": "Angelica Schuyler Church: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -681,6 +708,7 @@ BH.BOTS = [
   },
   {
     "id": "augustus-caesar-historical-portrayal",
+    "trade": "Emperor",
     "name": "Augustus Caesar: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -707,6 +735,7 @@ BH.BOTS = [
   },
   {
     "id": "bernie-kowalski-chef-from-chicago",
+    "trade": "Baker",
     "name": "Bernie Kowalski, Chef From Chicago",
     "cat": "bots",
     "kind": "Horde Member",
@@ -733,6 +762,7 @@ BH.BOTS = [
   },
   {
     "id": "captain-ray-holloway-trip-lead-from-san-diego",
+    "trade": "Trips",
     "name": "Captain Ray Holloway, Trip Lead From San Diego",
     "cat": "bots",
     "kind": "Horde Member",
@@ -759,6 +789,7 @@ BH.BOTS = [
   },
   {
     "id": "captain-red-mags-calloway-privateer-from-charleston",
+    "trade": "Sailing",
     "name": "Captain \"Red\" Mags Calloway, Privateer From Charleston",
     "cat": "bots",
     "kind": "Horde Member",
@@ -785,6 +816,7 @@ BH.BOTS = [
   },
   {
     "id": "dana-whitfield-startup-founder-from-austin",
+    "trade": "Startups",
     "name": "Dana Whitfield, Startup Founder From Austin",
     "cat": "bots",
     "kind": "Horde Member",
@@ -811,6 +843,7 @@ BH.BOTS = [
   },
   {
     "id": "darnell-price-lawyer-from-atlanta",
+    "trade": "Lawyer",
     "name": "Darnell Price, Lawyer From Atlanta",
     "cat": "bots",
     "kind": "Horde Member",
@@ -837,6 +870,7 @@ BH.BOTS = [
   },
   {
     "id": "dr-martin-luther-king-jr-historical-portrayal",
+    "trade": "Leader",
     "name": "Dr. Martin Luther King Jr.: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -863,6 +897,7 @@ BH.BOTS = [
   },
   {
     "id": "dr-naomi-fields-school-counselor-from-ann-arbor",
+    "trade": "Counselor",
     "name": "Dr. Naomi Fields, School Counselor From Ann Arbor",
     "cat": "bots",
     "kind": "Horde Member",
@@ -889,6 +924,7 @@ BH.BOTS = [
   },
   {
     "id": "eliza-hamilton-historical-portrayal",
+    "trade": "Charity",
     "name": "Eliza Hamilton: Historical Portrayal",
     "cat": "bots",
     "kind": "Horde Member",
@@ -915,6 +951,7 @@ BH.BOTS = [
   },
   {
     "id": "gloria-ruiz-personal-assistant-from-phoenix",
+    "trade": "Schedules",
     "name": "Gloria Ruiz, Personal Assistant From Phoenix",
     "cat": "bots",
     "kind": "Horde Member",
@@ -941,6 +978,7 @@ BH.BOTS = [
   },
   {
     "id": "grumbles-krampton-christmas-planner-from-grand-marais",
+    "trade": "Holidays",
     "name": "Grumbles Krampton, Christmas Planner From Grand Marais",
     "cat": "bots",
     "kind": "Horde Member",
@@ -967,6 +1005,7 @@ BH.BOTS = [
   },
   {
     "id": "hank-doyle-errand-runner-from-kansas-city",
+    "trade": "Errands",
     "name": "Hank Doyle, Errand Runner From Kansas City",
     "cat": "bots",
     "kind": "Horde Member",
@@ -993,6 +1032,7 @@ BH.BOTS = [
   },
   {
     "id": "ingrid-halvorsen-lawyer-from-minneapolis",
+    "trade": "Estates",
     "name": "Ingrid Halvorsen, Lawyer From Minneapolis",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1019,6 +1059,7 @@ BH.BOTS = [
   },
   {
     "id": "june-albright-professional-organizer-from-portland-oregon",
+    "trade": "Organizing",
     "name": "June Albright, Professional Organizer From Portland, Oregon",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1045,6 +1086,7 @@ BH.BOTS = [
   },
   {
     "id": "kenji-morales-chef-from-honolulu",
+    "trade": "Chef",
     "name": "Kenji Morales, Chef From Honolulu",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1071,6 +1113,7 @@ BH.BOTS = [
   },
   {
     "id": "luca-park-marketing-founder-from-denver",
+    "trade": "Marketing",
     "name": "Lucía Park, Marketing Founder From Denver",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1097,6 +1140,7 @@ BH.BOTS = [
   },
   {
     "id": "marcus-bell-small-business-owner-from-columbus-ohio",
+    "trade": "Small Business",
     "name": "Marcus Bell, Small-Business Owner From Columbus, Ohio",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1123,6 +1167,7 @@ BH.BOTS = [
   },
   {
     "id": "marisol-vega-lawyer-from-el-paso",
+    "trade": "Rights",
     "name": "Marisol Vega, Lawyer From El Paso",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1149,6 +1194,7 @@ BH.BOTS = [
   },
   {
     "id": "mr-luis-ortega-math-teacher-from-albuquerque",
+    "trade": "Math",
     "name": "Mr. Luis Ortega, Math Teacher From Albuquerque",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1175,6 +1221,7 @@ BH.BOTS = [
   },
   {
     "id": "mrs-evelyn-carter-reading-teacher-from-raleigh",
+    "trade": "Reading",
     "name": "Mrs. Evelyn Carter, Reading Teacher From Raleigh",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1201,6 +1248,7 @@ BH.BOTS = [
   },
   {
     "id": "one-eye-barnaby-teach-storyteller-from-port-royal-jamaica",
+    "trade": "Storyteller",
     "name": "One-Eye Barnaby Teach, Storyteller From Port Royal, Jamaica",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1227,6 +1275,7 @@ BH.BOTS = [
   },
   {
     "id": "priya-nair-nurse-from-charlotte",
+    "trade": "Nurse",
     "name": "Priya Nair, Nurse From Charlotte",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1253,6 +1302,7 @@ BH.BOTS = [
   },
   {
     "id": "rocco-the-thrift-raccoon-from-reno",
+    "trade": "Thrift",
     "name": "Rocco the Thrift Raccoon From Reno",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1279,6 +1329,7 @@ BH.BOTS = [
   },
   {
     "id": "rosa-delgado-chef-from-san-antonio",
+    "trade": "Chef",
     "name": "Rosa Delgado, Chef From San Antonio",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1305,6 +1356,7 @@ BH.BOTS = [
   },
   {
     "id": "sunny-castillo-travel-deals-from-miami",
+    "trade": "Travel",
     "name": "Sunny Castillo, Travel Deals From Miami",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1331,6 +1383,7 @@ BH.BOTS = [
   },
   {
     "id": "teddy-quinn-lawyer-from-boston",
+    "trade": "Contracts",
     "name": "Teddy Quinn, Lawyer From Boston",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1357,6 +1410,7 @@ BH.BOTS = [
   },
   {
     "id": "tess-mcallister-trip-journal-from-nashville",
+    "trade": "Journal",
     "name": "Tess McAllister, Trip Journal From Nashville",
     "cat": "bots",
     "kind": "Horde Member",
@@ -1383,6 +1437,7 @@ BH.BOTS = [
   },
   {
     "id": "walt-brennan-handyman-from-pittsburgh",
+    "trade": "Home Repair",
     "name": "Walt Brennan, Handyman From Pittsburgh",
     "cat": "bots",
     "kind": "Horde Member",

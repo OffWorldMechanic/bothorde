@@ -66,6 +66,10 @@
   root.innerHTML = `
     <div class="hb-head"><h2 class="tag" id="hb-h">Your horde</h2></div>
     <div class="hb-receipt" id="hbReceipt" hidden>
+      <button type="button" class="hb-toggle" id="hbToggle" aria-expanded="false" aria-controls="hbDetails">
+        <span class="hb-brief" id="hbBrief"></span><span class="hb-chev" aria-hidden="true">&#9662;</span>
+      </button>
+      <div class="hb-details" id="hbDetails" hidden>
       <ul class="hb-lines" id="hbLines" aria-label="Bots in your horde"></ul>
       <div class="hb-sum">
         <div class="hb-row" id="hbSubRow"><span>Subtotal</span><b id="hbWas">$0</b></div>
@@ -75,13 +79,14 @@
         <div class="hb-row hb-total-row"><span>Total · <span id="hbCount">0 bots</span></span><b class="hb-price" id="hbPrice">$0</b></div>
         <p class="hb-note" id="hbNote" hidden>A Guardian includes one free regular bot — you’ll pick it at checkout.</p>
         <p class="hb-next" id="hbNext">3+ bots 10% off · 5+ bots 20% off · 10+ bots 30% off</p>
-        <div class="hb-actions">
-          <button class="btn hb-buy" type="button" id="hbBuy" disabled>Buy your horde</button>
-          <button class="btn hb-clear" type="button" id="hbClear" disabled>Clear horde</button>
-        </div>
-        <p class="hb-msg fine" id="hbMsg" role="status" aria-live="polite"></p>
-        <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
       </div>
+      </div>
+      <div class="hb-actions hb-actions-out">
+        <button class="btn hb-buy" type="button" id="hbBuy" disabled>Buy your horde</button>
+        <button class="btn hb-clear" type="button" id="hbClear" disabled>Clear horde</button>
+      </div>
+      <p class="hb-msg fine" id="hbMsg" role="status" aria-live="polite"></p>
+      <p class="fine sale-final">All sales are final. Bots are instant digital downloads.</p>
     </div>
     <div class="hb-stage" id="hbStage">
       <div class="hb-world" aria-hidden="true">
@@ -247,6 +252,8 @@
     const p = priceOf(horde);
     $('hbReceipt').hidden = p.n === 0;
     $('hbCount').textContent = `${p.n} bot${p.n === 1 ? '' : 's'}`;
+    const brief = $('hbBrief');
+    if (brief) brief.textContent = `${p.n} bot${p.n === 1 ? '' : 's'} · ${money(p.total)}${p.pct > 0 ? ` (${p.pct}% off)` : ''}`;
     countUp($('hbPrice'), shownCents, p.total);
     shownCents = p.total;
     const disc = $('hbDisc'), tier = $('hbTier'), save = $('hbSave'), was = $('hbWas'), sub = $('hbSubRow');
@@ -538,4 +545,10 @@
 
   BH.hordeBuilder = { add: addBots, remove: removeBot, clear: clearHorde, price: () => priceOf(horde), list: () => horde.slice(),
     owned: () => [...owned], setUpdates, reloadOwned: loadOwned };
+  const tg = $('hbToggle');
+  if (tg) tg.addEventListener('click', () => {
+    const open = tg.getAttribute('aria-expanded') === 'true';
+    tg.setAttribute('aria-expanded', String(!open));
+    $('hbDetails').hidden = open;
+  });
 })();
