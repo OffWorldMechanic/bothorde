@@ -108,3 +108,19 @@ html.bh-webp .hb-bot.guardian .hb-fig::after{background:radial-gradient(closest-
 @media (max-width:760px){
   .wheels .item.stacked .lbl,.wheels .item .lbl{margin-top:calc(var(--isz,130px)*-.5)}
 }
+
+/* ===== Steampunk horde photo (Ken, Dec 10 2026): warm brass frame, workshop backdrop, bots grounded on bleacher steps ===== */
+.hb{border:1px solid rgba(201,160,90,.55)!important;box-shadow:0 0 0 1px rgba(40,26,10,.9),0 10px 30px rgba(0,0,0,.55),0 0 22px rgba(255,176,80,.10)!important;background:linear-gradient(180deg,#1a130d,#100b08)!important}
+.hb-stage{background:#120c08!important}
+.hb-world-img{content:normal;opacity:.55!important;animation:none!important;filter:sepia(.85) saturate(1.3) hue-rotate(-12deg) brightness(.55) contrast(1.05)}
+.hb-world::after{background:linear-gradient(180deg,rgba(18,12,8,.55) 0%,rgba(18,12,8,0) 35%,rgba(18,12,8,.15) 70%,rgba(18,12,8,.75) 100%),radial-gradient(ellipse at 50% 0%,rgba(255,184,100,.12),transparent 60%)!important}
+.hb-sweep,.hb-dust{display:none!important}
+.hb-bot .hb-fig::before{content:"";position:absolute;left:24%;width:52%;bottom:2.2%;height:3.2%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0));pointer-events:none;z-index:-1}
+.hb-bot .hb-fig{position:relative}
+.hb-tier{background:linear-gradient(180deg,#f1d49a 0,#b98a45 3px,#6e4c20 4px,#3a2c1e 5px,#241a12 60%,#140e0a 100%)!important;box-shadow:0 -1px 0 rgba(255,236,190,.55) inset,0 6px 14px rgba(0,0,0,.6)!important}
+.hb-tier::after{background:linear-gradient(90deg,transparent,rgba(255,186,96,.45),transparent)!important}
+/* horde photo backdrop: the steampunk workshop image itself, with a warm floor glow */
+.hb-world-img{display:none!important}
+.hb-world{background:#120c08 url(../assets/steam-desktop.webp) center 40%/cover no-repeat!important}
+@media (max-width:760px){.hb-world{background-image:url(../assets/steam-phone.webp)!important}}
+.hb-world::after{background:linear-gradient(180deg,rgba(18,12,8,.35) 0%,rgba(18,12,8,0) 40%,rgba(10,6,4,.55) 100%),radial-gradient(ellipse at 50% 100%,rgba(255,184,100,.14),transparent 55%)!important}

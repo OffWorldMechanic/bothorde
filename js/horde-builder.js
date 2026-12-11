@@ -126,7 +126,7 @@
     /* Guardian Library v1.0 group poses: 1:2 canvas (512x1024), anchor (256,992) on the row's ground line.
        Per the stacking notes, each row in front is dropped so its tallest head stays below the lowest face
        bottom of the row behind (+12 px canvas margin): no face is ever covered. */
-    const size = Math.max(64, Math.min(mobile ? 120 : 150, slot / 0.5));
+    const size = 0.6 * Math.max(64, Math.min(mobile ? 120 : 150, slot / 0.5));   /* Ken: horde photo bots 40% smaller */
     const topPad = 40;                                        // keeps the BotHorde logo (top-left) clear of heads
     const meta = id => (BH.ART_V1 && BH.ART_V1[id]) || { f: [0, 110, 0, 140], h: 40 };
     const scaleOf = r => Math.max(0.8, 1 - r * 0.07);

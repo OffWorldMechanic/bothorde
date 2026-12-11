@@ -226,7 +226,7 @@ footer.site{box-shadow:0 -3px 0 var(--neon-b),0 -6px 0 var(--neon-o)}
 .floor{border-color:var(--neon-o);box-shadow:0 0 70px rgba(255,45,149,.45),0 0 30px rgba(31,139,255,.4),inset 0 0 60px rgba(255,122,0,.2);
   background:radial-gradient(circle,rgba(255,45,149,.42) 0,rgba(31,139,255,.2) 38%,transparent 64%),repeating-radial-gradient(circle,transparent 0 22px,rgba(31,139,255,.28) 22px 24px)}
 .floor::after{color:rgba(255,122,0,.55);text-shadow:0 0 18px rgba(255,122,0,.8)}
-.tile{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s}
+.tile{position:relative;overflow:visible;transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s}
 .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 45%,rgba(255,45,149,.18) 52%,rgba(25,227,255,.2) 58%,transparent 70%);transform:translateX(-110%);transition:transform .7s}
 .item:hover .tile::after,.item:focus-visible .tile::after{transform:translateX(110%)}
 .tile .gem{position:absolute;top:6px;right:6px}
@@ -786,15 +786,6 @@ h1.tag::before{content:"";display:block;width:44px;height:4px;border-radius:2px;
 .btn.checkout-soon[disabled]{background:#2a2320;color:#d8cfc6;border:2px dashed #8a7f74;box-shadow:none;opacity:1;cursor:not-allowed;filter:none;transform:none}
 .btn.checkout-soon[disabled]:hover{transform:none;filter:none}
 
-/* Guardian deal: free regular bot with every Guardian */
-.deal-note{color:#ffd400}
-.deal-note b{color:#ffd400}
-dialog.dealpick{width:min(460px,calc(100% - 24px));position:fixed}
-.deal-body{padding:26px 24px 22px}
-.deal-body h3{margin:4px 0 8px}
-.deal-body label{display:block;font-weight:700;margin:14px 0 6px}
-.deal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.deal-msg{min-height:1.2em;margin-top:8px}
 
 /* ===== Category wheels, home city, backstory, group packs ===== */
 html,body{overflow-x:hidden}

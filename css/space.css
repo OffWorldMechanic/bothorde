@@ -64,3 +64,54 @@ html.bh-cx .wheel-label,html.bh-cx .gwheel-line{position:relative;z-index:3}
 .buy-card{text-align:center}
 .buy-card p,.buy-card h3,.pack-card h3,.pack-card p{overflow-wrap:anywhere}
 @media (max-width:760px){.deck-list .deck-item{grid-template-columns:96px minmax(0,1fr);text-align:left}.deck-list .deck-item .deck-art{height:96px}.deck-list .deck-actions{justify-content:flex-start}}
+
+/* ===== Steampunk background (replaces the galaxy) ===== */
+html.bh-space-on body{background:#0d0907!important}
+.bh-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0d0907 url(../assets/steam-desktop.webp) center/cover no-repeat}
+.bh-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(13,9,7,0) 40%,rgba(8,5,4,.55) 100%)}
+.bh-haze{position:absolute;inset:-12%;background:radial-gradient(ellipse at 30% 30%,rgba(214,160,90,.10),transparent 55%),radial-gradient(ellipse at 72% 65%,rgba(180,120,70,.08),transparent 50%);animation:bh-drift 60s ease-in-out infinite alternate;will-change:transform}
+@keyframes bh-drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,1.5%,0) scale(1.06)}}
+@media (max-width:760px),(orientation:portrait) and (max-width:900px){.bh-bg{background-image:url(../assets/steam-phone.webp)}}
+@media (prefers-reduced-motion:reduce){.bh-haze{animation:none}}
+canvas.bh-space{display:none!important}
+
+/* ===== Modern steampunk wheels (Dec 10 2026) ===== */
+/* category headings: brass, crisp, subtle depth */
+.wheel-label,.wheel-head h3,.wheels .wheel-label{font-family:Georgia,'Times New Roman',serif!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;transform:none!important;
+  color:#e2bd78!important;text-shadow:0 1px 0 #6b4a1c,0 2px 3px rgba(0,0,0,.75)!important;font-size:clamp(15px,1.8vw,22px)!important}
+.wheel-label::before,.wheel-label::after{content:"";display:inline-block;width:clamp(18px,4vw,48px);height:1px;vertical-align:middle;margin:0 12px;background:linear-gradient(90deg,transparent,rgba(226,189,120,.8))}
+.wheel-label::after{background:linear-gradient(90deg,rgba(226,189,120,.8),transparent)}
+/* tighter rows */
+.wheels{gap:4px!important}
+@media (min-width:761px){.wheels .stage{margin-top:-60px;margin-bottom:124px!important;height:470px!important;margin-top:-60px!important}}
+@media (max-width:760px){.wheels .stage{margin-top:-52px;margin-bottom:4px!important;height:350px!important}}
+/* side falloff is done per bot with opacity in ring.js (a mask on the stage would clip the name labels below it) */
+/* info button pinned to its own bot's top-right corner, brass */
+.wheels .info-btn{left:auto!important;right:-4%!important;top:-2%!important;background:linear-gradient(180deg,#3a2c1c,#1c140d)!important;color:#f0d39a!important;border:1.5px solid #c9a05a!important;box-shadow:0 1px 3px rgba(0,0,0,.7),0 0 6px rgba(255,180,80,.25)}
+.wheels .info-btn:hover{background:#c9a05a!important;color:#1c140d!important}
+/* slim gear-tooth track under each wheel, turns with the wheel */
+.stage .wheel-track{position:absolute;left:50%;bottom:3%;width:min(92%,calc(var(--floor,640px)*.92));aspect-ratio:6/1;transform:translateX(-50%);pointer-events:none;z-index:0;border-radius:50%;
+  background:
+    repeating-conic-gradient(from var(--wa,0deg),rgba(226,189,120,.55) 0deg 2.2deg,rgba(60,42,20,.0) 2.2deg 7.5deg),
+    radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 62%,rgba(201,160,90,.28) 66%,rgba(40,28,14,.55) 74%,rgba(226,189,120,.35) 78%,rgba(0,0,0,0) 82%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,transparent 58%,#000 62%,#000 82%,transparent 86%);mask-image:radial-gradient(ellipse at 50% 50%,transparent 58%,#000 62%,#000 82%,transparent 86%);
+  box-shadow:0 0 18px rgba(255,176,80,.10);opacity:.85}
+/* entrance: pedestals rise into place with a small steam puff, staggered */
+.stage.bh-pre .item .tile{opacity:0}
+.stage.bh-rise .item .tile{animation:bh-ped-rise .56s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--st,0) * 40ms)}
+.stage.bh-rise .item .tile::before{content:"";position:absolute;left:20%;right:20%;bottom:4%;height:30%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(240,225,200,.55),rgba(240,225,200,0));animation:bh-puff .56s ease-out both;animation-delay:calc(var(--st,0) * 40ms);opacity:0}
+@keyframes bh-ped-rise{0%{opacity:0;transform:translateY(26%) scale(.92)}60%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bh-puff{0%{opacity:0;transform:translateY(10%) scale(.5)}35%{opacity:.8}100%{opacity:0;transform:translateY(-60%) scale(1.6)}}
+@media (prefers-reduced-motion:reduce){.stage.bh-rise .item .tile,.stage.bh-rise .item .tile::before{animation:none}.stage.bh-pre .item .tile{opacity:1}}
+.wheels .tile{position:relative}
+/* premium palette refinements: brass instead of neon lime checks, warm label chips */
+.pick-check{background:linear-gradient(180deg,#e9c98a,#b98a45)!important;color:#1c140d!important;border-color:#3a2a14!important;box-shadow:0 2px 4px rgba(0,0,0,.6)!important;max-width:34px!important}
+.item.picked .lbl{box-shadow:0 0 0 2px #c9a05a!important}
+.wheels .item .lbl{background:rgba(18,12,8,.78)!important;border:1px solid rgba(201,160,90,.35)}
+.wheels .item .lbl-price{color:#e2bd78!important}
+/* track: keep only the front arc so it reads as a slim rail under the front pedestals, not a ring through the heading */
+.stage .wheel-track{-webkit-mask-image:linear-gradient(180deg,transparent 46%,#000 60%),radial-gradient(ellipse at 50% 50%,transparent 58%,#000 62%,#000 82%,transparent 86%)!important;mask-image:linear-gradient(180deg,transparent 46%,#000 60%),radial-gradient(ellipse at 50% 50%,transparent 58%,#000 62%,#000 82%,transparent 86%)!important;-webkit-mask-composite:source-in;mask-composite:intersect}
+.wheels .item.ib-off .info-btn{display:none!important}
+.wheels .item .pick-check{right:auto!important;left:6%!important}
+/* info button: sit on the bot's top-right, a little inside so it never reaches the neighbour */
+.wheels .info-btn{right:4%!important;top:1%!important}

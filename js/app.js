@@ -256,81 +256,6 @@
     finally { btn.disabled = false; }
   };
 
-  /* Guardian deal picker: choose one free regular bot, then continue to Stripe. Dark theme, native <dialog>. */
-  const DEAL_TEXT = '';
-  BH.DEAL_TEXT = DEAL_TEXT;
-  async function sbGet(path, token) {
-    const h = { apikey: BH.SB_KEY, Accept: 'application/json' };
-    if (token) h.Authorization = 'Bearer ' + token;
-    const res = await fetch(BH.SB_URL + '/rest/v1/' + path, { headers: h, credentials: 'omit', cache: 'no-store' });
-    if (!res.ok) throw new Error('http_' + res.status);
-    const rows = await res.json();
-    return Array.isArray(rows) ? rows : [];
-  }
-  async function openDealPicker(buyBtn) {
-    const token = sessionToken();
-    if (!token) { location.assign('login.html?msg=signin'); return; }
-    let d = document.getElementById('dealpick');
-    if (!d) {
-      d = document.createElement('dialog'); d.id = 'dealpick'; d.className = 'botcard dealpick';
-      d.addEventListener('click', e => { if (e.target === d) d.close(); });
-      document.body.appendChild(d);
-    }
-    const gName = ((BH.byId(buyBtn.getAttribute('data-buy-slug') || '') || {}).name) || 'your Guardian';
-    d.innerHTML = `<button class="bc-x" aria-label="Close" type="button" data-deal-cancel>✕</button>
-      <div class="deal-body">
-        <p class="eyebrow">Guardian deal</p>
-        <h3 id="deal-h">${BH.esc(DEAL_TEXT)}</h3>
-        <p class="fine">You’re buying <b>${BH.esc(gName)}</b>. Pick one regular bot to get free. You pay only the Guardian price.</p>
-        <label for="deal-free">Your free bot</label>
-        <select id="deal-free" disabled><option value="">Loading bots…</option></select>
-        <p class="fine deal-msg" role="status" aria-live="polite"></p>
-        <div class="deal-actions">
-          <button class="btn" type="button" data-deal-go disabled>Continue to checkout</button>
-          <button class="btn ghost" type="button" data-deal-cancel>Cancel</button>
-        </div>
-        <p class="fine sale-final">All sales are final. Bots are instant digital downloads. Problem with a purchase? Contact BotHorde within 5 days.</p>
-      </div>`;
-    d.setAttribute('aria-labelledby', 'deal-h');
-    // The dialog's buttons carry the Guardian's slug/id so startCheckout buys the Guardian (and disables these buttons).
-    const copyBuyAttrs = el => { if (!el) return; for (const a of ['data-buy-slug', 'data-buy-bot']) { const v = buyBtn.getAttribute(a); if (v) el.setAttribute(a, v); } };
-    const sel = d.querySelector('#deal-free'), go = d.querySelector('[data-deal-go]'), msg = d.querySelector('.deal-msg');
-    d.querySelectorAll('[data-deal-cancel]').forEach(x => x.onclick = () => d.close());
-    copyBuyAttrs(go);
-    go.onclick = () => {
-      const free = sel.value;
-      if (!UUID_RE.test(free)) { msg.textContent = 'Pick your free bot first.'; return; }
-      msg.textContent = 'Opening secure checkout…';
-      BH.startCheckout(go, free, m => { msg.textContent = m; });
-    };
-    if (!d.open) d.showModal();
-    try {
-      const guardianId = await resolveBotId(buyBtn);
-      const [bots, owned] = await Promise.all([
-        sbGet('bots?select=id,slug,name,tier&status=eq.approved&tier=neq.guardian&category=neq.marketplace&order=name.asc&limit=200'),
-        sbGet('owned_bots?select=bot_id', token).catch(() => [])
-      ]);
-      const ownedSet = new Set(owned.map(r => r && r.bot_id));
-      const opts = bots.filter(r => r && UUID_RE.test(r.id || '') && r.id !== guardianId && typeof r.name === 'string');
-      const avail = opts.filter(r => !ownedSet.has(r.id));
-      if (!avail.length) {
-        sel.innerHTML = '<option value="">No free bots available</option>';
-        msg.textContent = opts.length ? 'You already own every regular bot. You can still buy the Guardian.' : 'The free bot list couldn’t load. You can still buy the Guardian.';
-        const skip = document.createElement('button');
-        skip.type = 'button'; skip.className = 'btn ghost'; skip.textContent = 'Buy the Guardian without a free bot';
-        copyBuyAttrs(skip);
-        skip.onclick = () => BH.startCheckout(skip, null, m => { msg.textContent = m; });
-        go.replaceWith(skip);
-        return;
-      }
-      sel.innerHTML = '<option value="">Choose your free bot…</option>' + avail.map(r => `<option value="${BH.esc(r.id)}">${BH.esc(r.name.slice(0, 80))}</option>`).join('');
-      sel.disabled = false; go.disabled = false;
-      sel.onchange = () => { go.disabled = !UUID_RE.test(sel.value); msg.textContent = ''; };
-    } catch (e) {
-      sel.innerHTML = '<option value="">Couldn’t load bots</option>';
-      msg.textContent = 'Couldn’t load the free bot list. Check your connection and try again.';
-    }
-  }
   /* PACKS: a pack Buy button posts { pack_slug }. The server takes the price from public.packs and refuses
      inactive packs. No free-bot picker for packs (the Guardian free-bot deal is for single Guardian buys). */
   const PACK_ERRORS = Object.assign({}, BUY_ERRORS, {
@@ -389,7 +314,7 @@
 
   document.addEventListener('click', ev => {
     const btn = ev.target.closest && ev.target.closest('[data-buy-slug]');
-    if (!btn || btn.closest('#dealpick')) return;   // the deal picker's own buttons handle their clicks
+    if (!btn) return;
     ev.preventDefault();
     BH.startCheckout(btn);   /* the Guardian + free bot deal is canceled: every bot goes straight to checkout */
   });

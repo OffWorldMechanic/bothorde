@@ -92,6 +92,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
           onOpen(b.id);
         });
       }
+      el.style.setProperty('--st', String(Math.min(items.length, 8)));
       ring.appendChild(el); return el;
     });
     if (!list.length && nowName) { nowName.textContent = 'No bots match your search'; if (nowCity) nowCity.textContent = ''; }
@@ -111,13 +112,14 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     const mobile = matchMedia('(max-width:760px)').matches;
     R = Math.max(150, Math.min(360, w * 0.33));
     let isz = Math.max(92, Math.min(150, R * 0.44));
+    isz *= 1.3;   /* Ken: animated wheel bots 30% bigger (category + member wheels, phone + desktop) */
     /* Ken (t104u): the original wheel he wants is the one from before the 1.5× phone enlargement (8599df9). */
-    if (mobile && !pickMode) { R *= 1.5; isz *= 1.5; }
+    if (mobile && !pickMode) { R *= 1.3; isz *= 1.3; }   /* tightened Dec 10: was 1.5, side bots were cut off */
     /* Crowded rows (Health, Travel & Life has 13) overlap names on a 390px phone unless the ring is a little wider. */
     const n = (slots && slots.length) ? slots.length : 6;
     if (mobile && n > 8) {
       const need = (isz * 1.15) / (Math.sin((360 / n) * Math.PI / 180) * 1.25);
-      R = Math.max(R, Math.min(220, need));
+      R = Math.max(R, Math.min(190, need));
     }
     stage.style.setProperty('--isz', isz + 'px');
     stage.style.setProperty('--floor', Math.round(R * 2.15) + 'px');
@@ -127,14 +129,16 @@ BH.initRing = function (stage, initial, onOpen, opts) {
   let lastA = NaN;
   function render() {
     if (angle === lastA && !dirty) return; lastA = angle; dirty = false;
+    stage.style.setProperty('--wa', angle.toFixed(2) + 'deg');
     let best = -2, bi = -1;
     items.forEach((el, i) => {
       const th = angle + i * step, r = th * Math.PI / 180, c = Math.cos(r), depth = (c + 1) / 2;
-      el.style.transform = `translate3d(${(Math.sin(r) * R * 1.25).toFixed(1)}px,0,${(c * R).toFixed(1)}px) rotateY(${(-Math.sin(r) * 26).toFixed(1)}deg) scale(${(0.8 + 0.28 * depth).toFixed(3)})`;
+      el.style.transform = `translate3d(${(Math.sin(r) * R * (mobile390 ? 1.0 : 1.25)).toFixed(1)}px,0,${(c * R).toFixed(1)}px) rotateY(${(-Math.sin(r) * 26).toFixed(1)}deg) scale(${(0.8 + 0.28 * depth).toFixed(3)})`;
       if (pickMode && mobile390) { if (c > best) { best = c; bi = i; } }
-      el.style.opacity = (0.28 + 0.72 * depth).toFixed(2);
+      el.style.opacity = (0.12 + 0.88 * Math.pow(depth, 1.35)).toFixed(2);   /* clean depth falloff toward the sides */
       if (!lite) el.style.filter = c < 0 ? `brightness(${(0.55 + 0.45 * depth).toFixed(2)})` : 'none';
       el.style.pointerEvents = c < -0.25 ? 'none' : 'auto';
+      el.classList.toggle('ib-off', c < 0.45);
       el.tabIndex = c > 0.5 ? 0 : -1;
       if (pickMode) { el.classList.toggle('back', c < 0.15); el.classList.toggle('side', c < 0.72); }
       const near = c > 0.6;
@@ -153,7 +157,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
   }
   let lbFront = -1;
   let moving = false, settleT = 0;
-  const mobile390 = matchMedia('(max-width:760px)').matches;
+  var mobile390 = matchMedia('(max-width:760px)').matches;
   let last = performance.now();
   function tick(t) {
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
@@ -203,6 +207,15 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     if (b.soon || soonRow) { if (BH.toast) BH.toast('This group is coming soon.'); return; }
     onOpen(b.id);
   });
+  /* Modern steampunk wheel: slim engraved gear-tooth track under the ring, turned by --wa (synced to the wheel rotation). */
+  if (!stage.querySelector('.wheel-track')) { const tr = document.createElement('i'); tr.className = 'wheel-track'; tr.setAttribute('aria-hidden', 'true'); stage.appendChild(tr); }
+  /* Steampunk entrance: once per wheel per page load, when it scrolls into view. Pedestals rise into place with a small puff of steam. */
+  if (!reduce && 'IntersectionObserver' in window) {
+    stage.classList.add('bh-pre');
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); stage.classList.remove('bh-pre'); stage.classList.add('bh-rise'); setTimeout(() => stage.classList.remove('bh-rise'), 1600); } }, { threshold: 0.25 });
+    io.observe(stage);
+    setTimeout(() => { if (stage.classList.contains('bh-pre')) { io.disconnect(); stage.classList.remove('bh-pre'); } }, 6000);
+  }
   build(initial); requestAnimationFrame(tick);
   return { set(list) { vel = reduce ? 0 : -200; angle = 0; build(list); bump(); } , redraw() { build(bots); } };
 };

@@ -9,7 +9,7 @@ BH.GROK_LOGO = 'assets/grok-bot-account-badge-3d-128.png';
 BH.GROK_LOGO_SRCSET = 'assets/grok-bot-account-badge-3d-64.png 64w, assets/grok-bot-account-badge-3d-128.png 128w';
 BH.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 BH.CATS = {
-  guardian: { name: 'Guardian Bots', price: 5, blurb: 'The manager bot. Drop it on your main bot and it runs the rest of your horde.' },
+  guardian: { name: 'Bots', price: 5, blurb: '' },
   bots:     { name: 'Horde Members', price: 2, blurb: 'Specialist bots and ready-made teams for your Guardian to bring in.' }
 };
 BH.MAX_SPECIALISTS = 5;
@@ -45,7 +45,7 @@ BH.stats = function (b) {
   const base = { common: 58, rare: 70, epic: 80, legendary: 88 }[b.rarity] || 60;
   return BH.STATNAMES[b.cat].map((n, i) => [n, Math.min(99, base + ((h >> (i * 4)) % 12))]);
 };
-BH.ROLES = {"king": "Guardian · King", "queen": "Guardian · Queen", "mechanic": "Mechanic", "finance": "Finance", "sales": "Sales", "chef": "Chef", "fitness": "Fitness", "realestate": "Real Estate", "coder": "Coder", "historian": "Historian", "tutor": "Tutor", "home": "Home & Life", "creative": "Creative", "fun": "Fun"};
+BH.ROLES = {"king": "King", "queen": "Queen", "mechanic": "Mechanic", "finance": "Finance", "sales": "Sales", "chef": "Chef", "fitness": "Fitness", "realestate": "Real Estate", "coder": "Coder", "historian": "Historian", "tutor": "Tutor", "home": "Home & Life", "creative": "Creative", "fun": "Fun"};
 /* Ratings: 1-5 stars only, no text. Preview: stored in this browser. */
 /* Sample r/n on bot records are ignored. Public cards stay "New, not yet rated"
    until real store ratings exist. Personal in-browser ratings are still stored. */
