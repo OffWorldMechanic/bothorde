@@ -142,7 +142,7 @@
   /* ---------- render ---------- */
   function renderDeck() {
     const grid = $('deckGrid'), empty = $('emptyDeck');
-    if (!state.owned.length) { grid.innerHTML = ''; empty.hidden = false; if ($('deckHordeBar')) $('deckHordeBar').hidden = true; return; }
+    if (!state.owned.length) { grid.innerHTML = ''; empty.hidden = false; return; }
     empty.hidden = true;
     grid.innerHTML = state.owned.map(row => {
       const revs = state.revs[row.id] || [];
@@ -165,8 +165,6 @@
         </div>
       </article>`;
     }).join('');
-    const bar = $('deckHordeBar');
-    if (bar) bar.hidden = !state.owned.some(row => (state.revs[row.id] || [])[0]);
     if (BH.hrow && grid.children.length) BH.hrow(grid, 'your deck');
   }
 
@@ -291,111 +289,9 @@
     } finally { btn.disabled = false; }
   }
 
-  function downloadableOwned() {
-    return (state.owned || []).filter(row => (state.revs[row.id] || [])[0]);
-  }
-
-  async function requestSigned(id) {
-    const { data, error } = await sb.functions.invoke('download', { body: { bot_id: id } });
-    if (error) {
-      let code = '';
-      try { const body = await error.context.json(); code = body && body.error; } catch (e) {}
-      const err = new Error(DL_ERRORS[code] || code || 'download_failed');
-      err.code = code;
-      throw err;
-    }
-    const url = data && typeof data.url === 'string' ? data.url : '';
-    if (url.indexOf(BH.SB_URL + '/storage/v1/object/sign/bot-zips/') !== 0) {
-      const err = new Error('bad_url');
-      err.code = 'bad_url';
-      throw err;
-    }
-    return data;
-  }
-
-  async function fetchBytes(url) {
-    const res = await fetch(url, { mode: 'cors' });
-    if (!res.ok) {
-      const err = new Error('fetch_' + res.status);
-      err.code = 'fetch_failed';
-      throw err;
-    }
-    return new Uint8Array(await res.arrayBuffer());
-  }
-
-  function saveBlob(bytes, filename) {
-    const blob = new Blob([bytes], { type: 'application/zip' });
-    const href = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = href;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => { try { URL.revokeObjectURL(href); } catch (e) {} }, 4000);
-  }
-
-  function setHordeProgress(text) {
-    const prog = $('hordeProgress');
-    if (!prog) return;
-    prog.hidden = !text;
-    prog.textContent = text || '';
-  }
-
-  async function downloadHorde(btn) {
-    const HZ = window.BHHordeZip;
-    const bots = downloadableOwned();
-    if (!bots.length) { showNote('deckNote', 'None of your bots have a download ready yet.'); return; }
-    if (!HZ || !window.fflate) { showNote('deckNote', 'Download tools failed to load. Please refresh, or email help@bothorde.com.'); return; }
-    btn.disabled = true;
-    setHordeProgress('Downloading 0 of ' + bots.length + '…');
-    showNote('deckNote', 'Preparing your horde…');
-    try {
-      const items = bots.map(row => ({
-        id: row.id,
-        name: row.name,
-        slug: row.slug,
-        versionLabel: relLabel((state.revs[row.id] || [])[0], row.id)
-      }));
-      const result = await HZ.collectAndZip(items, async function (bot) {
-        const signed = await requestSigned(bot.id);
-        const bytes = await fetchBytes(signed.url);
-        if (Number.isInteger(signed.version)) setLastDl(bot.id, signed.version);
-        const shaEl = document.querySelector('[data-sha-for="' + bot.id + '"]');
-        if (shaEl && /^[0-9a-f]{64}$/.test(signed.sha256 || '')) {
-          shaEl.hidden = false;
-          shaEl.textContent = 'SHA-256 of ' + relLabelForVersion(bot.id, signed.version) + ': ' + signed.sha256;
-        }
-        return { name: HZ.fileNameFor({ name: bot.name, slug: bot.slug, versionLabel: bot.versionLabel || relLabelForVersion(bot.id, signed.version) }), data: bytes };
-      }, function (p) {
-        if (p.phase === 'download') setHordeProgress('Downloading ' + p.done + ' of ' + p.total);
-        else if (p.phase === 'pack') setHordeProgress('Packing ' + p.done + ' of ' + p.total);
-      });
-      if (!result.zip) {
-        const names = result.failed.map(f => f.name).join(', ');
-        showNote('deckNote', names ? ('Could not download your horde. These bots failed: ' + names + '.') : 'Could not download your horde. Please try again, or email help@bothorde.com.');
-        setHordeProgress('');
-        return;
-      }
-      saveBlob(result.zip, 'BotHorde-My-Horde.zip');
-      if (result.failed.length) {
-        const names = result.failed.map(f => f.name).join(', ');
-        setHordeProgress('Saved ' + result.files.length + ' of ' + bots.length + '. Missing: ' + names);
-        showNote('deckNote', 'Your horde zip is starting, but these bots could not be included: ' + names + '. Try Download on each one, or email help@bothorde.com.');
-      } else {
-        setHordeProgress('Saved all ' + result.files.length + ' bots.');
-        showNote('deckNote', 'Your horde zip is starting (' + result.files.length + ' bots).');
-      }
-    } catch (e) {
-      showNote('deckNote', BH.authMessage(e));
-    } finally { btn.disabled = false; }
-  }
-
   const BUY_NOTE = 'A purchase only shows in My Deck after our server confirms payment with Stripe.';
 
   document.addEventListener('click', ev => {
-    const horde = ev.target.closest('[data-dl-horde]');
-    if (horde) { downloadHorde(horde); return; }
     const dl = ev.target.closest('[data-dl]');
     if (dl) { download(dl); return; }
     const buy = ev.target.closest('[data-buy]');
