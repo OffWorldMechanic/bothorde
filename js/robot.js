@@ -95,7 +95,7 @@
   /* ONE helper for every bot picture on the site (Guardian Library v1.0 art, Dec 10 2026).
      Any bot whose img is assets/real/<id>-512.webp gets the v1 set: statue (figure on the site pedestal) 256/512/1024,
      figure-only stills, animations, the 1:2 group pose and the stat card. Pages must call these instead of building paths. */
-  BH.ASSET_V = BH.ASSET_V || '202612102212';
+  BH.ASSET_V = BH.ASSET_V || '202612102318';
   const ART_RE = /^assets\/real\/([a-z0-9]+(?:-[a-z0-9]+)*)-(?:256|512|1024)\.webp(?:\?v=\d+)?$/;
   BH.artId = function (b) { if (!b) return ''; const m = ART_RE.exec(String(b.img || '')); return m ? m[1] : ''; };
   const av = () => '?v=' + BH.ASSET_V;
@@ -168,3 +168,11 @@ BH.badge = function (compact, big) {
   <img src="assets/badge/ken-fox-customs-badge-256.jpg" alt="Ken Fox Customs emblem" width="40" height="40" loading="lazy" decoding="async">
   <span class="fb-text"><small>Author</small><b>Ken Fox Customs</b></span><i class="fb-check" aria-label="Verified">✓</i></span>`;
 };
+
+/* A bot picture that fails to load (flaky mobile network, lazy-load inside a swipe row) is retried once with a fresh URL, so a card never stays a bare alt-text box. */
+document.addEventListener('error', function (e) {
+  const i = e.target;
+  if (!i || i.tagName !== 'IMG' || !i.closest || !i.closest('.bh-stack,.bh-fw,.deck-art') || i.dataset.retry) return;
+  i.dataset.retry = '1'; i.loading = 'eager'; i.removeAttribute('srcset');
+  i.src = i.src.split('#')[0] + (i.src.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now();
+}, true);

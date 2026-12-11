@@ -240,12 +240,6 @@ BH.PROFILES = {
 
 BH.WHEELS = [
   {
-    id: 'guardians',
-    title: 'Guardians',
-    blurb: 'Guardians are the managers: they build group chats from your horde. $5, plus one regular bot free.',
-    ids: ['guardian-alpha', 'guardian-hargrave', 'guardian-onkel-adler', 'guardian-sloane']
-  },
-  {
     id: 'historical',
     title: 'Historical Figures',
     blurb: 'Historical portrayals of people from history, with deep knowledge of their own time. Conversations are imagined, grounded in the historical record.',
@@ -255,7 +249,7 @@ BH.WHEELS = [
     id: 'legal-business',
     title: 'Legal & Business',
     blurb: 'Everyday legal questions, household budgets, startups, and getting customers in the door.',
-    ids: ['lawyer-from-brooklyn', 'budget-coach-from-detroit', 'shopkeeper-from-memphis', 'darnell-price-lawyer-from-atlanta', 'ingrid-halvorsen-lawyer-from-minneapolis', 'marisol-vega-lawyer-from-el-paso', 'teddy-quinn-lawyer-from-boston', 'dana-whitfield-startup-founder-from-austin', 'luca-park-marketing-founder-from-denver', 'marcus-bell-small-business-owner-from-columbus-ohio']
+    ids: ['lawyer-from-brooklyn', 'budget-coach-from-detroit', 'shopkeeper-from-memphis', 'darnell-price-lawyer-from-atlanta', 'ingrid-halvorsen-lawyer-from-minneapolis', 'marisol-vega-lawyer-from-el-paso', 'teddy-quinn-lawyer-from-boston', 'dana-whitfield-startup-founder-from-austin', 'guardian-hargrave', 'guardian-sloane', 'luca-park-marketing-founder-from-denver', 'marcus-bell-small-business-owner-from-columbus-ohio']
   },
   {
     id: 'trades',
@@ -264,10 +258,16 @@ BH.WHEELS = [
     ids: ['farmer-from-georgia', 'mechanic-from-ohio', 'master-mechanic-from-los-angeles', 'cook-from-louisiana', 'walt-brennan-handyman-from-pittsburgh', 'amara-okafor-chef-from-houston', 'bernie-kowalski-chef-from-chicago', 'kenji-morales-chef-from-honolulu', 'rosa-delgado-chef-from-san-antonio']
   },
   {
-    id: 'health-travel-life',
-    title: 'Health, Travel & Life',
-    blurb: 'Doctors, coaches, teachers, trip planners, helpers for the home, and a few storytellers. The final call is always yours.',
-    ids: ['doctor-from-appalachia', 'trainer-from-west-texas', 'tech-from-seattle', 'traveler-from-route-66', 'jimmy-from-las-vegas', 'the-devil-on-your-shoulder', 'the-angel-on-your-shoulder', 'priya-nair-nurse-from-charlotte', 'captain-ray-holloway-trip-lead-from-san-diego', 'sunny-castillo-travel-deals-from-miami', 'tess-mcallister-trip-journal-from-nashville', 'gloria-ruiz-personal-assistant-from-phoenix', 'hank-doyle-errand-runner-from-kansas-city', 'june-albright-professional-organizer-from-portland-oregon', 'mr-luis-ortega-math-teacher-from-albuquerque', 'mrs-evelyn-carter-reading-teacher-from-raleigh', 'dr-naomi-fields-school-counselor-from-ann-arbor', 'captain-red-mags-calloway-privateer-from-charleston', 'one-eye-barnaby-teach-storyteller-from-port-royal-jamaica', 'rocco-the-thrift-raccoon-from-reno', 'grumbles-krampton-christmas-planner-from-grand-marais']
+    id: 'health-learning',
+    title: 'Health & Learning',
+    blurb: 'Doctors, nurses, coaches, teachers, a scientist, and helpers for the home. The final call is always yours.',
+    ids: ['guardian-onkel-adler', 'doctor-from-appalachia', 'trainer-from-west-texas', 'priya-nair-nurse-from-charlotte', 'tech-from-seattle', 'mr-luis-ortega-math-teacher-from-albuquerque', 'mrs-evelyn-carter-reading-teacher-from-raleigh', 'dr-naomi-fields-school-counselor-from-ann-arbor', 'june-albright-professional-organizer-from-portland-oregon', 'gloria-ruiz-personal-assistant-from-phoenix', 'hank-doyle-errand-runner-from-kansas-city']
+  },
+  {
+    id: 'travel-life',
+    title: 'Travel & Life',
+    blurb: 'Trip planners, storytellers, a wizard manager, and a few characters who keep life fun.',
+    ids: ['guardian-alpha', 'traveler-from-route-66', 'jimmy-from-las-vegas', 'the-devil-on-your-shoulder', 'the-angel-on-your-shoulder', 'captain-ray-holloway-trip-lead-from-san-diego', 'sunny-castillo-travel-deals-from-miami', 'tess-mcallister-trip-journal-from-nashville', 'captain-red-mags-calloway-privateer-from-charleston', 'one-eye-barnaby-teach-storyteller-from-port-royal-jamaica', 'rocco-the-thrift-raccoon-from-reno', 'grumbles-krampton-christmas-planner-from-grand-marais']
   }
 ];
 

@@ -91,13 +91,20 @@
   function drawAt(t) {
     const cw = cv.width, ch = cv.height, k = DPR;
     /* cover-fit with 7% spare for drift; slow zoom and drift loop forever */
-    sc = 1.07 * (1 + .012 * M.sin(t * TAU / 120)) * M.max(W / iw, H / ih);
+    /* cover-fit, never stretched. Wider than the picture (ultrawide): fit the height and mirror the picture sideways instead of enlarging it */
+    const wideMode = W / iw > (H / ih) * 1.15;
+    sc = 1.07 * (1 + .012 * M.sin(t * TAU / 120)) * (wideMode ? H / ih : M.max(W / iw, H / ih));
     const dw = iw * sc, dh = ih * sc; DW = dw; DH = dh;
-    ox = W / 2 - dw / 2 + M.sin(t * TAU / 90) * (dw - W) * .35; oy = H / 2 - dh / 2 + M.cos(t * TAU / 70) * (dh - H) * .35;
+    ox = W / 2 - dw / 2 + M.sin(t * TAU / 90) * M.max(dw - W, dw * .04) * .35; oy = H / 2 - dh / 2 + M.cos(t * TAU / 70) * (dh - H) * .35;
     ctx.setTransform(k, 0, 0, k, 0, 0);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
     ctx.fillStyle = '#04020a'; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(img, ox, oy, dw, dh);
+    if (wideMode) for (let q = -3; q <= 3; q++) {
+      if (!q || ox + q * dw > W || ox + q * dw + dw < 0) continue;
+      const odd = q & 1;
+      ctx.save(); ctx.translate(ox + q * dw + (odd ? dw : 0), oy); if (odd) ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, dw, dh); ctx.restore();
+    }
     rebuildPaths();
     ctx.globalCompositeOperation = 'lighter';
     /* light pulses sweeping along the trails (two bands, different speeds) */
