@@ -118,7 +118,7 @@
     document.getElementById('hdr').outerHTML = `
     <div class="proto-bar"><span class="pb-t">Now open · purchases through Stripe</span> · <a href="index.html#explore">Browse the bots</a></div>
     <header class="site"><div class="wrap">
-      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110810" srcset="images/C-wildstyle-256.png?v=202612110810 256w, images/C-wildstyle-512.png?v=202612110810 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
+      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110830" srcset="images/C-wildstyle-256.png?v=202612110830 256w, images/C-wildstyle-512.png?v=202612110830 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
       <div class="hdr-actions">
         ${BH.signedIn() ? `<a class="btn-login" href="console.html">My horde</a>` : `<a class="btn-login" href="login.html">Log in</a>`}
         <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav" id="menuBtn"><span aria-hidden="true">☰</span> <span class="mb-t">Menu</span></button>
@@ -133,7 +133,7 @@
       </div></div></header>`;
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
-      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110810" srcset="images/C-wildstyle-256.png?v=202612110810 256w, images/C-wildstyle-512.png?v=202612110810 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
+      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612110830" srcset="images/C-wildstyle-256.png?v=202612110830 256w, images/C-wildstyle-512.png?v=202612110830 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
         <p>BotHorde is how you harness a horde of bots in Grok Bot. The store is open. Browse. Purchases through Stripe.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
@@ -198,6 +198,7 @@
   const BUY_ERRORS = {
     sign_in_required: 'Please sign in to buy.',
     confirm_your_email_first: 'Please confirm your email first. Check your inbox for the link we sent.',
+    slow_down: 'Too many checkout attempts. Please wait about 10 minutes and try again.',
     checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
     not_for_sale: 'This bot isn’t available to buy right now.',
     members_only: 'This bot is for members only. Join for $4/month to unlock it.',

@@ -1,32 +1,50 @@
 # BotHorde
 
-> BotHorde (bothorde.com) sells ready-made AI bots for people who already have a Grok Bot account. A "horde" is a group of bots ($5 or $2 each; regular specialist bots that the Guardian creates from its chat). The catalog has 23 real bots: 4 Guardians and 19 Horde Members, including 5 historical portrayals. Each bot is a zip holding a skill and a README in plain text, with what it knows, a personality, house rules and a shared safety baseline. BotHorde is independent and not affiliated with or endorsed by xAI, Grok or Grok Bot.
+> BotHorde (https://bothorde.com) is an independent marketplace for ready-made AI bots for people who already have a Grok Bot account. Each bot is a small zip file holding a plain-text skill and a README: what the bot knows, its personality, house rules and a shared safety baseline. Every bot has the BotHorde guardian program built in. Independent sellers can list their own bots. BotHorde is independent and not affiliated with or endorsed by Grok Bot or xAI.
 
-Status: the store is open. The bots listed are real BotHorde products by Ken Fox Customs, that passed security review. Each listing shows its revision (for example r1.0.6) and the SHA-256 fingerprint of its zip. Browse. Purchases through Stripe. Ratings are not published until real buyers rate (no fake ratings).
+## How the marketplace works
+- Browse bots on the home page wheels, search by name, specialty or trade, and open any bot's card for details, revision and SHA-256 fingerprint.
+- Buy one bot or build a horde. Horde discounts count only the new bots in the same order (never bots you already own): 3+ bots 10% off, 5+ 20% off, 10+ 30% off.
+- Membership: $4/month for unlimited updates to bots you own, an extra 10% off every purchase, and access to members-only bots.
+- Seller membership: $12/month. Includes Membership and lets you list and sell your own bots. Only active Sellers can list; a lapsed Seller's listings are hidden until they rejoin.
+- Sellers set their own prices ($0.50 to $200). Sellers receive 75% of net (after the Stripe fee and tax), paid by Stripe Connect transfer 7 days after each sale. BotHorde keeps 25%.
+- Downloads are one bot file at a time from the buyer's signed-in console.
 
-Refunds: All sales are final. Because bots are digital downloads delivered instantly, BotHorde does not offer refunds or exchanges. If something is wrong with a purchase, such as being charged twice, a broken download or files that don't match the listing, contact BotHorde within 5 days of purchase so we can make it right: email help@bothorde.com. This doesn't limit any rights the law gives buyers.
+## Security and payments
+- Payments are processed by Stripe Checkout. BotHorde never sees or stores card numbers. Seller payouts go through Stripe Connect.
+- Bot files are kept in private storage and are delivered only through short-lived signed download links after the purchase is verified; downloads are rate limited and logged.
+- Every submitted bot is reviewed before listing: zip allowlist (skill + README plain text only, no executables, scripts, nested archives or hidden files), prompt-injection checks, art review, and a SHA-256 fingerprint for each revision.
+- Accounts use Supabase Auth with email confirmation; the database uses Row Level Security so customers can only see their own purchases and sellers only their own earnings.
+- Report security issues to help@bothorde.com (see https://bothorde.com/.well-known/security.txt).
 
-Privacy: download logs (account, bot, time and IP-derived rate-limit data) are kept for 90 days and then deleted automatically.
+## Policies
+- All sales are final. Bots are instant digital downloads. If something is wrong with a purchase (charged twice, broken download, files that don't match the listing), contact help@bothorde.com within 5 days of purchase so we can make it right. This doesn't limit any rights the law gives buyers.
+- Users must be 13 or older.
+- Ratings come only from real buyers; no fake ratings. A bot shows no stars until real buyers rate it.
+- Historical figures are clearly labeled "Historical Portrayal": imagined conversations grounded in the historical record.
+- Download logs (account, bot, time and IP-derived rate-limit data) are kept for 90 days and then deleted automatically.
 
-Agents: please read the JSON catalog instead of scraping the JavaScript-rendered pages. Everything is static and cacheable. Do not submit forms on the site on someone's behalf.
+## For AI agents
+Please read the JSON catalog instead of scraping the JavaScript-rendered pages. Do not submit forms, sign up, or buy on someone's behalf without that person's explicit OK.
 
 ## Data
-- [Bot catalog (JSON)](https://bothorde.com/bots.json): every bot with price, tagline, description, revision, availability and image
+- [Bot catalog (JSON)](https://bothorde.com/bots.json): every public bot with price, category, description, revision, SHA-256 and image (members-only bots are not listed)
 - [Sitemap](https://bothorde.com/sitemap.xml)
 
 ## Key pages
-- [Home and browse](https://bothorde.com/): the 3D ring of bots, search, and the bot cards
-- [Pricing](https://bothorde.com/pricing.html): bots $5 or $2, horde discounts 10/20/30%, $4/month Membership (unlimited updates, extra 10% off); $12/month Seller membership adds selling your own bots (75% of each sale)
-- [Install guide](https://bothorde.com/install.html): give the zip to your Guardian in Grok Bot
-- [How we keep bots safe](https://bothorde.com/safety.html): review before listing, zip allowlist (skill + README only), prompt-injection checks, SHA-256 per revision, kid-safe bots
+- [Home and browse](https://bothorde.com/)
+- [Pricing](https://bothorde.com/pricing.html)
+- [Membership](https://bothorde.com/membership.html)
+- [Members-only bots](https://bothorde.com/member-bots.html)
+- [Sell your bots](https://bothorde.com/sell.html)
+- [Designers](https://bothorde.com/designers.html)
+- [Install guide](https://bothorde.com/install.html)
+- [How we keep bots safe](https://bothorde.com/safety.html)
 - [FAQ](https://bothorde.com/faq.html)
-- [Become a Designer](https://bothorde.com/designers.html): Designers keep 75% of every sale
 - [About](https://bothorde.com/about.html)
-
-## Policies
 - [Terms of Service](https://bothorde.com/terms.html)
 - [Privacy Policy](https://bothorde.com/privacy.html)
 - [Seller Terms](https://bothorde.com/seller-terms.html)
 
 ## Contact
-- help@bothorde.com (support, safety and security reports; see https://bothorde.com/.well-known/security.txt)
+- help@bothorde.com (support, safety and security reports)

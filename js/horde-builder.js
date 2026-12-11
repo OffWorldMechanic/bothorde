@@ -60,7 +60,7 @@
   }
 
   /* ---------- markup ---------- */
-  const AV = String(BH.ASSET_V || '202612110810');
+  const AV = String(BH.ASSET_V || '202612110830');
   root.innerHTML = `
     <div class="hb-head"><h2 class="tag" id="hb-h">Your horde</h2></div>
     <div class="hb-receipt" id="hbReceipt" hidden>
@@ -415,6 +415,7 @@
   const ERRORS = {
     sign_in_required: 'Please sign in to buy your horde.',
     confirm_your_email_first: 'Please confirm your email first. Check your inbox for the link we sent.',
+    slow_down: 'Too many checkout attempts. Please wait about 10 minutes and try again.',
     checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
     not_for_sale: 'One of the bots in your horde isn’t available to buy right now. Remove it and try again.',
     horde_too_small: 'A horde needs at least 2 new bots (or 1 when you already own 2 or more).',

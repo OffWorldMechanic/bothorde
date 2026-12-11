@@ -6,5 +6,7 @@ Disallow: /dashboard.html
 Disallow: /login.html
 Disallow: /console.html
 Disallow: /checkout.html
+Disallow: /admin.html
+Disallow: /signin.html
 
 Sitemap: https://bothorde.com/sitemap.xml
