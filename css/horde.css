@@ -144,3 +144,20 @@ html.bh-webp .hb-bot.guardian .hb-fig::after{background:radial-gradient(closest-
 @media (min-width:761px){.wheels.search-wheels .stage{margin-top:-30px!important;margin-bottom:96px!important;height:420px!important}}
 @media (max-width:760px){.wheels.search-wheels .stage{margin-top:-10px!important;margin-bottom:36px!important}}
 @media (max-width:760px){.bsr{margin-top:-4px;margin-bottom:26px}.bsr-form{height:44px}}
+
+/* Group badges (Ken, Dec 12): subtle translucent pills tucked on the marble front of the bleacher, below the feet row, never over faces or the search bar */
+.hb-badges{position:absolute;left:50%;bottom:8px;z-index:320;display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:5px;padding:0 3.5%;box-sizing:border-box;pointer-events:none}
+.hb-badge{pointer-events:auto;display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px 0 6px;border-radius:999px;background:rgba(14,10,22,.62);border:1px solid rgba(255,255,255,.18);color:#f3e7c8;font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1;white-space:nowrap;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:default;opacity:.92}
+.hb-badge svg{flex:none;display:block}
+.hb-badge.pack{color:#9fe8ff;border-color:rgba(25,227,255,.35)}
+.hb-badge.egg{color:#ffd86b;border-color:rgba(255,212,0,.4)}
+.hb-badge:hover,.hb-badge:focus-visible{opacity:1;outline:none;background:rgba(14,10,22,.85)}
+.hb-deal{margin:6px 4px 0;font-weight:900;color:var(--yellow)}
+.hb-deal.done{color:var(--lime)}
+.hb-egg span{font-weight:900}
+@media (max-width:560px){
+  .hb-badges{bottom:5px;gap:4px}
+  .hb-badge{height:18px;padding:0 6px 0 5px;font-size:9.5px}
+  .hb-badges[data-n="3"] .lb,.hb-badges[data-n="4"] .lb,.hb-badges[data-n="5"] .lb{display:none}
+}
+.hb-row[hidden]{display:none}

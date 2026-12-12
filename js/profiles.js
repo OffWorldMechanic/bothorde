@@ -271,40 +271,17 @@ BH.WHEELS = [
   }
 ];
 
-/* Group packs (Ken, Dec 4 2026): Small Business, Gamer and Vacation Planning replace Founders, Garage and Home & Money.
-   Each is 25% off the bots inside: $9.75 (was $13). Pending Security review, so public.packs.active is false and the
-   button reads "Buy opens shortly". The price charged is always the one in Supabase public.packs (members in public.pack_bots);
-   the values below are only what the card shows. A pack's Buy button turns on only when public.packs.active is true
-   for it (read live), so activating a pack needs no site change. */
-BH.PACKS = [
-  {
-    id: 'small-business',
-    price: 9.75,
-    was: 13,
-    name: 'Small Business Pack',
-    revision: '1.0.0',
-    blurb: 'Ask one question and get a team meeting: pricing, marketing, a contract check and startup money, talked through together in one group chat.',
-    members: ['guardian-hargrave', 'marcus-bell-small-business-owner-from-columbus-ohio', 'dana-whitfield-startup-founder-from-austin', 'luca-park-marketing-founder-from-denver', 'teddy-quinn-lawyer-from-boston'],
-  },
-  {
-    id: 'gamer',
-    price: 9.75,
-    was: 13,
-    name: 'Gamer Pack',
-    revision: '1.0.0',
-    blurb: 'Game-night crew: build tips, PC fixes and friendly trash talk in one group chat, with the Devil and Angel arguing every choice.',
-    members: ['guardian-alpha', 'jimmy-from-las-vegas', 'tech-from-seattle', 'the-devil-on-your-shoulder', 'the-angel-on-your-shoulder'],
-  },
-  {
-    id: 'vacation',
-    price: 9.75,
-    was: 13,
-    name: 'Vacation Planning Pack',
-    revision: '1.0.0',
-    blurb: 'Plan a trip as a group: deals, a day-by-day plan, road-trip stops and a trip journal, all hashed out in one chat.',
-    members: ['guardian-alpha', 'sunny-castillo-travel-deals-from-miami', 'captain-ray-holloway-trip-lead-from-san-diego', 'traveler-from-route-66', 'tess-mcallister-trip-journal-from-nashville'],
-  },
-];
+/* Group packs (Ken, Dec 12 2026): each pack is $7 for 5 on-theme bots PLUS 1 free bonus bot of the buyer's choice (6 bots for $7).
+   Members come from js/bh-deals.js (the one shared pricing file also run by create-checkout). A pack deal needs all 5 bots among the NEW bots in an order.
+   The Buy button for a pack reads public.packs.active live; the price charged is public.packs.price_cents (700). */
+BH.PACKS = (BH.deals ? BH.deals.PACKS : []).map(p => ({
+  id: p.id, price: 7, name: p.name, revision: '1.0.0', members: p.members.slice(),
+  blurb: ({
+    'small-business': 'Ask one question and get a team meeting: pricing, marketing, a contract check and startup money, talked through together in one group chat.',
+    'gamer': 'Game-night crew: build tips, PC fixes and friendly trash talk in one group chat, with the Devil and Angel arguing every choice and a pirate storyteller running the campaign.',
+    'vacation': 'Plan a trip as a group: deals, a day-by-day plan, road-trip stops, a trip journal and a seafaring privateer for the ports of call, all hashed out in one chat.'
+  })[p.id] || ''
+}));
 
 /* Premium brand line and listing features (from the cleared package READMEs). */
 BH.PREMIUM_LINE = 'BotHorde is a premium crew of characters: funny, they team up in group chats, and they grow with you through training.';

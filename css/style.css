@@ -1067,3 +1067,4 @@ html.bh-modal-open .wheels,html.bh-modal-open .hb-stage{visibility:hidden}
 
 .rev-dl{min-height:44px;display:inline-flex;align-items:center}
 .rev-note{flex-basis:100%;margin:6px 0 0}
+.pack-bonus{margin:-6px 0 12px;color:var(--cyan);font-size:14px}

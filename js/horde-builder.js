@@ -1,6 +1,7 @@
 /* Build your horde: a buyer-built group of bots, shown as an animated crowd above the category wheels.
    Ken's tiers (Dec 4 2026): 3+ bots 10% off, 5+ 20% off, 10+ 30% off, on the sum of the bots' unit prices.
-   Adding a pack adds its bots one by one; the horde tier then applies to the whole horde (never stacked on the pack's 25%).
+   Group packs (Ken, Dec 12): all 5 bots of a pack among the NEW bots = $7 + 1 free bonus bot; hidden Easter egg groups (owned + new bots) give extra 10% off each.
+   ALL the math lives in js/bh-deals.js, the exact file create-checkout runs, so the preview and the charge agree to the cent.
    The price shown here is a preview. create-checkout recomputes it server-side from the database and charges that. */
 (function () {
   if (!window.BH) return;
@@ -20,6 +21,7 @@
   let ownedShown = [];            // owned bots shown locked in the crowd (signed in)
   let updates = new Set();        // owned slugs with a newer approved revision
   let shownCents = 0, shownTier = 0;
+  let prevDeal = null;            // last pack / Easter egg state, to announce what just unlocked
   const nodes = new Map();        // slug -> crowd element
 
   function load() {
@@ -43,15 +45,11 @@
   function tierPct(n) { const t = TIERS.find(t => n >= t.n); return t ? t.pct : 0; }
   function priceOf(slugs) {
     const list = slugs.map(botOf).filter(Boolean);
-    const n = list.length;
-    const was = list.reduce((s, b) => s + centsOf(b), 0);
     // Ken, Dec 11: horde discounts count ONLY the new bots bought in this order, never bots the buyer already owns.
-    const pct = tierPct(n);
-    const afterTier = Math.round(was * (100 - pct) / 100);
-    // Member 10% (Ken, Dec 10): extra 10% after the tier, round half-up to the cent (same math as create-checkout).
+    // Ken, Dec 12: owned bots DO count for the hidden Easter egg groups (js/bh-deals.js).
     const isMember = !!(BH.member && BH.member.ready && BH.member.isMember);
-    const total = isMember ? Math.floor(afterTier * 0.9 + 0.5 + 1e-9) : afterTier;
-    return { n, was, pct, total, save: was - afterTier, afterTier, isMember, memSave: afterTier - total };
+    const d = BH.deals.compute({ items: list.map(b => ({ slug: b.id, cents: centsOf(b) })), owned: [...owned], isMember, signedIn: !!sessionToken() });
+    return { n: d.n, was: d.listCents, pct: d.tierPct, total: d.totalCents, save: d.dealSaveCents, afterTier: d.afterDealCents, isMember, memSave: d.memberSaveCents, d };
   }
   function nextTierText(n) {
     const next = TIERS.slice().reverse().find(t => t.n > n);
@@ -68,11 +66,13 @@
       <button type="button" class="hb-toggle" id="hbToggle" aria-expanded="false" aria-controls="hbDetails">
         <span class="hb-brief" id="hbBrief"></span><span class="hb-chev" aria-hidden="true">&#9662;</span>
       </button>
+      <p class="hb-deal" id="hbDeal" role="status" aria-live="polite" hidden></p>
       <div class="hb-details" id="hbDetails" hidden>
       <ul class="hb-lines" id="hbLines" aria-label="Bots in your horde"></ul>
       <div class="hb-sum">
         <div class="hb-row" id="hbSubRow"><span>Subtotal</span><b id="hbWas">$0</b></div>
         <div class="hb-row hb-disc" id="hbDisc" hidden><span id="hbTier"></span><b id="hbSave"></b></div>
+        <div id="hbEggs"></div>
         <div class="hb-row hb-disc hb-mem" id="hbMem" hidden><span>Member 10% off</span><b id="hbMemSave"></b></div>
         <p class="hb-mem-hint fine" id="hbMemHint" hidden>Members save an extra 10% · <a href="membership.html">$4/month</a></p>
         <div class="hb-row hb-total-row"><span>Total · <span id="hbCount">0 bots</span></span><b class="hb-price" id="hbPrice">$0</b></div>
@@ -163,7 +163,7 @@
     const animCap = mobile ? 6 : 12;
     let animN = 0;
 
-    crowd.querySelectorAll('.hb-tier,.hb-bleach').forEach(t => t.remove());
+    crowd.querySelectorAll('.hb-tier,.hb-bleach,.hb-badges').forEach(t => t.remove());
     if (n) {
       const img = document.createElement('img'); img.className = 'hb-bleach'; img.setAttribute('aria-hidden', 'true'); img.alt = '';
       img.src = 'assets/layers/marble-bleacher-1280.webp?v=' + (BH.ASSET_V || '');
@@ -171,6 +171,7 @@
       img.sizes = Wb + 'px'; img.decoding = 'async';
       img.style.cssText = `width:${Wb.toFixed(0)}px;margin-left:${(-Wb / 2).toFixed(1)}px;bottom:4px;z-index:1`;
       crowd.appendChild(img);
+      renderBadges(bots.map(b => b.id), Wb);
     }
     placed.forEach(p => {
       const el = nodes.get(p.b.id); if (!el) return;
@@ -181,6 +182,23 @@
       el.style.zIndex = String(Math.max(10, Math.min(299, 10 + Math.round((1 - p.feet / Math.max(1, Hb)) * 280))));   // lower on the steps (smaller feet) = nearer = higher z (10..299, always above bleacher z 1)
       if (typeof BH.animFront === 'function') BH.animFront(el, animN++ < animCap);
     });
+  }
+
+  /* Subtle group badges tucked on the marble front of the bleacher: any visible pack or hidden Easter egg whose bots are ALL up there (owned + new). */
+  const BADGE_ICON = {
+    pack: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M8 1.2 14 4.1v7.8L8 14.8 2 11.9V4.1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M2.2 4.2 8 7.2l5.8-3M8 7.2v7.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+    egg: '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><path d="M8 1.4c2.6 0 4.7 4 4.7 7.1A4.7 4.7 0 0 1 8 13.2 4.7 4.7 0 0 1 3.3 8.5C3.3 5.4 5.4 1.4 8 1.4z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 8.6c1.2-1 2.2-1 3.2 0s2 1 3.2 0 1.6-.6 1.9-.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>'
+  };
+  function renderBadges(ids, Wb) {
+    const packs = BH.deals.groupsPresent(BH.deals.PACKS, ids), eggs = BH.deals.groupsPresent(BH.deals.EGGS, ids);
+    if (!packs.length && !eggs.length) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'hb-badges'; wrap.setAttribute('data-n', String(packs.length + eggs.length));
+    wrap.style.cssText = 'width:' + Wb.toFixed(0) + 'px;margin-left:' + (-Wb / 2).toFixed(1) + 'px';
+    const pill = (kind, g, tip) => '<span class="hb-badge ' + kind + '" role="img" tabindex="0" title="' + BH.esc(tip) + '" aria-label="' + BH.esc(tip) + '">' + BADGE_ICON[kind] + '<span class="lb">' + BH.esc(g.short) + '</span></span>';
+    wrap.innerHTML = packs.map(g => pill('pack', g, g.name + ' complete: all 5 bots are standing together')).join('') +
+      eggs.map(g => pill('egg', g, 'Easter egg unlocked: ' + g.name + '. Extra ' + BH.deals.EGG_PCT_EACH + '% off your orders')).join('');
+    crowd.appendChild(wrap);
   }
 
   function figureHTML(b) {
@@ -268,20 +286,54 @@
     $('hbReceipt').hidden = p.n === 0;
     $('hbCount').textContent = `${p.n} bot${p.n === 1 ? '' : 's'}`;
     const brief = $('hbBrief');
-    if (brief) brief.textContent = `${p.n} bot${p.n === 1 ? '' : 's'} · ${money(p.total)}${(p.pct > 0 || p.isMember) ? ` (${[p.pct > 0 ? p.pct + '% off' : '', p.isMember ? 'member 10% off' : ''].filter(Boolean).join(' + ')})` : ''}`;
+    if (brief) brief.textContent = `${p.n} bot${p.n === 1 ? '' : 's'} · ${money(p.total)}${(p.d.usedPackPrice || p.pct > 0 || p.d.eggPct || p.isMember) ? ` (${[p.d.usedPackPrice ? 'pack deal' : (p.pct > 0 ? p.pct + '% off' : ''), p.d.eggPct ? '🥚 egg ' + p.d.eggPct + '% off' : '', p.isMember ? 'member 10% off' : ''].filter(Boolean).join(' + ')})` : ''}`;
+    if (p.d.freeEgg && brief) brief.textContent = `${p.n} bots · $0.00 (FREE! 🥚 Easter egg)`;
     countUp($('hbPrice'), shownCents, p.total);
     shownCents = p.total;
-    const disc = $('hbDisc'), tier = $('hbTier'), save = $('hbSave'), was = $('hbWas'), sub = $('hbSubRow');
+    if (p.d.freeEgg) $('hbPrice').textContent = '$0.00 (FREE!)';
+    const disc = $('hbDisc'), tier = $('hbTier'), save = $('hbSave'), was = $('hbWas'), sub = $('hbSubRow'), d = p.d;
     was.textContent = money(p.was);
-    sub.hidden = !(p.save > 0);
+    sub.hidden = !(p.save > 0 || d.eggSaveCents > 0 || d.freeEgg);
     if (p.save > 0) {
       disc.hidden = false;
-      tier.textContent = `${p.pct}% horde discount`;
+      tier.textContent = d.usedPackPrice
+        ? `Group pack deal: ${d.packs.length} pack${d.packs.length === 1 ? '' : 's'} at $7${d.free.length ? ' + ' + d.free.length + ' free bonus bot' + (d.free.length === 1 ? '' : 's') : ''}${(d.tierPct && p.n > d.packs.length * 5 + d.free.length) ? ' + ' + d.tierPct + '% off the rest' : ''}`
+        : `${p.pct}% horde discount`;
       save.textContent = '−' + money(p.save);
     } else {
       disc.hidden = true;
       tier.textContent = '';
       save.textContent = '';
+    }
+    const eggBox = $('hbEggs');
+    if (eggBox && d.freeEgg) {
+      eggBox.innerHTML = '<div class="hb-row hb-disc hb-egg"><span>🥚 Secret Easter egg: ' + BH.esc(BH.deals.FREE_EGG.name) + '</span><b>−' + BH.esc(money(d.listCents)) + '</b></div>';
+      disc.hidden = true;
+    } else if (eggBox) {
+      const eggs = d.eggs.map(id => BH.deals.EGGS.find(e => e.id === id)).filter(Boolean);
+      const each = eggs.length ? Math.floor(d.eggSaveCents / eggs.length) : 0;
+      eggBox.innerHTML = eggs.map((e, i) => '<div class="hb-row hb-disc hb-egg"><span>🥚 ' + BH.esc(e.name) + ' Easter egg · ' + BH.deals.EGG_PCT_EACH + '% off</span><b>−' + BH.esc(money(each + (i === 0 ? d.eggSaveCents - each * eggs.length : 0))) + '</b></div>').join('');
+    }
+    const dealMsg = $('hbDeal');
+    if (dealMsg) {
+      const slots = d.freeSlots, got = d.free.length, k = d.packs.length;
+      let t = '';
+      if (k && got < slots) t = (got ? got + ' free bonus bot applied! ' : '') + (k === 1 ? 'Pack deal unlocked ($7) — ' : k + ' pack deals unlocked ($' + (7 * k) + ') — ') + 'pick ' + (slots - got) + (got ? ' more' : ' more') + ' bot' + (slots - got === 1 ? '' : 's') + ' for FREE!';
+      else if (k && got) t = got === 1 ? '1 free bonus bot applied!' : got + ' free bonus bots applied!';
+      if (d.freeEgg) t = '🥚 Secret Easter egg unlocked: George Washington and Rocco are FREE for your account! Claim them below.';
+      dealMsg.textContent = t; dealMsg.hidden = !t;
+      dealMsg.classList.toggle('done', !!(d.freeEgg || (k && got >= slots)));
+      if (prevDeal !== null && d.freeEgg && !prevDeal.free) say('🥚 Secret Easter egg: George Washington and Rocco are FREE. Tap "Claim free Easter egg".');
+      if (prevDeal !== null) {
+        if (got > prevDeal.got) say(got === 1 ? '1 free bonus bot applied!' : got + ' free bonus bots applied!');
+        else if (k > prevDeal.k && got < slots) say(t);
+      }
+      const eggsNow = d.eggs.join('|');
+      if (prevDeal !== null && d.eggs.some(id => !prevDeal.eggs.includes(id))) {
+        const nu = d.eggs.filter(id => !prevDeal.eggs.includes(id)).map(id => (BH.deals.EGGS.find(e => e.id === id) || {}).name).join(' + ');
+        say('🥚 Easter egg unlocked: ' + nu + '! Extra ' + BH.deals.EGG_PCT_EACH + '% off your order.');
+      }
+      prevDeal = { got, k, eggs: d.eggs.slice(), key: eggsNow, free: !!d.freeEgg };
     }
     shownTier = p.pct;
     const mem = $('hbMem');
@@ -295,7 +347,7 @@
     const buy = $('hbBuy');
     const blocked = horde.some(s => { const b = botOf(s); return b && typeof BH.isBuyable === 'function' && !BH.isBuyable(b); });
     buy.disabled = p.n < 1 || blocked;
-    buy.textContent = blocked ? 'Opening soon' : (p.n >= MIN_BUY ? `Buy your horde ${money(p.total)}` : (p.n === 1 ? `Buy this bot ${money(p.total)}` : 'Buy your horde'));
+    buy.textContent = blocked ? 'Opening soon' : p.d.freeEgg ? 'Claim free Easter egg (2 bots)' : ((p.n >= MIN_BUY || (p.n === 1 && p.d.eggPct > 0)) ? `Buy your horde ${money(p.total)}` : (p.n === 1 ? `Buy this bot ${money(p.total)}` : 'Buy your horde'));
     if (blocked) say('Some bots in your horde aren’t for sale yet. You can leave them in the horde, or remove them to check out the rest.');
     $('hbClear').disabled = p.n === 0;
     $('hbEmpty').hidden = p.n > 0 || ownedShown.length > 0;
@@ -412,7 +464,7 @@
       const pack = (BH.PACKS || []).find(p => p.id === btn.getAttribute('data-hb-add-pack'));
       const all = pack && (pack.members || []).filter(s => botOf(s)).every(s => horde.includes(s) || owned.has(s));
       btn.classList.toggle('in', !!all);
-      const t2 = all ? '✓ Pack in your horde' : '＋ Add pack to horde';
+      const t2 = all ? '✓ Pack in your horde' : '＋ Add pack + pick 1 free bot';
       if (btn.textContent !== t2) btn.textContent = t2;
     });
   }
@@ -427,7 +479,7 @@
     slow_down: 'Too many checkout attempts. Please wait about 10 minutes and try again.',
     checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
     not_for_sale: 'One of the bots in your horde isn’t available to buy right now. Remove it and try again.',
-    horde_too_small: 'A horde needs at least 2 new bots (or 1 when you already own 2 or more).',
+    horde_too_small: 'A horde needs at least 2 new bots (or 1 that unlocks an Easter egg with bots you already own).',
     horde_bots_unavailable: 'Some bots in your horde aren’t available to buy yet. Remove them and try again.',
     checkout_unavailable: 'Checkout is unavailable right now. Please try again in a minute.'
   };
@@ -451,8 +503,9 @@
       say('Some bots in your horde aren’t for sale yet. Remove them to check out, or wait until they open.');
       return;
     }
-    if (horde.length === 1) { buySingle(btn); return; }   // one new bot never gets a horde discount (owned bots don't count)
-    if (horde.length < MIN_BUY) return;
+    // one new bot never gets a tier discount (owned bots don't count), but it may unlock an Easter egg with the bots you already own
+    if (horde.length === 1 && priceOf(horde).d.eggPct === 0) { buySingle(btn); return; }
+    if (horde.length < 1) return;
     const token = sessionToken();
     if (!token) { location.assign('login.html?msg=signin'); return; }
     const done = BH.busy(btn, 'Opening secure checkout…'); if (!done) return;
@@ -466,6 +519,16 @@
       });
       let body = null; try { body = await res.json(); } catch (e) {}
       if (res.status === 401) { location.assign('login.html?msg=signin'); return; }
+      if (res.ok && body && body.free_claimed === true) {      // Easter egg: no Stripe, the bots are already on the account
+        opening = true;
+        say('🎉 Easter egg claimed! George Washington and Rocco are yours, free. Taking you to your bots…');
+        BH.toast('🎉 Easter egg claimed! George Washington and Rocco are yours.');
+        try { await loadOwned(); } catch (e) {}
+        horde = []; save(); [...nodes.keys()].forEach(s => { if (!owned.has(s)) { nodes.get(s).remove(); nodes.delete(s); } });
+        layout(); renderTotals(); syncButtons();
+        setTimeout(() => location.assign('console.html?claimed=1'), 2200);
+        return;
+      }
       const url = body && typeof body.url === 'string' ? body.url : '';
       if (!res.ok || !STRIPE_CHECKOUT.test(url)) {
         const bad = body && Array.isArray(body.unavailable) ? body.unavailable.map(s => (botOf(s) || {}).name || s) : [];
@@ -538,7 +601,12 @@
     if (pk) {
       ev.preventDefault();
       const pack = (BH.PACKS || []).find(p => p.id === pk.getAttribute('data-hb-add-pack'));
-      if (pack) addBots((pack.members || []).slice(), pk.closest('.pack-card'));
+      if (pack) {
+        addBots((pack.members || []).slice(), pk.closest('.pack-card'));
+        const d = priceOf(horde).d;
+        if (d.packs.includes(pack.id) && d.free.length < d.freeSlots) say('Pack deal unlocked ($7) — pick 1 more bot for FREE!');
+        else if (!d.packs.includes(pack.id) && (pack.members || []).some(s => owned.has(s))) say('You already own some of this pack, so the $7 pack deal needs all 5 as new bots. Your other bots still get the regular horde discount.');
+      }
       return;
     }
   }, true);

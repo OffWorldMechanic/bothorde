@@ -336,16 +336,17 @@ BH.mountPacks = function (root) {
   const anyOpen = packs.some(p => BH.packActive && BH.packActive[p.id] === true);
   root.innerHTML = `<header class="packs-head">
       <h2 class="tag" id="ph-packs">Group packs</h2>
-      <p class="sub">Group packs bundle bots that team up together. Every pack is 25% off the price of the bots inside.${anyOpen ? '' : ' Pack buying opens shortly.'}</p>
+      <p class="sub">Every group pack is just <b>$7</b>: 5 on-theme bots that team up together, plus <b>1 free bonus bot of your choice</b> (6 bots for $7). Buy 2 or 3 packs in one order and each pack gets its own free bonus bot.${anyOpen ? '' : ' Pack buying opens shortly.'}</p>
     </header>
     <div class="pack-grid" id="packRow">${packs.map(p => {
       const known = (p.members || []).map(id => BH.byId(id)).filter(Boolean);
       const faces = known.map(b => `<span class="pack-face" title="${BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name))}">${(typeof BH.figureHTML === 'function') ? BH.figureHTML(b, { uid: 'pk' + b.id, mode: 'wheel', small: true }) : BH.robot(b, 'pk' + b.id)}</span>`).join('');
       const names = known.map(b => BH.esc((n => String(n).replace(' (Preview)', '').replace(/:\s*Historical Portrayal\s*$/i, '').replace(/,.*$/, '').trim())(b.name))).join(' · ');
       const open = !!(BH.packActive && BH.packActive[p.id] === true);
-      const price = `<p class="pack-price"><span class="pack-deal">${BH.esc(BH.money(p.price))}</span> <s class="pack-was">was ${BH.esc(BH.money(p.was))}</s> <span class="fine">25% off</span></p>`;
+      const wasC = known.reduce((t, b) => t + Math.round((Number(b.price) || 2) * 100), 0);
+      const price = `<p class="pack-price"><span class="pack-deal">${BH.esc(BH.money(p.price))}</span> ${wasC > p.price * 100 ? `<s class="pack-was">was ${BH.esc(BH.money(wasC / 100))}</s>` : ''} <span class="fine">for all ${known.length} bots</span></p><p class="pack-bonus"><b>＋ 1 free bonus bot of your choice</b> <span class="fine">(6 bots for ${BH.esc(BH.money(p.price))})</span></p>`;
       const buy = open
-        ? `<button class="btn" type="button" data-buy-pack="${BH.esc(p.id)}">Buy ${BH.esc(BH.money(p.price))}</button>`
+        ? `<button class="btn" type="button" data-buy-pack="${BH.esc(p.id)}">Buy ${known.length} bots · ${BH.esc(BH.money(p.price))}</button>`
         : `<button class="btn checkout-soon" type="button" disabled aria-disabled="true">Buy opens shortly</button>`;
       return `<article class="pack-card${open ? '' : ' soon'}" id="pack-${BH.esc(p.id)}">
         <div class="pack-faces">${faces}</div>
