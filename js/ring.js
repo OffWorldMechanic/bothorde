@@ -139,6 +139,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       Promise.race([Promise.all(pend.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]).then(done, done);
     }
   }
+  let ZK = 1;
   function size() {
     const w = stage.clientWidth;
     const mobile = matchMedia('(max-width:760px)').matches;
@@ -154,6 +155,12 @@ BH.initRing = function (stage, initial, onOpen, opts) {
       R = Math.max(R, Math.min(190, need));
     }
     stage.style.setProperty('--isz', isz + 'px');
+    /* Sharpness (Dec 12): the wheel sits under CSS perspective, where the browser rasterizes each item at its layout size and then magnifies it
+       (translateZ + scale: x1.3 on phones, up to x1.6 on wide desktops), which looked soft. Each item is laid out ZK times bigger (CSS zoom, so
+       borders, labels and badges grow with it) and drawn at scale / ZK, so the texture is as large as what is shown. */
+    const persp = parseFloat(getComputedStyle(stage).perspective) || 1100;
+    ZK = stage.closest('.wheels') ? Math.min(1.9, Math.max(1, Math.round(1.1 * persp / Math.max(persp - R, persp * 0.45) * 20) / 20)) : 1;
+    stage.style.setProperty('--zk', String(ZK)); dirty = true;
     stage.style.setProperty('--floor', Math.round(R * 2.15) + 'px');
   }
   size(); addEventListener('resize', size);
@@ -165,7 +172,7 @@ BH.initRing = function (stage, initial, onOpen, opts) {
     let best = -2, bi = -1;
     items.forEach((el, i) => {
       const th = angle + i * step, r = th * Math.PI / 180, c = Math.cos(r), depth = (c + 1) / 2;
-      el.style.transform = `translate3d(${(Math.sin(r) * R * (mobile390 ? 1.0 : 1.25)).toFixed(1)}px,0,${(c * R).toFixed(1)}px) rotateY(${(-Math.sin(r) * 26).toFixed(1)}deg) scale(${(0.8 + 0.28 * depth).toFixed(3)})`;
+      el.style.transform = `translate3d(${(Math.sin(r) * R * (mobile390 ? 1.0 : 1.25) / ZK).toFixed(1)}px,0,${(c * R / ZK).toFixed(1)}px) rotateY(${(-Math.sin(r) * 26).toFixed(1)}deg) scale(${((0.8 + 0.28 * depth) / ZK).toFixed(3)})`;
       if (pickMode && mobile390) { if (c > best) { best = c; bi = i; } }
       el.style.setProperty('--ry', (Math.sin(r) * 26).toFixed(1) + 'deg');   /* counter-rotate the name label so it stays upright */
       el.style.opacity = (0.12 + 0.88 * Math.pow(depth, 1.35)).toFixed(2);   /* clean depth falloff toward the sides */

@@ -171,7 +171,7 @@
     document.getElementById('hdr').outerHTML = `
     <div class="proto-bar"><span class="pb-t">Now open · purchases through Stripe</span> · <a href="index.html#explore">Browse the bots</a></div>
     <header class="site"><div class="wrap">
-      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612111045" srcset="images/C-wildstyle-256.png?v=202612111045 256w, images/C-wildstyle-512.png?v=202612111045 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
+      <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612120845" srcset="images/C-wildstyle-256.png?v=202612120845 256w, images/C-wildstyle-512.png?v=202612120845 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
       <div class="hdr-actions">
         ${BH.signedIn() ? `<a class="btn-login" href="console.html">My horde</a>` : `<a class="btn-login" href="login.html">Log in</a>`}
         <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav" id="menuBtn"><span aria-hidden="true">☰</span> <span class="mb-t">Menu</span></button>
@@ -186,7 +186,7 @@
       </div></div></header>`;
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
-      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612111045" srcset="images/C-wildstyle-256.png?v=202612111045 256w, images/C-wildstyle-512.png?v=202612111045 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
+      <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612120845" srcset="images/C-wildstyle-256.png?v=202612120845 256w, images/C-wildstyle-512.png?v=202612120845 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
         <p>BotHorde is how you harness a horde of bots in Grok Bot. The store is open. Browse. Purchases through Stripe.</p>
         <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde: search <b>#BotHorde</b> on X, Instagram, TikTok and YouTube</p>
@@ -461,8 +461,10 @@
           <p class="fine">Secure card checkout by Stripe. You'll need a Grok Bot account to use your bots.</p>
         </div>
       </div>`;
+    d.querySelectorAll('.tc-art img[sizes]').forEach(i => { i.sizes = '(max-width:760px) 280px, 300px'; });   /* the card's figure is ~260-300px wide: pick 1024 on 3x phones */
     if (!d.open) d.showModal();
     if (BH.syncModal) BH.syncModal();
+    if (BH.animModal) BH.animModal(d.querySelector('.tc-art'), b);
     d.scrollTop = 0;
     BH.paintCardOwned();
     try { const u = new URL(location.href); if (u.searchParams.get('bot') !== b.id) { u.searchParams.set('bot', b.id); history.replaceState(null, '', u); } } catch (e) {}

@@ -147,3 +147,6 @@ canvas.bh-space{display:none!important}
 .wheels{clip-path:inset(-400px -400px 0 -400px)}
 .seller-dash-btn[hidden],#sellerDashJump[hidden]{display:none!important}
 .seller-dash-btn{white-space:nowrap}
+
+/* ===== Dec 12: crisp 3D wheels. Items are laid out --zk times larger and drawn at scale / zk (js/ring.js), so the texture matches the on-screen size under perspective. ===== */
+.wheels .item{zoom:var(--zk,1)}
