@@ -128,6 +128,12 @@ canvas.bh-space{display:none!important}
 @media (min-width:761px){.wheels .stage{margin-bottom:58px!important}}
 
 
+/* Fix mobile 3D wheel disappearing bots: composite pedestal + stars + figure as one flat layer so Blink never culls .bh-fw mid-spin */
+.wheels .bh-stack{transform-style:flat!important;-webkit-backface-visibility:visible!important;backface-visibility:visible!important;isolation:isolate}
+.wheels .bh-stack>.bh-fw{-webkit-backface-visibility:visible!important;backface-visibility:visible!important;z-index:2}
+.wheels .bh-stack>img.bh-ped{z-index:0}
+.wheels .bh-stack>img.bh-stars{z-index:1}
+
 /* ===== Dec 11: Rocco the raccoon at half size (scaled around his feet), marble pedestals ===== */
 .bh-fw.bh-half{transform:scale(.5);transform-origin:50% 82%}
 .bh-fw.bh-pose.bh-half{transform:scale(.5);transform-origin:50% 97%}

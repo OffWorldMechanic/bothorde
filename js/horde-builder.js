@@ -151,16 +151,34 @@
     const scaleOf = t => 1 - t * 0.07;                        // higher tiers are further back, a little smaller
     const lift = size * 2 * (32 / 1024);                      // empty canvas under the feet
     const placed = [];
-    perTier.forEach((arr, t) => {
-      const T = TIERS[t], m = arr.length, s = scaleOf(t), slot = uw[t] / Math.max(1, m);
-      arr.sort((a, b) => hash('x' + a.id) - hash('x' + b.id)).forEach((b, j) => {
-        const jit = (hash('j' + b.id) - 0.5) * slot * 0.45;
-        const x = (T.x0 * Wb - Wb / 2) + (j + 0.5) * slot + jit;
-        const yf = T.y0 + (T.y1 - T.y0) * (0.2 + 0.8 * hash('y' + b.id));
-        const feet = 4 + (1 - yf) * Hb;                       // px above the bottom of the crowd box
+    if (n > 1 && n <= 5) {
+      /* Small hordes (2-5 bots): give every bot its own horizontal lane so nobody stands directly behind another bot. */
+      const flat = [];
+      perTier.forEach((arr, t) => arr.forEach(b => flat.push({ b, t })));
+      flat.sort((a, b) => hash('x' + a.b.id) - hash('x' + b.b.id));
+      const usedW = Math.min.apply(null, flat.map(it => uw[it.t]));
+      const span = Math.min(usedW * 0.92, Math.max(usedW * 0.72, n * size * 1.15));
+      const lane = span / n;
+      flat.forEach(({ b, t }, idx) => {
+        const T = TIERS[t], s = scaleOf(t);
+        const jit = (hash('j' + b.id) - 0.5) * lane * 0.14;
+        const x = -span / 2 + (idx + 0.5) * lane + jit;
+        const yf = T.y0 + (T.y1 - T.y0) * (0.25 + 0.7 * hash('y' + b.id));
+        const feet = 4 + (1 - yf) * Hb;
         placed.push({ b, t, s, x, feet });
       });
-    });
+    } else {
+      perTier.forEach((arr, t) => {
+        const T = TIERS[t], m = arr.length, s = scaleOf(t), slot = uw[t] / Math.max(1, m);
+        arr.sort((a, b) => hash('x' + a.id) - hash('x' + b.id)).forEach((b, j) => {
+          const jit = (hash('j' + b.id) - 0.5) * slot * 0.45;
+          const x = (T.x0 * Wb - Wb / 2) + (j + 0.5) * slot + jit;
+          const yf = T.y0 + (T.y1 - T.y0) * (0.2 + 0.8 * hash('y' + b.id));
+          const feet = 4 + (1 - yf) * Hb;                       // px above the bottom of the crowd box
+          placed.push({ b, t, s, x, feet });
+        });
+      });
+    }
     const topEdge = n ? Math.max.apply(null, placed.map(p => p.feet + (992 - meta(p.b.id).h) / 1024 * 2 * size * p.s)) : 0;
     const H = n ? Math.round(topPad + 8 + Math.max(topEdge, Hb + 8)) : Math.round(mobile ? 150 : 190);
     stage.style.setProperty('--hb-size', size + 'px');
