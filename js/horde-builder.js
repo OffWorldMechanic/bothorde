@@ -133,9 +133,15 @@
     share.map((s, i) => [s - Math.floor(s), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { cnt[i]++; left--; } });
     const shuffled = bots.slice().sort((a, b) => hash('z' + a.id) - hash('z' + b.id));
     const tierOf = new Map(), perTier = [[], [], []], cap = cnt.slice();
-    shuffled.forEach(b => {
+    const isFront = b => b.id === 'rocco-the-thrift-raccoon-from-reno';
+    shuffled.filter(isFront).forEach(b => {
+      perTier[0].push(b);
+      if (cap[0] > 0) cap[0]--;
+      else { const k = [1, 2].find(t => cap[t] > 0); if (k != null) cap[k]--; }
+    });
+    shuffled.filter(b => !isFront(b)).forEach(b => {
       const open = [0, 1, 2].filter(t => cap[t] > 0);
-      const t = open[Math.floor(hash('t' + b.id) * open.length) % open.length];
+      const t = open.length ? open[Math.floor(hash('t' + b.id) * open.length) % open.length] : 0;
       cap[t]--; perTier[t].push(b);
     });
     const minSlot = Math.min.apply(null, perTier.map((arr, t) => arr.length ? uw[t] / arr.length : 1e9));
