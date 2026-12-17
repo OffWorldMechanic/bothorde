@@ -1,0 +1,30 @@
+/* Flagship bot showcase pages (/bots/<slug>.html), Dec 17 2026.
+   Big transparent hero animation beside the bot's stat card, on the site's usual dark brick background. */
+.flag-crumbs{padding-top:14px}
+.flag-crumbs .crumbs{margin:0}
+.flag-show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;justify-items:center;padding:10px 0 6px}
+.flag-hero,.flag-card{margin:0;width:100%}
+.flag-hero{max-width:480px;position:relative}
+.flag-card{max-width:360px}
+.flag-hero video,.flag-hero>img,.flag-card img{display:block;width:100%;height:auto}
+.flag-hero video,.flag-hero>img{aspect-ratio:1/1;object-fit:contain;background:transparent}
+.flag-hero .flag-fallback{display:block;width:100%;height:auto}
+.flag-hero .flag-still{display:none}
+.flag-hero.flag-webp .flag-motion{display:none}
+.flag-hero.flag-webp .flag-still{display:block}
+.flag-card img{border-radius:14px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.flag-hero-legacy{max-width:460px}
+.flag-hero-legacy .bh-stack{display:block;filter:drop-shadow(0 8px 6px rgba(0,0,0,.55))}
+.flag-info{max-width:820px;margin:22px auto 0}
+.flag-info h1{margin:.2em 0 .3em}
+@media (prefers-reduced-motion:reduce){
+  .flag-hero .flag-motion{display:none}
+  .flag-hero .flag-still{display:block}
+}
+@media (max-width:760px){
+  .flag-show{grid-template-columns:1fr;gap:18px;padding-top:6px}
+  .flag-hero{max-width:320px}
+  .flag-hero-legacy{max-width:300px}
+  .flag-card{max-width:290px}
+  .flag-info{margin-top:16px}
+}
