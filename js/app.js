@@ -189,8 +189,8 @@
     document.getElementById('ftr').outerHTML = `
     <footer class="site"><div class="wrap">
       <div class="f-brand"><a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612120845" srcset="images/C-wildstyle-256.png?v=202612120845 256w, images/C-wildstyle-512.png?v=202612120845 512w" sizes="170px" width="512" height="259" alt="BotHorde" loading="lazy" decoding="async"></a>
-        <p>BotHorde is how you harness a horde of bots in Grok Bot. The store is open. Browse. Purchases through Stripe.</p>
-        <p class="fine disclaimer">BotHorde is an independent marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
+        <p>Accessories Marketplace for your Grok Bot. Accessories that enhance your Grok Bot. The store is open. Browse. Purchases through Stripe.</p>
+        <p class="fine disclaimer">BotHorde is an independent accessories marketplace and is not affiliated with or endorsed by xAI, Grok or Grok Bot.</p>
         <p class="hashtag"><b>#BotHorde</b> · Follow the horde on X: <a href="https://x.com/BotHorde" rel="me noopener" target="_blank">@BotHorde</a> · search <b>#BotHorde</b> on Instagram, TikTok and YouTube</p>
         <p class="fine">Questions? <a href="mailto:help@bothorde.com">help@bothorde.com</a></p>
         <p class="fine">For AI agents: <a href="bots.json">bots.json</a> catalog · <a href="llms.txt">llms.txt</a></p></div>

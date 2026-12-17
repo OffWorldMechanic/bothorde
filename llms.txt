@@ -1,6 +1,6 @@
 # BotHorde
 
-> BotHorde (https://bothorde.com) is an independent marketplace for ready-made AI bots for people who already have a Grok Bot account. Each bot is a small zip file holding a plain-text skill and a README: what the bot knows, its personality, house rules and a shared safety baseline. Every bot has the BotHorde guardian program built in. Independent sellers can list their own bots. BotHorde is independent and not affiliated with or endorsed by Grok Bot or xAI.
+> BotHorde (https://bothorde.com): Accessories Marketplace for your Grok Bot. BotHorde is an independent accessories marketplace that enhances the Grok Bot experience with ready-made AI bots for people who already have a Grok Bot account. Each bot is a small zip file holding a plain-text skill and a README: what the bot knows, its personality, house rules and a shared safety baseline. Every bot has the BotHorde guardian program built in. Independent sellers can list their own bots. BotHorde is independent and not affiliated with or endorsed by Grok Bot or xAI.
 
 ## How the marketplace works
 - Browse bots on the home page wheels, search by name, specialty or trade, and open any bot's card for details, revision and SHA-256 fingerprint.
