@@ -1,6 +1,6 @@
 /* BotHorde Scorecard Tester (Dec 17, 2026). Seller Dashboard only (console.html#scorecard).
    Ken: "They don't need access to the tool. Developers can drop a file in there and get a skills ranking. So it's fair."
-   A seller drops a bot .zip; the "scorecard" edge function scores it on the server (Guardian Designer's scorecard 1.1 rules) and
+   A seller drops a bot .zip; the "scorecard" edge function scores it on the server (Guardian Designer's scorecard 2.0 rules: Metrics 3.0 for Generation 3 files, 2.0/2.1 for older ones) and
    returns only the public scorecard. Shown to active paid Sellers and the admin; the server checks again. Everything from the zip
    is rendered with textContent (no innerHTML), so nothing in an uploaded file can run on this page. */
 (function () {
