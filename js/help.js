@@ -20,6 +20,7 @@
     ['10-listing limit', 'Each seller account can have up to 10 bots listed for sale at once. Your dashboard shows how many you have.'],
     ['Revision pricing', 'In My listings, every bot has a “Revisions free for past buyers” box. Leave it unchecked to charge past buyers for the newest revision (set a price, or leave it blank for full price). Check it to run a free-update sale. Uncheck it whenever you want to charge again. Members always update free.'],
     ['Getting paid', 'You get 75% of each sale after Stripe fees and taxes. Set up payouts in the Seller Dashboard; earnings are paid 7 days after each sale.'],
+    ['Developer starter kit', 'Start from the free Guardian Template v1.2, with the developer tips and the scorecard tester 1.1 (it detects old and new card scoring by itself). It is free and not for sale. Sign in and open the <a href="developer-starter.html">developer starter kit</a>, also linked in the Seller Dashboard.'],
     ['Rules', 'No fake ratings or copied brands, and you must be 13 or older. Read the <a href="seller-terms.html">Seller Terms</a>.']
   ];
   const list = rows => rows.map(([h, p]) => `<details class="hp-item"><summary>${h}</summary><p>${p}</p></details>`).join('');

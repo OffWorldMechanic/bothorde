@@ -218,7 +218,7 @@
     const hb = document.getElementById('helpBtn');
     if (hb) hb.onclick = () => {
       if (BH.openHelp) { BH.openHelp(); return; }
-      const V = '202612170700';
+      const V = '202612170910';
       if (!document.getElementById('helpCss')) { const l = document.createElement('link'); l.id = 'helpCss'; l.rel = 'stylesheet'; l.href = 'css/help.css?v=' + V; document.head.appendChild(l); }
       const sc = document.createElement('script'); sc.src = 'js/help.js?v=' + V; sc.onload = () => { if (BH.openHelp) BH.openHelp(); }; document.head.appendChild(sc);
     };

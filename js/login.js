@@ -21,7 +21,7 @@
   let recovery = false;
 
   /* Where to go after sign-in: ?next=sell.html (or console.html) returns there; #designer opens the Designer studio. */
-  const NEXT_OK = { 'sell.html': 'sell.html', 'console.html': 'console.html', 'designers.html': 'designers.html' };
+  const NEXT_OK = { 'sell.html': 'sell.html', 'console.html': 'console.html', 'designers.html': 'designers.html', 'developer-starter.html': 'developer-starter.html' };
   function dest() {
     const n = new URLSearchParams(location.search).get('next') || '';
     const base = NEXT_OK[n.split('#')[0]] ? n.split('#')[0] : 'console.html';

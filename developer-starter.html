@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/space.css?v=202612121130"><script defer src="js/space.js?v=202612121130"></script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zfejbroayaodtutktvvz.supabase.co; font-src 'self'; media-src 'self'; connect-src 'self' https://zfejbroayaodtutktvvz.supabase.co; form-action 'self' https://*.beehiiv.com https://api.beehiiv.com; frame-src 'self' https://*.beehiiv.com; upgrade-insecure-requests">
+<title>Developer starter kit: BotHorde Guardian Template — BotHorde</title>
+<meta name="description" content="Free BotHorde developer starter kit for signed-in developers and sellers: Guardian Template v1.2, developer tips and the scorecard tester. Not for sale.">
+<link rel="canonical" href="https://bothorde.com/developer-starter.html">
+<meta name="robots" content="noindex,follow">
+<meta property="og:site_name" content="BotHorde"><meta property="og:type" content="website">
+<meta property="og:title" content="Developer starter kit — BotHorde"><meta property="og:description" content="Step-by-step: download your bot file from your deck, check the README, give the zip to your Grok Bot to install, and only wake who you need."><meta property="og:url" content="https://bothorde.com/install.html">
+<meta property="og:image" content="https://bothorde.com/assets/share-preview-c-wildstyle-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BotHorde: a horde of statue bots for Grok Bot">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Developer starter kit — BotHorde"><meta name="twitter:description" content="Step-by-step: download your bot file from your deck, check the README, give the zip to your Grok Bot to install, and only wake who you need."><meta name="twitter:image" content="https://bothorde.com/assets/share-preview-c-wildstyle-1200x630.jpg">
+<meta name="theme-color" content="#14110f">
+<link rel="alternate" type="application/json" href="bots.json" title="BotHorde catalog (JSON)">
+<link rel="icon" href="favicon.ico?v=202612120845" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=202612120845"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612120845"><link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="css/style.css?v=202612170700"><link rel="stylesheet" href="css/pages.css?v=202612121130">
+</head><body data-page="developer-starter">
+<div id="hdr"></div>
+<main>
+<section class="phero plain" aria-labelledby="h1"><div class="phero-copy"><div class="wrap"><div>
+  <p class="crumbs"><a href="index.html">BotHorde</a> / Developer starter kit</p>
+  <p class="eyebrow">For developers and sellers</p>
+  <h1 id="h1">Developer starter kit<br><em>Guardian Template v1.2, free.</em></h1>
+  <p class="lead">Start your own bot from the BotHorde Guardian Template. It carries the full BotHorde core and leaves every personality part as a marked [FILL-IN] slot. The kit is <b>free</b> and <b>not for sale</b>. Signed-in BotHorde accounts can download it.</p>
+</div></div></div></section>
+<div class="wrap">
+  <section class="panel" aria-labelledby="kit-h">
+    <h2 id="kit-h" style="margin-top:0">What’s in the kit</h2>
+    <ul>
+      <li><b>Guardian Template v1.2</b> (BotHorde-Guardian-Template-v1.2.zip, about 3.4 MB)<br><span class="fine">SHA-256: </span><code class="sha">03117653b484e04f37a46ac39b5c7acdbb4e254e28c647fce49186d6e392b85c</code></li>
+      <li><b>Scorecard tester 1.1</b> (bothorde-scorecard-v1.1.zip, about 1.5 MB). Scores your zip and draws its stat card. It detects old and new card scoring (metrics 2.0 and 2.1) by itself.<br><span class="fine">SHA-256: </span><code class="sha">01d90cce24c6c3c75279c3c8434759b2ae9795bd44412e5fc7e52cca2e34c731</code></li>
+      <li><b>Developer tips</b> (DEVELOPER-TIPS.md), shown below. The same file is inside the template zip as docs/DEVELOPER-TIPS.md. <a href="docs/DEVELOPER-TIPS.md" download>Download DEVELOPER-TIPS.md</a></li>
+    </ul>
+    <div id="kitGate"><p class="fine">Checking your sign-in…</p></div>
+    <p class="auth-note" id="kitNote" hidden role="status"></p>
+    <p class="fine">A high score is not approval. Every bot is reviewed by BotHorde before it can be listed. BotHorde is independent and not affiliated with Grok Bot or xAI.</p>
+  </section>
+  <section class="panel" aria-labelledby="tips-h" style="margin-top:18px">
+    <h2 id="tips-h" class="vh" hidden>Developer tips</h2>
+    <div class="dev-tips">
+<h1>BotHorde developer tips: building your bot from the Template</h1>
+<p>Start from the BotHorde Template (Guardian Template v1.2). It carries the full BotHorde core and leaves every
+personality part as a clearly marked [FILL-IN] slot for you to fill. Drop your zip into the scorecard as often as
+you like: the same file always gets the same score, so every change you make shows up straight away. The Template
+on its own is meant to score between 20 and 30 (Common). The rest of the score comes from the character and the
+deep knowledge you add.</p>
+<p>Scoring: this Template's card uses stat card metrics 2.1 (the card footer reads "metrics v2.1"). Score it with the
+2.1 metrics. A tool that picks the metrics version by itself uses 2.1 for this zip.</p>
+<h2>What is already in the Template (keep it)</h2>
+<ul>
+<li>The shared core: the conscience with 14 yes/no gates that the bot considers before every reply, usage tiers that
+  start low and ask before mid or high, one-on-one and group chat skills with turn-taking, offers of help,
+  growing its own skills and personality with a learned log, additive upgrades with undo, and the crew handshake.</li>
+<li>The crew handshake: in groups the Template says "built on the BotHorde template". Keep that phrase if your bot is
+  built from this file, so BotHorde bots recognize it as crew.</li>
+<li>Install with your approval: one short card, then one short confirm for the conscience rule.</li>
+</ul>
+<h2>Where the empty slots are</h2>
+<ul>
+<li>CONSCIENCE.md, PART 2 (PERSONALITY): who I am, My lens, My trade, My moments, and My knobs.</li>
+<li>My knobs: boldness, warmth, humor, formality, offers and usage caution. All are set to the neutral default of 3.
+  Set each from 1 (low) to 5 (high) to fit your character, and keep the same values in the voice skill.</li>
+<li>skills/unique/: the voice skill, the personality skills (backstory, moods, rituals, humor, sayings, tales, values,
+  bond, mentor, mediation, crew lore, almanac, two signature habits) and six trade skills.</li>
+<li>prompts/001.txt (personality and story), 002.txt (purpose and trade), 003.txt (crew and chat style).</li>
+<li>SETUP.md: the in-voice greetings, profile line, voice rule and world notes.</li>
+<li>docs/REFERENCES.md: the trusted sources for your bot's trade.
+When you rename the bot, change "Guardian Template" and "bothorde-guardian-template" everywhere, including the
+"Only for the bot named ..." lines, so your bot's skills stay scoped to it.</li>
+</ul>
+<h2>How the score works (metrics 2.1)</h2>
+<p>Every bar counts real things in your zip. The tool reads your files; it does not guess and it does not use AI.
+Padding never pays: near-copy skills, skills under 60 words, repeated lines, word lists and look-alike links are
+left out of the count and flagged, and a flagged file goes to a person at BotHorde for review. [FILL-IN] slots are
+ignored until you fill them. Each part keeps earning past its old ceiling, with smaller gains, so a rich
+personality is never held back. Write for the person who will chat with your bot.</p>
+<p>Weights: Complexity 5%, Build 10%, Expertise 18%, Knowledge 13%, Range 18%, Voice 16%, Efficiency 8%, Group 4%,
+Art 8%. Rarity: Legendary 69 or more, Epic 66 or more, Rare 63 or more, otherwise Common. The Template itself is
+always Common.</p>
+<h2>Raising each stat</h2>
+<ul>
+<li><strong>Voice.</strong> Give the personality depth: signature phrases, a backstory, moods, quirks, crew relationships, how
+  it talks one-on-one versus in a group, and lines for real moments. Fill the Template's [FILL-IN] slots first.</li>
+<li><strong>Complexity.</strong> Grow the character itself, and add a few distinct skills of its own. The shared core skills
+  every BotHorde bot has do not raise it.</li>
+<li><strong>Build.</strong> Make your own skills deeper: clear numbered steps the bot really follows, and a few quoted example
+  lines in its voice. One solid skill beats five thin ones.</li>
+<li><strong>Expertise.</strong> Pick a real trade for your character and write trade skills for it. Keep the line
+  "A <trade> trade skill, unique to <name>" and replace <trade>. Use real methods step by step, worked examples
+  and sources.</li>
+<li><strong>Knowledge.</strong> List real, trustworthy sources in docs/REFERENCES.md from several different sites, and cite them
+  in the skills that use them. Deep knowledge means checked sources; never claim your bot knows everything.</li>
+<li><strong>Range.</strong> Cover more real situations, in the bot's own voice, and more topics. Crew relationships and running
+  stories widen it too.</li>
+<li><strong>Efficiency.</strong> Keep what loads on every turn short: one-sentence skill descriptions, a short profile and few
+  memory rules. Put the detail in skill bodies, which load only when they are used. Efficiency stays at 100 up to
+  1,000 per-turn words, then falls as the per-turn text grows.</li>
+<li><strong>Art.</strong> Add the art the scanner checks: icon.png (40 points), icon-animated.webp (20), icon-512.png (10),
+  icon-1024.png (10), cover.png (10) and an art/ set such as the group pose (10). Use original art only: no real
+  person's likeness and no other company's logos or trademarks. If icon.png fails the art check, this bar is
+  capped at 20.</li>
+</ul>
+<h2>Before you upload</h2>
+<ul>
+<li>Use plain text and Markdown only. No scripts, executables, hidden files, hidden text or archives inside the zip.</li>
+<li>README.md has what the bot does, setup steps, a revision number and a changelog.</li>
+<li>Every SKILL.md starts with name and description frontmatter.</li>
+<li>Use original characters only, never a real person's likeness, and no other company's logos or trademarks.</li>
+<li>Describe the conscience honestly, as a habit the user approves at install. Never claim it forces the bot to do
+  anything, and never promise results.</li>
+<li>Raise the version number (X.Y, for example 1.0 to 1.1) and add a changelog line each time you change the bot.</li>
+</ul>
+<p>A high score is not approval. Every bot is reviewed by BotHorde before it can be listed.</p>
+    </div>
+  </section>
+</div>
+</main>
+<div id="ftr"></div>
+<script src="js/data.js?v=202612121130"></script><script src="js/listings.js?v=202612170910"></script><script src="js/robot.js?v=202612170910"></script><script src="js/app.js?v=202612170910"></script><script src="js/pages.js?v=202612121130"></script>
+<script src="js/vendor/supabase-js-2.119.2.min.js"></script><script src="js/sb.js?v=202612170630"></script><script src="js/developer-starter.js?v=202612170910"></script>
+</body></html>
