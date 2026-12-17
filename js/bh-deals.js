@@ -29,6 +29,10 @@
     if (signedIn !== true || !slugs || slugs.length !== FREE_EGG.members.length) return false;
     return FREE_EGG.members.every(function (m) { return has(slugs, m); }) && slugs.every(function (x) { return has(FREE_EGG.members, x); });
   }
+  /* Ken, Dec 17: a checkout earns the included free month of membership only when the amount ACTUALLY PAID
+     (after the member 10%) is $5.00 or more. Same rule decides whether a non-member may check out. */
+  var FREE_MONTH_MIN_PAID_CENTS = 500;
+  function earnsFreeMonth(paidCents) { return typeof paidCents === 'number' && isFinite(paidCents) && paidCents >= FREE_MONTH_MIN_PAID_CENTS; }
   function tierPct(n) { return n >= 10 ? 30 : n >= 5 ? 20 : n >= 3 ? 10 : 0; }
   function pctOff(cents, pct) { return Math.floor((cents * (100 - pct) + 50) / 100); }   // half up
   function has(set, s) { return set.indexOf(s) >= 0; }
@@ -82,7 +86,7 @@
       isMember: member, memberSaveCents: afterEgg - afterMember, freeEgg: freeEgg, totalCents: total
     };
   }
-  var api = { PACK_CENTS: PACK_CENTS, FREE_CREDIT_CAP: FREE_CREDIT_CAP, EGG_PCT_EACH: EGG_PCT_EACH, PACKS: PACKS, EGGS: EGGS, FREE_EGG: FREE_EGG, isFreeEgg: isFreeEgg, tierPct: tierPct, pctOff: pctOff, groupsPresent: groupsPresent, compute: compute };
+  var api = { PACK_CENTS: PACK_CENTS, FREE_CREDIT_CAP: FREE_CREDIT_CAP, EGG_PCT_EACH: EGG_PCT_EACH, PACKS: PACKS, EGGS: EGGS, FREE_EGG: FREE_EGG, isFreeEgg: isFreeEgg, tierPct: tierPct, pctOff: pctOff, groupsPresent: groupsPresent, compute: compute, FREE_MONTH_MIN_PAID_CENTS: FREE_MONTH_MIN_PAID_CENTS, earnsFreeMonth: earnsFreeMonth };
   root.__bhDeals = api;
   if (root.BH) root.BH.deals = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

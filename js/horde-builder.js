@@ -503,7 +503,8 @@
     slow_down: 'Too many checkout attempts. Please wait about 10 minutes and try again.',
     checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
     not_for_sale: 'One of the bots in your horde isn’t available to buy right now. Remove it and try again.',
-    membership_required: 'Every purchase is between members. Make your horde $5 or more (that includes a free month of membership), or join for $4/month first.',
+    membership_required: 'Every purchase is between members. Make your horde $5 or more after discounts (that includes a free month of membership), or join for $4/month first.',
+    free_egg_membership_required: '🥚 The free George Washington + Rocco Easter egg is for members. Join for $4/month on the Membership page, then come back and claim it.',
     horde_too_small: 'A horde needs at least 2 new bots (or 1 that unlocks an Easter egg with bots you already own).',
     horde_bots_unavailable: 'Some bots in your horde aren’t available to buy yet. Remove them and try again.',
     checkout_unavailable: 'Checkout is unavailable right now. Please try again in a minute.'
@@ -531,6 +532,10 @@
     // one new bot never gets a tier discount (owned bots don't count), but it may unlock an Easter egg with the bots you already own
     if (horde.length === 1 && priceOf(horde).d.eggPct === 0) { buySingle(btn); return; }
     if (horde.length < 1) return;
+    if (priceOf(horde).d.freeEgg && BH.member && BH.member.ready && !BH.member.isMember) {   // Ken, Dec 17: the free claim needs an active membership
+      say('🥚 The free George Washington + Rocco Easter egg is for members. Join for $4/month on the Membership page (membership.html), then come back and claim it.');
+      return;
+    }
     const token = sessionToken();
     if (!token) { location.assign('login.html?msg=signin'); return; }
     const done = BH.busy(btn, 'Opening secure checkout…'); if (!done) return;

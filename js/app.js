@@ -318,7 +318,7 @@
     checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
     not_for_sale: 'This bot isn’t available to buy right now.',
     members_only: 'This bot is for members only. Join for $4/month to unlock it.',
-    membership_required: 'Every purchase is between members. Add bots until your cart is $5 or more (that includes a free month of membership), or join for $4/month first.',
+    membership_required: 'Every purchase is between members. Add bots until your cart is $5 or more after discounts (that includes a free month of membership), or join for $4/month first.',
     free_bot_deal_ended: 'The free-bot deal has ended. Please refresh the page.',
     already_owned: 'You already own this bot. It’s in your console deck.',
     free_bot_already_owned: 'You already own that free bot. Pick a different one.',

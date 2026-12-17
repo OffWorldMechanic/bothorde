@@ -78,13 +78,22 @@ assert.strictEqual(deals.compute({ items: [{ slug: ANG, cents: 60 }], owned: [HA
 /* Easter egg #3: free George Washington + Rocco, signed in, exactly those 2 new bots */
 check('signed OUT + GW + Rocco -> normal $4', [GW, RO], [], false, false, 400);
 check('signed in + GW + Rocco + 1 other -> normal 3-bot price', [GW, RO, 'farmer-from-georgia'], [], false, true, Math.floor((600 * 90 + 50) / 100));
-check('signed in + GW + Rocco ONLY -> $0 free claim', [GW, RO], [], false, true, 0);
+check('signed in + GW + Rocco ONLY -> $0 free claim (members only, Ken Dec 17)', [GW, RO], [], false, true, 0);
+assert(/free_egg_membership_required/.test(edgeTs), 'create-checkout refuses the free Easter egg claim without an active membership');
 check('signed in + GW + Rocco ONLY (member) -> $0', [GW, RO], [], true, true, 0);
 check('signed in + GW only -> normal', [GW], [], false, true, 300);
 check('signed in + Rocco + Lincoln -> normal', [RO, LI], [], false, true, 300);
 assert.strictEqual(deals.compute({ items: items([GW, RO]), owned: [], isMember: false, signedIn: true }).freeEgg, true);
 assert.strictEqual(deals.compute({ items: items([GW, RO]), owned: [], isMember: false }).freeEgg, false, 'missing signedIn must not be free');
 assert.strictEqual(deals.isFreeEgg([GW, RO, GW], true), false);
+/* Ken, Dec 17: the included free month needs $5.00+ ACTUALLY PAID (after the member 10%). */
+assert.strictEqual(deals.FREE_MONTH_MIN_PAID_CENTS, 500);
+assert.strictEqual(deals.earnsFreeMonth(500), true, '$5.00 paid earns the free month');
+assert.strictEqual(deals.earnsFreeMonth(499), false);
+assert.strictEqual(deals.earnsFreeMonth(450), false, 'a $5.00 list cart paid at $4.50 after the member 10% earns no free month');
+assert.strictEqual(deals.earnsFreeMonth(0), false, 'the free Easter egg earns no free month');
+assert(/!isMember && !deals\.earnsFreeMonth\(priceCents\)/.test(edgeTs), 'non-member gate uses the paid amount');
+assert(edgeTs.indexOf('!deals.earnsFreeMonth(priceCents)') > edgeTs.indexOf(memberLine), 'the $5 check runs after the member 10%');
 /* packs are disjoint and every pack bot is in the catalog price list; eggs disjoint from packs */
 const all = [].concat(...deals.PACKS.map(p => p.members), ...deals.EGGS.map(e => e.members));
 assert.strictEqual(new Set(all).size, all.length, 'no bot belongs to two groups');

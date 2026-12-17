@@ -7,6 +7,9 @@
 //   the rest gets the normal tier (3+ 10%, 5+ 20%, 10+ 30%, counted on NEW bots only); buyer always gets the better of pack price vs plain tier;
 //   hidden Easter egg groups (Past Presidents, Hamilton & Schuyler) unlock when ALL their bots are owned or new: extra 10% each (owned bots count ONLY for the egg);
 //   then the member 10%; never below Stripe's 50c. A 1-bot order is allowed only when it unlocks an Easter egg. Marketplace bots are never in hordes, so seller payouts are untouched.
+// v23 (Dec 17, Ken): the free GW + Rocco Easter egg claim needs an ACTIVE membership (403 free_egg_membership_required).
+//   The $5 rule now looks at the amount ACTUALLY PAID, after the member 10% (deals.earnsFreeMonth): a $5.00 list cart at $4.50 earns no free month,
+//   and the included-month line shows whenever the paid amount is $5.00+ (members included).
 // v21 (Dec 17, Ken): seller revision pricing. A past buyer on an older revision pays the bot's revision price (bots.revision_price_cents,
 //   never above the bot's price) instead of the full price; when the seller made revisions free (bots.revisions_free) there is nothing
 //   to buy (409 revision_free: the download/update gives it free).
@@ -43,7 +46,7 @@ import Stripe from "npm:stripe@17.4.0";
 import { sendReceipt } from "./receipt.ts";
 import "./bh-deals.js";   // shared pricing formula (also runs in the browser); sets globalThis.__bhDeals
 // deno-lint-ignore no-explicit-any
-const deals = (globalThis as any).__bhDeals as { EGGS: { id: string; name: string; members: string[] }[]; FREE_EGG: { members: string[] }; isFreeEgg: (slugs: string[], signedIn: boolean) => boolean; compute: (i: { items: { slug: string; cents: number }[]; owned: string[]; isMember: boolean; signedIn?: boolean }) => any };
+const deals = (globalThis as any).__bhDeals as { EGGS: { id: string; name: string; members: string[] }[]; FREE_EGG: { members: string[] }; isFreeEgg: (slugs: string[], signedIn: boolean) => boolean; earnsFreeMonth: (paidCents: number) => boolean; compute: (i: { items: { slug: string; cents: number }[]; owned: string[]; isMember: boolean; signedIn?: boolean }) => any };
 
 const ORIGIN = "https://bothorde.com";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -183,6 +186,8 @@ Deno.serve(async (req) => {
     // HIDDEN EASTER EGG #3 (Ken, Dec 12): a signed-in, email-confirmed account (JWT checked above) whose NEW bots are EXACTLY George Washington + Rocco
     // (no other new bot, neither already owned) claims them free: no Stripe, two $0 paid purchase rows, same shape the webhook writes for hordes.
     if (deals.isFreeEgg(hordeFinal, true) && !alreadyOwned.length && hordeFinal.every((sl) => !ownedIds.has(bySlug.get(sl)!.id))) {
+      // Ken, Dec 17: claiming the free Easter egg requires an active membership.
+      if (!isMember) return json(403, { error: "free_egg_membership_required" });
       const session = `easter_egg_gw_rocco_${user.id}`;
       const [first, second] = deals.FREE_EGG.members.map((sl) => bySlug.get(sl)!);
       const m = await admin.from("purchases").insert({ user_id: user.id, bot_id: first.id, horde_id: null, stripe_session_id: session, status: "paid", amount_cents: 0 }).select("id").single();
@@ -300,9 +305,6 @@ Deno.serve(async (req) => {
     }
   }
 
-  // v22: every sale is between members. Non-members need a $5+ checkout (it includes a free month) or to join first.
-  if (!isMember && priceCents < MIN_NON_MEMBER_CENTS) return json(403, { error: "membership_required", min_cents: MIN_NON_MEMBER_CENTS });
-  const includesMonth = !isMember && priceCents >= MIN_NON_MEMBER_CENTS;
 
   const stripe = new Stripe(key, { httpClient: Stripe.createFetchHttpClient(), apiVersion: "2024-11-20.acacia" as Stripe.LatestApiVersion });
   // MEMBER 10% (Ken, Dec 10): active members get an extra 10% off every purchase, after any horde/loyalty tier.
@@ -312,6 +314,10 @@ Deno.serve(async (req) => {
     priceCents = Math.max(50, Math.floor(priceCents * 0.9 + 0.5 + 1e-9));
     if (priceCents < 50) return json(409, { error: "price_not_purchasable" });
   }
+  // v23: every sale is between members, judged on the amount ACTUALLY PAID (after the member 10%). Non-members need $5.00+ paid
+  // (it includes a free month) or to join first. Any checkout paid at $5.00+ includes the free month (stripe-webhook grants it).
+  if (!isMember && !deals.earnsFreeMonth(priceCents)) return json(403, { error: "membership_required", min_cents: MIN_NON_MEMBER_CENTS });
+  const includesMonth = deals.earnsFreeMonth(priceCents);
   const { data: quote, error: qerr } = await admin.from("checkout_quotes").insert({
     user_id: user.id, list_cents: listForQuote, member: isMember, expected_cents: priceCents,
   }).select("id").single();
