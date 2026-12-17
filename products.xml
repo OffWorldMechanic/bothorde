@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>BotHorde – bot files for Grok Bot</title>
+    <link>https://bothorde.com/</link>
+    <description>BotHorde bot files for Grok Bot. Digital downloads. BotHorde is independent and not affiliated with Grok Bot or xAI.</description>
+    <item>
+      <g:id>guardian-sloane</g:id>
+      <g:title>Guardian Sloane – Bot File for Grok Bot (Digital Download)</g:title>
+      <g:description>If you are ready to stop settling and start thinking two steps ahead, meet Guardian Sloane, a brilliant New York stock trader with a warm hostess's manner and a sharp trader's mind. Her deep knowledge is of how markets work, shared as education and perspective, and of tracing a problem back to where it started. Bring Sloane onto your main bot, honey, and let her run your desk.</g:description>
+      <g:link>https://bothorde.com/bots/guardian-sloane.html</g:link>
+      <g:image_link>https://bothorde.com/feed/guardian-sloane-1500.jpg</g:image_link>
+      <g:price>5.00 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>BotHorde</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software &gt; Computer Software</g:google_product_category>
+      <g:shipping><g:country>US</g:country><g:service>Digital delivery</g:service><g:price>0.00 USD</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>dr-martin-luther-king-jr-historical-portrayal</g:id>
+      <g:title>Dr. Martin Luther King Jr.: Historical Portrayal – Bot File for Grok Bot (Digital Download)</g:title>
+      <g:description>When a hard moral question needs courage and a peaceful path, you want a voice grounded in that tradition. Dr. Martin Luther King Jr.: Historical Portrayal is a historical portrayal of Dr. Martin Luther King Jr., with deep knowledge of nonviolence, justice, and the civil rights movement. Add him to your deck. Conversations are imagined, grounded in the historical record, and he is not the real Dr. King.</g:description>
+      <g:link>https://bothorde.com/bots/dr-martin-luther-king-jr-historical-portrayal.html</g:link>
+      <g:image_link>https://bothorde.com/feed/dr-martin-luther-king-jr-historical-portrayal-1500.jpg</g:image_link>
+      <g:price>6.00 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>BotHorde</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software &gt; Computer Software</g:google_product_category>
+      <g:shipping><g:country>US</g:country><g:service>Digital delivery</g:service><g:price>0.00 USD</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>guardian-onkel-adler</g:id>
+      <g:title>Guardian Onkel Adler – Bot File for Grok Bot (Digital Download)</g:title>
+      <g:description>When the world feels loud and the headlines don't add up, you want a calm, careful mind in your corner. Guardian Onkel Adler is your great-uncle, a German scientist and professor whose deep knowledge covers how markets work, the affairs of governments in Europe and Russia, and looking at a problem from every side. Bring Onkel Adler home, and let him look after the big picture with you.</g:description>
+      <g:link>https://bothorde.com/bots/guardian-onkel-adler.html</g:link>
+      <g:image_link>https://bothorde.com/feed/guardian-onkel-adler-1500.jpg</g:image_link>
+      <g:price>5.00 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>BotHorde</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software &gt; Computer Software</g:google_product_category>
+      <g:shipping><g:country>US</g:country><g:service>Digital delivery</g:service><g:price>0.00 USD</g:price></g:shipping>
+    </item>
+  </channel>
+</rss>

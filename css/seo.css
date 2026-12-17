@@ -1,0 +1,19 @@
+/* Static product, category and accessories pages (SEO Phase 1, Dec 17 2026) */
+.seo-prod{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start;padding-top:10px}
+.seo-art{max-width:420px;margin:0 auto;width:100%}
+.seo-art .bh-stack{filter:drop-shadow(0 8px 6px rgba(0,0,0,.55))}
+.seo-info h1{margin:.2em 0 .3em}
+.seo-price{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.seo-buy{justify-content:flex-start}
+.seo-label{margin:.2em 0 .6em}
+.seo-terms{margin:28px 0 10px;padding:18px 20px;border:1px solid #3a2d26;border-radius:14px}
+.seo-terms h2{margin-top:0}
+.seo-links{columns:2;padding-left:18px}
+.seo-links li{margin:4px 0;break-inside:avoid}
+.seo-cats{columns:1;font-size:1.1em}
+.seo-cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.seo-cards a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;text-decoration:none}
+.seo-cards img{width:100%;max-width:180px;height:auto}
+.seo-cn{font-weight:700}
+.seo-home-links{margin:18px 0}
+@media (max-width:760px){.seo-prod{grid-template-columns:1fr}.seo-art{max-width:300px}.seo-links{columns:1}}

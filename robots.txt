@@ -10,3 +10,4 @@ Disallow: /admin.html
 Disallow: /signin.html
 
 Sitemap: https://bothorde.com/sitemap.xml
+Sitemap: https://bothorde.com/sitemap-images.xml
