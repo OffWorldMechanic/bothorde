@@ -448,13 +448,16 @@ async function payoutsDashboard(uid: string) {
   return json(200, { url: l.url });
 }
 
+// v13 (Dec 17): starter_kit is for sellers only: an active paid Seller membership (plan 'seller'; a free included month is plan 'member' and never counts) or the admin (Ken).
 // v12 (Dec 17): starter_kit. Any signed-in user gets 60-second signed URLs for the FREE developer starter kit
 // (Guardian Template v1.2 + scorecard tester 1.1) in the private bot-zips bucket under developer-starter/. Not a bot listing: no checkout.
 const STARTER: Record<string, { path: string; name: string; sha256: string }> = {
   template: { path: "developer-starter/v1.2/BotHorde-Guardian-Template-v1.2.zip", name: "BotHorde-Guardian-Template-v1.2.zip", sha256: "03117653b484e04f37a46ac39b5c7acdbb4e254e28c647fce49186d6e392b85c" },
   scorecard: { path: "developer-starter/v1.2/bothorde-scorecard-v1.1.zip", name: "bothorde-scorecard-v1.1.zip", sha256: "01d90cce24c6c3c75279c3c8434759b2ae9795bd44412e5fc7e52cca2e34c731" },
 };
-async function starterKit(b: Record<string, unknown>) {
+async function starterKit(uid: string, b: Record<string, unknown>) {
+  const allowed = uid === "4320720d-3934-413b-9a52-d42f6801df24" || (await isAdminUser(uid)) || (await isSeller(uid));
+  if (!allowed) return json(403, { error: "sellers_only" });
   const f = STARTER[String(b.file ?? "")];
   if (!f) return json(400, { error: "bad_file" });
   const { data: signed, error } = await admin.storage.from("bot-zips").createSignedUrl(f.path, 60, { download: f.name });
@@ -510,7 +513,7 @@ Deno.serve(async (req) => {
     if (action === "payouts_status") return await payoutsStatus(user.id);
     if (action === "payouts_setup") return await payoutsSetup(user.id, user.email ?? undefined);
     if (action === "payouts_dashboard") return await payoutsDashboard(user.id);
-    if (action === "starter_kit") return await starterKit(b);
+    if (action === "starter_kit") return await starterKit(user.id, b);
     return json(400, { error: "bad_action" });
   } catch (e) {
     console.error("marketplace error", action, (e as Error).message);
