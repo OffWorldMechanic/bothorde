@@ -448,12 +448,13 @@ async function payoutsDashboard(uid: string) {
   return json(200, { url: l.url });
 }
 
+// v14 (Dec 17): the scorecard tester zip is no longer downloadable (Ken: sellers score their zip in the Seller Dashboard Scorecard Tester,
+// the separate "scorecard" edge function, and never get the tool). starter_kit serves the Guardian Template only; file=scorecard is bad_file (400).
 // v13 (Dec 17): starter_kit is for sellers only: an active paid Seller membership (plan 'seller'; a free included month is plan 'member' and never counts) or the admin (Ken).
 // v12 (Dec 17): starter_kit. Any signed-in user gets 60-second signed URLs for the FREE developer starter kit
 // (Guardian Template v1.2 + scorecard tester 1.1) in the private bot-zips bucket under developer-starter/. Not a bot listing: no checkout.
 const STARTER: Record<string, { path: string; name: string; sha256: string }> = {
   template: { path: "developer-starter/v1.2/BotHorde-Guardian-Template-v1.2.zip", name: "BotHorde-Guardian-Template-v1.2.zip", sha256: "03117653b484e04f37a46ac39b5c7acdbb4e254e28c647fce49186d6e392b85c" },
-  scorecard: { path: "developer-starter/v1.2/bothorde-scorecard-v1.1.zip", name: "bothorde-scorecard-v1.1.zip", sha256: "01d90cce24c6c3c75279c3c8434759b2ae9795bd44412e5fc7e52cca2e34c731" },
 };
 async function starterKit(uid: string, b: Record<string, unknown>) {
   const allowed = uid === "4320720d-3934-413b-9a52-d42f6801df24" || (await isAdminUser(uid)) || (await isSeller(uid));

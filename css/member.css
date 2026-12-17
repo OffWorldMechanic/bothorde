@@ -32,3 +32,53 @@
 .mem-card{max-width:640px;margin:0 auto}
 .mem-list{padding-left:1.1em}
 .mem-list li{margin:6px 0}
+
+/* ---------- Scorecard Tester (Seller Dashboard, Dec 17) ---------- */
+.sc-tester[hidden], .sc-drop[hidden] { display: none !important; }
+.sc-drop { margin-top: 10px; border: 2px dashed rgba(0, 229, 255, .45); border-radius: 14px; padding: 26px 16px; text-align: center; cursor: pointer;
+  background: rgba(0, 229, 255, .04); transition: background .15s, border-color .15s; outline: none; }
+.sc-drop:hover, .sc-drop:focus-visible, .sc-drop.over { border-color: #00e5ff; background: rgba(0, 229, 255, .10); }
+.sc-drop.busy { opacity: .55; cursor: progress; }
+.sc-drop-big { margin: 0 0 4px; font-weight: 800; font-size: 1.1rem; }
+.sc-link { text-decoration: underline; }
+.sc-loading { display: flex; align-items: center; gap: 10px; padding: 16px 4px; }
+.sc-spin { width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .2); border-top-color: #ff2ea6; animation: sc-spin .8s linear infinite; flex: none; }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sc-spin { animation: none; } }
+.sc-card { margin-top: 12px; border-radius: 16px; padding: 16px; background: linear-gradient(160deg, #181a24, #1f2230); color: #f0f2f8; border: 1px solid rgba(255, 255, 255, .08); outline: none; }
+.sc-card h5 { margin: 16px 0 8px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #969cb0; }
+.sc-head { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+.sc-name { margin: 0; font-size: 1.35rem; color: #fff; overflow-wrap: anywhere; }
+.sc-meta { margin: 2px 0 8px; color: #969cb0; overflow-wrap: anywhere; }
+.sc-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0; }
+.sc-chip, .sc-rarity, .sc-verdict { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 800; letter-spacing: .03em; background: #2c2f3e; color: #f0f2f8; }
+.sc-horde { background: #b8ff2e; color: #111; }
+.sc-r-common { background: #aab2c8; color: #111; }
+.sc-r-rare { background: #00e5ff; color: #04232a; }
+.sc-r-epic { background: #a06eff; color: #fff; }
+.sc-r-legendary { background: #ffd60a; color: #2a2000; }
+.sc-ok { background: #1f9d55; color: #fff; }
+.sc-warn { background: #ff7a1a; color: #1b0d00; }
+.sc-bad { background: #e5383b; color: #fff; }
+.sc-overall { text-align: right; min-width: 120px; }
+.sc-ov-num { font-size: 2.6rem; font-weight: 900; line-height: 1; color: #ffd60a; }
+.sc-ov-of { font-size: 1rem; color: #969cb0; margin-left: 4px; }
+.sc-ov-lab { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #969cb0; }
+.sc-bar { display: grid; grid-template-columns: 96px 1fr 44px; gap: 10px; align-items: center; margin: 6px 0; }
+.sc-bar-lab { font-weight: 700; font-size: .9rem; }
+.sc-track { height: 12px; border-radius: 999px; background: #2c2f3e; overflow: hidden; }
+.sc-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff2ea6, #00e5ff); }
+.sc-bar-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; }
+.sc-counts { color: #969cb0; margin: 6px 0 0; }
+.sc-s1 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 0 0 6px; }
+.sc-findings, .sc-tips, .sc-flags { margin: 6px 0; padding-left: 18px; }
+.sc-findings li, .sc-tips li, .sc-flags li { margin: 4px 0; overflow-wrap: anywhere; }
+.sc-tag { font-size: .7rem; font-weight: 800; text-transform: uppercase; padding: 1px 6px; border-radius: 6px; background: #ff7a1a; color: #1b0d00; }
+.sc-f-block .sc-tag { background: #e5383b; color: #fff; }
+.sc-where, .sc-fix { display: block; color: #969cb0; }
+.sc-sub { margin: 10px 0 0; font-weight: 700; }
+.sc-flags li { color: #ffb36b; }
+.sc-notice { color: #969cb0; margin-top: 14px; }
+.sc-again { margin: 10px 0 0; }
+@media (max-width: 560px) { .sc-bar { grid-template-columns: 78px 1fr 40px; } .sc-overall { text-align: left; } }
+

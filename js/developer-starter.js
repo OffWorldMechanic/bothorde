@@ -1,4 +1,5 @@
-/* BotHorde developer starter kit (Dec 17, 2026). Free Guardian Template v1.2 + scorecard tester.
+/* BotHorde developer starter kit (Dec 17, 2026). Free Guardian Template v1.2. The scorecard tester is not a download any more:
+   sellers score their zip in the Scorecard Tester inside the Seller Dashboard (console.html#scorecard).
    Downloads are for sellers only (active paid Seller membership, or the admin): the marketplace function (starter_kit) returns a 60-second signed URL.
    The kit is not a bot listing and has no checkout. */
 (function () {
@@ -17,8 +18,7 @@
     try { const { data } = await sb.rpc('my_seller_listings'); if (data && data.is_seller === true) return true; } catch (e) {}
     return false;
   }
-  const buttons = '<p><button type="button" class="btn small pink" data-kit="template">↓ Download Guardian Template v1.2</button> ' +
-    '<button type="button" class="btn small" data-kit="scorecard">↓ Download scorecard tester 1.1</button></p>';
+  const buttons = '<p><button type="button" class="btn small pink" data-kit="template">↓ Download Guardian Template v1.2</button> <a class="btn small" href="console.html#scorecard">Open the Scorecard Tester</a></p>';
   async function paint() {
     if (!sb) { gate.innerHTML = signIn; return; }
     const { data } = await sb.auth.getSession();
