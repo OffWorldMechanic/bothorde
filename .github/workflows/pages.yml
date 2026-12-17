@@ -1,7 +1,7 @@
 # Publish bothorde.com to GitHub Pages WITHOUT the internal tools/ folder (Security sweep Dec 17, L3).
 # Pages used to build straight from main with .nojekyll, which served every file, including tools/.
 # This workflow uploads only the public site files: tools/ (edge-function and DB source, build scripts),
-# docs/, .github/ and dotfiles other than .well-known/ are left out. Everything else is copied byte-for-byte
+# .github/ and dotfiles other than .well-known/ are left out. Everything else is copied byte-for-byte
 # (no Jekyll), so .well-known/security.txt, CNAME, 404.html and all pages stay exactly as committed.
 name: Deploy site to GitHub Pages
 
@@ -35,7 +35,7 @@ jobs:
           for f in ./* ./.[!.]*; do
             [ -e "$f" ] || continue
             case "$f" in
-              ./_site|./tools|./docs|./.git|./.github|./.gitignore|./preview-shots|./.DS_Store) continue ;;
+              ./_site|./tools|./.git|./.github|./.gitignore|./preview-shots|./.DS_Store) continue ;;
             esac
             cp -a "$f" _site/
           done
