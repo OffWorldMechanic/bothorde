@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "site": "BotHorde",
- "generated": "2026-12-17T11:38:53Z",
+ "generated": "2026-12-17T11:43:36Z",
  "how_to_update": "Sign in at https://bothorde.com, open My horde and download the newest version. Bots never download updates themselves and never store logins.",
  "check_at_most": "once a day",
  "bots": [
@@ -326,7 +326,7 @@
    "released": "2026-12-11",
    "sha256": "e83e2bc3733adfe25f4fde18bad727a142146f9f32462e8a62916a070766c028",
    "notes": "Guardian Library v1.1 (r2.1.0): new stat card with metrics 2.0 bars, class tag and rarity tier",
-   "url": "https://bothorde.com/console.html#deck",
+   "url": "https://bothorde.com/bots/jimmy-from-las-vegas.html",
    "get_update": "https://bothorde.com/console.html#deck"
   },
   {
