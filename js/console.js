@@ -142,7 +142,13 @@
   /* ---------- render ---------- */
   function renderDeck() {
     const grid = $('deckGrid'), empty = $('emptyDeck');
-    if (!state.owned.length) { grid.innerHTML = ''; empty.hidden = false; return; }
+    if (!state.owned.length) {
+      grid.innerHTML = ''; empty.hidden = false;
+      /* Ken, Dec 17: purchases stay on record when membership lapses; the deck (owned_bots) shows them again once membership is active. */
+      const saved = state.purchases.filter(p => p.status === 'paid').length;
+      if (saved) showNote('deckNote', 'Your membership isn’t active, so your ' + saved + ' saved purchase' + (saved === 1 ? ' is' : 's are') + ' locked. Make a $5+ purchase (it includes a free month) or join for $4/month on the Membership page, and they all come back.');
+      return;
+    }
     empty.hidden = true;
     grid.innerHTML = state.owned.map(row => {
       const revs = state.revs[row.id] || [];
@@ -224,6 +230,7 @@
   const DL_ERRORS = {
     slow_down: 'Too many downloads in the last hour. Please try again in about 10 minutes.',
     not_owned: 'This bot isn’t in your deck yet. If you just paid, wait a minute and refresh.',
+    membership_required: 'Downloads need an active membership. Make a $5+ purchase (it includes a free month) or join for $4/month, and all your bots unlock again.',
     sign_in_required: 'Your session has ended. Please sign in again.',
     no_approved_revision: 'This bot doesn’t have a download ready yet.',
     file_missing: 'The file is being updated. Please try again shortly, or email help@bothorde.com.',

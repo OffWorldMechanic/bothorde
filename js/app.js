@@ -181,6 +181,7 @@
           ${link('install.html', 'How it works', 'how')}
           ${link('safety.html', 'Safety', 'safety')}
           ${link('faq.html', 'FAQ', 'faq')}
+          ${BH.signedIn() ? '<button type="button" class="nav-out nav-cancel" id="navCancel" hidden>Cancel membership</button>' : ''}
           ${BH.signedIn() ? '<button type="button" class="nav-out" id="navOut">Log out</button>' : ''}
         </nav>
       </div></div></header>`;
@@ -219,7 +220,45 @@
       try { localStorage.removeItem('bh_seller_dash'); } catch (e) {}
       location.href = 'index.html';
     };
+    if (BH.signedIn()) BH.mountCancel();
     BH.mountGrokBadges();
+  };
+  /* ONE-CLICK CANCEL (Ken, Dec 17): "Cancel membership" sits in the main menu for signed-in members.
+     One tap + one confirm stops renewal (membership function, action "cancel"); access stays until the paid month ends.
+     A free month that came with a $5+ purchase never renews, so canceling just confirms nothing will be charged. */
+  BH.mountCancel = async function () {
+    const btn = document.getElementById('navCancel');
+    if (!btn) return;
+    const tok = (() => { try { const v = JSON.parse(localStorage.getItem('sb-zfejbroayaodtutktvvz-auth-token') || 'null'); return v && typeof v.access_token === 'string' ? v.access_token : ''; } catch (e) { return ''; } })();
+    if (!tok || !BH.SB_URL) return;
+    const H = { apikey: BH.SB_KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
+    const day = iso => { try { return new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; } };
+    let info = null;
+    try {
+      const r = await fetch(BH.SB_URL + '/rest/v1/rpc/my_membership_info', { method: 'POST', headers: H, body: '{}', credentials: 'omit', cache: 'no-store' });
+      if (r.ok) info = await r.json();
+    } catch (e) { return; }
+    if (!info || !info.member || info.comped) return;
+    const ends = info.sub_active && info.current_period_end ? info.current_period_end : info.included_until;
+    if (info.sub_active && info.cancel_at_period_end) { btn.textContent = 'Membership ends ' + day(ends); btn.disabled = true; btn.hidden = false; return; }
+    btn.hidden = false;
+    btn.onclick = async () => {
+      const msg = info.sub_active
+        ? 'Cancel your BotHorde membership? You will not be charged again. You keep access until ' + day(ends) + '.'
+        : 'Your free month of membership ends ' + day(ends) + ' and never renews, so you will not be charged. Cancel anyway?';
+      if (!window.confirm(msg)) return;
+      btn.disabled = true; btn.textContent = 'Canceling…';
+      try {
+        const r = await fetch(BH.SB_URL + '/functions/v1/membership', { method: 'POST', headers: H, body: JSON.stringify({ action: 'cancel' }), credentials: 'omit', cache: 'no-store' });
+        let b = null; try { b = await r.json(); } catch (e) {}
+        if (!r.ok || !b || !b.ok) throw new Error((b && b.error) || String(r.status));
+        btn.textContent = 'Membership ends ' + day(b.access_until);
+        BH.toast('Canceled. You won’t be charged again. Your membership stays active until ' + day(b.access_until) + '.');
+      } catch (e) {
+        btn.disabled = false; btn.textContent = 'Cancel membership';
+        BH.toast('Couldn’t cancel right now. Please try again, or email help@bothorde.com and we’ll cancel it for you.');
+      }
+    };
   };
 
   /* collectible card (shared by grid + modal) */
@@ -260,6 +299,7 @@
     checkout_not_open: 'Checkout isn’t open yet, so nothing was charged.',
     not_for_sale: 'This bot isn’t available to buy right now.',
     members_only: 'This bot is for members only. Join for $4/month to unlock it.',
+    membership_required: 'Every purchase is between members. Add bots until your cart is $5 or more (that includes a free month of membership), or join for $4/month first.',
     free_bot_deal_ended: 'The free-bot deal has ended. Please refresh the page.',
     already_owned: 'You already own this bot. It’s in your console deck.',
     free_bot_already_owned: 'You already own that free bot. Pick a different one.',

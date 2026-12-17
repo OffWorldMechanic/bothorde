@@ -40,6 +40,7 @@
       return 'Too many tries in a short time. Please wait a minute and try again.';
     if (code === 'invalid_credentials' || /invalid login credentials/.test(m)) return 'Email or password is incorrect.';
     if (code === 'email_not_confirmed' || /email not confirmed/.test(m)) return 'Please confirm your email first. Check your inbox (and spam folder) for the link we sent.';
+    if (/bh_email_taken|database error saving new user|database error updating user/.test(m)) return 'An account already exists for this email address (or a version of it). Please sign in, or reset your password.';
     if (code === 'user_already_exists' || /already registered|already exists/.test(m)) return 'That email already has an account. Try signing in, or reset your password.';
     if (code === 'weak_password' || /password should|weak password|password is too short/.test(m)) return 'That password is too weak. Use at least ' + BH.MIN_PASSWORD + ' characters and avoid common passwords.';
     if (code === 'same_password' || /should be different/.test(m)) return 'Your new password must be different from the old one.';

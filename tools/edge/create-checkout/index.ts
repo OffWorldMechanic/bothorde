@@ -1,8 +1,15 @@
+// v22 (Dec 17, Ken): ALL SALES NEED MEMBERSHIP. Active members may buy anything (cheap one-off bots too). A non-member's
+//   checkout must be $5.00 or more; that purchase includes one free month of membership (granted by stripe-webhook).
+//   Otherwise -> 403 membership_required (join first). The free-month row (memberships.included_until) counts as membership.
+//   The free Easter-egg claim stays open to signed-in accounts and now emails a receipt (receipt.ts, Resend).
 // v20 (Dec 12, Ken): GROUP PACKS + EASTER EGGS in built hordes. Price comes from ONE shared formula in bh-deals.js (same file the site runs):
 //   each completed visible pack (all 5 bots among the NEW bots) costs $7 and gives 1 free bonus bot (credit capped at a standard $2 bot);
 //   the rest gets the normal tier (3+ 10%, 5+ 20%, 10+ 30%, counted on NEW bots only); buyer always gets the better of pack price vs plain tier;
 //   hidden Easter egg groups (Past Presidents, Hamilton & Schuyler) unlock when ALL their bots are owned or new: extra 10% each (owned bots count ONLY for the egg);
 //   then the member 10%; never below Stripe's 50c. A 1-bot order is allowed only when it unlocks an Easter egg. Marketplace bots are never in hordes, so seller payouts are untouched.
+// v21 (Dec 17, Ken): seller revision pricing. A past buyer on an older revision pays the bot's revision price (bots.revision_price_cents,
+//   never above the bot's price) instead of the full price; when the seller made revisions free (bots.revisions_free) there is nothing
+//   to buy (409 revision_free: the download/update gives it free).
 // v19 (Dec 11, Ken): non-members who own an OLDER revision may buy the newer revision (single bot or built horde).
 //   Owning the current latest revision still returns already_owned; members get new revisions through membership.
 // v18 (Dec 11 audit): per-account checkout throttle (20 per 10 min) -> 429 slow_down.
@@ -33,6 +40,7 @@
 // Response: { "url": "https://checkout.stripe.com/..." }
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import Stripe from "npm:stripe@17.4.0";
+import { sendReceipt } from "./receipt.ts";
 import "./bh-deals.js";   // shared pricing formula (also runs in the browser); sets globalThis.__bhDeals
 // deno-lint-ignore no-explicit-any
 const deals = (globalThis as any).__bhDeals as { EGGS: { id: string; name: string; members: string[] }[]; FREE_EGG: { members: string[] }; isFreeEgg: (slugs: string[], signedIn: boolean) => boolean; compute: (i: { items: { slug: string; cents: number }[]; owned: string[]; isMember: boolean; signedIn?: boolean }) => any };
@@ -107,9 +115,11 @@ Deno.serve(async (req) => {
   }
 
   // MEMBERSHIP (active $4 Member or $12 Seller, incl. the owner's comped Seller). Needed for members-only bots and the member 10%.
-  const { data: memRow, error: memErr } = await admin.from("memberships").select("status, current_period_end").eq("user_id", user.id).maybeSingle();
+  const { data: memRow, error: memErr } = await admin.from("memberships").select("status, current_period_end, included_until").eq("user_id", user.id).maybeSingle();
   if (memErr) return json(503, { error: "checkout_unavailable" });
-  const isMember = !!memRow && ["active", "trialing"].includes(memRow.status) && (!memRow.current_period_end || new Date(memRow.current_period_end).getTime() > Date.now());
+  const isMember = !!memRow && ((["active", "trialing"].includes(memRow.status) && (!memRow.current_period_end || new Date(memRow.current_period_end).getTime() > Date.now()))
+    || (!!memRow.included_until && new Date(memRow.included_until).getTime() > Date.now()));
+  const MIN_NON_MEMBER_CENTS = 500;   // Ken, Dec 14: a $5+ cart includes one free month of membership
 
   // PRICE FROM THE DATABASE ONLY. Only approved items can be bought.
   let name: string, priceCents: number;
@@ -117,6 +127,7 @@ Deno.serve(async (req) => {
   let packId: string | null = null;
   let customHordeId: string | null = null;
   let hordeFinal: string[] = [];
+  let revFree = false, revPrice: number | null = null;   // single-bot revision pricing (v21)
   
   // Ken, Dec 11: "They have to purchase new revision." A non-member who owns an older revision may buy the newest one.
   const ownsOlderRevision = async (id: string): Promise<boolean> => {
@@ -130,12 +141,12 @@ Deno.serve(async (req) => {
     if (key.startsWith("sk_test")) return json(403, { error: "checkout_not_open" });   // built hordes are never test items
     if (hordeSlugs.length < 1) return json(400, { error: "horde_too_small" });
     // Ken, Dec 11: horde discounts count ONLY the new bots bought in this order, never bots the buyer already owns.
-    const { data: hbots, error: hberr } = await admin.from("bots").select("id, slug, name, price_cents, members_only")
+    const { data: hbots, error: hberr } = await admin.from("bots").select("id, slug, name, price_cents, members_only, revisions_free, revision_price_cents")
       .in("slug", hordeSlugs).eq("status", "approved").eq("is_test", false).neq("category", "marketplace");
     if (hberr) return json(503, { error: "checkout_unavailable" });
     if (!isMember && (hbots ?? []).some((b: { members_only?: boolean }) => b.members_only === true)) return json(403, { error: "members_only" });
-    const bySlug = new Map<string, { id: string; slug: string; name: string; price_cents: number }>(
-      (hbots ?? []).map((b: { id: string; slug: string; name: string; price_cents: number }) => [b.slug, b]));
+    type HB = { id: string; slug: string; name: string; price_cents: number; revisions_free?: boolean; revision_price_cents?: number | null };
+    const bySlug = new Map<string, HB>((hbots ?? []).map((b: HB) => [b.slug, b]));
     const { data: hrevs, error: hrerr } = await admin.from("bot_revisions").select("bot_id, storage_path")
       .in("bot_id", (hbots ?? []).map((b: { id: string }) => b.id)).eq("status", "approved");
     if (hrerr) return json(503, { error: "checkout_unavailable" });
@@ -163,8 +174,9 @@ Deno.serve(async (req) => {
     for (const slug of hordeSlugs) {
       const b = bySlug.get(slug);
       if (!b || !deliverable.has(b.id) || !Number.isInteger(b.price_cents) || b.price_cents <= 0) { unavailable.push(slug); continue; }
-      if (ownedIds.has(b.id) && (isMember || !(await ownsOlderRevision(b.id)))) { alreadyOwned.push(slug); continue; }
-      hordeFinal.push(slug); listCents += b.price_cents; dealItems.push({ slug, cents: b.price_cents });
+      if (ownedIds.has(b.id) && (isMember || b.revisions_free === true || !(await ownsOlderRevision(b.id)))) { alreadyOwned.push(slug); continue; }
+      const c = ownedIds.has(b.id) && Number.isInteger(b.revision_price_cents) ? Math.min(b.revision_price_cents as number, b.price_cents) : b.price_cents;
+      hordeFinal.push(slug); listCents += c; dealItems.push({ slug, cents: c });
     }
     if (unavailable.length) return json(404, { error: "horde_bots_unavailable", unavailable });
     const n = hordeFinal.length;
@@ -177,6 +189,7 @@ Deno.serve(async (req) => {
       if (m.error || !m.data) return json(m.error?.code === "23505" ? 409 : 503, { error: m.error?.code === "23505" ? "already_owned" : "checkout_unavailable" });
       const inc = await admin.from("purchases").insert({ user_id: user.id, bot_id: second.id, horde_id: null, stripe_session_id: session, status: "paid", amount_cents: 0, included_with_purchase_id: m.data.id });
       if (inc.error) { await admin.from("purchases").delete().eq("id", m.data.id); return json(503, { error: "checkout_unavailable" }); }
+      try { await sendReceipt(admin, { userId: user.id, purchaseId: m.data.id, sessionKey: session, amountCents: 0 }); } catch (e) { console.error("egg receipt error", (e as Error).message); }
       return json(200, { ok: true, free_claimed: true, bot_ids: deals.FREE_EGG.members });
     }
     // Easter egg groups count the bots the buyer ALREADY owns plus the new ones (owned bots never count toward tiers or packs).
@@ -220,7 +233,7 @@ Deno.serve(async (req) => {
     name = `Your BotHorde (${n} bot${n === 1 ? "" : "s"}${dealBits.length ? `, ${dealBits.join(", ")}` : ""})`;
     priceCents = total;
   } else if (botId) {
-    const { data } = await admin.from("bots").select("name, price_cents, is_test, tier, category, designer_id, members_only").eq("id", botId).eq("status", "approved").maybeSingle();
+    const { data } = await admin.from("bots").select("name, price_cents, is_test, tier, category, designer_id, members_only, revisions_free, revision_price_cents").eq("id", botId).eq("status", "approved").maybeSingle();
     if (!data) return json(404, { error: "not_for_sale" });
     if (data.members_only === true && !isMember) return json(403, { error: "members_only" });   // members-only bots need an active $4 or $12 membership
     // TEST-KEY GUARD: while Stripe is in test mode, only the hidden test bot can be bought,
@@ -230,6 +243,8 @@ Deno.serve(async (req) => {
     const { data: rev } = await admin.from("bot_revisions").select("id").eq("bot_id", botId).eq("status", "approved").limit(1);
     if (!rev?.length) return json(404, { error: "not_for_sale" });
     name = data.name; priceCents = data.price_cents; isMarketplace = data.category === "marketplace";
+    revFree = data.revisions_free === true;
+    revPrice = Number.isInteger(data.revision_price_cents) ? Math.min(data.revision_price_cents as number, data.price_cents) : null;
     if (isMarketplace) {      // listings are only for sale while the seller holds an active Seller membership
       const { data: sm } = await admin.from("memberships").select("status, current_period_end, plan").eq("user_id", data.designer_id).maybeSingle();
       const live = !!sm && sm.plan === "seller" && ["active", "trialing"].includes(sm.status) && (!sm.current_period_end || new Date(sm.current_period_end).getTime() > Date.now());
@@ -280,8 +295,14 @@ Deno.serve(async (req) => {
     if (have?.length) {
       const revisionPurchase = !!botId && !isMember && await ownsOlderRevision(botId);
       if (!revisionPurchase) return json(409, { error: "already_owned" });
+      if (revFree) return json(409, { error: "revision_free" });           // seller made the newest revision free: update instead
+      if (revPrice !== null && revPrice >= 50) { priceCents = revPrice; name = `${name} (newest revision)`; }
     }
   }
+
+  // v22: every sale is between members. Non-members need a $5+ checkout (it includes a free month) or to join first.
+  if (!isMember && priceCents < MIN_NON_MEMBER_CENTS) return json(403, { error: "membership_required", min_cents: MIN_NON_MEMBER_CENTS });
+  const includesMonth = !isMember && priceCents >= MIN_NON_MEMBER_CENTS;
 
   const stripe = new Stripe(key, { httpClient: Stripe.createFetchHttpClient(), apiVersion: "2024-11-20.acacia" as Stripe.LatestApiVersion });
   // MEMBER 10% (Ken, Dec 10): active members get an extra 10% off every purchase, after any horde/loyalty tier.
@@ -311,7 +332,7 @@ Deno.serve(async (req) => {
       metadata,
       payment_intent_data: isMarketplace ? { metadata, transfer_group: `bh_mkt_${quoteId}` } : { metadata },
       // One paid line item at the database price (after any horde tier and member discount).
-      line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: priceCents, product_data: { name: name.slice(0, 120) } } }],
+      line_items: [{ quantity: 1, price_data: { currency: "usd", unit_amount: priceCents, product_data: { name: name.slice(0, 120), ...(includesMonth ? { description: "Includes 1 free month of BotHorde membership (does not renew)." } : {}) } } }],
       // Short terms line on the Stripe page (no dashboard setting needed; links to our terms).
       custom_text: { submit: { message: "All sales final. Report issues within 5 days. [Terms](https://bothorde.com/terms.html#refunds)" } },
       success_url: `${ORIGIN}/console.html?paid=1`,
