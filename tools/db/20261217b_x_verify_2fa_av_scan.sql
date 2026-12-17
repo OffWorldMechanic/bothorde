@@ -47,7 +47,7 @@ begin
   -- scan / review fields are written by the server only
   new.scan_verdict := null; new.scan_report := null; new.art_verdict := null; new.member_summary := null; new.card_path := null;
   new.sha256 := null; new.bot_id := null; new.notes := null; new.reviewed_at := null; new.reviewed_by := null; new.scanned_at := null;
-  new.art_files := null; new.av_verdict := null; new.av_detail := null; new.av_engine := null; new.av_scanned_at := null;
+  new.art_files := '{}'; new.av_verdict := null; new.av_detail := null; new.av_engine := null; new.av_scanned_at := null;
   -- whoever turned 2FA on must have entered the code this session (aal2)
   if exists (select 1 from auth.mfa_factors f where f.user_id = new.user_id and f.status = 'verified')
      and coalesce((select auth.jwt() ->> 'aal'), '') <> 'aal2' then
