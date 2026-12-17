@@ -10,7 +10,7 @@
   const sell = $('sellBody');
   if (!sell) return;
   const ERR = { bad_price: 'Price must be $0.50 to $200.', sellers_only: 'Selling needs an active Seller membership.', not_your_bot: 'That bot isn’t yours.',
-    not_live: 'Only live listings can be changed.', sign_in_required: 'Please sign in again.' };
+    not_live: 'Only live listings can be changed.', sign_in_required: 'Please sign in again.', bad_rev_price: 'Revision price must be $0.50 up to the bot’s price.' };
   const verLabel = (v, cl) => { const m = typeof cl === 'string' ? cl.match(/\(r(\d+\.\d+\.\d+)[,)]/) : null; return v == null ? 'older' : m ? 'r' + m[1] : 'Revision ' + v; };
   const thumb = l => { const k = (BH.byId && BH.byId(l.slug)) || (BH.STATIC_BOTS || []).find(b => b.id === l.slug); const src = (k && k.img) ? k.img.replace('-512.webp', '-256.webp') : (BH.iconUrl && BH.iconUrl(l.icon_path)) || ''; return src ? `<img src="${esc(src)}" alt="" width="64" height="64" loading="lazy" decoding="async">` : '<span></span>'; };
   let data = null, busy = false;
@@ -34,6 +34,10 @@
           <span class="sl-price"><input type="number" name="price" min="0.50" max="200" step="0.01" inputmode="decimal" value="${(l.price_cents / 100).toFixed(2)}"${dis} aria-label="Price in dollars for ${esc(l.name)}">
           <span class="fine">default ${cents(l.default_price_cents)}</span></span></label>
         <label class="sl-mo"><input type="checkbox" name="mo"${l.members_only ? ' checked' : ''}${dis}> Members only <span class="fine">(only active members can see and buy it)</span></label>
+        <label class="sl-mo"><input type="checkbox" name="revfree"${l.revisions_free ? ' checked' : ''}${dis}> Revisions free for past buyers <span class="fine">(check it to run a free-update sale; uncheck to charge again)</span></label>
+        <label class="sl-rev"${l.revisions_free ? ' hidden' : ''}>Newest revision price for past buyers (USD)
+          <span class="sl-price"><input type="number" name="revprice" min="0.50" max="200" step="0.01" inputmode="decimal" placeholder="${(l.price_cents / 100).toFixed(2)}" value="${l.revision_price_cents ? (l.revision_price_cents / 100).toFixed(2) : ''}"${dis} aria-label="Newest revision price for ${esc(l.name)}">
+          <span class="fine">blank = full price · members always update free</span></span></label>
         <div class="sl-btns"><button type="submit" class="btn small"${dis}>Save</button>${changed ? `<button type="button" class="btn ghost small" data-sl-reset="${(l.default_price_cents / 100).toFixed(2)}"${dis}>Reset to ${cents(l.default_price_cents)}</button>` : ''}</div>
         <p class="sl-msg" role="status" aria-live="polite"></p>
       </form>
@@ -83,21 +87,29 @@
     const f = r.closest('form'); f.elements.price.value = r.getAttribute('data-sl-reset');
     f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { cancelable: true }));
   });
+  sell.addEventListener('change', e => {   // show the revision price only while revisions are paid
+    const t = e.target; if (!t || t.name !== 'revfree') return;
+    const rv = t.closest('.sl-form').querySelector('.sl-rev'); if (rv) rv.hidden = t.checked;
+  });
   sell.addEventListener('submit', async e => {
     const f = e.target.closest('.sl-form'); if (!f) return;
     e.preventDefault();
     const li = f.closest('.sl-card'), msg = f.querySelector('.sl-msg'), btn = f.querySelector('button[type=submit]');
     const price = Math.round(parseFloat(f.elements.price.value) * 100), mo = f.elements.mo.checked;
+    const revFree = f.elements.revfree.checked, rv = f.elements.revprice.value.trim(), revPrice = rv ? Math.round(parseFloat(rv) * 100) : null;
     const say = (t, cls) => { msg.textContent = t; msg.className = 'sl-msg ' + (cls || ''); };
     if (!(price >= 50 && price <= 20000)) return say('Price must be $0.50 to $200.', 'bad');
+    if (!revFree && revPrice !== null && !(revPrice >= 50 && revPrice <= price)) return say('Revision price must be $0.50 up to the bot’s price.', 'bad');
     btn.disabled = true; say('Saving…');
     const sb = BH.sb && BH.sb();
     try {
       const { data: r, error } = await sb.rpc('set_my_bot_price', { p_bot_id: li.getAttribute('data-bot'), p_price_cents: price, p_members_only: mo });
       if (error || !r || !r.ok) { say(ERR[(error && error.message || '').trim()] || 'Couldn’t save. Please try again.', 'bad'); btn.disabled = false; return; }
+      const rp = await sb.rpc('set_my_bot_revision_pricing', { p_bot_id: li.getAttribute('data-bot'), p_free: revFree, p_price_cents: revFree ? null : revPrice });
+      if (rp.error || !rp.data || !rp.data.ok) { say(ERR[(rp.error && rp.error.message || '').trim()] || 'Price saved, but the revision setting didn’t. Please try again.', 'bad'); btn.disabled = false; return; }
       try { sessionStorage.removeItem('bh_catalog_v4m'); sessionStorage.removeItem('bh_catalog_v4a'); } catch (x) {}
       const l = (data.listings || []).find(x => x.bot_id === li.getAttribute('data-bot'));
-      if (l) { l.price_cents = r.price_cents; l.default_price_cents = r.default_price_cents; l.members_only = r.members_only; li.outerHTML = card(l, true); const n = document.querySelector('.sl-card[data-bot="' + l.bot_id + '"] .sl-msg'); if (n) { n.textContent = 'Saved.'; n.className = 'sl-msg ok'; } }
+      if (l) { l.price_cents = r.price_cents; l.default_price_cents = r.default_price_cents; l.members_only = r.members_only; l.revisions_free = rp.data.revisions_free; l.revision_price_cents = rp.data.revision_price_cents; li.outerHTML = card(l, true); const n = document.querySelector('.sl-card[data-bot="' + l.bot_id + '"] .sl-msg'); if (n) { n.textContent = 'Saved.'; n.className = 'sl-msg ok'; } }
     } catch (x) { say('Couldn’t save. Please try again.', 'bad'); btn.disabled = false; }
   });
   document.addEventListener('bh-sell-painted', load);

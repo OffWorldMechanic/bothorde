@@ -41,11 +41,18 @@
     const sb = BH.sb && BH.sb(); if (!sb) return;
     const M = BH.member || {};
     const { data: u } = await sb.auth.getUser(); const user = u && u.user; if (!user) return;
-    const [subs, earns, acct, logo] = await Promise.all([
+    const [subs, earns, acct, logo, lim] = await Promise.all([
       sb.from('member_submissions').select('id,bot_name,price_cents,status,member_summary,art_verdict,card_path,notes,created_at').order('created_at', { ascending: false }).limit(50),
       sb.from('seller_earnings').select('id,gross_cents,fee_cents,tax_cents,net_cents,seller_cents,status,created_at').order('created_at', { ascending: false }).limit(100),
       sb.from('seller_accounts').select('details_submitted,payouts_enabled,transfers_active').maybeSingle(),
-      sb.from('seller_logos').select('status,approved_path,notes').maybeSingle()]);
+      sb.from('seller_logos').select('status,approved_path,notes').maybeSingle(),
+      sb.rpc('my_seller_listings').then(r => r.data || {}, () => ({}))]);
+    // Ken, Dec 16: one upload waiting at a time, and at most 10 bots listed per seller account (the server enforces both).
+    const CAP = lim.listing_cap, listedN = Number(lim.listed_count || 0), pendingZip = lim.pending_zip === true;
+    const capFull = CAP != null && listedN >= CAP;
+    const capLine = CAP != null ? `<p class="fine mk-cap"><b>${listedN} of ${CAP}</b> bots listed. Each seller account can list up to ${CAP} bots for sale.</p>` : '';
+    const dropMsg = pendingZip ? '<p class="auth-note mk-wait"><b>One upload at a time.</b> Your last bot is waiting for its scan or BotHorde review. You can send the next one as soon as it’s decided.</p>'
+      : capFull ? `<p class="auth-note mk-wait"><b>You’ve reached the ${CAP}-bot limit.</b> Each seller account can list up to ${CAP} bots. Ask BotHorde to take one down if you want to list a new one.</p>` : '';
     const list = (subs.data || []).map(s => `<li class="mk-sub">${card(s.card_path)}<div><b>${esc(s.bot_name)}</b> · ${cents(s.price_cents)}
         <br><span class="mk-st mk-${esc(s.status)}">${esc(STATUS[s.status] || s.status)}</span>
         ${s.member_summary ? `<p class="fine">${esc(s.member_summary)}</p>` : ''}${s.notes ? `<p class="fine"><b>BotHorde:</b> ${esc(s.notes)}</p>` : ''}</div></li>`).join('');
@@ -67,7 +74,8 @@
       <div class="designer-menus">
         <article class="des-block">
           <h3>Drop box</h3>
-          ${M.isSeller ? `<form id="mkForm" novalidate>
+          ${M.isSeller ? capLine + dropMsg : ''}
+          ${M.isSeller && !dropMsg ? `<form id="mkForm" novalidate>
             <label for="mk-name">Bot name</label><input id="mk-name" maxlength="80" required autocomplete="off">
             <label for="mk-desc">Description</label><textarea id="mk-desc" rows="3" maxlength="2000"></textarea>
             <label for="mk-trade">Category (what the bot does)</label><select id="mk-trade">${TRADES.map(t => `<option${t === 'Other' ? ' selected' : ''}>${t}</option>`).join('')}</select>
@@ -78,7 +86,7 @@
             <label class="mk-agree"><input type="checkbox" id="mk-agree"> I’m 13 or older and I agree to these terms.</label>
             <p class="auth-note" id="mkNote" hidden role="status"></p>
             <button class="btn small pink" type="submit">Submit for scan</button></form>`
-          : `<p>Selling bots needs a <b>Seller membership ($12/month)</b>. It includes everything in the $4 Membership (free updates on bots you own, extra 10% off) plus uploading and selling your own bots. BotHorde scans and reviews every bot before it sells.</p>
+          : M.isSeller ? '' : `<p>Selling bots needs a <b>Seller membership ($12/month)</b>. It includes everything in the $4 Membership (free updates on bots you own, extra 10% off) plus uploading and selling your own bots. BotHorde scans and reviews every bot before it sells.</p>
              ${M.isMember ? '<button type="button" class="btn small pink" data-upd-upgrade>Upgrade to Seller · $12/month</button>' : '<button type="button" class="btn small pink" data-upd-join data-plan="seller">Become a Seller · $12/month</button>'}
              ${lapsed ? '<p class="fine"><b>Your listings are hidden while you are not a Seller member.</b> They go live again as soon as you rejoin. Earnings you already made are still paid out.</p>' : ''} <a class="fine" href="BOTHORDE-MEMBER-BOT-REQUIREMENTS.txt" download>Bot requirements</a>${TERMS}`}
         </article>
@@ -112,7 +120,11 @@
       if (up.error) throw new Error('up');
       await fn({ action: 'logo_submit', path });
       say('Sent. BotHorde will review your logo.'); setTimeout(paintSell, 800);
-    } catch (e) { say('Couldn’t send your logo. Only active members can add one.', 1); }
+    } catch (e) {
+      if (e && e.message === 'logo_pending') say('Your last logo is still waiting for BotHorde review. You can send a new one once it’s decided.', 1);
+      else if (e && e.message === 'logo_rejected') say('That picture didn’t pass the safety check. Try a plain PNG, JPG or WebP.', 1);
+      else say('Couldn’t send your logo. Only active members can add one.', 1);
+    }
     btn.disabled = false;
   }
   async function submit(sb, user) {
@@ -131,7 +143,13 @@
     const ins = await sb.from('member_submissions').insert({ id, user_id: user.id, bot_name: name, description: desc || null, price_cents: price, trade: ($('mk-trade').value || 'Other').slice(0, 40),
       file_path: path, file_name: fname, file_bytes: file.size, terms_accepted_at: new Date().toISOString() });
     btn.disabled = false;
-    if (ins.error) return note('mkNote', 'We couldn’t save your submission (limit 10 a day). Try again later.', 1);
+    if (ins.error) {
+      const em = String(ins.error.message || '');
+      sb.storage.from('member-submissions').remove([path]).catch(() => {});
+      if (/one_pending_zip/.test(em)) return note('mkNote', 'You already have a bot waiting for review. Send the next one once it’s decided.', 1);
+      if (/listing_limit/.test(em)) return note('mkNote', 'You’ve reached the 10-bot limit for one seller account.', 1);
+      return note('mkNote', 'We couldn’t save your submission (limit 10 a day). Try again later.', 1);
+    }
     note('mkNote', 'Submitted. Your bot is waiting for its safety scan.');
     setTimeout(paintSell, 800);
   }
@@ -169,12 +187,26 @@
       catch (e) { art.querySelector('.mk-lres').textContent = 'Couldn’t do that.'; b.disabled = false; }
     });
   }
+  /* Approve all clean (Ken, Dec 16): lists every zip that passed the scan (not "needs review") and approves every waiting logo. */
+  const bulk = $('adminBulk');
+  if (bulk) bulk.addEventListener('click', async () => {
+    const out = $('adminBulkNote');
+    if (!confirm('Approve every clean bot zip and every waiting logo now?')) return;
+    bulk.disabled = true; out.hidden = false; out.textContent = 'Approving…';
+    try {
+      const r = await fn({ action: 'admin_approve_clean' });
+      out.textContent = `Listed ${r.zips_listed} bot${r.zips_listed === 1 ? '' : 's'}, approved ${r.logos_approved} logo${r.logos_approved === 1 ? '' : 's'}.` +
+        ((r.skipped || []).length ? ' Skipped: ' + r.skipped.map(x => x.name + ' (' + x.why + ')').join('; ') : '');
+      paintLogos(); paintQueue($('adminAll') && $('adminAll').checked ? 'all' : 'queue');
+    } catch (e) { out.textContent = 'Couldn’t approve right now.'; }
+    bulk.disabled = false;
+  });
   async function paintQueue(which) {
     if (!token()) { q.innerHTML = '<p>Please <a href="login.html">sign in</a>.</p>'; return; }
     let r; try { r = await fn({ action: 'admin_queue', which }); } catch (e) { q.innerHTML = '<p>This page is for BotHorde admins only.</p>'; return; }
     const items = r.items || [];
     q.innerHTML = items.length ? items.map(s => {
-      const rep = s.scan_report || {}, gate = s.art_verdict === 'PASS' && s.price_cents >= 25 && s.price_cents <= 20000 && ['pass', 'needs_review'].includes(s.status);
+      const rep = s.scan_report || {}, gate = (s.art_verdict === 'PASS' || (!s.art_verdict && s.scan_verdict === 'PRECHECK_OK')) && s.price_cents >= 25 && s.price_cents <= 20000 && ['pass', 'needs_review'].includes(s.status);
       const finds = (rep.findings || []).slice(0, 12).map(f => `<li>${esc(f.severity || f.level || '')} ${esc(f.message || f.msg || f.rule || JSON.stringify(f))}</li>`).join('');
       return `<article class="des-block mk-q" data-id="${esc(s.id)}">${card(s.card_path)}<div>
         <h3>${esc(s.bot_name)} <span class="fine">${cents(s.price_cents)} · by ${esc(s.seller_name || 'member')}</span></h3>

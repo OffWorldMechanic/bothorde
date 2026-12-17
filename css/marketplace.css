@@ -47,3 +47,11 @@
 .mk-logo-row .sl-logo{width:64px;height:64px}
 .mk-logoq{display:flex;gap:12px;align-items:center}
 .mk-logoq img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:2px solid var(--line,#333)}
+/* Admin screens (Dec 17) */
+.ad-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ad-days select{margin-left:6px}
+[data-ad-panel][hidden]{display:none!important}
+.ad-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:12px 0}
+.ad-tile{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ad-tile b{font-size:22px}
+.ad-bar{display:inline-block;height:8px;min-width:2px;border-radius:4px;background:linear-gradient(90deg,var(--neon-m,#ff2d95),var(--neon-o,#ff7a00))}

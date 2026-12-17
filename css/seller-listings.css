@@ -36,3 +36,6 @@
 .sl-msg{font-size:12px;min-height:1em;margin:0}
 .sl-msg.bad{color:#ffb3a6}
 .sl-msg.ok{color:#c6ff7a}
+.sl-rev{display:block;font-size:13px}
+.sl-rev[hidden]{display:none!important}
+.mk-wait{display:block}

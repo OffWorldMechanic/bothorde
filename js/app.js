@@ -174,6 +174,7 @@
       <a class="logo" href="index.html" aria-label="BotHorde home"><img class="logo-img" src="images/C-wildstyle-512.png?v=202612120845" srcset="images/C-wildstyle-256.png?v=202612120845 256w, images/C-wildstyle-512.png?v=202612120845 512w" sizes="(max-width: 480px) 120px, 170px" width="512" height="259" alt="BotHorde" decoding="async"></a>
       <div class="hdr-actions">
         ${BH.signedIn() ? `<a class="btn-login" href="console.html">My horde</a>` : `<a class="btn-login" href="login.html">Log in</a>`}
+        <button type="button" class="help-btn" id="helpBtn" aria-haspopup="dialog" aria-label="Help: how BotHorde works">?<span class="hb-t"> Help</span></button>
         <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav" id="menuBtn"><span aria-hidden="true">☰</span> <span class="mb-t">Menu</span></button>
         <nav class="main" id="mainNav" aria-label="Main menu">
           ${BH.signedIn() ? link('console.html', 'My horde', 'console') : link('login.html', 'Log in', 'login')}
@@ -212,6 +213,24 @@
     /* Signed-in designers/Sellers: "Become a Designer" links become "Seller Dashboard" straight to the seller tools. */
     try {
       if (BH.signedIn() && localStorage.getItem('bh_seller_dash') === '1') document.querySelectorAll('a[href="login.html#designer"]').forEach(a => { a.href = 'console.html#sell'; a.textContent = 'Seller Dashboard'; });
+    } catch (e) {}
+    /* Help pop-up (Dec 17): js/help.js + css/help.css load on the first click only. */
+    const hb = document.getElementById('helpBtn');
+    if (hb) hb.onclick = () => {
+      if (BH.openHelp) { BH.openHelp(); return; }
+      const V = '202612170700';
+      if (!document.getElementById('helpCss')) { const l = document.createElement('link'); l.id = 'helpCss'; l.rel = 'stylesheet'; l.href = 'css/help.css?v=' + V; document.head.appendChild(l); }
+      const sc = document.createElement('script'); sc.src = 'js/help.js?v=' + V; sc.onload = () => { if (BH.openHelp) BH.openHelp(); }; document.head.appendChild(sc);
+    };
+    /* Privacy-friendly visit counter (Dec 17): one count per page per browser session, no cookies, no IP kept.
+       Skipped for Do Not Track / Global Privacy Control and on the admin page. */
+    try {
+      const pth = location.pathname.toLowerCase(), k = 'bh_pv' + pth;
+      if (page !== 'admin' && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl && /^\/[a-z0-9-]{0,40}(\.html)?$/.test(pth) && !sessionStorage.getItem(k)) {
+        sessionStorage.setItem(k, '1');
+        fetch((BH.SB_URL || 'https://zfejbroayaodtutktvvz.supabase.co') + '/rest/v1/rpc/track_view', { method: 'POST', keepalive: true, credentials: 'omit',
+          headers: { apikey: BH.SB_KEY || 'sb_publishable_3P50yY6h0tGxpL4oITNbiA_SKyWQ2FF', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_path: pth }) }).catch(() => {});
+      }
     } catch (e) {}
     const out = document.getElementById('navOut');
     if (out) out.onclick = async () => {

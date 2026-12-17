@@ -192,7 +192,7 @@
     $('designerRequest').hidden = !!p.is_designer;
     if (!p.is_designer) {
       if (p.designer_requested) {
-        $('designerRequestText').textContent = 'Your designer request is in. BotHorde will email you after review.';
+        $('designerRequestText').textContent = 'Your designer access is on. Refresh the page to see your designer tools.';
         $('form-designer-request').hidden = true;
       } else {
         $('dr-name').value = p.designer_name || '';
@@ -308,7 +308,7 @@
     try {
       const { error } = await sb.from('profiles').update({ designer_name: name, portfolio_url: url || null, designer_requested: true }).eq('id', state.user.id);
       if (error) { showNote('dr-note', 'We couldn’t save your request. Please try again.'); return; }
-      state.profile = Object.assign({}, state.profile, { designer_name: name, portfolio_url: url || null, designer_requested: true });
+      state.profile = Object.assign({}, state.profile, { designer_name: name, portfolio_url: url || null, designer_requested: true, is_designer: true });   // auto-approved on the server (Dec 17)
       renderDesigner();
     } catch (e) { showNote('dr-note', BH.authMessage(e)); }
     finally { btn.disabled = false; }

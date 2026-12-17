@@ -35,7 +35,7 @@
     if (!token() || !BH.SB_URL) return;
     try {
       const [rows, mem, sel] = await Promise.all([
-        rest('/rest/v1/my_bot_revisions?select=bot_id,slug,current_version,latest_version,latest_notes,latest_changelog,current_changelog'),
+        rest('/rest/v1/my_bot_revisions?select=bot_id,slug,current_version,latest_version,latest_notes,latest_changelog,current_changelog,revisions_free,revision_price_cents'),
         rest('/rest/v1/rpc/my_membership_active', { method: 'POST', body: '{}' }),
         rest('/rest/v1/rpc/my_seller_active', { method: 'POST', body: '{}' }).catch(() => false)
       ]);
@@ -49,7 +49,9 @@
   /* Revision status for the wheels and cards (Ken, Dec 11): a newer revision is flagged passively ("New rev").
      Non-members get a newer revision only by buying it; members can take it with their membership. Nothing updates by itself. */
   BH.hasNewRev = slug => M.rows.some(r => r.slug === slug && r.latest_version > r.current_version);
-  BH.canBuyRev = slug => !!(BH.isOwned && BH.isOwned(slug)) && !M.isMember && BH.hasNewRev(slug);
+  /* Seller revision pricing (Dec 17): a seller can make the newest revision free for past buyers (no membership needed). */
+  const freeRev = r => !!r && r.revisions_free === true;
+  BH.canBuyRev = slug => !!(BH.isOwned && BH.isOwned(slug)) && !M.isMember && BH.hasNewRev(slug) && !freeRev(M.rows.find(r => r.slug === slug));
   function paint() {
     const ups = pending();
     document.dispatchEvent(new CustomEvent('bh-revs', { detail: { newer: ups.map(r => r.slug), member: M.isMember } }));
@@ -91,12 +93,13 @@
       <div class="upd-revs"><div><span class="fine">You have</span><b>${BH.esc(label(r.current_version, r.current_changelog))}</b></div>
       <div><span class="fine">Newest</span><b>${BH.esc(label(r.latest_version, r.latest_changelog))}</b></div></div>
       ${newer ? `<p class="upd-what"><b>What changed:</b> ${BH.esc(notes(r))}</p>` : '<p>You’re on the newest revision.</p>'}
-      ${newer && !M.isMember ? `<p class="fine">Updates are included with Membership (${PRICE}).</p>` : ''}
+      ${newer && !M.isMember ? (freeRev(r) ? '<p class="fine"><b>Free update:</b> the seller made this revision free for past buyers.</p>' : `<p class="fine">Updates are included with Membership (${PRICE}).</p>`) : ''}
       <div class="upd-actions">${newer ? `<button type="button" class="btn pink" data-upd-one="${BH.esc(r.bot_id)}">Update</button><button type="button" class="btn ghost" data-upd-close>Keep current</button>` : '<button type="button" class="btn ghost" data-upd-close>Close</button>'}</div>`);
   }
 
   async function update(ids) {
-    if (!M.isMember) { sheet(joinHTML(ids ? 'Updating a bot is part of Membership.' : `${pending().length} of your bots have a newer revision.`)); return; }
+    const allFree = !!ids && ids.length > 0 && ids.every(id => freeRev(M.rows.find(r => r.bot_id === id)));
+    if (!M.isMember && !allFree) { sheet(joinHTML(ids ? 'Updating a bot is part of Membership.' : `${pending().length} of your bots have a newer revision.`)); return; }
     say('Updating…');
     try {
       const n = await rest('/rest/v1/rpc/update_my_bots', { method: 'POST', body: JSON.stringify(ids ? { p_bot_ids: ids } : {}) });

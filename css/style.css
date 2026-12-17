@@ -1068,3 +1068,7 @@ html.bh-modal-open .wheels,html.bh-modal-open .hb-stage{visibility:hidden}
 .rev-dl{min-height:44px;display:inline-flex;align-items:center}
 .rev-note{flex-basis:100%;margin:6px 0 0}
 .pack-bonus{margin:-6px 0 12px;color:var(--cyan);font-size:14px}
+/* Help button in the header (Dec 17) */
+.help-btn{background:none;border:2px solid var(--line,rgba(255,255,255,.2));color:var(--paper,#f4ede4);border-radius:999px;min-width:44px;min-height:44px;padding:6px 12px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+.help-btn:hover,.help-btn:focus-visible{border-color:var(--neon-o,#ff7a00)}
+@media (max-width:480px){.help-btn .hb-t{display:none}}
