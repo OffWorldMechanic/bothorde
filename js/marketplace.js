@@ -42,7 +42,7 @@
     const M = BH.member || {};
     const { data: u } = await sb.auth.getUser(); const user = u && u.user; if (!user) return;
     const [subs, earns, acct, logo, lim] = await Promise.all([
-      sb.from('member_submissions').select('id,bot_name,price_cents,status,member_summary,art_verdict,card_path,notes,created_at').order('created_at', { ascending: false }).limit(50),
+      sb.from('member_submissions').select('id,bot_name,price_cents,status,member_summary,art_verdict,av_verdict,card_path,notes,created_at').order('created_at', { ascending: false }).limit(50),
       sb.from('seller_earnings').select('id,gross_cents,fee_cents,tax_cents,net_cents,seller_cents,status,created_at').order('created_at', { ascending: false }).limit(100),
       sb.from('seller_accounts').select('details_submitted,payouts_enabled,transfers_active').maybeSingle(),
       sb.from('seller_logos').select('status,approved_path,notes').maybeSingle(),
@@ -54,7 +54,7 @@
     const dropMsg = pendingZip ? '<p class="auth-note mk-wait"><b>One upload at a time.</b> Your last bot is waiting for its scan or BotHorde review. You can send the next one as soon as it’s decided.</p>'
       : capFull ? `<p class="auth-note mk-wait"><b>You’ve reached the ${CAP}-bot limit.</b> Each seller account can list up to ${CAP} bots. Ask BotHorde to take one down if you want to list a new one.</p>` : '';
     const list = (subs.data || []).map(s => `<li class="mk-sub">${card(s.card_path)}<div><b>${esc(s.bot_name)}</b> · ${cents(s.price_cents)}
-        <br><span class="mk-st mk-${esc(s.status)}">${esc(STATUS[s.status] || s.status)}</span>
+        <br><span class="mk-st mk-${esc(s.status)}">${esc(STATUS[s.status] || s.status)}</span>${['pass', 'needs_review'].includes(s.status) ? ' <span class="fine">' + (s.av_verdict === 'CLEAN' ? 'Virus scan passed.' : 'Virus scan runs within about 15 minutes.') + '</span>' : ''}
         ${s.member_summary ? `<p class="fine">${esc(s.member_summary)}</p>` : ''}${s.notes ? `<p class="fine"><b>BotHorde:</b> ${esc(s.notes)}</p>` : ''}</div></li>`).join('');
     const E = earns.data || [];
     const lapsed = !M.isSeller && ((subs.data || []).some(s => s.status === 'listed') || E.length > 0);
@@ -122,6 +122,7 @@
       say('Sent. BotHorde will review your logo.'); setTimeout(paintSell, 800);
     } catch (e) {
       if (e && e.message === 'logo_pending') say('Your last logo is still waiting for BotHorde review. You can send a new one once it’s decided.', 1);
+      else if (e && e.message === 'mfa_code_required') say('Please sign out and back in with your 2FA code, then try again.', 1);
       else if (e && e.message === 'logo_rejected') say('That picture didn’t pass the safety check. Try a plain PNG, JPG or WebP.', 1);
       else say('Couldn’t send your logo. Only active members can add one.', 1);
     }
@@ -148,6 +149,9 @@
       sb.storage.from('member-submissions').remove([path]).catch(() => {});
       if (/one_pending_zip/.test(em)) return note('mkNote', 'You already have a bot waiting for review. Send the next one once it’s decided.', 1);
       if (/listing_limit/.test(em)) return note('mkNote', 'You’ve reached the 10-bot limit for one seller account.', 1);
+      if (/x_verification_required/.test(em)) return note('mkNote', 'Selling needs a verified X account. Use “Verify with X” under Account first.', 1);
+      if (/twofa_required/.test(em)) return note('mkNote', 'Selling needs two-factor sign-in. Turn it on under Account first.', 1);
+      if (/mfa_code_required/.test(em)) return note('mkNote', 'Please sign out and back in with your 2FA code, then upload again.', 1);
       return note('mkNote', 'We couldn’t save your submission (limit 10 a day). Try again later.', 1);
     }
     note('mkNote', 'Submitted. Your bot is waiting for its safety scan.');
@@ -201,22 +205,38 @@
     } catch (e) { out.textContent = 'Couldn’t approve right now.'; }
     bulk.disabled = false;
   });
+  /* Ken, Dec 15: show the level each upload reached or stopped at. Upload check -> Virus scan (ClamAV, GitHub Action) -> Policy scan -> Ken. */
+  function stages(s) {
+    const missing = /file missing/.test(s.notes || '') || s.av_detail === 'file missing';
+    const pol = s.scan_verdict, av = s.av_verdict, polBlocked = pol === 'BLOCKED', avBad = av === 'INFECTED';
+    const st = [];
+    st.push(missing ? ['bad', 'Upload check ✗', 'file missing'] : ['ok', 'Upload check ✓']);
+    st.push(avBad ? ['bad', 'Virus scan ✗', s.av_detail || 'flagged'] : av === 'CLEAN' ? ['ok', 'Virus scan ✓'] : av === 'ERROR' ? ['warn', 'Virus scan ⚠', (s.av_detail || 'error') + ', retries hourly']
+      : polBlocked || missing ? ['skip', 'Virus scan –', 'skipped'] : ['wait', 'Virus scan …', 'runs every 15 min']);
+    st.push(polBlocked ? ['bad', 'Policy scan ✗', ((rep => (rep.findings || []).map(f => f.message || f.msg).filter(Boolean).slice(0, 2).join('; '))(s.scan_report || {})) || 'blocked']
+      : pol === 'PASS' || pol === 'PRECHECK_OK' ? ['ok', 'Policy scan ✓'] : pol === 'NEEDS_REVIEW' ? ['warn', 'Policy scan ⚠', 'needs a closer look'] : ['wait', 'Policy scan …', 'waiting']);
+    const done = s.status === 'listed' ? ['ok', 'Listed'] : s.status === 'rejected' ? ['bad', 'Rejected by Ken'] : s.status === 'blocked' ? ['bad', 'Stopped'] :
+      av === 'CLEAN' && (pol === 'PASS' || pol === 'PRECHECK_OK' || pol === 'NEEDS_REVIEW') ? ['ok', 'Waiting for Ken'] : ['wait', 'Waiting for Ken', 'after both scans'];
+    st.push(done);
+    return '<p class="mk-stages">' + st.map(x => '<span class="mk-stage mk-stage-' + x[0] + '"' + (x[2] ? ' title="' + esc(x[2]) + '"' : '') + '>' + esc(x[1]) + (x[2] && x[0] !== 'ok' ? ' <small>(' + esc(x[2]) + ')</small>' : '') + '</span>').join(' → ') + '</p>';
+  }
   async function paintQueue(which) {
     if (!token()) { q.innerHTML = '<p>Please <a href="login.html">sign in</a>.</p>'; return; }
     let r; try { r = await fn({ action: 'admin_queue', which }); } catch (e) { q.innerHTML = '<p>This page is for BotHorde admins only.</p>'; return; }
     const items = r.items || [];
     q.innerHTML = items.length ? items.map(s => {
-      const rep = s.scan_report || {}, gate = (s.art_verdict === 'PASS' || (!s.art_verdict && s.scan_verdict === 'PRECHECK_OK')) && s.price_cents >= 25 && s.price_cents <= 20000 && ['pass', 'needs_review'].includes(s.status);
+      const rep = s.scan_report || {}, gate = (s.art_verdict === 'PASS' || (!s.art_verdict && s.scan_verdict === 'PRECHECK_OK')) && s.price_cents >= 25 && s.price_cents <= 20000 && ['pass', 'needs_review'].includes(s.status) && s.av_verdict === 'CLEAN';
       const finds = (rep.findings || []).slice(0, 12).map(f => `<li>${esc(f.severity || f.level || '')} ${esc(f.message || f.msg || f.rule || JSON.stringify(f))}</li>`).join('');
       return `<article class="des-block mk-q" data-id="${esc(s.id)}">${card(s.card_path)}<div>
         <h3>${esc(s.bot_name)} <span class="fine">${cents(s.price_cents)} · by ${esc(s.seller_name || 'member')}</span></h3>
         <p><span class="mk-st mk-${esc(s.status)}">${esc(STATUS[s.status] || s.status)}</span> · scan <b>${esc(s.scan_verdict || '-')}</b> · art <b>${esc(s.art_verdict || '-')}</b> · ${esc(s.file_name || '')} (${Math.round((s.file_bytes || 0) / 1024)} KB)</p>
+        ${stages(s)}
         ${s.description ? `<p class="fine">${esc(s.description)}</p>` : ''}${s.member_summary ? `<p class="fine"><b>Summary:</b> ${esc(s.member_summary)}</p>` : ''}
         ${finds ? `<details><summary>Findings</summary><ul class="fine">${finds}</ul></details>` : ''}
         <details><summary>Full report</summary><pre class="mk-pre">${esc(JSON.stringify(rep, null, 2)).slice(0, 20000)}</pre></details>
         ${s.zip_url ? `<p><a class="fine" href="${esc(s.zip_url)}" rel="noopener">Download zip</a></p>` : ''}
         ${['pass', 'needs_review', 'blocked'].includes(s.status) ? `<label class="fine">Note to member<input class="mk-notes" maxlength="2000"></label>
-        <button type="button" class="btn small pink" data-mk-dec="approve" ${gate ? '' : 'disabled title="Needs art PASS, scan pass/needs review and a $0.25-$200 price"'}>Approve and list</button>
+        <button type="button" class="btn small pink" data-mk-dec="approve" ${gate ? '' : 'disabled title="Needs virus scan clean, art PASS, scan pass/needs review and a $0.25-$200 price"'}>Approve and list</button>
         <button type="button" class="btn ghost small" data-mk-dec="reject">Reject</button>` : ''}
         <p class="auth-note" hidden role="status"></p></div></article>`;
     }).join('') : '<p class="fine">Nothing waiting for review.</p>';
@@ -242,9 +262,19 @@
     const r = await fetch(BH.SB_URL + '/rest/v1/member_listings?select=*&order=listed_at.desc&limit=200', { headers: Object.assign({ apikey: BH.SB_KEY, Accept: 'application/json' }, token() ? { Authorization: 'Bearer ' + token() } : {}), credentials: 'omit', cache: 'no-store' });
     const rows = r.ok ? await r.json() : [];
     if (BH.ratingsReady) await BH.ratingsReady;
+    const fx = $('mktSearch');
+    if (fx && rows.length) { fx.hidden = false; fx.querySelector('input').addEventListener('input', ev => {
+      const t = ev.target.value.trim().toLowerCase().replace(/^@/, ''), x = /^@/.test(ev.target.value.trim());
+      let shown = 0;
+      g.querySelectorAll('.mk-item').forEach((el, i) => { const b = rows[i] || {};
+        const hit = !t || String(b.x_handle || '').toLowerCase().includes(t) || (!x && [b.name, b.seller_name, b.trade, b.description].some(v => String(v || '').toLowerCase().includes(t)));
+        el.hidden = !hit; if (hit) shown++; });
+      const n = $('mktSearchN'); if (n) n.textContent = t ? shown + ' match' + (shown === 1 ? '' : 'es') : '';
+    }); }
     g.innerHTML = rows.length ? rows.map(b => { const o = { id: b.slug, dbId: b.bot_id, author: b.seller_name, logoPath: b.logo_path };
       return `<article class="des-block mk-item">${b.card_path ? card(b.card_path) : ''}
       <h3>${esc(b.name)}</h3><p class="mk-seller">${BH.logoHTML ? BH.logoHTML(o, 'small') : ''}<span class="fine">by ${esc(b.seller_name || 'a BotHorde member')}${b.trade ? ' · ' + esc(b.trade) : ''}</span></p>
+      ${b.x_handle ? `<p class="fine"><a class="x-badge" href="https://x.com/${esc(b.x_handle)}" rel="noopener nofollow" target="_blank" title="The seller proved they own this X account">✓ Verified on X @${esc(b.x_handle)}</a></p>` : ''}
       <p>${BH.starsLine ? BH.starsLine(o) : ''}</p>
       ${b.description ? `<p class="fine">${esc(b.description)}</p>` : ''}
       <p><span class="price big">${cents(b.price_cents)}</span> <button class="btn small pink" type="button" data-buy-bot="${esc(b.bot_id)}" data-buy-slug="${esc(b.slug)}">Buy</button></p></article>`; }).join('')

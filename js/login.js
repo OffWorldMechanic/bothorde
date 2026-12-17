@@ -109,6 +109,7 @@
       const { error } = await withCaptcha(o => sb.auth.signInWithPassword({ email, password: pass.value, options: o }));
       pass.value = '';
       if (error) { setMsg('si-error', BH.authMessage(error)); return; }
+      if (BH.mfaGate) { try { await BH.mfaGate(sb); } catch (e) {} }   // 2FA on: ask for the 6-digit code right here
       location.replace(dest());
     } catch (e) { setMsg('si-error', BH.authMessage(e)); }
     finally { pass.value = ''; busy(form, false); }

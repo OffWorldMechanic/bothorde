@@ -1,3 +1,7 @@
+// v11 (Dec 17): virus scan stage. A GitHub Action (.github/workflows/virus-scan.yml, ClamAV, no bot usage) claims pre-checked zips with
+// worker_av_claim and reports CLEAN / INFECTED / ERROR with worker_av_report; INFECTED is blocked and the file deleted. Approving (one or
+// "Approve all clean") now needs av_verdict CLEAN. Sale gate also honours the admin switches in public.site_settings: require a verified X
+// account (only while the X app secrets exist), optional blue check, optional 2FA. Seller actions need the 2FA code (aal2) when 2FA is on.
 // v10 (Dec 17): a clean submission-time prescan now lands straight in Ken's queue (status pass, scan PRECHECK_OK; Ken's eyes are the
 // art check when no box worker ran). Sale gate adds the 10-listing cap (admin exempt). One pending logo at a time.
 // New admin action admin_approve_clean: approves every clean queued zip and every pending (already pre-scanned) logo in one go.
@@ -39,6 +43,21 @@ const isSeller = async (uid: string) => {
 const LISTING_CAP = 10;   // Ken, Dec 16: max 10 bots listed for sale per seller account (Ken's admin account exempt)
 const isAdminUser = async (uid: string) => { const { data } = await admin.from("admins").select("user_id").eq("user_id", uid).maybeSingle(); return !!data; };
 const VERDICTS: Record<string, string> = { PASS: "pass", NEEDS_REVIEW: "needs_review", BLOCKED: "blocked" };
+const X_READY = () => !!Deno.env.get("X_CLIENT_ID") && !!Deno.env.get("X_CLIENT_SECRET");
+async function settings() {
+  const { data } = await admin.from("site_settings").select("key, value");
+  const m = new Map((data ?? []).map((r: { key: string; value: boolean }) => [r.key, r.value === true]));
+  return { requireX: m.get("require_x_to_sell") === true && X_READY(), requireBlue: m.get("require_blue_check") === true, require2fa: m.get("require_2fa_to_sell") === true };
+}
+async function hasVerifiedFactor(uid: string) {
+  const { data } = await admin.auth.admin.getUserById(uid);
+  return (data?.user?.factors ?? []).some((f: { status: string }) => f.status === "verified");
+}
+// Seller actions: when the user turned 2FA on, the session must have used the code (aal2).
+function jwtAal(req: Request) {
+  try { const p = (req.headers.get("Authorization") ?? "").replace(/^Bearer /, "").split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return String(JSON.parse(atob(p + "===".slice((p.length + 3) % 4))).aal ?? ""); } catch { return ""; }
+}
+const mfaOk = (user: { factors?: { status: string }[] }, req: Request) => !(user.factors ?? []).some((f) => f.status === "verified") || jwtAal(req) === "aal2";
 
 async function isWorker(req: Request) {
   const t = req.headers.get("x-worker-token") ?? "";
@@ -107,11 +126,44 @@ async function workerReport(b: Record<string, unknown>) {
   return json(200, { ok: true, status: data.status, card_path: cardPath });
 }
 
+// ---------- virus scan (GitHub Action with ClamAV) ----------
+async function workerAvClaim(b: Record<string, unknown>) {
+  const lim = Math.min(Math.max(Number(b.limit ?? 10) || 10, 1), 20);
+  const retry = new Date(Date.now() - 60 * 60e3).toISOString();
+  const { data } = await admin.from("member_submissions").select("id, file_path, file_bytes, av_verdict, av_scanned_at")
+    .in("status", ["pass", "needs_review"]).or(`av_verdict.is.null,and(av_verdict.eq.ERROR,av_scanned_at.lt.${retry})`)
+    .order("created_at").limit(lim);
+  const items = [];
+  for (const r of data ?? []) {
+    const { data: su } = await admin.storage.from("member-submissions").createSignedUrl(r.file_path, 900);
+    if (su) items.push({ id: r.id, file_bytes: r.file_bytes, download_url: su.signedUrl });
+    else await admin.from("member_submissions").update({ av_verdict: "ERROR", av_detail: "file missing", av_scanned_at: now(), updated_at: now() }).eq("id", r.id);
+  }
+  return json(200, { items });
+}
+async function workerAvReport(b: Record<string, unknown>) {
+  const id = String(b.id ?? "");
+  if (!UUID.test(id)) return json(400, { error: "bad_id" });
+  const verdict = ["CLEAN", "INFECTED", "ERROR"].includes(String(b.verdict)) ? String(b.verdict) : "ERROR";
+  const detail = typeof b.detail === "string" ? b.detail.slice(0, 500) : null;
+  const engine = typeof b.engine === "string" ? b.engine.slice(0, 120) : null;
+  const upd: Record<string, unknown> = { av_verdict: verdict, av_detail: detail, av_engine: engine, av_scanned_at: now(), updated_at: now() };
+  if (verdict === "INFECTED") {
+    upd.status = "blocked";
+    upd.member_summary = ("Our virus scan flagged your upload" + (detail ? " (" + detail + ")" : "") + ". It was removed. Please check your files and upload a clean zip.").slice(0, 2000);
+  }
+  const { data, error } = await admin.from("member_submissions").update(upd).eq("id", id).in("status", ["pass", "needs_review"]).select("id, status, file_path").maybeSingle();
+  if (error) return json(500, { error: "db_error" });
+  if (!data) return json(409, { error: "not_waiting" });
+  if (verdict === "INFECTED") await admin.storage.from("member-submissions").remove([data.file_path]);
+  return json(200, { ok: true, status: data.status });
+}
+
 // ---------- admin ----------
 async function adminQueue(b: Record<string, unknown>) {
   const which = b.which === "all" ? ["pass", "needs_review", "blocked", "rejected", "listed", "submitted", "scanning"] : ["pass", "needs_review"];
   const { data, error } = await admin.from("member_submissions")
-    .select("id, user_id, bot_name, description, price_cents, file_path, file_name, file_bytes, status, scan_verdict, art_verdict, member_summary, card_path, scan_report, notes, bot_id, created_at, scanned_at, reviewed_at")
+    .select("id, user_id, bot_name, description, price_cents, file_path, file_name, file_bytes, status, scan_verdict, art_verdict, member_summary, card_path, scan_report, notes, bot_id, created_at, scanned_at, reviewed_at, av_verdict, av_detail, av_engine, av_scanned_at")
     .in("status", which).order("created_at", { ascending: true }).limit(100);
   if (error) return json(500, { error: "db_error" });
   const ids = [...new Set((data ?? []).map((r) => r.user_id))];
@@ -146,6 +198,16 @@ async function adminDecide(b: Record<string, unknown>, reviewer: string) {
     if ((listed ?? 0) >= LISTING_CAP) blockers.push(`seller already has ${LISTING_CAP} bots listed (the limit)`);
   }
   if (!(sub.price_cents >= 25 && sub.price_cents <= 20000)) blockers.push("price must be $0.25-$200");
+  if (sub.av_verdict !== "CLEAN") blockers.push(sub.av_verdict === "INFECTED" ? "virus scan found a problem" : "virus scan has not passed yet");
+  if (!(await isAdminUser(sub.user_id))) {
+    const st = await settings();
+    if (st.requireX) {
+      const { data: xv } = await admin.from("x_verifications").select("is_blue_verified").eq("user_id", sub.user_id).maybeSingle();
+      if (!xv) blockers.push("seller has not verified an X account");
+      else if (st.requireBlue && !xv.is_blue_verified) blockers.push("seller's X account has no blue check");
+    }
+    if (st.require2fa && !(await hasVerifiedFactor(sub.user_id))) blockers.push("seller has not turned on 2FA");
+  }
   if (blockers.length) return json(409, { error: "sale_gate", blockers });
   const { data: claim } = await admin.from("member_submissions").update({ status: "approved", notes, reviewed_at: now(), reviewed_by: reviewer, updated_at: now() })
     .eq("id", id).in("status", ["pass", "needs_review"]).select("id").maybeSingle();
@@ -294,7 +356,7 @@ async function adminLogoDecide(b: Record<string, unknown>) {
 // (logos are scanned at upload and again at approval). needs_review / blocked items are never mass-approved.
 async function adminApproveClean(reviewer: string) {
   const res = { zips_listed: 0, logos_approved: 0, skipped: [] as { name: string; why: string }[] };
-  const { data: subs } = await admin.from("member_submissions").select("id, bot_name").eq("status", "pass").in("scan_verdict", ["PASS", "PRECHECK_OK"]).order("created_at").limit(25);
+  const { data: subs } = await admin.from("member_submissions").select("id, bot_name").eq("status", "pass").in("scan_verdict", ["PASS", "PRECHECK_OK"]).eq("av_verdict", "CLEAN").order("created_at").limit(25);
   for (const s of subs ?? []) {
     const r = await adminDecide({ id: s.id, decision: "approve" }, reviewer);
     const j = await r.json().catch(() => ({}));
@@ -398,6 +460,8 @@ Deno.serve(async (req) => {
       if (!(await isWorker(req))) return json(401, { error: "unauthorized" });
       if (action === "worker_prescan") return await workerPrescan(b);
       if (action === "worker_claim") return await workerClaim();
+      if (action === "worker_av_claim") return await workerAvClaim(b);
+      if (action === "worker_av_report") return await workerAvReport(b);
       if (action === "worker_report") return await workerReport(b);
       if (action === "connect_probe") {
         try { await stripe.accounts.list({ limit: 1 }); return json(200, { connect: "enabled" }); }
@@ -427,6 +491,7 @@ Deno.serve(async (req) => {
       if (action === "admin_approve_clean") return await adminApproveClean(user.id);
       return json(400, { error: "bad_action" });
     }
+    if (["logo_submit", "payouts_setup", "payouts_dashboard"].includes(action) && !mfaOk(user, req)) return json(403, { error: "mfa_code_required" });
     if (action === "logo_submit") return await logoSubmit(user.id, b);
     if (action === "payouts_status") return await payoutsStatus(user.id);
     if (action === "payouts_setup") return await payoutsSetup(user.id, user.email ?? undefined);

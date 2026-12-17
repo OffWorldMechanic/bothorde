@@ -1,0 +1,37 @@
+# Virus scan for member bot uploads (ClamAV), no bot usage needed.
+# Every 15 minutes: asks the marketplace function for zips that passed the policy prescan and still need a virus scan.
+# If nothing is waiting it stops in seconds. Results go back to Supabase; Ken sees them as stages in admin.html.
+# Secrets (Settings > Secrets and variables > Actions): BH_WORKER_TOKEN (its sha256 is in public.worker_tokens), BH_ANON_JWT.
+name: Upload virus scan
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      selftest:
+        description: "Only scan a harmless EICAR test file and a clean file (no Supabase calls)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: virus-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/av-scan-worker.py
+          sparse-checkout-cone-mode: false
+      - name: Scan waiting uploads
+        env:
+          BH_WORKER_TOKEN: ${{ secrets.BH_WORKER_TOKEN }}
+          BH_ANON_JWT: ${{ secrets.BH_ANON_JWT }}
+        run: python3 tools/av-scan-worker.py ${{ inputs.selftest && '--selftest' || '' }}

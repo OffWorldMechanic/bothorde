@@ -55,3 +55,12 @@
 .ad-tile{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .ad-tile b{font-size:22px}
 .ad-bar{display:inline-block;height:8px;min-width:2px;border-radius:4px;background:linear-gradient(90deg,var(--neon-m,#ff2d95),var(--neon-o,#ff7a00))}
+
+/* Dec 17: X badge, marketplace search, upload stages, admin seller rules */
+.x-badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#12233a;color:#9fd0ff;text-decoration:none}
+.mk-search{margin:16px 0 0}.mk-search input{min-width:min(320px,100%)}
+.mk-stages{font-size:13px;line-height:1.9}
+.mk-stage{display:inline-block;padding:1px 8px;border-radius:999px;background:#2a2320}
+.mk-stage-ok{background:#1f3a12;color:#c6ff7a}.mk-stage-bad{background:#40140f;color:#ffb3a6}.mk-stage-warn{background:#3d3110;color:#ffe08a}.mk-stage-skip{opacity:.6}
+.ad-settings{margin:16px 0}.ad-switch{display:block;margin:10px 0}.ad-settings:empty{display:none}
+.mk-item[hidden]{display:none}
