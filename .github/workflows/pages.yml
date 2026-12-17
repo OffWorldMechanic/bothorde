@@ -35,7 +35,7 @@ jobs:
           for f in ./* ./.[!.]*; do
             [ -e "$f" ] || continue
             case "$f" in
-              ./tools|./docs|./.git|./.github|./.gitignore|./preview-shots|./.DS_Store) continue ;;
+              ./_site|./tools|./docs./.git|./.github|./.gitignore|./preview-shots|./.DS_Store) continue ;;
             esac
             cp -a "$f" _site/
           done
