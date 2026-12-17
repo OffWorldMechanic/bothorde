@@ -25,6 +25,10 @@ Write plain sentences; no line over 4999 characters.
 
 2. FILE TYPES AND LIMITS
 Allowed: .md .txt .json .yaml .yml .png .jpg .webp .gif (art is checked in section 5).
+Also allowed: .webm, only for the optional group-pose animation (art/group-pose/*.webm). It must be a
+real WebM file (EBML header) and no larger than 2 MB.
+Art packages may also carry a plain-text checksum list named SHA256SUMS (no extension). Member bot
+zips do not need it; leave it out of files you upload.
 Never include: programs or scripts (.exe .dll .sh .bat .ps1 .js .py .jar .app .apk .msi .vbs .cmd), Office
 files, PDF, SVG, HTML, archives inside the zip, password-protected files, symlinks, hidden files or folders
 (names starting with a dot), or files whose real type differs from their name.
