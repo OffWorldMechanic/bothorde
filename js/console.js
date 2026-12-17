@@ -82,6 +82,19 @@
   }
   const lastDl = id => { try { return Number(localStorage.getItem('bh_dl_' + id)) || 0; } catch (e) { return 0; } };
   const setLastDl = (id, v) => { try { localStorage.setItem('bh_dl_' + id, String(v)); } catch (e) {} };
+  /* Revision you're on comes from the server (my_bot_revisions.current_version, same source as the horde bleacher),
+     so a bleacher / "Update all" update clears the deck card's green highlight too. localStorage is only a fallback. */
+  state.cur = {};
+  const onVersion = id => Number(state.cur[id]) || lastDl(id);
+  async function loadCurrent() {
+    try {
+      const rows = await q(sb.from('my_bot_revisions').select('bot_id,current_version'));
+      const cur = {};
+      rows.forEach(r => { if (Number.isInteger(r.current_version)) { cur[r.bot_id] = r.current_version; setLastDl(r.bot_id, r.current_version); } });
+      state.cur = cur;
+      return true;
+    } catch (e) { return false; }
+  }
   /* Display-only: show the release label (e.g. r1.0.6) instead of the database revision counter (e.g. r3).
      The label comes from the revision's changelog ("Security review-7 cleared (r1.0.6, ...)"), else from the
      static catalog entry for that bot (js/listings.js, Security-cleared hashes). Falls back to r<counter>. */
@@ -131,6 +144,7 @@
     hordes.forEach(h => { state.hordes[h.id] = h; });
     state.packs = {};
     try { (await q(sb.from('packs').select('id,slug,name'))).forEach(p => { state.packs[p.id] = p; }); } catch (e) { /* pack names fall back */ }
+    await loadCurrent();
     state.myBots = mine;
     state.myRevs = {};
     if (mine.length) {
@@ -153,7 +167,7 @@
     grid.innerHTML = state.owned.map(row => {
       const revs = state.revs[row.id] || [];
       const latest = revs[0];
-      const had = lastDl(row.id);
+      const had = onVersion(row.id);
       const newer = latest && had && latest.version > had;
       const art = artBot(row);
       const tr = art && art.trade ? art.trade : '';
@@ -221,6 +235,10 @@
   }
   document.addEventListener('bh-member', e => { if (e.detail && e.detail.seller) { state.sellerKnown = true; markSellerDash(true); } });
   document.addEventListener('bh-sell-painted', () => {});
+  /* Bleacher update / Update all reloads member.js, which fires bh-revs: refresh the deck from the server. */
+  let deckReady = false;
+  document.addEventListener('bh-revs', async () => { if (!deckReady) return; if (await loadCurrent()) renderDeck(); });
+  window.addEventListener('pageshow', async e => { if (e.persisted && deckReady && await loadCurrent()) renderDeck(); });
 
   function renderAll() {
     renderDeck(); renderPurchases(); renderDesigner(); tryArt();
@@ -254,6 +272,8 @@
       const url = data && typeof data.url === 'string' ? data.url : '';
       if (url.indexOf(BH.SB_URL + '/storage/v1/object/sign/bot-zips/') !== 0) { showNote('deckNote', 'Download failed. Please try again.'); return; }
       if (Number.isInteger(data.version)) setLastDl(id, data.version);
+      if (Number.isInteger(data.version)) state.cur[id] = data.version;
+      renderDeck();
       const shaEl = document.querySelector(`[data-sha-for="${id}"]`);
       if (shaEl && /^[0-9a-f]{64}$/.test(data.sha256 || '')) { shaEl.hidden = false; shaEl.textContent = 'SHA-256 of ' + relLabelForVersion(id, data.version) + ': ' + data.sha256; }
       showNote('deckNote', 'Your download is starting. The link works for 60 seconds; click Download again any time for a new one.');
@@ -408,6 +428,7 @@
       status('Some of your data couldn’t load. Please refresh, or email help@bothorde.com.');
     }
     renderAll();
+    deckReady = true;
     const target = location.hash && /^#[a-z]+$/.test(location.hash) ? document.querySelector(location.hash) : null;
     if (target) target.scrollIntoView();
   }
