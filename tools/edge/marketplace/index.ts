@@ -448,6 +448,7 @@ async function payoutsDashboard(uid: string) {
   return json(200, { url: l.url });
 }
 
+// v16 (Dec 17): Generation 3 v2.1. starter_kit serves the free Pyotr developer template (BotHorde-Template-Bot-v2.1.zip, 1-Hop Field Card, v2.1 etiquette).
 // v15 (Dec 17): Generation 3. starter_kit serves the free Pyotr developer template (BotHorde-Template-Bot-v2.0.zip, Metrics 3.0,
 // 2-hop Conscience Tree). Still sellers + admin only, still no scorecard download.
 // v14 (Dec 17): the scorecard tester zip is no longer downloadable (Ken: sellers score their zip in the Seller Dashboard Scorecard Tester,
@@ -456,7 +457,7 @@ async function payoutsDashboard(uid: string) {
 // v12 (Dec 17): starter_kit. Any signed-in user gets 60-second signed URLs for the FREE developer starter kit
 // (Guardian Template v1.2 + scorecard tester 1.1) in the private bot-zips bucket under developer-starter/. Not a bot listing: no checkout.
 const STARTER: Record<string, { path: string; name: string; sha256: string }> = {
-  template: { path: "developer-starter/v2.0/BotHorde-Template-Bot-v2.0.zip", name: "BotHorde-Template-Bot-v2.0.zip", sha256: "377fa6076f7bb3645034eca7b144dd646cbec93cbfb7b80f515a896174f940a2" },
+  template: { path: "developer-starter/v2.1/BotHorde-Template-Bot-v2.1.zip", name: "BotHorde-Template-Bot-v2.1.zip", sha256: "468ebcb98b06f19e47a6a4cf192911d3225d2b92afac86ee15d9f4a3e86f75be" },
 };
 async function starterKit(uid: string, b: Record<string, unknown>) {
   const allowed = uid === "4320720d-3934-413b-9a52-d42f6801df24" || (await isAdminUser(uid)) || (await isSeller(uid));

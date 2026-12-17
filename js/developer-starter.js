@@ -1,4 +1,4 @@
-/* BotHorde developer starter kit (Dec 17, 2026). Free Pyotr template v2.0 (Generation 3, the gentleman Russian farmer; was Guardian Template v1.2). The scorecard tester is not a download any more:
+/* BotHorde developer starter kit (Dec 17, 2026). Free Pyotr template v2.1 (Generation 3, the gentleman Russian farmer; was Guardian Template v1.2). The scorecard tester is not a download any more:
    sellers score their zip in the Scorecard Tester inside the Seller Dashboard (console.html#scorecard).
    Downloads are for sellers only (active paid Seller membership, or the admin): the marketplace function (starter_kit) returns a 60-second signed URL.
    The kit is not a bot listing and has no checkout. */
@@ -18,7 +18,7 @@
     try { const { data } = await sb.rpc('my_seller_listings'); if (data && data.is_seller === true) return true; } catch (e) {}
     return false;
   }
-  const buttons = '<p><button type="button" class="btn small pink" data-kit="template">↓ Download Pyotr template v2.0</button> <a class="btn small" href="console.html#scorecard">Open the Scorecard Tester</a></p>';
+  const buttons = '<p><button type="button" class="btn small pink" data-kit="template">↓ Download Pyotr template v2.1</button> <a class="btn small" href="console.html#scorecard">Open the Scorecard Tester</a></p>';
   async function paint() {
     if (!sb) { gate.innerHTML = signIn; return; }
     const { data } = await sb.auth.getSession();
