@@ -1,3 +1,5 @@
+// v17 (Dec 17, Ken): "membership ended" email (cancel-email.ts via Resend) on customer.subscription.deleted,
+//   once per subscription; never blocks or fails the webhook response.
 // v16 (Dec 17, Ken): the free month needs $5.00+ ACTUALLY PAID (amount_total, after the member 10%), not the list price.
 // v15 (Dec 17, Ken): a paid checkout of $5.00+ (list price, before the member 10%) includes one free month of membership
 //   (public.bh_grant_included_month: 30 days from the checkout, never shortens an existing one), and every paid purchase gets a
@@ -40,6 +42,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import Stripe from "npm:stripe@17.4.0";
 import { recordEarning, reverseForSession, restoreForSession, syncAccount, releaseForSeller } from "./payouts.ts";
 import { sendReceipt, receiptConfigured } from "./receipt.ts";
+import { sendMembershipEnded } from "./cancel-email.ts";
 console.log("bh-webhook boot: receipt email " + (receiptConfigured() ? "configured" : "NOT configured (RESEND_API_KEY missing)"));
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -242,9 +245,9 @@ function periodEnd(sub: SubLike): string | null {
   const t = sub.current_period_end ?? (sub.items?.data?.[0] as unknown as { current_period_end?: number })?.current_period_end;
   return typeof t === "number" ? new Date(t * 1000).toISOString() : null;
 }
-async function saveSub(userId: string, sub: SubLike): Promise<Response> {
+async function saveSub(userId: string, sub: SubLike, endedEvent = false): Promise<Response> {
   // Owner-level complimentary membership (memberships.comped) is never overwritten by Stripe subscription events.
-  const { data: cur } = await admin.from("memberships").select("comped").eq("user_id", userId).maybeSingle();
+  const { data: cur } = await admin.from("memberships").select("comped, status, stripe_subscription_id").eq("user_id", userId).maybeSingle();
   if (cur?.comped === true) return ok({ ignored: "comped_membership" });
   const customer = typeof sub.customer === "string" ? sub.customer : sub.customer?.id ?? null;
   const { error } = await admin.from("memberships").upsert({
@@ -253,6 +256,12 @@ async function saveSub(userId: string, sub: SubLike): Promise<Response> {
     current_period_end: periodEnd(sub), cancel_at_period_end: !!sub.cancel_at_period_end, updated_at: new Date().toISOString(),
   }, { onConflict: "user_id" });
   if (error) { console.error("membership upsert failed", sub.id, error.message); return fail(500, "db_error"); }
+  // v17: "membership ended" email, only when this subscription actually ends (was not already canceled) and it is the
+  // subscription on the member's row (a stale deleted event for an older subscription sends nothing).
+  if (endedEvent && sub.status === "canceled" && cur?.status !== "canceled" && (!cur?.stripe_subscription_id || cur.stripe_subscription_id === sub.id)) {
+    try { await sendMembershipEnded(admin, { userId, plan: sub.items?.data?.[0]?.price?.unit_amount === 1200 ? "seller" : "member", subscriptionId: sub.id }); }
+    catch (e) { console.error("membership-ended email error", sub.id, (e as Error).message); }
+  }
   return ok({ membership: sub.status });
 }
 async function membershipFromSession(s: Stripe.Checkout.Session): Promise<Response> {
@@ -269,7 +278,7 @@ async function membershipFromSession(s: Stripe.Checkout.Session): Promise<Respon
   }
   return await saveSub(userId, sub as SubLike);
 }
-async function membershipFromSub(subOrId: string | Stripe.Subscription | null | undefined): Promise<Response> {
+async function membershipFromSub(subOrId: string | Stripe.Subscription | null | undefined, endedEvent = false): Promise<Response> {
   const id = typeof subOrId === "string" ? subOrId : subOrId?.id;
   if (!id) return ok({ ignored: "no_subscription" });
   const sub = await stripe.subscriptions.retrieve(id) as SubLike;      // fresh state, never trust event ordering
@@ -279,7 +288,7 @@ async function membershipFromSub(subOrId: string | Stripe.Subscription | null | 
     userId = data?.user_id ?? "";
   }
   if (!UUID.test(userId) || sub.metadata?.kind !== "membership") return ok({ ignored: "not_a_membership" });
-  return await saveSub(userId, sub);
+  return await saveSub(userId, sub, endedEvent);
 }
 
 // charge / dispute events carry a payment_intent, not a session id: map back through Stripe.
@@ -361,8 +370,9 @@ Deno.serve(async (req) => {
       }
       case "customer.subscription.created":
       case "customer.subscription.updated":
-      case "customer.subscription.deleted":
         return await membershipFromSub(event.data.object as Stripe.Subscription);
+      case "customer.subscription.deleted":
+        return await membershipFromSub(event.data.object as Stripe.Subscription, true);
       case "invoice.payment_failed":
       case "invoice.paid":
         return await membershipFromSub((event.data.object as Stripe.Invoice).subscription as string | null);
