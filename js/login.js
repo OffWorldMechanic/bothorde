@@ -21,7 +21,7 @@
   let recovery = false;
 
   /* Where to go after sign-in: ?next=sell.html (or console.html) returns there; #designer opens the Designer studio. */
-  const NEXT_OK = { 'sell.html': 'sell.html', 'console.html': 'console.html', 'designers.html': 'designers.html', 'developer-starter.html': 'developer-starter.html' };
+  const NEXT_OK = { 'admin.html': 'admin.html', 'sell.html': 'sell.html', 'console.html': 'console.html', 'designers.html': 'designers.html', 'developer-starter.html': 'developer-starter.html' };
   function dest() {
     const n = new URLSearchParams(location.search).get('next') || '';
     const base = NEXT_OK[n.split('#')[0]] ? n.split('#')[0] : 'console.html';
@@ -58,7 +58,8 @@
   if (hashParams.get('error') || hashParams.get('error_code')) {
     status(BH.authMessage({ code: hashParams.get('error_code') || '', message: hashParams.get('error_description') || 'expired' }));
     history.replaceState(null, '', 'login.html');
-  } else if (q.get('msg') === 'signin') status('Please sign in to open your console.');
+  } else if (q.get('msg') === 'admin') status('Sign in with your BotHorde admin account to open the Admin screen.');
+  else if (q.get('msg') === 'signin') status('Please sign in to open your console.');
   else if (q.get('msg') === 'signedout') status('You’re signed out.');
   else if (q.get('msg') === 'expired') status('That link has expired or was already used. Please request a new one.');
 

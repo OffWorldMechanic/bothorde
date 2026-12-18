@@ -1,22 +1,26 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><link rel="stylesheet" href="/css/coming-soon.css?v=20261218e"><script src="/js/coming-soon.js?v=20261218e"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><link rel="stylesheet" href="/css/coming-soon.css?v=20261218f"><script src="/js/coming-soon.js?v=20261218f"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/space.css?v=202612121130"><script defer src="js/space.js?v=202612121130"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zfejbroayaodtutktvvz.supabase.co; font-src 'self'; media-src 'self'; connect-src 'self' https://zfejbroayaodtutktvvz.supabase.co; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <title>Admin — BotHorde</title>
-<meta name="description" content="BotHorde admin: review queue, site analytics and sales data.">
+<meta name="description" content="BotHorde admin: live site mode control, review queue, site analytics and sales data.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#14110f">
 <link rel="icon" href="favicon.ico?v=202612120845" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=202612120845"><link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="css/style.css?v=202612172015"><link rel="stylesheet" href="css/pages.css?v=202612121130"><link rel="stylesheet" href="css/member.css?v=202612171300">
-<link rel="stylesheet" href="css/marketplace.css?v=202612170900">
+<link rel="stylesheet" href="css/marketplace.css?v=20261218f">
 </head><body data-page="admin">
 <div id="hdr"></div>
 <main>
 <section class="phero plain" aria-labelledby="h1"><div class="phero-copy"><div class="wrap"><div>
   <p class="crumbs"><a href="index.html">BotHorde</a> / Admin</p>
   <h1 id="h1">BotHorde admin</h1>
+  <section id="adSiteMode" class="ad-mode-wrap" aria-label="Live Site Mode Control" aria-live="polite">
+    <div class="ad-mode-card"><p class="fine">Checking site mode…</p></div>
+  </section>
+  <div id="adAdminContent" hidden>
   <div class="ad-tabs" role="tablist" aria-label="Admin screens">
     <button type="button" class="btn small pink" role="tab" data-ad-tab="queue" aria-selected="true">Review queue</button>
     <button type="button" class="btn small ghost" role="tab" data-ad-tab="site" aria-selected="false">Site analytics</button>
@@ -29,13 +33,12 @@
   <p><button type="button" class="btn small pink" id="adminBulk">Approve all clean</button> <span class="fine">Lists every zip that passed both the virus scan and the policy scan (not “needs review”) and approves every waiting logo.</span></p>
   <p class="auth-note" id="adminBulkNote" hidden role="status"></p>
   </div>
+  <div data-ad-panel="queue"><div class="des-block ad-settings" id="adSettings"></div><div class="mk-queue" id="adminLogos"></div><div class="mk-queue" id="adminQueue"><p class="fine">Loading…</p></div></div>
+  <section data-ad-panel="site" hidden aria-label="Site analytics"><h2>Site analytics</h2><div id="adSite"></div></section>
+  <section data-ad-panel="sales" hidden aria-label="Sales data"><h2>Sales data</h2><div id="adSales"></div></section>
+  </div>
 </div></div></div></section>
-<div class="wrap">
-<div data-ad-panel="queue"><div class="des-block ad-settings" id="adSettings"></div><div class="mk-queue" id="adminLogos"></div><div class="mk-queue" id="adminQueue"><p class="fine">Loading…</p></div></div>
-<section data-ad-panel="site" hidden aria-label="Site analytics"><h2>Site analytics</h2><div id="adSite"></div></section>
-<section data-ad-panel="sales" hidden aria-label="Sales data"><h2>Sales data</h2><div id="adSales"></div></section>
-</div>
 </main>
 <div id="ftr"></div>
-<script src="js/data.js?v=202612172015"></script><script src="js/app.js?v=202612172015"></script><script src="js/sb.js?v=202612170630"></script><script src="js/marketplace.js?v=202612172015"></script><script src="js/admin-stats.js?v=202612170700"></script><script src="js/x-verify.js?v=202612170900"></script>
+<script src="js/data.js?v=202612172015"></script><script src="js/app.js?v=202612172015"></script><script src="js/vendor/supabase-js-2.119.2.min.js?v=20261218f"></script><script src="js/sb.js?v=202612170630"></script><script src="js/admin-site-mode.js?v=20261218f"></script><script src="js/marketplace.js?v=202612172015"></script><script src="js/admin-stats.js?v=202612170700"></script><script src="js/x-verify.js?v=202612170900"></script>
 </body></html>

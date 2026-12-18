@@ -4,6 +4,8 @@
 (function () {
   'use strict';
   const COMING_SOON_ENABLED = true;
+  const SB_URL = 'https://zfejbroayaodtutktvvz.supabase.co';
+  const SB_KEY = 'sb_publishable_3P50yY6h0tGxpL4oITNbiA_SKyWQ2FF';
   const PREVIEW_KEY = 'bh_preview';
   const INTENT_KEY = 'bh_go_intent';
   const FLAGSHIPS = [
@@ -18,6 +20,11 @@
   ];
   const root = document.documentElement;
   const path = location.pathname.replace(/\/index\.html$/, '/');
+  const isExemptPage = /^\/(admin|login|signin)(\.html)?$/i.test(path);
+  if (isExemptPage) {
+    root.classList.add('bh-preview-unlocked');
+    return;
+  }
   const botMatch = path.match(/\/bots\/([a-z0-9-]+)\.html$/);
   const isFlagshipPage = !!(botMatch && FLAGSHIPS.some(b => b.slug === botMatch[1]));
 
@@ -29,6 +36,9 @@
     preview = sessionStorage.getItem(PREVIEW_KEY) === '1';
   } catch (e) { preview = false; }
 
+  let unlockedByDb = false;
+  let ppObserver = null;
+  let ppClickBlocker = null;
   const locked = COMING_SOON_ENABLED && !preview;
   if (preview || !COMING_SOON_ENABLED) root.classList.add('bh-preview-unlocked');
   if (locked) root.classList.add(isFlagshipPage ? 'bh-profile-preview' : 'bh-gate-locked');
@@ -47,29 +57,77 @@
 
   /* ---------- Profile Preview Mode (8 flagship pages) ---------- */
   function lockBuys(scope) {
+    if (unlockedByDb) return;
     (scope || document).querySelectorAll('[data-buy-slug], [data-buy-bot]').forEach(b => {
-      if (b.tagName === 'BUTTON') { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
+      if (b.dataset.bhOrigText === undefined) b.dataset.bhOrigText = b.textContent;
+      if (b.tagName === 'BUTTON') {
+        if (b.dataset.bhOrigDisabled === undefined) b.dataset.bhOrigDisabled = b.disabled ? '1' : '0';
+        b.disabled = true; b.setAttribute('aria-disabled', 'true');
+      }
       if (b.textContent !== 'Coming January 2027') b.textContent = 'Coming January 2027';
       b.classList.add('bh-pp-locked');
     });
     (scope || document).querySelectorAll('a[href*="checkout"]').forEach(a => {
+      if (a.dataset.bhOrigHref === undefined) a.dataset.bhOrigHref = a.getAttribute('href') || '';
       a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.tabIndex = -1;
     });
   }
+  function unlockLiveSite() {
+    unlockedByDb = true;
+    root.classList.remove('bh-gate-locked', 'bh-profile-preview');
+    root.classList.add('bh-preview-unlocked');
+    const gate = document.getElementById('bh-coming-soon-gate');
+    if (gate) gate.remove();
+    if (ppObserver) { try { ppObserver.disconnect(); } catch (e) {} ppObserver = null; }
+    if (ppClickBlocker) { document.removeEventListener('click', ppClickBlocker, true); ppClickBlocker = null; }
+    const bar = document.querySelector('.bh-pp-bar');
+    if (bar) bar.remove();
+    document.querySelectorAll('.bh-pp-locked').forEach(b => {
+      if (b.dataset.bhOrigText !== undefined) b.textContent = b.dataset.bhOrigText;
+      if (b.tagName === 'BUTTON') {
+        const wasDisabled = b.dataset.bhOrigDisabled === '1';
+        b.disabled = wasDisabled;
+        if (!wasDisabled) b.removeAttribute('aria-disabled');
+      }
+      b.classList.remove('bh-pp-locked');
+    });
+    document.querySelectorAll('a[data-bh-orig-href]').forEach(a => {
+      if (a.dataset.bhOrigHref) a.setAttribute('href', a.dataset.bhOrigHref);
+      a.removeAttribute('aria-disabled');
+      a.removeAttribute('tabindex');
+    });
+  }
   function profilePreview() {
-    if (!document.body || document.querySelector('.bh-pp-bar')) return;
+    if (unlockedByDb || !document.body || document.querySelector('.bh-pp-bar')) return;
     const bar = el('div', { 'class': 'bh-pp-bar', role: 'status' }, [
       el('span', { text: '\u{1F6A7} Grand Opening \u2014 January 2027 \u00B7 Profile Preview Only' }),
       el('a', { href: '/', text: '\u2190 Back to Grand Opening' })
     ]);
     document.body.insertBefore(bar, document.body.firstChild);
     lockBuys(document);
-    const mo = new MutationObserver(() => lockBuys(document));
-    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-    document.addEventListener('click', ev => {
+    ppObserver = new MutationObserver(() => lockBuys(document));
+    ppObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    ppClickBlocker = ev => {
+      if (unlockedByDb) return;
       const t = ev.target && ev.target.closest && ev.target.closest('[data-buy-slug], [data-buy-bot], .hb-add');
       if (t) { ev.preventDefault(); ev.stopImmediatePropagation(); }
-    }, true);
+    };
+    document.addEventListener('click', ppClickBlocker, true);
+  }
+  if (locked && typeof fetch === 'function') {
+    fetch(SB_URL + '/rest/v1/site_settings?key=eq.coming_soon_enabled&select=value', {
+      method: 'GET',
+      credentials: 'omit',
+      cache: 'no-store',
+      headers: { apikey: SB_KEY, Accept: 'application/json' }
+    })
+      .then(r => (r.ok ? r.json() : null))
+      .then(rows => {
+        if (Array.isArray(rows) && rows.length && rows[0].value === false) {
+          unlockLiveSite();
+        }
+      })
+      .catch(() => {});
   }
 
   /* ---------- Grand Opening gate ---------- */
@@ -292,7 +350,7 @@
   }
 
   function start() {
-    if (!locked) return;
+    if (!locked || unlockedByDb) return;
     if (isFlagshipPage) profilePreview();
     else buildGate();
   }
