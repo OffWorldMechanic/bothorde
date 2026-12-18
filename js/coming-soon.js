@@ -148,6 +148,49 @@
     }
     return sbPromise;
   }
+  /* ---------- Cloudflare Turnstile ("I'm human" check) for the Grand Opening sign-up ----------
+     Supabase Auth requires a captchaToken. Same public site key and explicit render as js/turnstile.js. */
+  const TS_SITE_KEY = '0x4AAAAAAGemtzmVnHUYlBSx';
+  const TS_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bhCsTurnstileReady';
+  let tsWidgetId = null, tsToken = null, tsFailed = false, tsWaiters = [];
+  function tsSettle(v) { const w = tsWaiters; tsWaiters = []; w.forEach(fn => fn(v)); }
+  window.bhCsTurnstileReady = function () {
+    const box = document.getElementById('bh-cs-captcha');
+    if (!box || !window.turnstile) { tsFailed = true; tsSettle(undefined); return; }
+    try {
+      tsWidgetId = window.turnstile.render(box, {
+        sitekey: TS_SITE_KEY,
+        theme: 'dark',
+        size: 'flexible',
+        callback: t => { tsToken = t; tsFailed = false; tsSettle(t); },
+        'expired-callback': () => { tsToken = null; },
+        'timeout-callback': () => { tsToken = null; },
+        'error-callback': () => { tsToken = null; tsFailed = true; tsSettle(undefined); return true; }
+      });
+    } catch (e) { tsFailed = true; tsSettle(undefined); }
+  };
+  function tsLoad(box) {
+    if (!box || document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/"]')) return;
+    const s = document.createElement('script');
+    s.src = TS_SRC; s.async = true; s.defer = true;
+    s.onerror = () => { tsFailed = true; tsSettle(undefined); };
+    document.head.appendChild(s);
+  }
+  /* Resolves with the token, or undefined if the widget failed / timed out. */
+  function tsGetToken(ms) {
+    if (tsToken) return Promise.resolve(tsToken);
+    if (tsFailed) return Promise.resolve(undefined);
+    return new Promise(resolve => {
+      tsWaiters.push(resolve);
+      setTimeout(() => { const i = tsWaiters.indexOf(resolve); if (i !== -1) { tsWaiters.splice(i, 1); resolve(tsToken || undefined); } }, ms);
+    });
+  }
+  /* Tokens are single use: reset after every attempt. */
+  function tsReset() {
+    tsToken = null;
+    if (tsWidgetId !== null && window.turnstile) { try { window.turnstile.reset(tsWidgetId); tsFailed = false; } catch (e) {} }
+  }
+
   const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && e.length <= 254;
 
   function readIntent() { try { return JSON.parse(localStorage.getItem(INTENT_KEY) || 'null'); } catch (e) { return null; } }
@@ -254,8 +297,9 @@
     form.appendChild(intents);
     const row = el('div', { 'class': 'bh-cs-row' });
     const email = el('input', { type: 'email', id: 'bh-cs-email', name: 'email', autocomplete: 'email', inputmode: 'email', required: '', maxlength: '254', placeholder: 'you@example.com', 'aria-label': 'Email address' });
+    const captcha = el('div', { id: 'bh-cs-captcha', 'class': 'bh-cs-captcha', 'aria-label': '“I’m human” check' });
     const btn = el('button', { type: 'submit', text: 'Sign In / Join Early Access' });
-    row.appendChild(email); row.appendChild(btn);
+    row.appendChild(email); row.appendChild(captcha); row.appendChild(btn);
     form.appendChild(row);
     const msg = el('p', { 'class': 'bh-cs-msg', id: 'bh-cs-msg', role: 'status', hidden: '' });
     form.appendChild(msg);
@@ -287,20 +331,29 @@
         if (!sb) { say('We couldn\u2019t reach sign-up right now. Please try again in a moment, or email help@bothorde.com.', false); return; }
         const intent = { early_access_discounts: discounts, creator_applicant: creator, signup_source: 'grand_opening_2027' };
         saveIntent(intent);
-        const { error } = await sb.auth.signInWithOtp({
-          email: addr,
-          options: { shouldCreateUser: true, emailRedirectTo: 'https://bothorde.com/?welcome=grand-opening', data: intent }
-        });
-        if (error) { say((window.BH && BH.authMessage && BH.authMessage(error)) || 'Something went wrong. Please try again.', false); return; }
+        const captchaToken = await tsGetToken(8000);
+        if (!captchaToken && !tsFailed) { say('Please complete the “I’m human” check above first.', false); return; }
+        const options = { shouldCreateUser: true, emailRedirectTo: 'https://bothorde.com/?welcome=grand-opening', data: intent };
+        if (captchaToken) options.captchaToken = captchaToken;
+        const { error } = await sb.auth.signInWithOtp({ email: addr, options: options });
+        if (error) {
+          tsReset();
+          const m = String((error && (error.message || error.code)) || '');
+          if (/captcha/i.test(m) || (error && error.code === 'captcha_failed')) { say('Please complete the “I’m human” check above first.', false); return; }
+          say((window.BH && BH.authMessage && BH.authMessage(error)) || 'Something went wrong. Please try again.', false); return;
+        }
+        tsReset();
         form.reset();
         document.getElementById('bh-cs-discounts').checked = true;
         say('Check your email! We sent a sign-in link to ' + addr + '. Open it to confirm your spot on the Grand Opening list (check spam too).', true);
       } catch (e) {
+        tsReset();
         say('Something went wrong. Please try again in a moment.', false);
       } finally { btn.disabled = false; }
     });
 
     handleReturn(welcome);
+    tsLoad(captcha);
   }
 
   async function handleReturn(welcome) {

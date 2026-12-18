@@ -70,7 +70,9 @@ html.bh-gate-locked body { margin: 0 !important; }
 .bh-cs-intents label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid #3a445e; background: #161c2c; cursor: pointer; font-weight: 600; font-size: 15px; }
 .bh-cs-intents input { width: 18px; height: 18px; accent-color: var(--amber); margin: 0; }
 .bh-cs-intents label:has(input:checked) { border-color: var(--amber); background: #221d12; box-shadow: 0 0 12px rgba(255,176,46,.25); }
-.bh-cs-row { display: flex; gap: 10px; }
+.bh-cs-row { display: flex; flex-direction: column; gap: 10px; }
+.bh-cs-captcha { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 100%; min-height: 65px; overflow: hidden; }
+.bh-cs-captcha iframe { max-width: 100%; }
 .bh-cs-row input[type=email] { flex: 1; min-width: 0; padding: 13px 14px; border-radius: 10px; border: 1px solid #46516d; background: #0b0e17; color: #fff; font-size: 16px; }
 .bh-cs-row input[type=email]:focus { outline: 2px solid var(--cyan); border-color: var(--cyan); }
 .bh-cs-row button { padding: 13px 18px; border-radius: 10px; border: 0; cursor: pointer; font-weight: 800; font-size: 16px; color: #111; background: linear-gradient(180deg, #ffc14d, #ff9a1f); box-shadow: 0 4px 0 #a85c00; }
@@ -92,7 +94,6 @@ html.bh-gate-locked body { margin: 0 !important; }
   .bh-cs-wrap { padding: 10px 10px 0; }
   .bh-cs-frame { border-radius: 10px; }
   .bh-cs-badge { display: none; }
-  .bh-cs-row { flex-direction: column; }
   .bh-cs-signup { padding: 20px 14px; }
 }
 @media (max-width: 420px) { .bh-cs-crew { gap: 10px; } .bh-cs-card h3 { font-size: 15px; } }
