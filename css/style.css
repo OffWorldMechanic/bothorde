@@ -1072,3 +1072,11 @@ html.bh-modal-open .wheels,html.bh-modal-open .hb-stage{visibility:hidden}
 .help-btn{background:none;border:2px solid var(--line,rgba(255,255,255,.2));color:var(--paper,#f4ede4);border-radius:999px;min-width:44px;min-height:44px;padding:6px 12px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
 .help-btn:hover,.help-btn:focus-visible{border-color:var(--neon-o,#ff7a00)}
 @media (max-width:480px){.help-btn .hb-t{display:none}}
+
+/* Seller X badge on bot cards, listings and product pages (Dec 17 2026) */
+.x-badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#12233a;color:#9fd0ff;text-decoration:none;white-space:nowrap;line-height:1.4}
+a.x-badge:hover,a.x-badge:focus-visible{text-decoration:underline}
+.x-blue{display:inline-block;margin-left:3px;color:#1d9bf0;font-weight:800;font-size:13px}
+.tc-foot{flex-wrap:wrap}.tc-foot .x-badge{font-size:11px;padding:1px 7px}
+.by{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seo-seller{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}

@@ -30,6 +30,7 @@
       <li><b>No fake ratings or reviews.</b> No paying for, trading or writing your own ratings.</li>
       <li><b>All sales are final.</b> Buyers get an instant digital download. If something is wrong with a purchase, buyers contact BotHorde within 5 days of purchase so we can make it right.</li>
       <li><b>BotHorde may reject or remove</b> any bot, for any reason, before or after it lists.</li>
+      <li><b>X Verified Sellers.</b> Verify the X account you own with “Verify with X”, and your bots show a ✓ @handle badge that links to your X profile, so buyers know who made them.</li>
       <li><b>Seller logo.</b> Any logo you upload is reviewed by BotHorde first and must be yours to use. Until it is approved a placeholder shows.</li>
       <li><b>Ratings are real.</b> Only buyers who own a bot can rate it, once each. Never ask for, buy or fake ratings; we remove bots and accounts that do.</li>
       <li>Every upload is scanned for safety and art, then reviewed by BotHorde before it can sell. Price $0.50 to $200.</li></ul>`;
@@ -274,7 +275,7 @@
     g.innerHTML = rows.length ? rows.map(b => { const o = { id: b.slug, dbId: b.bot_id, author: b.seller_name, logoPath: b.logo_path };
       return `<article class="des-block mk-item">${b.card_path ? card(b.card_path) : ''}
       <h3>${esc(b.name)}</h3><p class="mk-seller">${BH.logoHTML ? BH.logoHTML(o, 'small') : ''}<span class="fine">by ${esc(b.seller_name || 'a BotHorde member')}${b.trade ? ' · ' + esc(b.trade) : ''}</span></p>
-      ${b.x_handle ? `<p class="fine"><a class="x-badge" href="https://x.com/${esc(b.x_handle)}" rel="noopener nofollow" target="_blank" title="The seller proved they own this X account">✓ Verified on X @${esc(b.x_handle)}</a></p>` : ''}
+      ${b.x_handle && BH.xBadgeHTML ? `<p class="fine">${BH.xBadgeHTML(b.x_handle, b.x_blue === true)}</p>` : ''}
       <p>${BH.starsLine ? BH.starsLine(o) : ''}</p>
       ${b.description ? `<p class="fine">${esc(b.description)}</p>` : ''}
       <p><span class="price big">${cents(b.price_cents)}</span> <button class="btn small pink" type="button" data-buy-bot="${esc(b.bot_id)}" data-buy-slug="${esc(b.slug)}">Buy</button></p></article>`; }).join('')

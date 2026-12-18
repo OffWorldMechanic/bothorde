@@ -25,7 +25,7 @@
     const b = {
       id: r.slug, dbId: r.bot_id, name: String(r.name || '').slice(0, 80), desc: String(r.description || '').slice(0, 2000),
       price: r.price_cents / 100, author: String(r.seller_name || 'a BotHorde member').slice(0, 60), trade: r.trade || '',
-      rarity: 'common', cat: 'bots', member: true, logoPath: r.logo_path || '', sub, listedAt: r.listed_at || '',
+      rarity: 'common', cat: 'bots', member: true, logoPath: r.logo_path || '', xHandle: typeof r.x_handle === 'string' ? r.x_handle : '', xBlue: r.x_blue === true, sub, listedAt: r.listed_at || '',
       cardUrl: r.card_path ? BH.iconUrl(r.card_path) : '', hasIcon: has('icon.png')
     };
     b.memberFig = uid => {
@@ -99,7 +99,7 @@
         <div class="bc-side">
           <span class="cat-tag">Member bot</span>${b.trade ? ` <span class="cat-tag trade-tag">${esc(b.trade)}</span>` : ''}
           <h3>${esc(b.name)}</h3>
-          <p class="mk-seller">${BH.logoHTML(b, 'small')}<span>Sold by <b>${esc(b.author)}</b></span></p>
+          <p class="mk-seller">${BH.logoHTML(b, 'small')}<span>Sold by <b>${esc(b.author)}</b></span>${BH.sellerXHTML && BH.sellerXHTML(b) ? ' ' + BH.sellerXHTML(b) : ''}</p>
           ${(b.desc || '').split(/\n\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p class="bc-pitch">${esc(p)}</p>`).join('')}
           <p class="req-note">${BH.grokBadge ? BH.grokBadge('requires') + ' ' + BH.grokBadge('works') : ''}</p>
           <div class="bc-foot"><span class="price big">${BH.money(b.price)}</span>${BH.checkoutBtn ? BH.checkoutBtn(Object.assign({}, b, { buyable: true, cat: 'bots' })) : ''}</div>

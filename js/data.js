@@ -38,6 +38,19 @@ BH.safeColor = c => (typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c)) ? c :
 BH.byId = id => BH.BOTS.find(b => b.id === id);
 /* Ken Fox Customs badge only on Ken's own bots (all current launch bots are his). */
 BH.isKen = b => !!b && b.author === 'Ken Fox Customs';
+/* Seller X badge (Dec 17 2026): shown only when the seller verified ownership of an X account with "Verify with X".
+   Links to that X profile; a blue check mark is added only when X reports the account as blue-verified. */
+BH.X_HANDLE_RE = /^[A-Za-z0-9_]{1,15}$/;
+BH.xBadgeHTML = function (handle, blue) {
+  handle = typeof handle === 'string' ? handle.replace(/^@/, '') : '';
+  if (!BH.X_HANDLE_RE.test(handle)) return '';
+  const h = BH.esc(handle);
+  return `<a class="x-badge" href="https://x.com/${h}" rel="noopener nofollow" target="_blank" title="This seller verified they own this X account">✓ @${h}</a>` +
+    (blue === true ? '<span class="x-blue" title="Blue check on X" aria-label="Blue check on X">✓</span>' : '');
+};
+/* BotHorde's own launch bots are sold by Ken Fox Customs, whose seller account is verified on X as @BotHorde (no blue check). */
+BH.KEN_X = { handle: 'BotHorde', blue: false };
+BH.sellerXHTML = b => !b ? '' : (b.member ? BH.xBadgeHTML(b.xHandle, b.xBlue) : (BH.isKen(b) ? BH.xBadgeHTML(BH.KEN_X.handle, BH.KEN_X.blue) : ''));
 BH.money = n => '$' + Number(n).toFixed(Number.isInteger(+n) ? 0 : 2);
 BH.STATNAMES = { guardian: ['Command', 'Routing', 'Memory'], bots: ['Know-how', 'Personality', 'Versatility'] };
 BH.stats = function (b) {

@@ -452,7 +452,7 @@
       ${b.story ? `<p class="tc-story">${BH.esc(b.story)}</p>` : ''}
       <p class="tc-desc">${BH.esc(b.desc || b.short || "")}</p>
       <p class="tc-req">${BH.grokBadge('requires')}</p>
-      <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.isKen(b) ? BH.badge(true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>
+      <div class="tc-foot"><span class="price">${BH.money(b.price)}</span>${BH.isKen(b) ? BH.badge(true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}${BH.sellerXHTML ? BH.sellerXHTML(b) : ''}</div>
     </div><span class="holo"></span></div>`;
   BH.cardHTML = b => BH.tcard(b, 'c', `role="button" tabindex="0" data-id="${BH.esc(b.id)}" aria-label="Open ${BH.esc(b.name)}"`);
 
@@ -498,7 +498,7 @@
           <span class="cat-tag ${b.cat === 'guardian' ? 'g' : ''}">${BH.esc(BH.CATS[b.cat].name)}</span>${b.membersOnly ? ' <span class="cat-tag mo-tag">Members only</span>' : ''}${b.trade ? ` <span class="cat-tag trade-tag">${BH.esc(b.trade)}</span>` : ''}${b.class ? ` <span class="cat-tag trade-tag">${BH.esc(b.class)}</span>` : ''}${b.rarityTier ? ` <span class="cat-tag trade-tag rt-${BH.esc(String(b.rarityTier).toLowerCase())}">${BH.esc(b.rarityTier)}</span>` : ''}
           <h3>${BH.esc(b.name)}</h3>
           ${b.city ? `<p class="bc-home">Home: ${BH.esc(b.city)}</p>` : ''}
-          <div class="by">${BH.isKen(b) ? BH.badge(false, true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}</div>
+          <div class="by">${BH.isKen(b) ? BH.badge(false, true) : (b.author ? `<span class="fine by-name">by ${BH.esc(b.author)}</span>` : '')}${BH.sellerXHTML && BH.sellerXHTML(b) ? ' ' + BH.sellerXHTML(b) : ''}</div>
           <p class="req-note">${BH.grokBadge('requires')} ${BH.grokBadge('works')}</p>
           ${b.story ? `<p class="bc-story">${BH.esc(b.story)}</p>` : ''}
           ${(b.desc || "").split(/\n\n+/).map(p => p.trim()).filter(Boolean).map(p => `<p class="bc-pitch">${BH.esc(p)}</p>`).join("")}
