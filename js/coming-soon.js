@@ -164,6 +164,11 @@
       el('div', {}, [el('h3', { text: t[1] }), el('p', { text: t[2] })])
     ])));
     dev.appendChild(steps);
+    const trust = el('ul', { 'class': 'bh-cs-trust', 'aria-label': 'Seller trust requirements' });
+    trust.appendChild(el('li', { 'class': 'bh-cs-trust-pill' }, [el('span', { 'class': 'bh-cs-xbadge', 'aria-hidden': 'true', text: '\u2714' }), 'X Blue Badge Verified Sellers']));
+    trust.appendChild(el('li', { 'class': 'bh-cs-trust-pill' }, [el('span', { 'aria-hidden': 'true', text: '\u{1F6E1}\uFE0F' }), 'BotHorde Inspected Files']));
+    dev.appendChild(trust);
+    dev.appendChild(el('p', { 'class': 'bh-cs-trust-note', text: 'Sellers are Blue Badge verified using X\u2019s own OAuth tool \u2014 BotHorde is independent and not affiliated with or endorsed by X or xAI. Every bot also passes BotHorde inspection before it can be listed.' }));
     const devCta = el('button', { type: 'button', 'class': 'bh-cs-dev-cta', text: 'Apply to Become a BotHorde Creator \u2193' });
     devCta.addEventListener('click', () => {
       const c = document.getElementById('bh-cs-creator');

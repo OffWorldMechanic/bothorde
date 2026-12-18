@@ -144,3 +144,8 @@ html.bh-profile-preview a[href*="checkout"] { pointer-events: none !important; o
 @media (max-width: 380px) { .bh-cs-chip { padding: 12px 10px; } }
 .bh-cs-card { position: relative; }
 .bh-cs-ver { position: absolute; top: 14px; right: 10px; padding: 3px 9px; border-radius: 999px; background: #ffb02e; color: #111; font-weight: 900; font-size: 12px; letter-spacing: .04em; box-shadow: 0 2px 8px rgba(0,0,0,.45); z-index: 2; }
+.bh-cs-trust { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0 6px; padding: 0; }
+.bh-cs-trust-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #0d1424; border: 1px solid #2f6fd6; color: #eef4ff; font-weight: 800; font-size: 14px; box-shadow: 0 0 14px rgba(29,155,240,.25); }
+.bh-cs-xbadge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #1d9bf0; color: #fff; font-size: 12px; font-weight: 900; }
+.bh-cs-trust-note { margin: 6px auto 0; max-width: 640px; color: #b9c2d6; font-size: 13px; }
+.bh-cs-trust-indep { color: #8d97ad; font-size: 12px; }
