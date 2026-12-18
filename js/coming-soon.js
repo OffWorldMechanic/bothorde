@@ -123,9 +123,6 @@
     wrap.appendChild(stage);
     wrap.appendChild(el('p', { 'class': 'bh-cs-caption' }, [el('span', { text: '\u{1F449} ' }), 'Click or tap any bot in the crew to preview their profile']));
 
-    const pills = el('ul', { 'class': 'bh-cs-pills', 'aria-label': 'Flagship bot profiles' });
-    FLAGSHIPS.forEach(b => pills.appendChild(el('li', {}, [el('a', { href: href(b.slug) }, [b.name + ' \u00B7 ', el('b', { text: b.price })])])));
-    wrap.appendChild(pills);
 
     // Animated crew
     wrap.appendChild(el('h2', { 'class': 'bh-cs-h2' }, ['Meet the crew \u2014 ', el('span', { text: 'profile previews' })]));

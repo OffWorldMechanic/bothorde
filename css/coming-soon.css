@@ -34,10 +34,6 @@ html.bh-gate-locked body { margin: 0 !important; }
 .bh-cs-sub { margin: 0 0 6px; font-size: clamp(15px, 2vw, 19px); color: #d7ddea; font-weight: 600; }
 
 /* Pills */
-.bh-cs-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 4px; padding: 0; list-style: none; }
-.bh-cs-pills a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px; border: 1px solid #3a445e; background: #161c2c; color: #eef1f7; text-decoration: none; font-size: 14px; font-weight: 600; }
-.bh-cs-pills a b { color: var(--amber); }
-.bh-cs-pills a:hover, .bh-cs-pills a:focus-visible { border-color: var(--amber); box-shadow: 0 0 14px rgba(255,176,46,.35); outline: none; }
 
 /* Animated crew */
 .bh-cs-h2 { margin: 34px 0 6px; font-size: clamp(20px, 3vw, 30px); font-weight: 800; color: #fff; }
