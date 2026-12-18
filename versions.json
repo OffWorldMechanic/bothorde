@@ -505,13 +505,15 @@
       "slug": "rocco-the-thrift-raccoon-from-reno",
       "name": "Rocco the Thrift Raccoon From Reno",
       "latest_version": "v2.1",
-      "revision": 6,
+      "revision": 7,
       "file": "BotHorde-Guardian-Rocco-v2.1.zip",
-      "released": "2026-12-17",
-      "sha256": "5e38edf6d7a5240593adab752d7564e5cf4b783c1895483c5586636f2472f78d",
+      "released": "2026-12-18",
+      "sha256": "eb22fa759d55d6043f6e4753d4515435987aa0e55ad13cd22111f3059434c0e1",
       "notes": "Version 2.1 (Generation 3): 16-line 1-Hop Field Card at the top of CONSCIENCE.md for fast reload after summaries or topic shifts, slimmer 5-line install profile, upgraded group etiquette (true zero-text silence, narrow-slice round 1, zero boilerplate sign-offs, warm-room rule), and upgraded 1:1 habits (lead with the answer, at most one single-part clarifying question, close every loop). Broadened Branch 06 triggers including everyday-budget-steals.md.",
       "url": "https://bothorde.com/bots/rocco-the-thrift-raccoon-from-reno.html",
-      "get_update": "https://bothorde.com/console.html#deck"
+      "get_update": "https://bothorde.com/console.html#deck",
+      "edition": "Gold Edition",
+      "modules": 471
     },
     {
       "slug": "rosa-delgado-chef-from-san-antonio",
