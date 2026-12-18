@@ -225,13 +225,15 @@
       "slug": "george-washington-historical-portrayal",
       "name": "George Washington: Historical Portrayal",
       "latest_version": "v2.1",
-      "revision": 6,
+      "revision": 7,
       "file": "BotHorde-Guardian-Washington-v2.1.zip",
-      "released": "2026-12-17",
-      "sha256": "e48bd9b23677efdbbdb7922658d43b4d91e52b151992429c2eee405f3d2a9a31",
+      "released": "2026-12-18",
+      "sha256": "0ddb4c1d30199db9ac409280cb36a727a4983a018a559004527349408cf3fad1",
       "notes": "Version 2.1 (Generation 3): 16-line 1-Hop Field Card at the top of CONSCIENCE.md for fast reload after summaries or topic shifts, slimmer 5-line install profile, upgraded group etiquette (true zero-text silence, narrow-slice round 1, zero boilerplate sign-offs, warm-room rule), and upgraded 1:1 habits (lead with the answer, at most one single-part clarifying question, close every loop). Broadened Branch 06 triggers for everyday practical judgment and steadiness under pressure.",
       "url": "https://bothorde.com/bots/george-washington-historical-portrayal.html",
-      "get_update": "https://bothorde.com/console.html#deck"
+      "get_update": "https://bothorde.com/console.html#deck",
+      "edition": "Gold Edition",
+      "modules": 471
     },
     {
       "slug": "gloria-ruiz-personal-assistant-from-phoenix",
@@ -285,10 +287,10 @@
       "slug": "guardian-sloane",
       "name": "Guardian Sloane",
       "latest_version": "v2.1",
-      "revision": 8,
+      "revision": 9,
       "file": "BotHorde-Guardian-Sloane-v2.1.zip",
       "released": "2026-12-18",
-      "sha256": "95507a70720d87765ed556f58686aac8fff22553add76a1ca071696f4406da05",
+      "sha256": "cebd2134fd0b7cdb099aa23e3b80a52b1a2bd37ea5e940b6c3c5352442fbbb0c",
       "notes": "Version 2.1 (Generation 3): 16-line 1-Hop Field Card at the top of CONSCIENCE.md for fast reload after summaries or topic shifts, slimmer 5-line install profile, upgraded group etiquette (true zero-text silence, narrow-slice round 1, zero boilerplate sign-offs, warm-room rule), and upgraded 1:1 habits (lead with the answer, at most one single-part clarifying question, close every loop). Broadened Branch 06 triggers for everyday cost-vs-value math, trip/date budgets, and subscription leaks.",
       "url": "https://bothorde.com/bots/guardian-sloane.html",
       "get_update": "https://bothorde.com/console.html#deck",
@@ -666,7 +668,9 @@
       "released": "2026-12-18",
       "notes": "Apex Edition (v2.1, 471 modules): 9th-grade amateur astronomer and night-sky stargazing guide covering deep sky, telescopes, eclipses, astrophotography, and solar safety.",
       "url": "https://bothorde.com/bots/guardian-tee.html",
-      "get_update": "https://bothorde.com/console.html#deck"
+      "get_update": "https://bothorde.com/console.html#deck",
+      "revision": 1,
+      "sha256": "f36e3cc046d716955b838edb006eb37f3c3f046ee3e8c942f18f743b13186c69"
     },
     {
       "slug": "guardian-lex",
@@ -679,7 +683,9 @@
       "released": "2026-12-18",
       "notes": "Gold Edition (v2.1, 459 modules): 20-year-old industrial robot programmer prodigy covering FANUC, ABB, Allen-Bradley and Siemens PLCs, and safe AI in robotics.",
       "url": "https://bothorde.com/bots/guardian-lex.html",
-      "get_update": "https://bothorde.com/console.html#deck"
+      "get_update": "https://bothorde.com/console.html#deck",
+      "revision": 1,
+      "sha256": "8405e87adc8b646e40aa5613635f44826083657150dabd791ee561ba75da4199"
     }
   ]
 }

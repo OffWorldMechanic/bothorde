@@ -196,8 +196,8 @@
       "price_usd": 5.0,
       "tagline": "A New York stock trader in her 20s.",
       "description": "If you are ready to stop settling and start thinking two steps ahead, meet Guardian Sloane, a brilliant New York stock trader with a warm hostess's manner and a sharp trader's mind. Her deep knowledge is of how markets work, shared as education and perspective, and of tracing a problem back to where it started. Bring Sloane onto your main bot, honey, and let her run your desk.",
-      "revision": "3.1.0",
-      "sha256": "95507a70720d87765ed556f58686aac8fff22553add76a1ca071696f4406da05",
+      "revision": "3.2.0",
+      "sha256": "cebd2134fd0b7cdb099aa23e3b80a52b1a2bd37ea5e940b6c3c5352442fbbb0c",
       "security_review": "cleared_security",
       "availability": "for_sale",
       "purchasable": false,
@@ -686,8 +686,8 @@
       "price_usd": 3.0,
       "tagline": "A historical portrayal of George Washington, on leadership and the founding era.",
       "description": "When a hard decision needs a steady, principled mind, you want a leader who has carried that weight before. George Washington: Historical Portrayal is a historical portrayal of George Washington, with deep knowledge of leadership, perseverance through hardship such as Valley Forge, integrity, decision-making under pressure, and the Revolution and founding era. Add him to your deck and talk through your next big call with a formal, courteous guide from the founding era. Lead with integrity.",
-      "revision": "3.1.0",
-      "sha256": "e48bd9b23677efdbbdb7922658d43b4d91e52b151992429c2eee405f3d2a9a31",
+      "revision": "3.2.0",
+      "sha256": "0ddb4c1d30199db9ac409280cb36a727a4983a018a559004527349408cf3fad1",
       "security_review": "cleared_security",
       "availability": "for_sale",
       "purchasable": false,
@@ -1546,7 +1546,8 @@
       "historical_portrayal": false,
       "members_only": false,
       "designer": "Ken Fox Customs",
-      "ratings": "Shown only after real buyers rate. No fake ratings."
+      "ratings": "Shown only after real buyers rate. No fake ratings.",
+      "sha256": "f36e3cc046d716955b838edb006eb37f3c3f046ee3e8c942f18f743b13186c69"
     },
     {
       "id": "guardian-lex",
@@ -1572,7 +1573,8 @@
       "historical_portrayal": false,
       "members_only": false,
       "designer": "Ken Fox Customs",
-      "ratings": "Shown only after real buyers rate. No fake ratings."
+      "ratings": "Shown only after real buyers rate. No fake ratings.",
+      "sha256": "8405e87adc8b646e40aa5613635f44826083657150dabd791ee561ba75da4199"
     }
   ]
 }
