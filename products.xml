@@ -116,5 +116,33 @@
       <g:google_product_category>Software &gt; Computer Software</g:google_product_category>
       <g:shipping><g:country>US</g:country><g:service>Digital delivery</g:service><g:price>0.00 USD</g:price></g:shipping>
     </item>
+    <item>
+      <g:id>guardian-tee</g:id>
+      <g:title>Guardian Tee – Bot File for Grok Bot (Digital Download)</g:title>
+      <g:description>Guardian Tee (Apex Edition, v2.1, 471 modules) is BotHorde's flagship 9th-grade amateur astronomer and stargazing guide covering stars and deep sky, the Sun with strict solar safety, Moon and eclipses, planets, telescopes, astrophotography, and orbital mechanics.</g:description>
+      <g:link>https://bothorde.com/bots/guardian-tee.html</g:link>
+      <g:image_link>https://bothorde.com/feed/guardian-tee-1500.jpg</g:image_link>
+      <g:price>20.00 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>BotHorde</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software &gt; Computer Software</g:google_product_category>
+      <g:shipping><g:country>US</g:country><g:service>Digital delivery</g:service><g:price>0.00 USD</g:price></g:shipping>
+    </item>
+    <item>
+      <g:id>guardian-lex</g:id>
+      <g:title>Guardian Lex – Bot File for Grok Bot (Digital Download)</g:title>
+      <g:description>Guardian Lex (Gold Edition, v2.1, 459 modules) is BotHorde's flagship 20-year-old industrial robot programmer prodigy covering FANUC, ABB and major industrial robot brands, Allen-Bradley and Siemens PLCs, plant-floor commissioning, and safe AI in robotics.</g:description>
+      <g:link>https://bothorde.com/bots/guardian-lex.html</g:link>
+      <g:image_link>https://bothorde.com/feed/guardian-lex-1500.jpg</g:image_link>
+      <g:price>20.00 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>BotHorde</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software &gt; Computer Software</g:google_product_category>
+      <g:shipping><g:country>US</g:country><g:service>Digital delivery</g:service><g:price>0.00 USD</g:price></g:shipping>
+    </item>
   </channel>
 </rss>

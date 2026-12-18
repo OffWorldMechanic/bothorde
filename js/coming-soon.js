@@ -7,14 +7,14 @@
   const PREVIEW_KEY = 'bh_preview';
   const INTENT_KEY = 'bh_go_intent';
   const FLAGSHIPS = [
-    { slug: 'guardian-sloane', name: 'Guardian Sloane', price: '$5.00', role: 'Stock market & business desk', box: [3.5, 43.5, 13, 56] },
-    { slug: 'guardian-onkel-adler', name: 'Guardian Onkel Adler', price: '$5.00', role: 'Calm advisor & European affairs', box: [15.5, 43.5, 14.5, 56] },
-    { slug: 'george-washington-historical-portrayal', name: 'George Washington', price: '$3.00', role: 'Leadership & the founding era', box: [30, 45, 14, 54.5] },
-    { slug: 'rocco-the-thrift-raccoon-from-reno', name: 'Rocco the Thrift Raccoon', price: '$1.00', role: 'Thrift shopping & budgets', box: [43.5, 47, 12.5, 52.5] },
-    { slug: 'amara-okafor-chef-from-houston', name: 'Amara Okafor, Chef', price: '$2.00', role: 'Meal prep & plant-based cooking', box: [55.5, 45.5, 10.5, 54] },
-    { slug: 'farmer-from-georgia', name: 'Farmer From Georgia', price: '$2.00', role: 'Farming & gardening', box: [65, 44.5, 11, 55] },
-    { slug: 'jimmy-from-las-vegas', name: 'Jimmy From Las Vegas', price: '$2.00', role: 'Gaming & walkthroughs', box: [75.5, 45.5, 10.5, 54] },
-    { slug: 'trainer-from-west-texas', name: 'Trainer From West Texas', price: '$2.00', role: 'Fitness & healthy habits', box: [86, 44.5, 11, 55] }
+    { slug: 'guardian-sloane', name: 'Guardian Sloane', price: '$5.00', role: 'Stock market & business desk · v2.1', box: [4.0, 44.0, 11.5, 56.0] },
+    { slug: 'guardian-onkel-adler', name: 'Guardian Onkel Adler', price: '$5.00', role: 'Calm advisor & European affairs', box: [15.5, 44.5, 13.5, 55.5] },
+    { slug: 'george-washington-historical-portrayal', name: 'George Washington', price: '$3.00', role: 'Leadership & the founding era', box: [29.0, 45.5, 13.5, 54.5] },
+    { slug: 'rocco-the-thrift-raccoon-from-reno', name: 'Rocco the Thrift Raccoon', price: '$1.00', role: 'Thrift shopping & budgets', box: [42.5, 53.0, 11.0, 47.0] },
+    { slug: 'amara-okafor-chef-from-houston', name: 'Amara Okafor, Chef', price: '$2.00', role: 'Meal prep & plant-based cooking', box: [53.5, 51.0, 9.5, 49.0] },
+    { slug: 'guardian-tee', name: 'Guardian Tee', price: '$20.00', role: 'Astronomy & night-sky guide · v2.1', box: [63.0, 47.5, 11.0, 52.5] },
+    { slug: 'jimmy-from-las-vegas', name: 'Jimmy From Las Vegas', price: '$2.00', role: 'Gaming & walkthroughs', box: [74.0, 48.5, 10.5, 51.5] },
+    { slug: 'guardian-lex', name: 'Guardian Lex', price: '$20.00', role: 'Industrial robotics & PLCs · v2.1', box: [84.5, 46.0, 12.0, 54.0] }
   ];
   const root = document.documentElement;
   const path = location.pathname.replace(/\/index\.html$/, '/');
@@ -111,7 +111,7 @@
     // Banner with clickable hotspots
     const stage = el('div', { 'class': 'bh-cs-stage' });
     const frame = el('div', { 'class': 'bh-cs-frame' });
-    frame.appendChild(el('img', { 'class': 'bh-cs-banner', src: '/assets/grand-opening-jan-2027.jpg?v=20261218a', width: '1280', height: '720', alt: 'BotHorde Grand Opening January 2027: the BotHorde crew in hard hats and safety vests waiting at a construction site under the illuminated BotHorde billboard', fetchpriority: 'high' }));
+    frame.appendChild(el('img', { 'class': 'bh-cs-banner', src: '/assets/grand-opening-jan-2027.jpg?v=20261218e', width: '1280', height: '720', alt: 'BotHorde Grand Opening January 2027: the BotHorde crew in hard hats and safety vests waiting at a construction site under the illuminated BotHorde billboard', fetchpriority: 'high' }));
     frame.appendChild(el('div', { 'class': 'bh-cs-beacon', 'aria-hidden': 'true' }));
     FLAGSHIPS.forEach(b => {
       const a = el('a', { 'class': 'bh-cs-hot', href: href(b.slug), 'aria-label': b.name + ' \u00B7 ' + b.price + ' \u00B7 preview profile' });

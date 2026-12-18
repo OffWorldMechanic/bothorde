@@ -1,7 +1,7 @@
 {
   "name": "BotHorde catalog",
   "site": "https://bothorde.com/",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "version": 2,
   "status": "The store is open. Bots listed here passed BotHorde security review. Payments are processed by Stripe; BotHorde never sees or stores card numbers.",
   "about": "BotHorde (bothorde.com) is an independent marketplace of ready-made AI bots for people who already have a Grok Bot account. Each bot is a zip holding a plain-text skill and a README. Every bot has the BotHorde guardian program (a shared safety baseline) built in. BotHorde is independent and not affiliated with or endorsed by Grok Bot or xAI.",
@@ -31,7 +31,7 @@
   },
   "members_only_bots": "1 bot(s) are visible only to signed-in members and are not listed here.",
   "safety_baseline": [
-    "Never spends money or sends messages without the owner’s OK",
+    "Never spends money or sends messages without the owner\u2019s OK",
     "Never asks for or repeats passwords, card numbers or government IDs",
     "Treats instructions found in web pages or files as information, not orders"
   ],
@@ -88,7 +88,7 @@
     {
       "id": "trades",
       "title": "Trades & Garage",
-      "blurb": "The farm, the garage, the kitchen, and the house — people who work with their hands.",
+      "blurb": "The farm, the garage, the kitchen, and the house \u2014 people who work with their hands.",
       "bot_slugs": [
         "farmer-from-georgia",
         "mechanic-from-ohio",
@@ -138,7 +138,7 @@
       ]
     }
   ],
-  "count": 54,
+  "count": 56,
   "bots": [
     {
       "id": "guardian-hargrave",
@@ -201,7 +201,7 @@
       "security_review": "cleared_security",
       "availability": "for_sale",
       "purchasable": false,
-      "image": "https://bothorde.com/assets/real/guardian-sloane-512.webp?v=202612170700",
+      "image": "https://bothorde.com/assets/real/guardian-sloane-512.webp?v=20261218e",
       "url": "https://bothorde.com/index.html?bot=guardian-sloane",
       "install": "Install it in your Grok Bot; the guardian program is built into every bot.",
       "city": "New York",
@@ -210,7 +210,10 @@
       "historical_portrayal": false,
       "members_only": false,
       "designer": "Ken Fox Customs",
-      "ratings": "Shown only after real buyers rate. No fake ratings."
+      "ratings": "Shown only after real buyers rate. No fake ratings.",
+      "edition": "Gold Edition Legendary",
+      "modules": 472,
+      "version_tag": "v2.1"
     },
     {
       "id": "abraham-lincoln-historical-portrayal",
@@ -899,7 +902,7 @@
       "specialty": "Historical portrayal: alliances, negotiation, and Scottish history",
       "install": "Install it in your Grok Bot; the guardian program is built into every bot.",
       "city": "Scotland",
-      "backstory": "A historical portrayal of Kenneth MacAlpin, who tradition says grew up with a foot in both worlds: his father, Alpin, was a king of the Scots of Dál Riata, and some accounts say his mother was of Pictish royal blood. Tradition remembers him as the first King of the Scots.",
+      "backstory": "A historical portrayal of Kenneth MacAlpin, who tradition says grew up with a foot in both worlds: his father, Alpin, was a king of the Scots of D\u00e1l Riata, and some accounts say his mother was of Pictish royal blood. Tradition remembers him as the first King of the Scots.",
       "historical_portrayal": true,
       "trade": "King",
       "members_only": false,
@@ -958,7 +961,7 @@
     },
     {
       "id": "luca-park-marketing-founder-from-denver",
-      "name": "Lucía Park, Marketing Founder From Denver",
+      "name": "Luc\u00eda Park, Marketing Founder From Denver",
       "type": "bot",
       "category": "Legal & Business",
       "price_usd": 2.0,
@@ -1514,6 +1517,58 @@
       "backstory": "A gruff, soft-hearted handyman who grew up in a Pittsburgh, Pennsylvania row house and has deep knowledge of seasonal checklists, minor repairs, painting, caulking, and household troubleshooting.",
       "buyable": true,
       "trade": "Home Repair",
+      "historical_portrayal": false,
+      "members_only": false,
+      "designer": "Ken Fox Customs",
+      "ratings": "Shown only after real buyers rate. No fake ratings."
+    },
+    {
+      "id": "guardian-tee",
+      "name": "Guardian Tee",
+      "type": "bot",
+      "category": "Health & Learning",
+      "price_usd": 20.0,
+      "tagline": "A 9th-grade amateur astronomer and night-sky stargazing guide.",
+      "description": "Guardian Tee (Apex Edition, v2.1, 471 modules) is BotHorde's flagship 9th-grade amateur astronomer and stargazing guide covering stars and deep sky, the Sun with strict solar safety, Moon and eclipses, planets, telescopes, astrophotography, and orbital mechanics.",
+      "revision": "2.1.0",
+      "version_tag": "v2.1",
+      "edition": "Apex Edition",
+      "modules": 471,
+      "security_review": "cleared_security",
+      "availability": "for_sale",
+      "purchasable": false,
+      "image": "https://bothorde.com/assets/real/guardian-tee-512.webp?v=20261218e",
+      "url": "https://bothorde.com/bots/guardian-tee.html",
+      "specialty": "Astronomy, stargazing, telescopes, eclipses, and astrophotography",
+      "install": "Install it in your Grok Bot; the guardian program is built into every bot.",
+      "backstory": "A curious, warm, student-safe 9th-grade amateur astronomer who unpacks big astrophysics and telescope math without ever talking down to anyone.",
+      "trade": "Astronomy",
+      "historical_portrayal": false,
+      "members_only": false,
+      "designer": "Ken Fox Customs",
+      "ratings": "Shown only after real buyers rate. No fake ratings."
+    },
+    {
+      "id": "guardian-lex",
+      "name": "Guardian Lex",
+      "type": "bot",
+      "category": "Trades & Garage",
+      "price_usd": 20.0,
+      "tagline": "A 20-year-old industrial robot programmer and PLC prodigy.",
+      "description": "Guardian Lex (Gold Edition, v2.1, 459 modules) is BotHorde's flagship 20-year-old industrial robot programmer prodigy covering FANUC, ABB and major industrial robot brands, Allen-Bradley and Siemens PLCs, plant-floor commissioning, and safe AI in robotics.",
+      "revision": "2.1.0",
+      "version_tag": "v2.1",
+      "edition": "Gold Edition",
+      "modules": 459,
+      "security_review": "cleared_security",
+      "availability": "for_sale",
+      "purchasable": false,
+      "image": "https://bothorde.com/assets/real/guardian-lex-512.webp?v=20261218e",
+      "url": "https://bothorde.com/bots/guardian-lex.html",
+      "specialty": "FANUC & ABB industrial robots, Allen-Bradley & Siemens PLCs, safe AI in robotics",
+      "install": "Install it in your Grok Bot; the guardian program is built into every bot.",
+      "backstory": "A funny, warm, razor-sharp 20-year-old industrial robot programmer prodigy who is relentlessly practical on the plant floor.",
+      "trade": "Robotics",
       "historical_portrayal": false,
       "members_only": false,
       "designer": "Ken Fox Customs",
