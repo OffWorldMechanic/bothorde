@@ -139,6 +139,7 @@
       bay.appendChild(v);
       bay.appendChild(el('img', { 'class': 'bh-cs-poster', src: poster, alt: '', loading: 'lazy', decoding: 'async' }));
       card.appendChild(bay);
+      card.appendChild(el('span', { 'class': 'bh-cs-ver', text: 'v2.1' }));
       card.appendChild(el('h3', { text: b.name }));
       card.appendChild(el('p', { 'class': 'bh-cs-role', text: b.role }));
       card.appendChild(el('span', { 'class': 'bh-cs-price', text: b.price }));
@@ -147,17 +148,32 @@
     });
     wrap.appendChild(crew);
 
-    // Teasers
-    wrap.appendChild(el('h2', { 'class': 'bh-cs-h2' }, ['What\u2019s coming ', el('span', { text: 'to BotHorde' })]));
-    const teasers = el('div', { 'class': 'bh-cs-teasers' });
+    // Developer & creator spotlight
+    const dev = el('section', { 'class': 'bh-cs-dev', 'aria-labelledby': 'bh-cs-dev-h' });
+    dev.appendChild(el('p', { 'class': 'bh-cs-dev-kicker', text: 'Two-Sided Marketplace \u00B7 Developers & Creators' }));
+    dev.appendChild(el('h2', { id: 'bh-cs-dev-h', text: 'Buy Bots. Build Bots. Sell Yours.' }));
+    dev.appendChild(el('img', { 'class': 'bh-cs-dev-img', src: '/assets/developer-template-workshop.jpg?v=20261218c', width: '1280', height: '720', loading: 'lazy', decoding: 'async', alt: 'Guardian Sloane, Guardian Onkel Adler and Rocco the Thrift Raccoon customizing a blank mannequin-style template bot on a lit workshop pedestal' }));
+    const steps = el('ul', { 'class': 'bh-cs-chips' });
     [
-      ['\u{1F6E0}\uFE0F', 'Built Different', 'Real installable BotHorde character files with deep knowledge, built-in skills, distinct voices, and guardrails for your Grok Bot \u2014 not flimsy one-line prompts.'],
-      ['\u{1F393}', 'Customize & Teach', 'Start from a BotHorde template bot, customize it, and teach it your own specialty, workflow, or craft.'],
-      ['\u{1F3EA}', 'List & Sell on the Marketplace', 'Turn what you built into a BotHorde listing and put it up for sale when our Accessories Marketplace opens in January 2027.']
-    ].forEach(t => teasers.appendChild(el('div', { 'class': 'bh-cs-teaser' }, [
-      el('div', { 'class': 'bh-cs-ico', 'aria-hidden': 'true', text: t[0] }), el('h3', { text: t[1] }), el('p', { text: t[2] })
+      ['\u{1F9E9}', 'Free Template Bot & Tools', 'Default template + tools for custom personality & skill files.'],
+      ['\u{1F6E0}\uFE0F', 'Guided Customization', 'Step-by-step instructions to teach your bot deep knowledge.'],
+      ['\u{1F4B5}', 'Name Your Price', 'Sell at any price per config download once it passes BotHorde inspection.'],
+      ['\u{1F504}', 'Play Both Sides', 'Collect bots, sell your own, or do both.']
+    ].forEach(t => steps.appendChild(el('li', { 'class': 'bh-cs-chip' }, [
+      el('span', { 'class': 'bh-cs-chip-ico', 'aria-hidden': 'true', text: t[0] }),
+      el('div', {}, [el('h3', { text: t[1] }), el('p', { text: t[2] })])
     ])));
-    wrap.appendChild(teasers);
+    dev.appendChild(steps);
+    const devCta = el('button', { type: 'button', 'class': 'bh-cs-dev-cta', text: 'Apply to Become a BotHorde Creator \u2193' });
+    devCta.addEventListener('click', () => {
+      const c = document.getElementById('bh-cs-creator');
+      if (c) { c.checked = true; c.dispatchEvent(new Event('change')); }
+      const cardEl = document.querySelector('.bh-cs-signup');
+      if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const em = document.getElementById('bh-cs-email'); if (em) setTimeout(() => em.focus({ preventScroll: true }), 450);
+    });
+    dev.appendChild(devCta);
+    wrap.appendChild(dev);
 
     // Sign-up card
     const card = el('section', { 'class': 'bh-cs-signup', 'aria-labelledby': 'bh-cs-signup-h' });
