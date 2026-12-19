@@ -150,3 +150,8 @@ html.bh-profile-preview a[href*="checkout"] { pointer-events: none !important; o
 .bh-cs-xbadge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #1d9bf0; color: #fff; font-size: 12px; font-weight: 900; }
 .bh-cs-trust-note { margin: 6px auto 0; max-width: 640px; color: #b9c2d6; font-size: 13px; }
 .bh-cs-trust-indep { color: #8d97ad; font-size: 12px; }
+
+/* iOS Safari icon fix (Dec 19 2026): crew media always keeps its own 1:2 aspect and never stretches. */
+.bh-cs-bay video, .bh-cs-bay img { object-fit: contain; object-position: bottom center; max-width: 100%; max-height: 100%; }
+.bh-cs-bay.bh-cs-novideo img.bh-cs-poster { object-fit: contain; }
+.bh-cs-frame img.bh-cs-banner, .bh-cs-dev-img { height: auto; max-width: 100%; object-fit: contain; }

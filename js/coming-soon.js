@@ -229,16 +229,37 @@
     wrap.appendChild(el('h2', { 'class': 'bh-cs-h2' }, ['Meet the crew \u2014 ', el('span', { text: 'profile previews' })]));
     wrap.appendChild(el('p', { 'class': 'bh-cs-lead', text: 'Take a look around before opening day. Profiles and prices are open for preview; buying and downloads open January 2027.' }));
     const crew = el('div', { 'class': 'bh-cs-crew' });
+    /* Safari / iOS (every iPhone browser is WebKit) and touch phones can't show the alpha channel of the
+       VP9 alpha WebM crew loops: the transparent backdrop renders as a stretched, opaque smear.
+       There, show the animated WebP (alpha) crew loop in the <img> instead (same rule as js/flagship.js). */
+    const ua = navigator.userAgent || '';
+    const webkit = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || /^((?!chrome|android|crios|fxios|edg|opr).)*safari/i.test(ua);
+    let coarse = false;
+    try { coarse = /Android|Mobile/i.test(ua) || matchMedia('(pointer:coarse)').matches; } catch (e) {}
+    let vp9 = false;
+    try { const t = document.createElement('video'); vp9 = !!(t.canPlayType && t.canPlayType('video/webm; codecs="vp9"')); } catch (e) {}
+    let reduceMotion = false;
+    try { reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    const useWebpLoop = !reduceMotion && (!vp9 || webkit || coarse);
+    const useStill = !vp9 || webkit || coarse;
     FLAGSHIPS.forEach(b => {
       const card = el('a', { 'class': 'bh-cs-card', href: href(b.slug) });
       const bay = el('div', { 'class': 'bh-cs-bay' });
       const poster = '/assets/group/' + b.slug + '-poster.webp';
-      const v = el('video', { autoplay: '', loop: '', muted: '', playsinline: '', preload: 'metadata', poster: poster, 'aria-hidden': 'true', tabindex: '-1' });
-      v.muted = true;
-      v.appendChild(el('source', { src: '/assets/group/' + b.slug + '.webm', type: 'video/webm' }));
-      v.addEventListener('error', () => bay.classList.add('bh-cs-novideo'));
-      bay.appendChild(v);
-      bay.appendChild(el('img', { 'class': 'bh-cs-poster', src: poster, alt: '', loading: 'lazy', decoding: 'async' }));
+      if (useStill) {
+        bay.classList.add('bh-cs-novideo');
+        const still = useWebpLoop ? '/assets/group/' + b.slug + '.webp' : poster;
+        const im = el('img', { 'class': 'bh-cs-poster', src: still, width: '512', height: '1024', alt: '', decoding: 'async' });
+        if (useWebpLoop) im.addEventListener('error', () => { im.src = poster; });
+        bay.appendChild(im);
+      } else {
+        const v = el('video', { autoplay: '', loop: '', muted: '', playsinline: '', preload: 'metadata', poster: poster, width: '512', height: '1024', 'aria-hidden': 'true', tabindex: '-1' });
+        v.muted = true;
+        v.appendChild(el('source', { src: '/assets/group/' + b.slug + '.webm', type: 'video/webm' }));
+        v.addEventListener('error', () => bay.classList.add('bh-cs-novideo'));
+        bay.appendChild(v);
+        bay.appendChild(el('img', { 'class': 'bh-cs-poster', src: poster, width: '512', height: '1024', alt: '', loading: 'lazy', decoding: 'async' }));
+      }
       card.appendChild(bay);
       card.appendChild(el('span', { 'class': 'bh-cs-ver', text: 'v2.1' }));
       card.appendChild(el('h3', { text: b.name }));
