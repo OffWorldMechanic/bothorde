@@ -41,7 +41,8 @@
   let ppClickBlocker = null;
   const locked = COMING_SOON_ENABLED && !preview;
   if (preview || !COMING_SOON_ENABLED) root.classList.add('bh-preview-unlocked');
-  if (locked) root.classList.add(isFlagshipPage ? 'bh-profile-preview' : 'bh-gate-locked');
+  /* Dec 24 2026: whole public site hidden behind the Earth globe (bot pages included). */
+  if (locked) root.classList.add('bh-gate-locked', 'bh-earth');
 
   function el(tag, attrs, children) {
     const n = document.createElement(tag);
@@ -423,10 +424,219 @@
     }
   }
 
+
+  /* ---------- Earth globe overlay (Dec 24 2026): only a slowly rotating 3D Earth on deep space ---------- */
+  let earthStop = null;
+  const earthTeardownOrig = unlockLiveSite;
+  unlockLiveSite = function () {
+    if (earthStop) { try { earthStop(); } catch (e) {} earthStop = null; }
+    earthTeardownOrig();
+    root.classList.remove('bh-earth');
+  };
+  function buildEarthGlobe() {
+    if (unlockedByDb || !document.body || document.getElementById('bh-coming-soon-gate')) return;
+    const gate = el('div', { id: 'bh-coming-soon-gate', 'class': 'bh-earth-gate', 'aria-hidden': 'true' });
+    const canvas = el('canvas', { 'class': 'bh-earth-canvas' });
+    gate.appendChild(canvas);
+    document.body.appendChild(gate);
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const PERIOD = reduce ? 600 : 52; /* seconds per full rotation */
+    const TILT = 23.4 * Math.PI / 180;
+    const R = 0.40; /* globe radius as fraction of half the shorter viewport side */
+    let raf = 0, stopped = false, t0 = performance.now(), lastDraw = 0;
+    const angleAt = now => ((now - t0) / 1000) * (2 * Math.PI / PERIOD) + 1.9;
+    function size() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(gate.clientWidth * dpr)), h = Math.max(1, Math.round(gate.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; return true; }
+      return false;
+    }
+    size();
+    const img = new Image();
+    img.decoding = 'async';
+    let draw = () => {};
+    function loop(now) {
+      if (stopped) return;
+      raf = requestAnimationFrame(loop);
+      if (reduce && now - lastDraw < 250) return;
+      lastDraw = now;
+      draw(angleAt(now));
+    }
+    function onResize() { size(); if (!stopped) draw(angleAt(performance.now())); }
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    earthStop = function () {
+      stopped = true;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+      gate.remove();
+    };
+
+    /* ---- 2D canvas fallback (no WebGL): per-pixel sphere mapping on a small buffer, upscaled smoothly ---- */
+    function start2D() {
+      if (stopped) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      let tw = 0, th = 0, tex = null;
+      try {
+        const tc = document.createElement('canvas');
+        tw = img.naturalWidth || 0; th = img.naturalHeight || 0;
+        if (tw && th) { tc.width = tw; tc.height = th; const tctx = tc.getContext('2d'); tctx.drawImage(img, 0, 0); tex = tctx.getImageData(0, 0, tw, th).data; }
+      } catch (e) { tex = null; }
+      let buf = null, bctx = null, bw = 0, bh = 0, stars = null;
+      draw = function (ang) {
+        const W = canvas.width, H = canvas.height;
+        const scale = Math.min(1, 520 / Math.min(W, H));
+        const nw = Math.max(1, Math.round(W * scale)), nh = Math.max(1, Math.round(H * scale));
+        if (!buf || bw !== nw || bh !== nh) {
+          buf = document.createElement('canvas'); buf.width = bw = nw; buf.height = bh = nh;
+          bctx = buf.getContext('2d'); stars = bctx.createImageData(bw, bh);
+          let seed = 12345;
+          const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+          const d = stars.data;
+          for (let i = 0; i < d.length; i += 4) { d[i] = 2; d[i + 1] = 4; d[i + 2] = 10; d[i + 3] = 255; }
+          const n = Math.round(bw * bh / 1400);
+          for (let k = 0; k < n; k++) { const i = (Math.floor(rnd() * bh) * bw + Math.floor(rnd() * bw)) * 4; const v = 90 + Math.floor(rnd() * 150); d[i] = v; d[i + 1] = v; d[i + 2] = Math.min(255, v + 20); }
+        }
+        const out = bctx.createImageData(bw, bh); out.data.set(stars.data);
+        const o = out.data, cx = bw / 2, cy = bh / 2, rad = Math.min(bw, bh) * 0.5 * R * 2;
+        const ct = Math.cos(TILT), st = Math.sin(TILT), ca = Math.cos(ang), sa = Math.sin(ang);
+        const L = [-0.55, 0.35, 0.76];
+        const x0 = Math.max(0, Math.floor(cx - rad - 2)), x1 = Math.min(bw - 1, Math.ceil(cx + rad + 2));
+        const y0 = Math.max(0, Math.floor(cy - rad - 2)), y1 = Math.min(bh - 1, Math.ceil(cy + rad + 2));
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            const px = (x + 0.5 - cx) / rad, py = (cy - y - 0.5) / rad;
+            const r2 = px * px + py * py, i = (y * bw + x) * 4;
+            if (r2 >= 1) {
+              const dist = Math.sqrt(r2) - 1;
+              if (dist < 0.12) { const g = Math.exp(-dist * 38) * (px * L[0] + py * L[1] > -0.3 ? 1 : 0.35); o[i] = Math.min(255, o[i] + 40 * g); o[i + 1] = Math.min(255, o[i + 1] + 110 * g); o[i + 2] = Math.min(255, o[i + 2] + 230 * g); }
+              continue;
+            }
+            const pz = Math.sqrt(1 - r2);
+            let nx = px * ct - py * st, ny = px * st + py * ct, nz = pz;
+            const sx = nx * ca + nz * sa, sz = -nx * sa + nz * ca;
+            let cr = 20, cg = 60, cb = 140;
+            if (tex) {
+              let u = (Math.atan2(sx, sz) / (2 * Math.PI) + 0.5) * tw, v = (0.5 - Math.asin(Math.max(-1, Math.min(1, ny))) / Math.PI) * th;
+              const tx = Math.min(tw - 1, Math.floor(u)), ty = Math.min(th - 1, Math.floor(v)), j = (ty * tw + tx) * 4;
+              cr = tex[j]; cg = tex[j + 1]; cb = tex[j + 2];
+            }
+            const nl = nx * L[0] + ny * L[1] + nz * L[2];
+            const day = Math.max(0, Math.min(1, (nl + 0.12) / 0.3));
+            const lit = 0.07 + 0.93 * day * day * (3 - 2 * day);
+            const rim = Math.pow(1 - pz, 3) * (0.25 + 0.75 * day);
+            o[i] = cr * lit + 60 * rim; o[i + 1] = cg * lit + 130 * rim; o[i + 2] = cb * lit + 255 * rim;
+          }
+        }
+        bctx.putImageData(out, 0, 0);
+        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(buf, 0, 0, W, H);
+      };
+      draw(angleAt(performance.now()));
+      raf = requestAnimationFrame(loop);
+    }
+
+    /* ---- WebGL renderer ---- */
+    const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
+    const FS = [
+      'precision highp float;',
+      'uniform vec2 uRes;uniform float uAng;uniform float uTilt;uniform float uR;uniform sampler2D uTex;uniform float uHasTex;',
+      'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+      'void main(){',
+      ' vec2 fc=gl_FragCoord.xy;float m=min(uRes.x,uRes.y);',
+      ' vec2 p=(fc-0.5*uRes)/(0.5*m);',
+      ' vec3 col=vec3(0.008,0.012,0.028);',
+      ' vec2 sp=floor(fc/(uRes.x/max(1.0,floor(uRes.x/ (uRes.x>uRes.y? 1.6:1.0) ))));',
+      ' float hs=hash(floor(fc/(1.0+uRes.y/900.0)));',
+      ' if(hs>0.9965){float b=(hs-0.9965)/0.0035;col+=vec3(0.75,0.8,1.0)*(0.25+0.75*b*b);}',
+      ' float hs2=hash(floor(fc/(1.0+uRes.y/900.0))+17.0);',
+      ' if(hs2>0.9992){col+=vec3(0.9,0.92,1.0)*0.9;}',
+      ' float r=length(p);float R=uR;',
+      ' vec3 L=normalize(vec3(-0.55,0.35,0.76));',
+      ' if(r<R+0.002){',
+      '  vec2 q=p/R;float z=sqrt(max(0.0,1.0-dot(q,q)));vec3 n=vec3(q,z);',
+      '  float ct=cos(uTilt),st=sin(uTilt);',
+      '  vec3 t=vec3(n.x*ct-n.y*st,n.x*st+n.y*ct,n.z);',
+      '  float ca=cos(uAng),sa=sin(uAng);',
+      '  vec3 s=vec3(t.x*ca+t.z*sa,t.y,-t.x*sa+t.z*ca);',
+      '  vec2 uv=vec2(atan(s.x,s.z)/6.2831853+0.5,0.5-asin(clamp(s.y,-1.0,1.0))/3.14159265);',
+      '  vec3 tex=uHasTex>0.5?texture2D(uTex,uv).rgb:vec3(0.08,0.25,0.55);',
+      '  float nl=dot(n,L);',
+      '  float day=smoothstep(-0.12,0.18,nl);',
+      '  vec3 c=tex*(0.06+0.94*day);',
+      '  c+=vec3(0.01,0.015,0.035)*(1.0-day);',
+      '  float ocean=smoothstep(0.0,0.10,tex.b-max(tex.r,tex.g))*smoothstep(0.55,0.2,tex.r+tex.g);',
+      '  vec3 hv=normalize(L+vec3(0.0,0.0,1.0));',
+      '  float spec=pow(max(dot(n,hv),0.0),70.0)*ocean*day;',
+      '  c+=vec3(0.85,0.9,1.0)*spec*0.55;',
+      '  float fres=pow(1.0-z,3.0);',
+      '  c+=vec3(0.22,0.48,1.0)*fres*(0.18+0.82*day)*0.9;',
+      '  float aa=1.5*2.0/m;',
+      '  float inside=1.0-smoothstep(R-aa,R,r);',
+      '  float glow=exp(-max(r-R,0.0)/0.022)*smoothstep(-0.35,0.45,dot(normalize(p+1e-5),L.xy));',
+      '  vec3 space=col+vec3(0.18,0.45,1.0)*glow*0.55*(r>=R-aa?1.0:0.0);',
+      '  col=mix(space,c,inside);',
+      ' } else {',
+      '  float glow=exp(-(r-R)/0.022)*smoothstep(-0.35,0.45,dot(normalize(p),L.xy));',
+      '  col+=vec3(0.18,0.45,1.0)*glow*0.55;',
+      ' }',
+      ' gl_FragColor=vec4(col,1.0);',
+      '}'
+    ].join('\n');
+    let gl = null;
+    try { gl = canvas.getContext('webgl', { antialias: true, alpha: false, depth: false, stencil: false, preserveDrawingBuffer: false }) || canvas.getContext('experimental-webgl'); } catch (e) { gl = null; }
+    function startGL() {
+      if (stopped) return;
+      function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+      const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+      if (!vs || !fs) { start2D(); return; }
+      const prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { start2D(); return; }
+      gl.useProgram(prog);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uRes = gl.getUniformLocation(prog, 'uRes'), uAng = gl.getUniformLocation(prog, 'uAng'), uHas = gl.getUniformLocation(prog, 'uHasTex');
+      gl.uniform1f(gl.getUniformLocation(prog, 'uTilt'), TILT);
+      gl.uniform1f(gl.getUniformLocation(prog, 'uR'), R);
+      const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([20, 60, 140, 255]));
+      let hasTex = 0;
+      if (img.naturalWidth) {
+        try {
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          hasTex = 1;
+        } catch (e) { hasTex = 0; }
+      }
+      gl.uniform1f(uHas, hasTex);
+      draw = function (ang) {
+        size();
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uAng, ang);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+      canvas.addEventListener('webglcontextlost', ev => { ev.preventDefault(); }, false);
+      draw(angleAt(performance.now()));
+      raf = requestAnimationFrame(loop);
+    }
+    img.onload = () => { if (gl) startGL(); else start2D(); };
+    img.onerror = () => { if (gl) startGL(); else start2D(); };
+    img.src = '/assets/earth-globe.jpg';
+  }
+
   function start() {
     if (!locked || unlockedByDb) return;
-    if (isFlagshipPage) profilePreview();
-    else buildGate();
+    buildEarthGlobe(); /* Grand Opening gate kept below for later; not shown while hidden. */
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
